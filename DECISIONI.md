@@ -286,3 +286,8 @@ Proposta respinta: la qualifica di sovranità sarebbe una definizione nostra, no
 
 ## 2026-11-22 — Origine residenziale via tunnel (Fabio)
 Fabio ha messo a disposizione un tunnel ssh verso la connessione residenziale (porta SOCKS 127.0.0.1:1080, un solo IP fisso), già usato da EU-China. La diagnosi «desktop» del censimento art. 9 può girare dal server attraverso il tunnel (`TRASPARENZA_PROXY`). Non è rotazione né proxy commerciale: un solo indirizzo, lo stesso del portatile; ogni tentativo registra IP e ASN.
+
+## 2026-11-30 — IP residenziale dell'osservatore: pubblicabile (Fabio)
+Fabio: «mi va bene che l'IP sia visionato pubblicamente, non lo vedo un problema». Quindi non si riscrive la storia git
+per toglierlo. L'export continua a oscurarlo nei dati nuovi (scelta prudente di default, `_oscura` in
+`tools/trasparenza/esporta.py`); se serve come prova del blocco per IP si può togliere l'oscuramento senza chiedere.
