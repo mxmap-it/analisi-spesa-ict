@@ -1,12 +1,12 @@
 ---
 title: "Indisponibilità persistente del sito: analisi giuridica, metodo e diagnosi (proposta)"
 date: 2026-11-26
-description: "Quando un sito istituzionale o la sezione «Amministrazione trasparente» non risponde a nessuno, l'ente è in violazione? Analisi delle norme, metodo per accertare un'indisponibilità persistente e diagnosi della causa (dominio scaduto, IndicePA o link ANAC non aggiornati, piattaforma migrata). Proposta, versione 0.4."
+description: "Quando un sito istituzionale o la sezione «Amministrazione trasparente» non risponde a nessuno, l'ente è in violazione? Analisi delle norme, metodo per accertare un'indisponibilità persistente e diagnosi della causa (dominio scaduto, IndicePA o link ANAC non aggiornati, piattaforma migrata). Proposta, versione 0.5."
 weight: 44
 gruppo: documenti
 ---
 
-**Stato: proposta per Fabio (versione 0.4, #85).** È la nostra interpretazione, non giurisprudenza consolidata. Nessun ente è stato contattato su questa base.
+**Stato: proposta per Fabio (versione 0.5, #85).** È la nostra interpretazione, non giurisprudenza consolidata. Nessun ente è stato contattato su questa base.
 
 ## 0. Due misure distinte: AT e PVL
 
@@ -137,20 +137,28 @@ Sui 954 con URL, il primo errore è: timeout 428, DNS inesistente 289, altro 237
 
 Sono **candidati**: la home è stata provata una sola volta e da una sola origine. Prima di usarli nel cruscotto o in una PEC servono la riprova (§ 3) e, per D5, la conferma che la sezione esiste sul sito attuale. Strumento: `tools/verifiche/indisponibilita_home.py`; esiti in `esiti/2026-11-26/indisponibilita/`.
 
-### 5.2 Riprova dalle due origini (30/11, server 09 UTC e IP residenziale 10 UTC)
+### 5.2 Riprova dalle due origini e diagnosi riproducibile (30/11)
 
-Strumento: `tools/verifiche/indisponibilita_riprova.py`; esiti in `esiti/2026-11-30/indisponibilita/`. Nessuno dei 1.073 enti ha avuto una risposta utile dalla sezione AT comunicata, da nessuna delle due origini: la persistenza è confermata a quasi un mese dalla prima prova.
+Tutti i passi si rifanno da un clone pulito, con i dati pubblicati:
 
-| diagnosi dopo la riprova | enti |
-|---|---:|
-| **D5 confermato**: la home IndicePA ha un link «Amministrazione trasparente» su un altro indirizzo, e risponde | 162 |
-| home risponde ma la sezione AT non si trova in automatico (da vedere a mano: D5 o sezione assente) | 184 |
-| **D1** dominio inesistente (AT e home IndicePA) | 190 |
-| **D2** nessuna risposta (connessione rifiutata o scaduta) | 405 |
-| **D3** la home risponde con un errore | 30 |
-| nessun sito in IndicePA e AT non risponde | 102 |
+1. `python tools/verifiche/indisponibilita.py persistenti 2026-11-30`: dai tentativi pubblicati del censimento calcola i persistenti → `esiti/2026-11-30/indisponibilita/persistenti.{json,csv}`. Risultato: **1.073 enti**, uguale al calcolo del 26/11. Di questi, 655 hanno un indirizzo della sezione AT e 418 no (per loro si è provata la home IndicePA).
+2. `python tools/verifiche/indisponibilita_riprova.py server|casa …/persistenti.json`: riprova dal server (09 UTC) e dall'IP residenziale (10 UTC) → `riprova-server.jsonl.gz`, `riprova-casa.jsonl.gz`. È l'unico passo che interroga i siti, quindi non si ripete identico: si conservano gli esiti.
+3. `python tools/verifiche/indisponibilita.py diagnosi 2026-11-30` → `diagnosi.{csv,json}` (una riga per ente).
+4. `python tools/verifiche/blocchi_identificativi.py 2026-11-30` → `comportamenti.{csv.gz,json}`: identificativi delle pagine di blocco (es. «Support ID», in 367 enti), tipo di errore di rete e tempi, senza richieste nuove.
 
-Avvertenze: 436 dei 1.073 enti non hanno un indirizzo AT comunicato, quindi la loro diagnosi si basa solo sulla home IndicePA (difetto di classificazione già segnalato, da correggere). Da casa 93 sezioni AT rispondono 403 contro 17 dal server: sono blocchi, non pagine utili, e restano «non disponibili».
+Nessuno dei 1.073 ha avuto una risposta utile alla riprova: la persistenza è confermata.
+
+| diagnosi | con sito IndicePA | senza sito IndicePA |
+|---|---:|---:|
+| **D5 confermato**: la home ha un link «Amministrazione trasparente» su un altro indirizzo, e risponde | 178 | – |
+| home risponde, sezione da individuare a mano | 169 | – |
+| **D1** dominio inesistente | 317 | 173 |
+| **D2** nessuna risposta | 96 | 74 |
+| **D3** errore HTTP | 38 | 28 |
+
+94 enti rispondono 401/403/429 almeno da un'origine (colonna `risposta_403_429`): sono blocchi, non pagine utili, e restano «non disponibili»; vanno letti con la diagnosi dei blocchi (D7) prima di scrivere all'ente.
+
+**Correzione della classificazione (30/11).** Per gli enti senza indirizzo AT la verifica prova la home IndicePA. Se la home aveva risposto almeno una volta nelle verifiche successive, l'ente restava «irraggiungibile» perché la regola di recupero valeva solo con un indirizzo AT. Ora diventa «sezione non individuata». Effetto sul giro 2026-11: «irraggiungibile» scende a 3.480, «sezione non individuata» sale a 4.015. Le violazioni art. 9 non cambiano: nessuno dei due esiti è contato come violazione.
 
 ## 6. Uso nella comunicazione agli enti (PEC)
 
@@ -176,7 +184,8 @@ La PEC all'RPCT conterrà: le prove (date, origini, sha256), la diagnosi D0-D6 c
 
 | versione | data | cambiamento |
 |---|---|---|
-| 0.4 | 2026-11-30 | riprova dalle due origini: persistenza confermata per tutti i 1.073; D5 confermato 162, D1 190, D2 405, D3 30, da vedere a mano 184 |
+| 0.5 | 2026-11-30 | passi intermedi riproducibili (`tools/verifiche/indisponibilita.py`, `blocchi_identificativi.py`); diagnosi rifatta con regola unica: D5 178, da vedere 169, D1 490, D2 170, D3 66; correzione «irraggiungibile» senza URL AT |
+| 0.4 | 2026-11-30 | riprova dalle due origini: persistenza confermata per tutti i 1.073 (numeri di diagnosi superati dalla 0.5) |
 | 0.3 | 2026-11-26 | prima diagnosi AT dei 1.073 persistenti: D5 330, D1 317, D2 64, D3 82, senza sito IndicePA 275 |
 | 0.2 | 2026-11-26 | AT e PVL trattate come misure distinte con metodo comune; persistenza calcolata sulle prove esistenti: 1.073 enti |
 | 0.1 | 2026-11-26 | prima stesura: analisi giuridica, metodo della persistenza, diagnosi D0-D7, prime misure del giro 2026-11 |

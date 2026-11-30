@@ -1,0 +1,25 @@
+{
+ "versione": "1.0",
+ "strumento": "tools/verifiche/blocchi_identificativi.py",
+ "tentativi_con_segnali": 20734,
+ "conteggi": {
+  "errore:timeout": 7052,
+  "errore:tls": 6174,
+  "errore:altro": 3944,
+  "errore:dns": 1255,
+  "errore:rifiuto": 1242,
+  "support_id": 846,
+  "errore:reset": 215,
+  "ip_client_in_pagina": 4,
+  "signature_id": 4,
+  "message_id": 4,
+  "incident_id": 2,
+  "errore:": 0
+ },
+ "enti_per_identificativo": {
+  "support_id": 367,
+  "incident_id": 2,
+  "signature_id": 2,
+  "message_id": 2
+ }
+}

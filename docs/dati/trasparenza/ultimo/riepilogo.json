@@ -3,13 +3,13 @@
  "run": "2026-11",
  "giro": "2026-11-03",
  "metodo": "1.1.0-beta",
- "generato": "2026-11-25T16:00:53Z",
+ "generato": "2026-11-30T17:20:57Z",
  "enti": 30701,
  "esiti": {
   "accessibile": 14327,
   "bloccato da robots.txt": 4592,
-  "irraggiungibile": 4461,
-  "sezione non individuata": 3034,
+  "sezione non individuata": 4015,
+  "irraggiungibile": 3480,
   "url non valido": 2233,
   "bloccato da WAF/anti-bot": 760,
   "tls invalido": 661,
@@ -79,10 +79,10 @@
   "Comuni e loro Consorzi e Associazioni": {
    "bloccato da robots.txt": 649,
    "url non valido": 303,
-   "irraggiungibile": 639,
+   "irraggiungibile": 516,
    "accessibile": 5090,
    "tls invalido": 107,
-   "sezione non individuata": 894,
+   "sezione non individuata": 1017,
    "accesso negato a tutti i client": 142,
    "bloccato da WAF/anti-bot": 181,
    "noindex": 41
@@ -96,9 +96,9 @@
   },
   "Stazioni Appaltanti": {
    "accessibile": 295,
-   "sezione non individuata": 82,
-   "irraggiungibile": 31,
+   "sezione non individuata": 88,
    "tls invalido": 12,
+   "irraggiungibile": 25,
    "url non valido": 115,
    "accesso negato a tutti i client": 12,
    "noindex": 8,
@@ -127,19 +127,18 @@
   },
   "Gestori di Pubblici Servizi": {
    "bloccato da robots.txt": 21,
-   "sezione non individuata": 175,
+   "sezione non individuata": 191,
    "accessibile": 629,
    "url non valido": 186,
-   "irraggiungibile": 90,
+   "irraggiungibile": 74,
    "tls invalido": 25,
    "accesso negato a tutti i client": 16,
    "bloccato da WAF/anti-bot": 20,
    "noindex": 19
   },
   "Fondazioni Lirico, Sinfoniche": {
-   "sezione non individuata": 2,
-   "accessibile": 9,
-   "irraggiungibile": 1
+   "sezione non individuata": 3,
+   "accessibile": 9
   },
   "Autorita' Portuali": {
    "accessibile": 10,
@@ -172,11 +171,10 @@
    "accessibile": 35,
    "url non valido": 8,
    "bloccato da WAF/anti-bot": 2,
-   "sezione non individuata": 5,
+   "sezione non individuata": 6,
    "accesso negato a tutti i client": 2,
    "bloccato da robots.txt": 3,
-   "tls invalido": 1,
-   "irraggiungibile": 1
+   "tls invalido": 1
   },
   "Consorzi per l'Area di Sviluppo Industriale": {
    "accessibile": 7,
@@ -186,20 +184,20 @@
    "sezione non individuata": 1
   },
   "Stazioni Appaltanti Gestori di Pubblici Servizi": {
-   "irraggiungibile": 13,
+   "irraggiungibile": 9,
    "accessibile": 98,
+   "sezione non individuata": 19,
    "bloccato da WAF/anti-bot": 2,
    "bloccato da robots.txt": 5,
    "url non valido": 12,
    "accesso negato a tutti i client": 3,
-   "sezione non individuata": 15,
    "noindex": 2,
    "tls invalido": 4
   },
   "Comunita' Montane e loro Consorzi e Associazioni": {
    "accessibile": 83,
-   "sezione non individuata": 38,
-   "irraggiungibile": 32,
+   "sezione non individuata": 43,
+   "irraggiungibile": 27,
    "url non valido": 17,
    "bloccato da robots.txt": 14,
    "accesso negato a tutti i client": 4,
@@ -208,8 +206,8 @@
   },
   "Aziende Pubbliche di Servizi alla Persona": {
    "accessibile": 264,
-   "sezione non individuata": 69,
-   "irraggiungibile": 48,
+   "sezione non individuata": 78,
+   "irraggiungibile": 39,
    "bloccato da robots.txt": 11,
    "bloccato da WAF/anti-bot": 4,
    "url non valido": 56,
@@ -238,10 +236,10 @@
    "accessibile": 88,
    "tls invalido": 5,
    "url non valido": 19,
-   "irraggiungibile": 9,
+   "sezione non individuata": 8,
    "accesso negato a tutti i client": 3,
+   "irraggiungibile": 6,
    "bloccato da robots.txt": 2,
-   "sezione non individuata": 5,
    "bloccato da WAF/anti-bot": 3,
    "noindex": 2
   },
@@ -249,9 +247,9 @@
    "url non valido": 30,
    "accessibile": 99,
    "bloccato da robots.txt": 16,
-   "irraggiungibile": 26,
+   "irraggiungibile": 20,
    "bloccato da WAF/anti-bot": 2,
-   "sezione non individuata": 22,
+   "sezione non individuata": 28,
    "tls invalido": 9,
    "accesso negato a tutti i client": 1,
    "noindex": 2
@@ -260,16 +258,16 @@
    "accessibile": 1333,
    "accesso negato a tutti i client": 25,
    "url non valido": 150,
-   "sezione non individuata": 131,
+   "sezione non individuata": 154,
    "noindex": 23,
-   "irraggiungibile": 123,
+   "irraggiungibile": 100,
    "tls invalido": 80,
    "bloccato da robots.txt": 16,
    "bloccato da WAF/anti-bot": 10
   },
   "Altri Enti Locali": {
-   "sezione non individuata": 105,
-   "irraggiungibile": 40,
+   "sezione non individuata": 113,
+   "irraggiungibile": 32,
    "accessibile": 194,
    "url non valido": 135,
    "noindex": 4,
@@ -280,8 +278,8 @@
   "Enti Pubblici Non Economici": {
    "accessibile": 39,
    "url non valido": 10,
-   "sezione non individuata": 7,
-   "irraggiungibile": 10,
+   "sezione non individuata": 8,
+   "irraggiungibile": 9,
    "bloccato da robots.txt": 3,
    "tls invalido": 3,
    "noindex": 1,
@@ -291,29 +289,29 @@
    "accessibile": 54,
    "bloccato da robots.txt": 9,
    "noindex": 2,
-   "irraggiungibile": 13,
+   "irraggiungibile": 9,
    "tls invalido": 3,
+   "sezione non individuata": 6,
    "bloccato da WAF/anti-bot": 4,
-   "url non valido": 7,
-   "sezione non individuata": 2
+   "url non valido": 7
   },
   "Aziende Sanitarie Locali": {
    "accessibile": 70,
    "accesso negato a tutti i client": 2,
-   "irraggiungibile": 21,
-   "sezione non individuata": 30,
+   "irraggiungibile": 10,
+   "sezione non individuata": 41,
    "tls invalido": 3,
    "url non valido": 3,
    "bloccato da robots.txt": 1,
    "bloccato da WAF/anti-bot": 3
   },
   "Istituti di Istruzione Statale di Ogni Ordine e Grado": {
-   "irraggiungibile": 972,
+   "sezione non individuata": 992,
    "accessibile": 2982,
    "bloccato da robots.txt": 3109,
-   "sezione non individuata": 273,
    "bloccato da WAF/anti-bot": 399,
    "url non valido": 385,
+   "irraggiungibile": 253,
    "tls invalido": 18,
    "accesso negato a tutti i client": 15,
    "noindex": 19
@@ -329,11 +327,11 @@
    "accessibile": 59,
    "url non valido": 3,
    "bloccato da robots.txt": 6,
-   "irraggiungibile": 20,
+   "irraggiungibile": 8,
+   "sezione non individuata": 16,
    "bloccato da WAF/anti-bot": 3,
    "tls invalido": 5,
-   "accesso negato a tutti i client": 1,
-   "sezione non individuata": 4
+   "accesso negato a tutti i client": 1
   },
   "SOCIETA' COOPERATIVA": {
    "sezione non individuata": 1
@@ -356,12 +354,12 @@
    "url non valido": 3
   },
   "Agenzie ed Enti Regionali per la Formazione, la Ricerca e l'Ambiente": {
-   "sezione non individuata": 1,
+   "sezione non individuata": 3,
    "url non valido": 3,
    "accessibile": 22,
    "tls invalido": 2,
-   "irraggiungibile": 3,
-   "bloccato da robots.txt": 3
+   "bloccato da robots.txt": 3,
+   "irraggiungibile": 1
   },
   "Teatri Stabili ad Iniziativa Pubblica": {
    "accessibile": 14,
@@ -375,24 +373,24 @@
    "accesso negato a tutti i client": 1
   },
   "Regioni, Province Autonome e loro Consorzi e Associazioni": {
-   "sezione non individuata": 8,
+   "sezione non individuata": 10,
    "accessibile": 28,
    "accesso negato a tutti i client": 3,
    "url non valido": 8,
-   "irraggiungibile": 3,
    "bloccato da WAF/anti-bot": 1,
-   "bloccato da robots.txt": 2
+   "bloccato da robots.txt": 2,
+   "irraggiungibile": 1
   },
   "Universita' e Istituti di Istruzione Universitaria Pubblici": {
    "accessibile": 33,
    "bloccato da WAF/anti-bot": 8,
    "accesso negato a tutti i client": 5,
    "url non valido": 8,
-   "sezione non individuata": 6,
+   "sezione non individuata": 7,
    "noindex": 1,
    "bloccato da robots.txt": 4,
    "tls invalido": 2,
-   "irraggiungibile": 4
+   "irraggiungibile": 3
   },
   "CONSORZI CON PERSONALITA' GIURIDICA": {
    "sezione non individuata": 51,
@@ -472,8 +470,8 @@
    "bloccato da robots.txt": 14,
    "accessibile": 58,
    "url non valido": 8,
-   "sezione non individuata": 10,
-   "irraggiungibile": 6,
+   "sezione non individuata": 11,
+   "irraggiungibile": 5,
    "bloccato da WAF/anti-bot": 3,
    "accesso negato a tutti i client": 1,
    "tls invalido": 2
@@ -514,8 +512,8 @@
   },
   "Consorzi di Bacino Imbrifero Montano": {
    "accessibile": 33,
-   "sezione non individuata": 11,
-   "irraggiungibile": 4,
+   "sezione non individuata": 13,
+   "irraggiungibile": 2,
    "url non valido": 14,
    "bloccato da WAF/anti-bot": 1,
    "bloccato da robots.txt": 1
@@ -544,9 +542,9 @@
   },
   "Enti Pubblici Produttori di Servizi Assistenziali, Ricreativi e Culturali ": {
    "accessibile": 33,
-   "sezione non individuata": 4,
+   "sezione non individuata": 5,
    "bloccato da WAF/anti-bot": 1,
-   "irraggiungibile": 7,
+   "irraggiungibile": 6,
    "tls invalido": 4,
    "bloccato da robots.txt": 2,
    "accesso negato a tutti i client": 1,
@@ -572,15 +570,14 @@
    "url non valido": 2,
    "accessibile": 4,
    "bloccato da robots.txt": 1,
-   "irraggiungibile": 1,
-   "sezione non individuata": 1,
+   "sezione non individuata": 2,
    "noindex": 1
   },
   "Parchi Nazionali, Consorzi e Enti Gestori di Parchi e Aree Naturali Protette": {
-   "sezione non individuata": 14,
+   "sezione non individuata": 16,
    "accessibile": 80,
    "bloccato da robots.txt": 32,
-   "irraggiungibile": 13,
+   "irraggiungibile": 11,
    "accesso negato a tutti i client": 6,
    "url non valido": 10,
    "tls invalido": 9,
@@ -590,8 +587,8 @@
   "Unioni di Comuni e loro Consorzi e Associazioni": {
    "bloccato da robots.txt": 24,
    "url non valido": 48,
-   "irraggiungibile": 82,
-   "sezione non individuata": 85,
+   "irraggiungibile": 69,
+   "sezione non individuata": 98,
    "accessibile": 233,
    "tls invalido": 10,
    "accesso negato a tutti i client": 14,
@@ -684,10 +681,9 @@
    "accessibile": 4
   },
   "Agenzie Regionali Sanitarie": {
-   "sezione non individuata": 1,
+   "sezione non individuata": 2,
    "accessibile": 6,
-   "bloccato da robots.txt": 1,
-   "irraggiungibile": 1
+   "bloccato da robots.txt": 1
   },
   "ASSOCIAZIONI NON RICONOSCIUTE E COMITATI": {
    "tls invalido": 14,
@@ -750,11 +746,11 @@
    "irraggiungibile": 1
   },
   "Commissari Straordinari Governativi": {
-   "sezione non individuata": 5,
+   "sezione non individuata": 7,
    "url non valido": 38,
    "bloccato da robots.txt": 1,
    "accessibile": 33,
-   "irraggiungibile": 11,
+   "irraggiungibile": 9,
    "tls invalido": 1,
    "bloccato da WAF/anti-bot": 1
   },
@@ -793,8 +789,8 @@
   },
   "Presidenza del Consiglio dei Ministri, Ministeri e Avvocatura dello Stato": {
    "accessibile": 9,
-   "irraggiungibile": 4,
-   "sezione non individuata": 2,
+   "irraggiungibile": 3,
+   "sezione non individuata": 3,
    "bloccato da WAF/anti-bot": 1,
    "url non valido": 1
   },
@@ -847,10 +843,10 @@
  },
  "per_regione": {
   "(n.d.)": {
-   "irraggiungibile": 217,
+   "irraggiungibile": 214,
    "accessibile": 292,
    "url non valido": 86,
-   "sezione non individuata": 151,
+   "sezione non individuata": 154,
    "accesso negato a tutti i client": 17,
    "bloccato da WAF/anti-bot": 17,
    "bloccato da robots.txt": 46,
@@ -861,10 +857,10 @@
    "bloccato da robots.txt": 135,
    "accesso negato a tutti i client": 11,
    "accessibile": 684,
-   "irraggiungibile": 175,
+   "irraggiungibile": 165,
    "tls invalido": 14,
    "bloccato da WAF/anti-bot": 28,
-   "sezione non individuata": 90,
+   "sezione non individuata": 100,
    "url non valido": 95,
    "noindex": 2
   },
@@ -873,28 +869,28 @@
    "url non valido": 49,
    "accesso negato a tutti i client": 5,
    "accessibile": 135,
-   "irraggiungibile": 66,
-   "sezione non individuata": 25,
+   "irraggiungibile": 65,
+   "sezione non individuata": 26,
    "bloccato da WAF/anti-bot": 3,
    "tls invalido": 6,
    "noindex": 2
   },
   "Marche": {
-   "irraggiungibile": 160,
+   "irraggiungibile": 118,
    "accesso negato a tutti i client": 11,
    "url non valido": 58,
    "accessibile": 528,
    "tls invalido": 17,
+   "sezione non individuata": 98,
    "bloccato da robots.txt": 38,
-   "sezione non individuata": 56,
    "bloccato da WAF/anti-bot": 27,
    "noindex": 5
   },
   "Valle d'Aosta": {
    "accessibile": 58,
    "accesso negato a tutti i client": 4,
-   "sezione non individuata": 23,
-   "irraggiungibile": 97,
+   "sezione non individuata": 40,
+   "irraggiungibile": 80,
    "url non valido": 12,
    "bloccato da WAF/anti-bot": 1,
    "tls invalido": 1,
@@ -906,8 +902,8 @@
    "accesso negato a tutti i client": 22,
    "accessibile": 947,
    "bloccato da WAF/anti-bot": 47,
-   "irraggiungibile": 251,
-   "sezione non individuata": 136,
+   "irraggiungibile": 219,
+   "sezione non individuata": 168,
    "tls invalido": 34,
    "noindex": 11
   },
@@ -916,17 +912,17 @@
    "tls invalido": 56,
    "bloccato da robots.txt": 774,
    "accessibile": 790,
-   "irraggiungibile": 332,
+   "irraggiungibile": 300,
+   "sezione non individuata": 133,
    "url non valido": 196,
    "bloccato da WAF/anti-bot": 36,
-   "sezione non individuata": 101,
    "noindex": 17
   },
   "Basilicata": {
    "accessibile": 160,
    "accesso negato a tutti i client": 6,
-   "sezione non individuata": 29,
-   "irraggiungibile": 79,
+   "sezione non individuata": 42,
+   "irraggiungibile": 66,
    "url non valido": 37,
    "bloccato da robots.txt": 126,
    "bloccato da WAF/anti-bot": 11,
@@ -937,8 +933,8 @@
    "bloccato da robots.txt": 198,
    "accesso negato a tutti i client": 35,
    "accessibile": 1215,
-   "irraggiungibile": 316,
-   "sezione non individuata": 253,
+   "irraggiungibile": 250,
+   "sezione non individuata": 319,
    "url non valido": 255,
    "bloccato da WAF/anti-bot": 79,
    "tls invalido": 73,
@@ -947,19 +943,19 @@
   "Veneto": {
    "accessibile": 923,
    "accesso negato a tutti i client": 33,
-   "irraggiungibile": 392,
-   "sezione non individuata": 204,
+   "sezione non individuata": 360,
    "url non valido": 157,
+   "irraggiungibile": 236,
    "bloccato da robots.txt": 181,
    "tls invalido": 48,
    "bloccato da WAF/anti-bot": 119,
    "noindex": 8
   },
   "Friuli-Venezia Giulia": {
-   "sezione non individuata": 172,
+   "sezione non individuata": 209,
    "accessibile": 368,
    "accesso negato a tutti i client": 9,
-   "irraggiungibile": 134,
+   "irraggiungibile": 97,
    "bloccato da WAF/anti-bot": 27,
    "url non valido": 47,
    "tls invalido": 25,
@@ -968,11 +964,11 @@
   },
   "Lombardia": {
    "accesso negato a tutti i client": 69,
-   "irraggiungibile": 485,
+   "irraggiungibile": 338,
    "bloccato da robots.txt": 381,
    "accessibile": 2427,
    "url non valido": 237,
-   "sezione non individuata": 243,
+   "sezione non individuata": 390,
    "tls invalido": 89,
    "bloccato da WAF/anti-bot": 128,
    "noindex": 22
@@ -981,21 +977,21 @@
    "accessibile": 758,
    "accesso negato a tutti i client": 17,
    "url non valido": 117,
-   "irraggiungibile": 229,
+   "irraggiungibile": 184,
    "bloccato da robots.txt": 338,
+   "sezione non individuata": 159,
    "noindex": 13,
-   "sezione non individuata": 114,
    "tls invalido": 37,
    "bloccato da WAF/anti-bot": 24
   },
   "Emilia-Romagna": {
    "accessibile": 825,
    "accesso negato a tutti i client": 32,
-   "irraggiungibile": 277,
+   "irraggiungibile": 171,
    "tls invalido": 52,
    "bloccato da WAF/anti-bot": 54,
+   "sezione non individuata": 287,
    "noindex": 27,
-   "sezione non individuata": 181,
    "bloccato da robots.txt": 167,
    "url non valido": 118
   },
@@ -1004,8 +1000,8 @@
    "accessibile": 389,
    "bloccato da robots.txt": 301,
    "accesso negato a tutti i client": 43,
-   "irraggiungibile": 210,
-   "sezione non individuata": 45,
+   "irraggiungibile": 188,
+   "sezione non individuata": 67,
    "bloccato da WAF/anti-bot": 30,
    "url non valido": 49,
    "noindex": 4
@@ -1014,8 +1010,8 @@
    "accesso negato a tutti i client": 5,
    "accessibile": 234,
    "url non valido": 25,
-   "irraggiungibile": 96,
-   "sezione non individuata": 40,
+   "irraggiungibile": 59,
+   "sezione non individuata": 77,
    "bloccato da robots.txt": 21,
    "bloccato da WAF/anti-bot": 17,
    "tls invalido": 13,
@@ -1027,26 +1023,26 @@
    "accessibile": 782,
    "bloccato da robots.txt": 410,
    "noindex": 15,
-   "sezione non individuata": 92,
+   "sezione non individuata": 126,
    "bloccato da WAF/anti-bot": 31,
-   "irraggiungibile": 219,
+   "irraggiungibile": 185,
    "tls invalido": 19
   },
   "Abruzzo": {
    "accessibile": 475,
    "accesso negato a tutti i client": 9,
-   "irraggiungibile": 131,
+   "sezione non individuata": 60,
    "url non valido": 54,
    "tls invalido": 14,
    "bloccato da WAF/anti-bot": 19,
+   "irraggiungibile": 114,
    "bloccato da robots.txt": 151,
-   "sezione non individuata": 43,
    "noindex": 6
   },
   "Piemonte": {
-   "irraggiungibile": 343,
+   "irraggiungibile": 243,
    "accessibile": 1229,
-   "sezione non individuata": 619,
+   "sezione non individuata": 719,
    "accesso negato a tutti i client": 24,
    "bloccato da robots.txt": 352,
    "noindex": 18,
@@ -1057,22 +1053,22 @@
   "Liguria": {
    "accesso negato a tutti i client": 19,
    "accessibile": 379,
-   "sezione non individuata": 99,
+   "sezione non individuata": 150,
    "url non valido": 55,
-   "irraggiungibile": 149,
+   "irraggiungibile": 98,
    "bloccato da robots.txt": 110,
    "tls invalido": 23,
    "noindex": 6,
    "bloccato da WAF/anti-bot": 13
   },
   "Trentino-Alto Adige": {
-   "sezione non individuata": 318,
+   "sezione non individuata": 331,
    "accessibile": 729,
    "tls invalido": 7,
    "accesso negato a tutti i client": 6,
    "bloccato da robots.txt": 10,
    "url non valido": 87,
-   "irraggiungibile": 103,
+   "irraggiungibile": 90,
    "bloccato da WAF/anti-bot": 2,
    "noindex": 6
   }
@@ -1109,9 +1105,9 @@
    "accesso negato a tutti i client": 5
   },
   "(n.d.)": {
-   "sezione non individuata": 3034,
+   "sezione non individuata": 4015,
    "url non valido": 1700,
-   "irraggiungibile": 3174,
+   "irraggiungibile": 2193,
    "tls invalido": 35
   },
   "Maggioli JCityGov": {

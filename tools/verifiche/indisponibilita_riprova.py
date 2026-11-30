@@ -1,9 +1,9 @@
 """Indisponibilità persistente (#85): riprova di AT e home IndicePA degli enti persistenti, da un'origine
 (server o casa via tunnel: TRASPARENZA_PROXY), e ricerca della sezione AT sul sito che risponde (conferma D5).
 Una richiesta per host ogni >= 5 s; via tunnel al massimo 3 in parallelo. Nessun CAPTCHA, nessun aggiramento.
-Ingressi: lavoro/trasparenza/stato.sqlite, lavoro/trasparenza/persistenti-2026-11.json
+Ingressi: lavoro/trasparenza/stato.sqlite (URL AT e IndicePA), elenco dei CF (persistenti.json)
 Uscita: lavoro/indisponibilita/riprova-<origine>-<AAAAMMGGHH>.jsonl
-Uso: python tools/verifiche/indisponibilita_riprova.py server|casa [solo_cf_file]"""
+Uso: python tools/verifiche/indisponibilita_riprova.py server|casa esiti/<giorno>/indisponibilita/persistenti.json"""
 import json, os, re, socket, sqlite3, sys, time, datetime, concurrent.futures as F
 from urllib.parse import urlsplit, urljoin
 import requests
@@ -12,7 +12,8 @@ ORIG = sys.argv[1]
 PROXY = os.environ.get("TRASPARENZA_PROXY", "") if ORIG == "casa" else ""
 PX = {"http": PROXY, "https": PROXY} if PROXY else None
 c = sqlite3.connect("lavoro/trasparenza/stato.sqlite"); c.row_factory = sqlite3.Row
-per = set(json.load(open(sys.argv[2] if len(sys.argv) > 2 else "lavoro/trasparenza/persistenti-2026-11.json")))
+per = json.load(open(sys.argv[2]))  # esiti/<giorno>/indisponibilita/persistenti.json (o un elenco di CF)
+per = set(per["cf"] if isinstance(per, dict) else per)
 host = lambda u: (urlsplit(u if "://" in u else "http://" + u).hostname or "").lower() if u else ""
 AT_RE = re.compile(r'href="([^"]+)"[^>]*>[^<]{0,40}amministrazione\s+trasparente', re.I)
 def get(u):

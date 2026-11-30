@@ -1,0 +1,32 @@
+{
+ "versione": "1.0",
+ "strumento": "tools/verifiche/indisponibilita.py diagnosi",
+ "enti": 1073,
+ "per_diagnosi": {
+  "D1 dominio inesistente": 317,
+  "D5 confermato": 178,
+  "D1 dominio inesistente (nessun sito in IndicePA)": 173,
+  "home risponde, sezione AT da individuare a mano": 169,
+  "D2 nessuna risposta": 96,
+  "D2 nessuna risposta (nessun sito in IndicePA)": 74,
+  "D3 errore HTTP": 38,
+  "D3 errore HTTP (nessun sito in IndicePA)": 28
+ },
+ "per_diagnosi_e_oggetto": {
+  "D1 dominio inesistente | home IndicePA (nessun URL AT)": 300,
+  "D1 dominio inesistente | sezione AT": 17,
+  "D1 dominio inesistente (nessun sito in IndicePA) | sezione AT": 173,
+  "D2 nessuna risposta | home IndicePA (nessun URL AT)": 87,
+  "D2 nessuna risposta | sezione AT": 9,
+  "D2 nessuna risposta (nessun sito in IndicePA) | home IndicePA (nessun URL AT)": 1,
+  "D2 nessuna risposta (nessun sito in IndicePA) | sezione AT": 73,
+  "D3 errore HTTP | home IndicePA (nessun URL AT)": 26,
+  "D3 errore HTTP | sezione AT": 12,
+  "D3 errore HTTP (nessun sito in IndicePA) | sezione AT": 28,
+  "D5 confermato | home IndicePA (nessun URL AT)": 13,
+  "D5 confermato | sezione AT": 165,
+  "home risponde, sezione AT da individuare a mano | home IndicePA (nessun URL AT)": 9,
+  "home risponde, sezione AT da individuare a mano | sezione AT": 160
+ },
+ "con_403_429": 94
+}

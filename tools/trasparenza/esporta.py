@@ -22,6 +22,7 @@ import shutil
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import re
 from urllib.parse import urlsplit
 
 import tassonomia
@@ -46,7 +47,7 @@ DASH = ["cf", "denominazione", "categoria", "regione", "esito", "dettaglio_esito
 
 def _gz(path: Path, testo: str):
     with path.open("wb") as fh, gzip.GzipFile(fileobj=fh, mode="wb", mtime=0, filename="") as g:
-        g.write(testo.encode("utf-8"))
+        g.write(_oscura(testo.encode("utf-8")))
 
 
 def riga(e: dict, ts: str, d: dict) -> dict:
@@ -162,6 +163,9 @@ def arricchisci(c, run: str, righe: list[dict], pub: Path) -> list[dict]:
     per_cf = defaultdict(list)
     for (dati,) in c.execute("SELECT dati FROM tentativi WHERE run=? ORDER BY ts", (run,)):
         t = json.loads(dati)
+        if t.get("origine") == "desktop":  # l'IP residenziale è un dato personale: mai pubblicato (#85, 30/11/2026)
+            IP_PRIVATI.add(t.get("ip") or "")
+            t["ip"], t["asn"], t["asn_nome"] = "residenziale (non pubblicato)", "", "rete residenziale italiana"
         per_cf[t["cf"]].append(t)
     car = {cf: json.loads(d) for cf, d in c.execute("SELECT cf, dati FROM caratteri WHERE run=?", (run,))}
     pvl = leggi_pvl()
@@ -202,6 +206,11 @@ def arricchisci(c, run: str, righe: list[dict], pub: Path) -> list[dict]:
                 and any(not fallito_t(t) for t in srv if (t.get("giro_conferma") or 1) == max(x.get("giro_conferma") or 1 for x in srv))):
             r["esito"] = "accessibile"
             r["dettaglio_esito"] = f"blocco della prima prova non riprodotto nelle verifiche successive ({r['dettaglio_esito']})"[:300]
+        elif (ts and not r.get("at_url") and r["esito"] == "irraggiungibile" and any(not fallito_t(t) for t in ts)):
+            # #85 (30/11/2026): senza URL AT la verifica prova la home IndicePA; se la home ha risposto almeno una volta
+            # (server o IP residenziale) il sito non è irraggiungibile: resta da individuare la sezione
+            r["esito"] = "sezione non individuata"
+            r["dettaglio_esito"] = f"home IndicePA raggiungibile nelle verifiche successive, sezione da individuare ({r['dettaglio_esito']})"[:300]
         elif (r["esito"] == "bloccato da WAF/anti-bot" and "nessun client accettato (blocco totale o sito guasto)" in tx["meccanismi"]
               and not any(t.get("vendor_blocco") for t in ts)):
             # nessuna identità accettata, nemmeno il browser reale, e nessuna firma: non è un filtro per i bot
@@ -237,7 +246,7 @@ def arricchisci(c, run: str, righe: list[dict], pub: Path) -> list[dict]:
                 nome = f"{s}.{'har-ridotto.json' if t.get('grezzo_tipo') == 'har' else 'txt'}.gz"
                 src = ARCHIVIO / "blobs" / "sha256" / s[:2] / s[2:4] / s
                 if src.exists() and not (prove_dir / nome).exists():
-                    _gzb(prove_dir / nome, _prova_pubblicabile(src.read_bytes(), t.get("grezzo_tipo")))
+                    _gzb(prove_dir / nome, _oscura(_prova_pubblicabile(src.read_bytes(), t.get("grezzo_tipo"))))
                 t["grezzo_url"] = f"{base_url}{nome}" if (prove_dir / nome).exists() else f"archivio sha256:{s}"
                 prove.append(t["grezzo_url"])
             piatti.append(_piatto(t))
@@ -299,6 +308,17 @@ def cambiamenti(righe: list[dict], pub: Path, data: str) -> list[dict]:
     w.writerows(out)
     (pub / "cambiamenti.csv").write_text(buf.getvalue(), encoding="utf-8")
     return out
+
+
+IP_PRIVATI: set = set()
+
+
+def _oscura(dati: bytes) -> bytes:
+    """Toglie dal log pubblicato l'IP residenziale e il nome del suo operatore."""
+    for ip in filter(None, IP_PRIVATI | {(LAVORO / "trasparenza-residenziale" / "ip-atteso").read_text().strip()
+                                         if (LAVORO / "trasparenza-residenziale" / "ip-atteso").exists() else ""}):
+        dati = dati.replace(ip.encode(), b"[IP residenziale]")
+    return re.sub(rb"AS\d+(?= \d{4}-\d\d-\d\dT)", b"[ASN residenziale]", dati) if b"[IP residenziale]" in dati else dati
 
 
 def _prova_pubblicabile(dati: bytes, tipo: str | None) -> bytes:
