@@ -1,12 +1,12 @@
 ---
 title: "Indisponibilità persistente del sito: analisi giuridica, metodo e diagnosi (proposta)"
 date: 2026-11-26
-description: "Quando un sito istituzionale o la sezione «Amministrazione trasparente» non risponde a nessuno, l'ente è in violazione? Analisi delle norme, metodo per accertare un'indisponibilità persistente e diagnosi della causa (dominio scaduto, IndicePA o link ANAC non aggiornati, piattaforma migrata). Proposta, versione 0.1."
+description: "Quando un sito istituzionale o la sezione «Amministrazione trasparente» non risponde a nessuno, l'ente è in violazione? Analisi delle norme, metodo per accertare un'indisponibilità persistente e diagnosi della causa (dominio scaduto, IndicePA o link ANAC non aggiornati, piattaforma migrata). Proposta, versione 0.4."
 weight: 44
 gruppo: documenti
 ---
 
-**Stato: proposta per Fabio (versione 0.3, #85).** È la nostra interpretazione, non giurisprudenza consolidata. Nessun ente è stato contattato su questa base.
+**Stato: proposta per Fabio (versione 0.4, #85).** È la nostra interpretazione, non giurisprudenza consolidata. Nessun ente è stato contattato su questa base.
 
 ## 0. Due misure distinte: AT e PVL
 
@@ -137,6 +137,21 @@ Sui 954 con URL, il primo errore è: timeout 428, DNS inesistente 289, altro 237
 
 Sono **candidati**: la home è stata provata una sola volta e da una sola origine. Prima di usarli nel cruscotto o in una PEC servono la riprova (§ 3) e, per D5, la conferma che la sezione esiste sul sito attuale. Strumento: `tools/verifiche/indisponibilita_home.py`; esiti in `esiti/2026-11-26/indisponibilita/`.
 
+### 5.2 Riprova dalle due origini (30/11, server 09 UTC e IP residenziale 10 UTC)
+
+Strumento: `tools/verifiche/indisponibilita_riprova.py`; esiti in `esiti/2026-11-30/indisponibilita/`. Nessuno dei 1.073 enti ha avuto una risposta utile dalla sezione AT comunicata, da nessuna delle due origini: la persistenza è confermata a quasi un mese dalla prima prova.
+
+| diagnosi dopo la riprova | enti |
+|---|---:|
+| **D5 confermato**: la home IndicePA ha un link «Amministrazione trasparente» su un altro indirizzo, e risponde | 162 |
+| home risponde ma la sezione AT non si trova in automatico (da vedere a mano: D5 o sezione assente) | 184 |
+| **D1** dominio inesistente (AT e home IndicePA) | 190 |
+| **D2** nessuna risposta (connessione rifiutata o scaduta) | 405 |
+| **D3** la home risponde con un errore | 30 |
+| nessun sito in IndicePA e AT non risponde | 102 |
+
+Avvertenze: 436 dei 1.073 enti non hanno un indirizzo AT comunicato, quindi la loro diagnosi si basa solo sulla home IndicePA (difetto di classificazione già segnalato, da correggere). Da casa 93 sezioni AT rispondono 403 contro 17 dal server: sono blocchi, non pagine utili, e restano «non disponibili».
+
 ## 6. Uso nella comunicazione agli enti (PEC)
 
 La PEC all'RPCT conterrà: le prove (date, origini, sha256), la diagnosi D0-D6 con l'azione correttiva, le norme del § 2 presentate come interpretazione, il riferimento all'accesso civico semplice e la metrica che verifica la correzione (raggiungibile in 3 prove su 7 giorni). **Nessuna PEC parte senza l'approvazione di Fabio.**
@@ -161,6 +176,7 @@ La PEC all'RPCT conterrà: le prove (date, origini, sha256), la diagnosi D0-D6 c
 
 | versione | data | cambiamento |
 |---|---|---|
+| 0.4 | 2026-11-30 | riprova dalle due origini: persistenza confermata per tutti i 1.073; D5 confermato 162, D1 190, D2 405, D3 30, da vedere a mano 184 |
 | 0.3 | 2026-11-26 | prima diagnosi AT dei 1.073 persistenti: D5 330, D1 317, D2 64, D3 82, senza sito IndicePA 275 |
 | 0.2 | 2026-11-26 | AT e PVL trattate come misure distinte con metodo comune; persistenza calcolata sulle prove esistenti: 1.073 enti |
 | 0.1 | 2026-11-26 | prima stesura: analisi giuridica, metodo della persistenza, diagnosi D0-D7, prime misure del giro 2026-11 |
