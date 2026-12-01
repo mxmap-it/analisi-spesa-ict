@@ -1,0 +1,49 @@
+---
+title: "Dall'osservatorio a una campagna di accesso civico"
+date: 2026-12-02
+description: "Come un elenco prodotto dall'osservatorio (per esempio gli enti con «Amministrazione trasparente» persistentemente non raggiungibile) diventa una campagna su Accesso Civico Online, fermandosi alla prova a secco. Approvazione e invio spettano a Fabio. Versione 0.1."
+weight: 46
+gruppo: documenti
+---
+
+**Stato: strumento pronto e provato su un'istanza di prova, versione 0.1 (2/12/2026), #86.** Nessuna richiesta è stata inviata; testo e perimetro sono una **proposta per Fabio**.
+
+## Il flusso
+
+| passo | dove | chi |
+|---|---|---|
+| 1. elenco degli enti | osservatorio: `esiti/<data>/indisponibilita/persistenti.json` ([metodo](/progetto/indisponibilita-persistente/)) o un CSV con `cf` o `codice_ipa` | automatico |
+| 2. campagna costruita: oggetto, testo, righe (ente e documenti chiesti) | `tools/accesso_civico/campagna_aco.py` | automatico |
+| 3. campagna creata in bozza, righe caricate, prova a secco, PDF di prova | istanza di [Accesso Civico Online](https://hermescenter.github.io/accessociviconline/campagna-via-api.html), via API privata | automatico |
+| 4. lettura dei PDF, **approvazione** | interfaccia web dell'istanza o `aco campagna approva` | **Fabio** |
+| 5. invio con i limiti (1 richiesta ogni 7 giorni per ente, rampa) ed esiti | Accesso Civico Online | piattaforma, poi lettura via API |
+
+Lo strumento si ferma al passo 3: l'API di Accesso Civico Online non permette di approvare né di inviare con un token, quindi un programma non può far partire richieste agli enti.
+
+## Che cosa si chiede (proposta)
+
+Per la sezione «Amministrazione trasparente» persistentemente non raggiungibile si propone l'**accesso civico semplice** (art. 5 c. 1 d.lgs. 33/2013): la pubblicazione dei dati obbligatori, in particolare quelli sui contratti pubblici (art. 37), con l'indirizzo provato e il periodo dell'indisponibilità (prima e ultima prova, numero di prove). Per gli enti senza URL AT in IndicePA il testo dice che il sito istituzionale non risponde e la sezione non è individuabile. Ente, codice IPA e PEC vengono da IndicePA (mirror); gli enti senza PEC o con codice fiscale assente da IndicePA si scartano con il motivo.
+
+## Prova del 2/12/2026
+
+Istanza locale di prova (anagrafica fittizia del richiedente, casella PEC finta, IndicePA dal mirror, 23.775 enti), primi 20 enti utilizzabili di `persistenti.json` del 30/11/2026 (giro del 3/11):
+
+- 25 codici fiscali letti, **5 scartati** perché assenti dall'IndicePA del mirror (da capire: ente cessato o codice fiscale diverso), 20 righe accettate dall'istanza, nessuno scarto lato piattaforma;
+- prova a secco con esito ok, nessuno slot, nessuna pratica, nessun messaggio creato;
+- **20 PDF di prova su 20 corretti** (controllo automatico): ente e PEC di IndicePA, oggetto «accesso civico semplice», documento chiesto con URL e periodo, firma, documento d'identità allegato (2 pagine).
+
+## Uso
+
+```console
+ACO_URL=https://istanza ACO_TOKEN=aco_… ACO_CASELLA=ricerca@pec.… \
+  .venv/bin/python tools/accesso_civico/campagna_aco.py esiti/2026-11-30/indisponibilita/persistenti.json \
+  --oggetto "sezione AT" --limite 20 --codice at-irraggiungibili-2026-12 --pdf 5
+```
+
+Uscite (non versionate, contengono il PDF con i dati del richiedente) in `lavoro/accesso-civico/aco/<codice>/`: `campagna.json`, `risposta-enti.json`, `prova.json`, `pdf/`. Rilanciarlo è sicuro: se la campagna è ancora in bozza o in prova a secco ricarica le righe e rifà la prova; altrimenti non la tocca.
+
+## Registro delle revisioni
+
+| versione | data | modifica |
+|---|---|---|
+| 0.1 | 2/12/2026 | prima versione: strumento, flusso e prova su 20 enti (#86) |

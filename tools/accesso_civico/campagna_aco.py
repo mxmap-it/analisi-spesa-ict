@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Campagna su Accesso Civico Online da un elenco dell'osservatorio (#86, versione 0.1, 2/12/2026). NESSUN INVIO.
+
+Da un elenco di enti prodotto qui (persistenti.json dell'indisponibilità, o un CSV con `cf` o `codice_ipa`)
+costruisce la campagna (oggetto, testo, righe) e la crea su un'istanza di Accesso Civico Online via API privata,
+FERMANDOSI alla prova a secco: crea, carica le righe, esegue la prova e scarica i PDF di prova. Approvazione e
+invio non esistono via API (API-R22 di Accesso Civico Online) e spettano a Fabio.
+
+Configurazione da ambiente: ACO_URL (default http://127.0.0.1:8000), ACO_TOKEN (obbligatorio), ACO_CASELLA
+(facoltativa: indirizzo della casella PEC del richiedente sull'istanza).
+
+Uso:
+  campagna_aco.py esiti/2026-11-30/indisponibilita/persistenti.json [--oggetto "sezione AT"] [--limite 20]
+                  [--codice at-irraggiungibili-2026-12] [--pdf 5] [--solo-costruisci]
+  campagna_aco.py enti.csv --documento "Registro degli accessi 2025" ...
+
+Uscite in lavoro/accesso-civico/aco/<codice>/: campagna.json (ciò che si manda), risposta-enti.json, prova.json,
+pdf/<codice_ipa>.pdf. Codice e IndicePA (amministrazioni.txt nel mirror) sono riusati da elenco_mancanti.py.
+Ripartibile: se la campagna esiste ed è ancora in bozza o prova a secco, ricarica le righe e rifà la prova.
+
+Testo proposto (proposta per Fabio, da rivedere): accesso civico SEMPLICE (art. 5 c. 1 d.lgs. 33/2013) per la
+pubblicazione dei dati obbligatori non consultabili perché la sezione «Amministrazione trasparente» non risponde.
+"""
+import argparse
+import csv
+import datetime
+import json
+import os
+import sys
+from pathlib import Path
+
+import requests
+
+R = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from elenco_mancanti import indicepa  # noqa: E402  (riuso: cf -> codice IPA, denominazione, PEC)
+
+MAX_DOCUMENTI = 5  # Accesso Civico Online: al massimo 5 documenti per pratica (CAM-R04)
+DOC_AT = ("Dati e documenti di pubblicazione obbligatoria della sezione «Amministrazione trasparente» "
+          "(art. 9 d.lgs. 33/2013), in particolare i dati sui contratti pubblici di lavori, servizi e forniture "
+          "(art. 37); la sezione{url} non risulta raggiungibile dal {prima} al {ultima} ({prove} prove in {giorni} giorni)")
+DOC_HOME = ("Dati e documenti di pubblicazione obbligatoria della sezione «Amministrazione trasparente» "
+            "(art. 9 d.lgs. 33/2013), in particolare i dati sui contratti pubblici (art. 37): il sito istituzionale{url} "
+            "non risulta raggiungibile e la sezione non è individuabile dal {prima} al {ultima} ({prove} prove in {giorni} giorni)")
+
+
+def _data(s):
+    a, m, g = (s or "")[:10].split("-")
+    return f"{g}/{m}/{a}"
+
+
+def enti_da_persistenti(p: Path, oggetto: str | None):
+    """persistenti.json (elenco dei cf) + persistenti.csv accanto (dettaglio per cf)."""
+    d = json.loads(p.read_text(encoding="utf-8"))
+    det = {}
+    c = p.with_suffix(".csv")
+    if c.exists():
+        det = {r["cf"]: r for r in csv.DictReader(open(c, encoding="utf-8"))}
+    out = []
+    for cf in d["cf"]:
+        r = det.get(cf, {"cf": cf})
+        if oggetto and r.get("oggetto") != oggetto:
+            continue
+        out.append(r)
+    return out, {"fonte": str(p.relative_to(R)) if p.is_relative_to(R) else str(p), "giro": d.get("giro"),
+                 "versione": d.get("versione")}
+
+
+def enti_da_csv(p: Path):
+    return list(csv.DictReader(open(p, encoding="utf-8-sig"))), {"fonte": str(p)}
+
+
+def documento(r: dict) -> str:
+    if not r.get("prima"):
+        return ""
+    modello = DOC_HOME if r.get("oggetto", "").startswith("home") else DOC_AT
+    url = r.get("at_url") if not r.get("oggetto", "").startswith("home") else r.get("sito_ipa")
+    return modello.format(url=f" ({url})" if url else "", prima=_data(r["prima"]), ultima=_data(r["ultima"]),
+                          prove=r.get("prove", "?"), giorni=r.get("giorni", "?"))
+
+
+def costruisci(enti: list[dict], origine: dict, *, codice: str, documenti_comuni: list[str], limite: int | None):
+    ipa = indicepa()
+    righe, scartati = [], []
+    for r in enti:
+        ci = (r.get("codice_ipa") or "").strip()
+        if not ci:
+            x = ipa.get((r.get("cf") or "").strip())
+            if x is None:
+                scartati.append({"cf": r.get("cf"), "motivo": "cf non in IndicePA"})
+                continue
+            if not x["pec"]:
+                scartati.append({"cf": r.get("cf"), "codice_ipa": x["codice_ipa"], "motivo": "senza PEC in IndicePA"})
+                continue
+            ci = x["codice_ipa"]
+        docs = [d for d in [documento(r), *documenti_comuni] if d][:MAX_DOCUMENTI]
+        if not docs:
+            scartati.append({"cf": r.get("cf"), "codice_ipa": ci, "motivo": "nessun documento"})
+            continue
+        righe.append({"codice_ipa": ci, "documenti": docs, "cf": r.get("cf", ""),
+                      "denominazione": r.get("denominazione", "")})
+        if limite and len(righe) >= limite:
+            break
+    oggi = datetime.date.today().isoformat()
+    return {
+        "formato": "spesaict.campagna-aco/1", "creata": oggi, "origine": origine,
+        "campagna": {"codice": codice, "titolo": "Amministrazione trasparente non raggiungibile: richiesta di pubblicazione",
+                     "tipo": "semplice", "pubblica": False, "ident_esterno": f"analisi-spesa-ict:{codice}",
+                     "descrizione": ("Enti la cui sezione «Amministrazione trasparente» risulta persistentemente "
+                                     "non raggiungibile dal monitoraggio di analisi-spesa-ict (da due origini, per "
+                                     "almeno 7 giorni). Si chiede la pubblicazione dei dati obbligatori. "
+                                     "Proposta per Fabio: testo e perimetro da approvare.")},
+        "righe": righe, "scartati": scartati,
+    }
+
+
+class Aco:
+    def __init__(self, url, token):
+        self.s = requests.Session()
+        self.s.headers["Authorization"] = f"Bearer {token}"
+        self.b = url.rstrip("/") + "/api/v1"
+
+    def __call__(self, metodo, percorso, ok=(200, 201), **kw):
+        r = self.s.request(metodo, self.b + percorso, timeout=120, **kw)
+        if r.status_code not in ok:
+            raise SystemExit(f"{metodo} {percorso}: {r.status_code} {r.text[:500]}")
+        return r
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    a.add_argument("elenco", type=Path)
+    a.add_argument("--oggetto", help="solo persistenti con questo oggetto (es. «sezione AT»)")
+    a.add_argument("--limite", type=int)
+    a.add_argument("--codice", default=f"at-irraggiungibili-{datetime.date.today():%Y-%m}")
+    a.add_argument("--documento", action="append", default=[], help="documento comune a tutti gli enti (ripetibile)")
+    a.add_argument("--pdf", type=int, default=5, help="quanti PDF di prova scaricare (0 = nessuno, -1 = tutti)")
+    a.add_argument("--solo-costruisci", action="store_true", help="scrive campagna.json senza chiamare l'API")
+    x = a.parse_args()
+
+    p = x.elenco if x.elenco.is_absolute() else (Path.cwd() / x.elenco)
+    enti, origine = enti_da_persistenti(p, x.oggetto) if p.suffix == ".json" else enti_da_csv(p)
+    c = costruisci(enti, origine, codice=x.codice, documenti_comuni=x.documento, limite=x.limite)
+    out = R / "lavoro/accesso-civico/aco" / x.codice
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "campagna.json").write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"campagna costruita: {len(c['righe'])} enti, {len(c['scartati'])} scartati -> {out / 'campagna.json'}")
+    if x.solo_costruisci:
+        return
+    token = os.environ.get("ACO_TOKEN") or sys.exit("ACO_TOKEN mancante")
+    aco = Aco(os.environ.get("ACO_URL", "http://127.0.0.1:8000"), token)
+
+    cod = c["campagna"]["codice"]
+    r = aco("GET", f"/campagne/{cod}", ok=(200, 404))
+    if r.status_code == 404:
+        campi = dict(c["campagna"])
+        if os.environ.get("ACO_CASELLA"):
+            campi["casella"] = os.environ["ACO_CASELLA"]
+        aco("POST", "/campagne", json=campi)
+    elif r.json()["stato"] not in ("bozza", "prova_a_secco"):
+        sys.exit(f"campagna {cod} già in stato {r.json()['stato']}: non si tocca")
+    righe = [{"codice_ipa": e["codice_ipa"], "documenti": e["documenti"]} for e in c["righe"]]
+    ris = aco("POST", f"/campagne/{cod}/enti", json={"righe": righe}).json()
+    (out / "risposta-enti.json").write_text(json.dumps(ris, ensure_ascii=False, indent=1), encoding="utf-8")
+    prova = aco("POST", f"/campagne/{cod}/prova").json()
+    (out / "prova.json").write_text(json.dumps(prova, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"righe accettate {ris['righe_accettate']}, scartate {len(ris['scartate'])}; prova a secco: "
+          f"{prova['esito']} {prova['errori'] or ''} ({prova['prima_data']} -> {prova['ultima_data']})")
+    if prova["esito"] == "ok" and x.pdf:
+        (out / "pdf").mkdir(exist_ok=True)
+        cal = prova["calendario"] if x.pdf < 0 else prova["calendario"][:x.pdf]
+        for e in cal:
+            pdf = aco("GET", f"/campagne/{cod}/prova/{e['codice_ipa']}.pdf").content
+            (out / "pdf" / f"{e['codice_ipa']}.pdf").write_bytes(pdf)
+        print(f"{len(cal)} PDF di prova in {out / 'pdf'}")
+    print("STOP: approvazione e invio spettano a Fabio (web o `aco campagna approva`).")
+
+
+if __name__ == "__main__":
+    main()

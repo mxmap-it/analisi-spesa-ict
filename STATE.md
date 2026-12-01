@@ -4,6 +4,11 @@ Per chiunque riprenda il lavoro, umano o Claude. Si aggiorna a ogni avanzamento.
 
 **Ultimo aggiornamento:** 2026-11-19 sera
 
+## 2/12/2026 — #86 campagne su Accesso Civico Online (agente)
+- `tools/accesso_civico/campagna_aco.py` (0.1): da `persistenti.json` (o CSV con cf/codice_ipa) costruisce la campagna e la crea su un'istanza di Accesso Civico Online via API (`ACO_URL`, `ACO_TOKEN`, `ACO_CASELLA`), **fermandosi alla prova a secco** + PDF di prova. Pagina `/progetto/accesso-civico-campagne/`. Il vecchio `campagna.py` (#58, entità campagna interna) resta com'è.
+- Prova su istanza locale (`/home/ubuntu/accessociviconline-prove`, dati fittizi): 20 enti, 20/20 PDF corretti, nessun invio. 5 cf su 25 di `persistenti.json` assenti dall'IndicePA del mirror: da capire.
+- **Per Fabio:** testo (accesso civico semplice, art. 37) e perimetro della prima campagna; approvazione e invio solo suoi.
+
 ## 20/11/2026 — #52 cloud in proprio, #82 società ICT pubbliche, #81 riproducibilità di tutte le fonti (agente)
 - **#82:** dataset `dati/inhouse/societa-ict-pa.csv` dal censimento MEF 2023 (mirror 2012-2023, `tools/acquisizione/mef_partecipazioni.sh`): 214 società ICT, classi in-house / controllata / controllo-pubblico-congiunto (quota pubblica ≥ 50 % a catena, decisione di Fabio) / partecipata; soci verificati a mano in `config/inhouse_soci.yaml`, siti in `config/inhouse_siti.yaml`; open source e riuso (Developers Italia + home page). Nei CIG si riconoscono per codice fiscale o partita IVA (`tools/verifiche/inhouse_cf.py` → `lavoro/inhouse/cig-cf.csv.gz`); `datacenter_proprio.py` 0.5 e `inhouse_vista.py` 0.2. Pagina `/rendiconti/societa-ict-pubbliche/`.
 - **Aperto per Fabio:** PSN (30 % pubblico certo, 55 % con Leonardo): parere giuridico in corso (`lavoro/inhouse/parere-psn.md`).
