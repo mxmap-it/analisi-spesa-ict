@@ -401,4 +401,49 @@ dati, &lt;strong&gt;cosa abbiamo verificato&lt;/strong&gt;, e &lt;strong&gt;cosa
 &lt;a href="https://analisi-spesa-ict.mxmap.it/progetto/roadmap/"&gt;roadmap&lt;/a&gt;: nasce come ipotesi e viene confermato o smentito dal mirror, non da
 un&amp;rsquo;opinione.&lt;/p&gt;
 &lt;p&gt;Ogni attesa porta uno stato: &lt;code&gt;atteso&lt;/code&gt; (non ancora misurato), &lt;code&gt;confermato&lt;/code&gt;, &lt;code&gt;smentito&lt;/code&gt; (e in questo
-caso genera una voce nel &lt;a href="https://analisi-spesa-ict.mxmap.it/progetto/roadmap/#6-il-registro-dei-problemi"&gt;registro dei problemi&lt;/a&gt;).&lt;/p&gt;</description></item></channel></rss>
+caso genera una voce nel &lt;a href="https://analisi-spesa-ict.mxmap.it/progetto/roadmap/#6-il-registro-dei-problemi"&gt;registro dei problemi&lt;/a&gt;).&lt;/p&gt;</description></item><item><title>Open data «accesso civico»: uffici, recapiti, moduli e registri degli enti</title><link>https://analisi-spesa-ict.mxmap.it/progetto/opendata-accesso-civico/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://analisi-spesa-ict.mxmap.it/progetto/opendata-accesso-civico/</guid><description>&lt;p&gt;&lt;strong&gt;Stato: specifica, versione 0.1 (1/12/2026), #87.&lt;/strong&gt; Nessun dato pubblicato ancora.&lt;/p&gt;
+&lt;h2 id="1-a-cosa-serve"&gt;1. A cosa serve&lt;/h2&gt;
+&lt;p&gt;Per ogni ente pubblico (IndicePA) l&amp;rsquo;open data dice &lt;strong&gt;a chi&lt;/strong&gt; e &lt;strong&gt;come&lt;/strong&gt; presentare una richiesta di accesso civico, e se l&amp;rsquo;ente rispetta gli obblighi di pubblicazione di Amministrazione trasparente &amp;gt; Altri contenuti &amp;gt; Accesso civico.&lt;/p&gt;
+&lt;p&gt;Lo usano:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;il &lt;strong&gt;monitoraggio della trasparenza&lt;/strong&gt; di questo progetto: violazioni e raccomandazioni non seguite;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://hermescenter.github.io/accessociviconline/"&gt;Accesso Civico Online&lt;/a&gt;&lt;/strong&gt;, come &lt;strong&gt;arricchimento facoltativo&lt;/strong&gt; («versione enhanced»): instrada le richieste all&amp;rsquo;ufficio giusto e, dove c&amp;rsquo;è, usa il modulo dell&amp;rsquo;ente. Senza questo open data, Accesso Civico Online funziona lo stesso con la sola PEC istituzionale di IndicePA.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-natura-degli-elementi-rilevati"&gt;2. Natura degli elementi rilevati&lt;/h2&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;elemento&lt;/th&gt;
+					&lt;th&gt;fonte&lt;/th&gt;
+					&lt;th&gt;natura&lt;/th&gt;
+					&lt;th&gt;se manca&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;ufficio competente, modalità, recapiti (PEC/email)&lt;/td&gt;
+					&lt;td&gt;art. 5 c. 3 d.lgs. 33/2013; delibera ANAC 1310/2016, all. 1&lt;/td&gt;
+					&lt;td&gt;obbligo di pubblicazione&lt;/td&gt;
+					&lt;td&gt;&lt;strong&gt;violazione&lt;/strong&gt;&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;titolare del potere sostitutivo e recapiti (accesso civico semplice)&lt;/td&gt;
+					&lt;td&gt;delibera ANAC 1310/2016, all. 1&lt;/td&gt;
+					&lt;td&gt;obbligo&lt;/td&gt;
+					&lt;td&gt;&lt;strong&gt;violazione&lt;/strong&gt;&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;registro degli accessi&lt;/td&gt;
+					&lt;td&gt;Linee guida ANAC 1309/2016 § 9; Circolari FOIA 2/2017 e 1/2019&lt;/td&gt;
+					&lt;td&gt;raccomandazione&lt;/td&gt;
+					&lt;td&gt;&lt;strong&gt;raccomandazione non seguita&lt;/strong&gt; (non è violazione di legge)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;modulo dell&amp;rsquo;ente&lt;/td&gt;
+					&lt;td&gt;prassi&lt;/td&gt;
+					&lt;td&gt;facoltativo&lt;/td&gt;
+					&lt;td&gt;nessuna conseguenza&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;[da verificare] il testo esatto delle righe dell&amp;rsquo;allegato 1 della delibera 1310/2016 prima di pubblicare i conteggi.&lt;/p&gt;</description></item></channel></rss>

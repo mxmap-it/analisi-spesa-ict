@@ -291,3 +291,9 @@ Fabio ha messo a disposizione un tunnel ssh verso la connessione residenziale (p
 Fabio: «mi va bene che l'IP sia visionato pubblicamente, non lo vedo un problema». Quindi non si riscrive la storia git
 per toglierlo. L'export continua a oscurarlo nei dati nuovi (scelta prudente di default, `_oscura` in
 `tools/trasparenza/esporta.py`); se serve come prova del blocco per IP si può togliere l'oscuramento senza chiedere.
+
+## 2026-12-01 — Accesso Civico Online e open data «accesso civico» (Fabio)
+- La piattaforma per l'accesso civico generalizzato via PEC vive in un repository autonomo, `hermescenter/accessociviconline` (#86): Python + SQLite, AGPL-3.0, solo PEC, uso anche locale, MCP oltre alle API; costruita da zero con librerie esistenti; decisioni di dettaglio nel suo DECISIONI.md.
+- La misura sistematica di ufficio per l'accesso civico, recapiti, RPCT, potere sostitutivo e registro degli accessi sta nel monitoraggio della trasparenza di questo progetto (#87) e diventa un **open data** specificato in `sito/content/progetto/opendata-accesso-civico.md`.
+- Accesso Civico Online lo usa come arricchimento facoltativo (instradamento e moduli), con ripiego sulla PEC IndicePA: è una dipendenza dichiarata, quindi schema versionato e compatibilità annunciata.
+- Ufficio/recapiti non pubblicati = violazione di un obbligo di pubblicazione; registro degli accessi assente = raccomandazione non seguita, contata a parte.
