@@ -1,0 +1,127 @@
+# Ricerca web delle PEC mancanti (livello L4 di tools/accesso_civico/pec_enti.py; decisione di Fabio del 2/12/2026).
+# Ogni voce registra la ricerca fatta a mano (motore, query, data) e gli URL trovati; lo strumento riscarica e archivia
+# ogni URL (sha256), ne estrae le PEC e tiene quella indicata in `pec` solo se compare davvero nella pagina archiviata.
+# `sito`: sito istituzionale trovato con la ricerca (usato al livello L3 al posto di quello di indicepa-expand).
+# `sito_ufficiale: true`: la pagina in `url` è sul sito dell'ente o del suo gruppo (la PEC può valere [V]).
+# Pagine di terzi (atti di altre amministrazioni, aggregatori): la PEC resta [R], da controllare prima dell'invio.
+formato: spesaict.accesso-civico-pec-ricerca-web/1
+motore: "WebSearch dell'agente (Claude Code), risultati del 2/12/2026"
+enti:
+  - cf: "02175430392"
+    ente: HERAMBIENTE S.P.A.
+    query: "Herambiente S.p.A. PEC indirizzo posta certificata"
+    data: 2026-12-02
+    url:
+      - https://serviziambiente.regione.emilia-romagna.it/viavasweb/altraDocumentazione/scaricaAllegato/116200/6893
+      - https://serviziambiente.regione.emilia-romagna.it/viavasweb/pubblicazioni/scaricaAllegato/589367/6959
+    pec: herambiente@pec.gruppohera.it
+    nota: "PEC citata in atti della Regione Emilia-Romagna (procedimenti VIA); nessuna pagina del sito della società la riporta"
+  - cf: "09357630012"
+    ente: IREN ENERGIA S.P.A.
+    query: "IREN Energia S.p.A. PEC indirizzo"
+    data: 2026-12-02
+    url: ["https://www.gruppoiren.it/en/our-services/energy-production/iren-energia.html"]
+    pec: irenenergia@pec.gruppoiren.it
+    sito_ufficiale: true
+    nota: "pagina della società sul sito del gruppo Iren"
+  - cf: "01791490343"
+    ente: IRETI S.P.A.
+    query: "IRETI S.p.A. PEC indirizzo"
+    data: 2026-12-02
+    url: ["https://arera.it/allegati/eventi/200218ireti.pdf"]
+    pec: ireti@pec.ireti.it
+    nota: "PEC citata in un documento ARERA"
+  - cf: "97629700010"
+    ente: FONDAZIONE TORINO MUSEI
+    query: "Fondazione Torino Musei PEC"
+    data: 2026-12-02
+    sito: https://www.fondazionetorinomusei.it
+    url: ["https://www.fondazionetorinomusei.it/media/2024/05/AVVISO-REG.-ELENCO-FORNITORI-RISTORAZIONE-2024-1.pdf"]
+    pec: fondazionetorinomusei@pec.it
+    sito_ufficiale: true
+    nota: "avviso pubblicato sul sito della Fondazione"
+  - cf: "00566850459"
+    ente: SVILUPPO TOSCANA S.P.A.
+    query: "Sviluppo Toscana S.p.A. PEC contatti"
+    data: 2026-12-02
+    sito: http://www.sviluppo.toscana.it
+  - cf: "04476151214"
+    ente: SCABEC S.P.A.
+    query: "Scabec S.p.A. PEC contatti"
+    data: 2026-12-02
+    sito: https://www.scabec.it
+  - cf: "00145190922"
+    ente: ARST SPA
+    query: "ARST Sardegna PEC arst"
+    data: 2026-12-02
+    sito: https://www.arst.sardegna.it
+  - cf: "03240540165"
+    ente: AZIENDA BERGAMASCA FORMAZIONE
+    query: "Azienda Bergamasca Formazione ABF PEC"
+    data: 2026-12-02
+    sito: https://www.abf.eu
+  - cf: "90029060507"
+    ente: EUROPEAN GRAVITATIONAL OBSERVATORY (EGO)
+    query: "European Gravitational Observatory EGO Cascina PEC"
+    data: 2026-12-02
+    sito: https://www.ego-gw.it
+    url: ["https://www.ego-gw.it/?p=36727"]
+    sito_ufficiale: true
+  - cf: "97889240582"
+    ente: Agenzia Nazionale per Le Politiche Attive del Lavoro
+    query: "ANPAL Agenzia nazionale politiche attive del lavoro PEC soppressa Ministero del lavoro"
+    data: 2026-12-02
+    nota: "ANPAL soppressa dal 1/3/2024 (DPCM 22/11/2023 n. 230): funzioni al Ministero del lavoro; va ricondotta al successore, non cercata una PEC propria (dubbio per Fabio)"
+  - cf: "03237330232"
+    ente: UNI.CO.G.E. SRL
+    query: "UNI.CO.G.E. srl Vicenza PEC"
+    data: 2026-12-02
+    nota: "nessun sito né PEC nei risultati (solo aggregatori commerciali)"
+  - cf: "02884460219"
+    ente: ACI EDITORE S.R.L.
+    query: "ACI Editore srl PEC società trasparente"
+    data: 2026-12-02
+    nota: "nessuna PEC nei risultati; probabile sezione trasparenza su trasparenza.aci.it"
+  - cf: "93042190509"
+    ente: CONSORZIO METIS
+    query: "Consorzio Metis Rimini PEC"
+    data: 2026-12-02
+    nota: "nessuna PEC nei risultati"
+  - cf: "04567910825"
+    ente: SERVIZI AUSILIARI SICILIA S.C.P.A.
+    query: "Servizi Ausiliari Sicilia S.c.p.a. PEC"
+    data: 2026-12-02
+    nota: "nessuna PEC nei risultati (solo decreti della Regione Siciliana)"
+  - cf: "05841010019"
+    ente: CENTRO AGRO-ALIMENTARE TORINO S.C.P.A. (CAAT)
+    query: "CAAT Centro Agro-Alimentare Torino scpa PEC"
+    data: 2026-12-02
+    sito: https://www.caat.it
+  - cf: "00919560524"
+    ente: AREZZO TELEMATICA S.P.A. (AR.TEL.)
+    query: "Arezzo Telematica AR.TEL. S.p.A. PEC"
+    data: 2026-12-02
+    sito: https://www.ar-tel.it
+    url: ["https://provincia.arezzo.it/wp-content/uploads/2025/09/AREZZO-TELEMATICA-S.p.a.-2024.pdf"]
+    pec: ar-tel@pec.it
+    nota: "PEC nella scheda della partecipata pubblicata dalla Provincia di Arezzo (socio di controllo)"
+  - cf: "04983000284"
+    ente: UNISMART - FONDAZIONE UNIVERSITA' DEGLI STUDI DI PADOVA
+    query: "Unismart Fondazione Università di Padova PEC"
+    data: 2026-12-02
+    sito: https://www.unismart.it
+  - cf: "80001270570"
+    ente: Consorzio per lo Sviluppo Industriale della Provincia di Rieti
+    query: "Consorzio per lo Sviluppo Industriale della Provincia di Rieti PEC"
+    data: 2026-12-02
+    nota: "fuso nel Consorzio Industriale del Lazio (atto registrato il 10/12/2021, atti della Regione Lazio): va ricondotto al successore (dubbio per Fabio)"
+  - cf: "02195410697"
+    ente: Teateservizi Srl
+    query: "Teateservizi srl Chieti PEC"
+    data: 2026-12-02
+    nota: "società del Comune di Chieti in liquidazione con concordato (2023); nessuna PEC nei risultati"
+  - cf: "01397270495"
+    ente: ESTEEM S.R.L.U.
+    query: "ESTEEM srl Ravenna società in house PEC"
+    data: 2026-12-02
+    nota: "nessuna PEC nei risultati; sede a Livorno secondo un aggregatore"

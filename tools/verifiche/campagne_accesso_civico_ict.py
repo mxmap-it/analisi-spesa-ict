@@ -25,6 +25,12 @@ e le campagne config/accesso-civico/campagne/cmp-ict-*.yaml (formato spesaict.ac
   enti di diritto privato, cessati, natura non determinabile. Ogni esclusione è uno scarto con motivo (R-voce in
   report/metodo/richieste-e-raccomandazioni.yaml).
 
+0.3 (decisioni di Fabio del 2/12/2026, sera):
+- il limite di invio vale per ENTE destinatario: nessun limite per dominio PEC (`limiti.invii_giorno_dominio_pec: null`,
+  come la politica di invio di Accesso Civico Online); restano 1 richiesta ogni 7 giorni per ente e la casella;
+- inclusioni manuali motivate (`perimetro_foia.inclusioni_manuali`: ANCI, Infratel Italia, Autostrade dello Stato);
+- PEC degli enti che ne sono privi dalla tabella di tools/accesso_civico/pec_enti.py (`pec_enti.tabella`, [V]/[R]).
+
 Più richieste allo stesso ente nella stessa campagna (oltre i 10 CIG) sono «giri» successivi (in Accesso Civico Online
 un ente compare una volta per campagna, CAM-R03). Un CIG chiesto da una campagna non torna nelle successive
 (precedenza_cig). Gli enti si risolvono per codice fiscale (IndicePA del mirror, poi indicepa-expand e censimento MEF);
@@ -32,7 +38,7 @@ gli enti fuori da IndicePA senza PEC nota restano in calendario con la PEC «da 
 
 Calendario stimato (simulazione giorno per giorno dalla data ipotetica del programma), con i limiti della politica di
 invio di Accesso Civico Online: 1 richiesta ogni 7 giorni per ente su tutte le campagne, giri successivi dello stesso
-ente dopo 7 (scenario «minimo») o 37 giorni («prudente»: si aspetta la risposta), ≤ 3 invii al giorno per dominio PEC,
+ente dopo 7 (scenario «minimo») o 37 giorni («prudente»: si aspetta la risposta), limite per dominio PEC solo se impostato,
 rampa 50/200/500 al giorno per campagna, tetto giornaliero della casella, lun-ven, niente vigilie di festivi né 5-25 agosto.
 
 I CIG derivati da BDNCP si estraggono in una passata in streaming (file annuali 2020-2025 + aggiornamenti mensili, vince
@@ -60,7 +66,7 @@ from pathlib import Path
 
 import yaml
 
-VERSIONE = "0.2"
+VERSIONE = "0.3"
 R = Path(__file__).resolve().parents[2]
 csv.field_size_limit(10 ** 9)
 PROG = R / "config/accesso-civico/campagne-ict.yaml"
@@ -167,13 +173,35 @@ def perimetro(prog, ingressi):
     for r in csv.DictReader(open(f, encoding="utf-8")):
         if r["classe"] in pf["classi_controllo_pubblico"]:
             inh[_cf11(r["cf"])] = r["classe"]
-    return {"ipa": per_cf, "ipa_cod": per_cod, "expand": exp, "mef": mef_controllo(ingressi), "inhouse": inh,
+    pec = {}
+    pe = prog.get("pec_enti") or {}
+    if pe.get("tabella") and (R / pe["tabella"]).exists():
+        ingressi[pe["tabella"]] = sha(R / pe["tabella"])
+        for r in csv.DictReader(open(R / pe["tabella"], encoding="utf-8")):
+            if r["pec"] and r["attendibilita"] in pe.get("attendibilita_ammesse", ["V"]):
+                pec[_cf11(r["cf"])] = r
+    amb = prog.get("ambito_soggettivo")
+    if amb and (R / amb).exists():
+        ingressi[amb] = sha(R / amb)
+    return {"ipa": per_cf, "ipa_cod": per_cod, "expand": exp, "mef": mef_controllo(ingressi), "inhouse": inh, "pec": pec,
             "risolti": collections.Counter(), "visti": set()}
+
+
+def con_pec(P, e):
+    """Ente senza PEC: la cerca nella tabella delle PEC trovate (pec_enti.py). -> ente con pec e dominio, o None."""
+    t = P["pec"].get(_cf11(e["cf"]))
+    if not t:
+        return None
+    return dict(e, pec=t["pec"], dominio=t["pec"].split("@")[-1], pec_da_trovare=False,
+                pec_fonte=f"{t['livello']} [{t['attendibilita']}]")
 
 
 def controllo_pubblico(P, prog, cf):
     """-> base del controllo pubblico (testo) o None. Prima le società ICT pubbliche verificate a mano (#82), poi MEF."""
     c = _cf11(cf)
+    im = prog["perimetro_foia"].get("inclusioni_manuali") or {}
+    if c in im or cf in im:
+        return f"inclusione manuale: {(im.get(c) or im.get(cf))['motivo']}"
     if c in P["inhouse"]:
         return f"società ICT pubblica ({P['inhouse'][c]}, dati/inhouse #82)"
     m = P["mef"].get(c)
@@ -294,20 +322,28 @@ def _ente(P, prog, cf, nome="", _liv=0):
                 return e, f"{k}: {e['tipologia_amm']} (art. 2-bis c. 3, solo attività di pubblico interesse)"
             e["base"] = f"IndicePA ({e['tipologia_amm']}) + {base}"
             e["tipologia_istat"] = "Societa' in Conto Economico Consolidato"  # categoria societa-pubbliche
-            nota("IndicePA, gestore o stazione appaltante in controllo pubblico")
+            nota("IndicePA, inclusione manuale motivata" if base.startswith("inclusione manuale")
+                 else "IndicePA, gestore o stazione appaltante in controllo pubblico")
         else:
             nota("IndicePA")
+        im = (pf.get("inclusioni_manuali") or {}).get(c) or (pf.get("inclusioni_manuali") or {}).get(cf) or {}
+        cat = im.get("categoria") or categoria(prog, e["tipologia_istat"])
         if not e["pec"]:
+            e2 = con_pec(P, dict(e, categoria=cat))
+            if e2:
+                nota("PEC dalla tabella pec_enti (IndicePA senza PEC)")
+                return e2, None
             return e, "senza PEC in IndicePA"
-        return dict(e, categoria=categoria(prog, e["tipologia_istat"]), dominio=e["pec"].split("@")[-1]), None
+        return dict(e, categoria=cat, dominio=e["pec"].split("@")[-1]), None
     x = P["expand"].get(c)
     if x:
         if x["included"] == "true":
             nota(f"indicepa-expand incluso: {x['reason']}")
             cat = "societa-pubbliche" if x["reason"] == "public_control_mef" else "altre"
-            return {"cf": cf, "codice_ipa": "", "ente": x["name"] or nome, "pec": "", "dominio": f"pec-da-trovare:{cf}",
-                    "tipologia_amm": "fuori IndicePA", "tipologia_istat": x["category_source"], "categoria": cat,
-                    "base": f"indicepa-expand 0.5.1: {x['reason']}", "pec_da_trovare": True}, None
+            e = {"cf": cf, "codice_ipa": "", "ente": x["name"] or nome, "pec": "", "dominio": f"pec-da-trovare:{cf}",
+                 "tipologia_amm": "fuori IndicePA", "tipologia_istat": x["category_source"], "categoria": cat,
+                 "base": f"indicepa-expand 0.5.1: {x['reason']}", "pec_da_trovare": True}
+            return con_pec(P, e) or e, None
         if x["reason"] in RICONDUCI and _liv < 3:
             pcf = x["parent_cf"] or P["ipa_cod"].get(x["parent_ipa_code"], "")
             if pcf and _cf11(pcf) != c:
@@ -321,9 +357,10 @@ def _ente(P, prog, cf, nome="", _liv=0):
             return {"cf": cf, "ente": x["name"] or nome}, mot
     if base:
         nota("controllo pubblico MEF, fuori da IndicePA e da indicepa-expand")
-        return {"cf": cf, "codice_ipa": "", "ente": (m or {}).get("nome") or nome, "pec": "", "dominio": f"pec-da-trovare:{cf}",
-                "tipologia_amm": "fuori IndicePA", "tipologia_istat": "", "categoria": "societa-pubbliche", "base": base,
-                "pec_da_trovare": True}, None
+        e = {"cf": cf, "codice_ipa": "", "ente": (m or {}).get("nome") or nome, "pec": "", "dominio": f"pec-da-trovare:{cf}",
+             "tipologia_amm": "fuori IndicePA", "tipologia_istat": "", "categoria": "societa-pubbliche", "base": base,
+             "pec_da_trovare": True}
+        return con_pec(P, e) or e, None
     return None, "cf non in IndicePA né in indicepa-expand"
 
 
@@ -338,7 +375,7 @@ def _richieste(camp, sotto, e, docs_unita, per_richiesta, comporre):
         out.append({"campagna": camp["id"], "lettera": camp.get("lettera", ""), "sotto": sotto["id"],
                     "sotto_priorita": sotto.get("priorita", 9), "calendario": sotto.get("calendario", True), "giro": g, "cf": e["cf"], "codice_ipa": e["codice_ipa"],
                     "ente": e["ente"], "pec": e["pec"], "dominio": e["dominio"], "categoria": e["categoria"],
-                    "tipologia_istat": e["tipologia_istat"], "base": e.get("base", ""), "pec_da_trovare": bool(e.get("pec_da_trovare")),
+                    "tipologia_istat": e["tipologia_istat"], "base": e.get("base", ""), "pec_da_trovare": bool(e.get("pec_da_trovare")), "pec_fonte": e.get("pec_fonte", ""),
                     "n_documenti": len(docs), "documenti": docs,
                     "cig": [u["cig"] for u in blocco if u.get("cig")], "unita": len(blocco),
                     "importo": round(sum(u.get("importo", 0) for u in blocco), 2),
@@ -759,7 +796,7 @@ def simula(richieste, prog, attesa_giri):
             if per_camp[k] >= rampa[min(sett, len(rampa) - 1)]:
                 rimasti.append(i)
                 continue
-            if per_dom[x["dominio"]] >= lim["invii_giorno_dominio_pec"]:
+            if lim.get("invii_giorno_dominio_pec") and per_dom[x["dominio"]] >= lim["invii_giorno_dominio_pec"]:
                 rimasti.append(i)
                 continue
             le = ultimo_ente.get(x["cf"])
@@ -797,6 +834,8 @@ def giorni_lavorativi(a, b, lim):
 def _base_breve(b):
     if b == "IndicePA":
         return "IndicePA"
+    if "inclusione manuale" in b:
+        return "IndicePA, inclusione manuale motivata"
     if b.startswith("IndicePA (") and "ricondotto" not in b:
         return "IndicePA, gestore o stazione appaltante in controllo pubblico"
     if "ricondotto" in b:
@@ -911,31 +950,33 @@ def main():
         "enti_in_richiesta_per_base": dict(collections.Counter(_base_breve(x["base"]) for x in {r["cf"]: r for r in richieste}.values()).most_common()),
         "enti_con_pec_da_trovare": len({x["cf"] for x in richieste if x["pec_da_trovare"]}),
         "richieste_con_pec_da_trovare": sum(1 for x in richieste if x["pec_da_trovare"]),
+        "enti_con_pec_da_tabella": dict(collections.Counter(x["pec_fonte"] for x in {r["cf"]: r for r in richieste}.values() if x["pec_fonte"]).most_common()),
+        "richieste_con_pec_da_tabella": sum(1 for x in richieste if x["pec_fonte"]),
     }
     fuori = {}
     for x in richieste:
         if x["base"] != "IndicePA":
             fuori.setdefault(x["cf"], {"cf": x["cf"], "ente": x["ente"].strip(), "base": x["base"], "richieste": 0, "importo": 0.0,
-                                       "pec_da_trovare": x["pec_da_trovare"], "campagne": set()})
+                                       "pec_da_trovare": x["pec_da_trovare"], "pec_fonte": x["pec_fonte"], "campagne": set()})
             fuori[x["cf"]]["richieste"] += 1
             fuori[x["cf"]]["importo"] += x["importo"]
             fuori[x["cf"]]["campagne"].add(x["lettera"])
     with open(out / "enti-fuori-indicepa-o-societa.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, ["cf", "ente", "base", "campagne", "richieste", "importo", "pec_da_trovare"])
+        w = csv.DictWriter(f, ["cf", "ente", "base", "campagne", "richieste", "importo", "pec_da_trovare", "pec_fonte"])
         w.writeheader()
         for r in sorted(fuori.values(), key=lambda r: -r["importo"]):
             w.writerow(r | {"campagne": "".join(sorted(r["campagne"])), "importo": round(r["importo"])})
     rie["perimetro"]["enti_societa_o_fuori_indicepa"] = len(fuori)
 
     (out / "riepilogo.json").write_text(json.dumps(rie, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    campi = ["campagna", "sotto", "giro", "cf", "codice_ipa", "ente", "categoria", "dominio", "base", "n_documenti", "cig", "importo",
+    campi = ["campagna", "sotto", "giro", "cf", "codice_ipa", "ente", "categoria", "dominio", "base", "pec_fonte", "n_documenti", "cig", "importo",
              "anni", *[f"data_{sc}" for sc in date], "documenti"]
     with gzip.GzipFile(out / "richieste.csv.gz", "wb", mtime=0) as g:
         t = io.TextIOWrapper(g, encoding="utf-8", newline="")
         w = csv.DictWriter(t, campi)
         w.writeheader()
         for i, x in enumerate(richieste):
-            w.writerow({k: x.get(k) for k in campi[:10]} | {"cig": " ".join(x["cig"]), "importo": x["importo"],
+            w.writerow({k: x.get(k) for k in campi[:11]} | {"cig": " ".join(x["cig"]), "importo": x["importo"],
                        "anni": " ".join(x["anni"]), **{f"data_{sc}": str(date[sc][i] or "") for sc in date},
                        "documenti": json.dumps(x["documenti"], ensure_ascii=False)})
         t.flush()

@@ -1645,7 +1645,7 @@
   "temi": "Accesso civico; Dati aperti e accesso ai dataset",
   "tipo": "perimetro-accesso-civico",
   "stato": "verificato",
-  "stato_esteso": "verificato (2/12/2026) sui dati usati; classificazione proposta, nessuna richiesta inviata",
+  "stato_esteso": "verificato (2/12/2026) sui dati usati e, per FS, RAI, CDP e ANAS, sul testo di norme, ANAC e TAR (ambito soggettivo 0.1); classificazione proposta, nessuna richiesta inviata",
   "inviata": "no",
   "data": "2026-12-02",
   "richiesta": "Pubblicare, per ogni stazione appaltante del registro ANAC e per ogni ente di IndicePA, la classe dell'art. 2-bis (c. 1 pubblica amministrazione, c. 2 lett. a ente pubblico economico, c. 2 lett. b società in controllo pubblico, c. 2 lett. c associazioni e fondazioni, c. 3 partecipata o gestore, quotata) con la PEC per l'accesso civico; iscrivere in IndicePA le società in controllo pubblico (CAD art. 2 c. 2 lett. c); nel censimento MEF dichiarare le catene di controllo indirette",
@@ -1654,5 +1654,23 @@
   "prova": "tools/verifiche/campagne_accesso_civico_ict.py 0.2 -> esiti/2026-12-02/accesso-civico/campagne/riepilogo.json (perimetro.esclusioni_foia, perimetro.lacune_dei_dati) e scarti.csv; ingressi con sha256: IndicePA del mirror, censimento MEF 2023, indicepa-expand 0.5.1 (dati/ingressi/indicepa-expand/2026-12r1/)",
   "file_prova": "tools/verifiche/campagne_accesso_civico_ict.py; esiti/2026-12-02/accesso-civico/campagne/riepilogo.json",
   "rif": "#86, #58, R82"
+ },
+ {
+  "id": "R94",
+  "titolo": "La PEC delle società in controllo pubblico fuori da IndicePA non si può ottenere in modo automatico: INI-PEC e registro delle imprese hanno un CAPTCHA, senza open data né API libere",
+  "destinatario": "InfoCamere e Unioncamere (INI-PEC, registro delle imprese), AgID (IndicePA), MIMIT",
+  "destinatari_norm": "AgID; IndicePA; Enti e stazioni appaltanti; Registro imprese / GLEIF",
+  "temi": "Trasparenza art. 9 / Amministrazione trasparente; Accesso civico; Qualità del dato; Dati aperti e accesso ai dataset",
+  "tipo": "recapiti-enti",
+  "stato": "verificato",
+  "stato_esteso": "verificato (2/12/2026): pagine di ricerca archiviate con sha256; nessuna richiesta inviata",
+  "inviata": "no",
+  "data": "2026-12-02",
+  "richiesta": "Pubblicare INI-PEC come open data (codice fiscale, denominazione, PEC) o con un'API senza CAPTCHA, come prevede per i domicili digitali l'art. 6-bis CAD (consultabile da chiunque senza registrazione); iscrivere in IndicePA le società in controllo pubblico (art. 2 c. 2 lett. c CAD); per le società pubblicare la PEC nella sezione «Società trasparente»",
+  "perche_serve": "Una richiesta di accesso civico è un atto con effetti giuridici: serve un domicilio digitale certo, con prova. Senza un elenco consultabile in automatico la PEC si cerca ente per ente e per una parte resta incerta",
+  "evidenza": "Ricerca delle PEC per le campagne di accesso civico ICT (#86): circa 200 enti tenuti all'accesso civico (società in controllo pubblico, enti fuori da IndicePA, enti senza PEC in IndicePA) non hanno una PEC in IndicePA. INI-PEC (https://www.inipec.gov.it/cerca-pec) e la ricerca libera del registro delle imprese (https://www.registroimprese.it) chiedono un CAPTCHA per ogni ricerca, quindi la PEC si cerca a mano o sui siti degli enti, dove spesso manca (molte società pubblicano solo email ordinarie)",
+  "prova": "tools/accesso_civico/pec_enti.py 0.1 -> esiti/2026-12-02/accesso-civico/pec/evidenze-registro.json (URL, HTTP, sha256 delle pagine di ricerca) e riepilogo.json (enti con PEC trovata per livello, mancanti)",
+  "file_prova": "tools/accesso_civico/pec_enti.py; esiti/2026-12-02/accesso-civico/pec/evidenze-registro.json",
+  "rif": "#86, #58, R93"
  }
 ]

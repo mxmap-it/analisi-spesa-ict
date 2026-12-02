@@ -1,0 +1,69 @@
+{
+ "formato": "spesaict.accesso-civico-pec/1",
+ "versione": "0.1",
+ "data": "2026-12-02",
+ "campagne_da": "esiti/2026-12-02/accesso-civico/campagne",
+ "bersagli": 204,
+ "trovate": 104,
+ "per_attendibilita": {
+  "V": 88,
+  "R": 16
+ },
+ "per_livello": {
+  "L3-sito [V]": 44,
+  "L1-indicepa [V]": 43,
+  "L3-sito [R]": 11,
+  "L1-indicepa [R]": 4,
+  "L4-ricerca-web [V]": 1,
+  "L4-ricerca-web [R]": 1
+ },
+ "per_origine": {
+  "IndicePA senza PEC": {
+   "bersagli": 3,
+   "trovate": 0
+  },
+  "fuori IndicePA": {
+   "bersagli": 201,
+   "trovate": 104
+  }
+ },
+ "mancanti": 100,
+ "mancanti_richieste": 143,
+ "mancanti_importo": 414779109,
+ "esiti_visite": {
+  "nessuna-pec": 35,
+  "pec-candidata": 61,
+  "blocco": 12,
+  "robots-escluso": 10,
+  "errore": 18
+ },
+ "visite": 136,
+ "voci_ricerca_web": 20,
+ "registro_imprese": [
+  {
+   "url": "https://www.inipec.gov.it/cerca-pec",
+   "finale": "https://www.inipec.gov.it/cerca-pec",
+   "http": 200,
+   "sha256": "63ae0490cff717c537802361ed529b27d4e1f3ff927b82c73ecd94aed80c52c0",
+   "data": "2026-12-02",
+   "captcha": true,
+   "esito": "non consultabile senza risolvere un CAPTCHA (AGENTS.md § 3)"
+  },
+  {
+   "url": "https://www.registroimprese.it/ricerca-libera-imprese",
+   "finale": "https://www.registroimprese.it/ricerca-libera-imprese",
+   "http": 404,
+   "sha256": "61c92e740696b51a32a6553f9245ceefda7fc4ef64305ab47fb0274f468d67b1",
+   "data": "2026-12-02",
+   "captcha": true,
+   "esito": "non consultabile senza risolvere un CAPTCHA (AGENTS.md § 3)"
+  }
+ ],
+ "ingressi": {
+  "esiti/2026-12-02/accesso-civico/campagne/enti-fuori-indicepa-o-societa.csv": "3a1fd705b3f70cc1e13f3402c62448466c5e2c9ea5c5c324fea9a6684a053d11",
+  "esiti/2026-12-02/accesso-civico/campagne/scarti.csv": "30b807287ddd7f8ba5aa886930045b113fa6aebf879d00702efe34178eb3854a",
+  "dati/ingressi/indicepa-expand/2026-12r1/extension.csv.gz": "4c56bf43de780aecd768aace8a04c06115bda045bc0fe8412ab59744fe5b7d99",
+  "dati/ingressi/indicepa-expand/2026-12r1/not-included.csv.gz": "f4a82778a82eda0a1bd3e63a3af6acbcb7658fc637d14fad7d2fba70ce2cbf1f",
+  "config/accesso-civico/pec-ricerca-web.yaml": "0a8e951fab4e3f381257ed31ae9b161023a0f727cf8e4feff661a575a34f728b"
+ }
+}

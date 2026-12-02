@@ -1,0 +1,20 @@
+[
+ {
+  "url": "https://www.inipec.gov.it/cerca-pec",
+  "finale": "https://www.inipec.gov.it/cerca-pec",
+  "http": 200,
+  "sha256": "63ae0490cff717c537802361ed529b27d4e1f3ff927b82c73ecd94aed80c52c0",
+  "data": "2026-12-02",
+  "captcha": true,
+  "esito": "non consultabile senza risolvere un CAPTCHA (AGENTS.md § 3)"
+ },
+ {
+  "url": "https://www.registroimprese.it/ricerca-libera-imprese",
+  "finale": "https://www.registroimprese.it/ricerca-libera-imprese",
+  "http": 404,
+  "sha256": "61c92e740696b51a32a6553f9245ceefda7fc4ef64305ab47fb0274f468d67b1",
+  "data": "2026-12-02",
+  "captcha": true,
+  "esito": "non consultabile senza risolvere un CAPTCHA (AGENTS.md § 3)"
+ }
+]
