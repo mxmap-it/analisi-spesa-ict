@@ -1,0 +1,137 @@
+# Recapiti PEC curati per gli enti delle campagne di accesso civico ICT senza PEC in IndicePA (#86; 2/12/2026).
+# Li legge tools/verifiche/recapiti_pec.py, che rilegge ogni PEC dalla fonte (IndicePA del mirror con sha256, oppure la
+# pagina all'URL, scaricata e archiviata) e controlla sintassi e record MX. Una voce qui ha la precedenza sulla ricerca
+# automatica (tools/accesso_civico/pec_enti.py): serve per gli instradamenti (ente padre, successore) e per le unità
+# IndicePA dell'ente stesso registrate senza il suo codice fiscale.
+# tipo: ente | aoo | uo (unità dell'ente stesso) | ente_padre (ente di appartenenza) | successore (ente soppresso)
+# livello: V (fonte ufficiale dell'ente: la sua AOO/UO in IndicePA) | R (dedotta: ente padre, successore; controllare)
+formato: spesaict.accesso-civico-recapiti-pec-voci/1
+voci:
+  # --- unità IndicePA dell'ente stesso (codice fiscale proprio non registrato in IndicePA)
+  - cf: "80006130613"
+    ente: SCUOLA NAZIONALE DELL'AMMINISTRAZIONE
+    tipo: aoo
+    livello: V
+    ipa: {cod_amm: PCM, cod_aoo: sna-rm}
+    motivazione: "AOO «Scuola Nazionale dell'Amministrazione» della Presidenza del Consiglio in IndicePA; il CF della SNA non vi è registrato"
+  - cf: "97528810589"
+    ente: ISTITUTO CENTRALE PER GLI ARCHIVI
+    tipo: aoo
+    livello: V
+    ipa: {cod_amm: m_bac, cod_aoo: mbac-ic-a}
+    motivazione: "AOO «Istituto centrale per gli archivi» del Ministero della cultura in IndicePA"
+  - cf: "94220470630"
+    ente: SEGRETARIATO REGIONALE DEL MINISTERO DEI BENI E ATTIVITA CULTURALI CAMPANIA
+    tipo: aoo
+    livello: V
+    ipa: {cod_amm: m_bac, cod_aoo: mbac-dr-cam}
+    motivazione: "AOO «Segretariato Regionale del Ministero della cultura per la Campania» in IndicePA"
+  - cf: "90076110577"
+    ente: UFFICIO DEL SOPRINTENDENTE SPECIALE PER LE AREE COLPITE DAL SISMA 24 AGOSTO 2016
+    tipo: aoo
+    livello: V
+    ipa: {cod_amm: m_bac, cod_aoo: USS-SISMA2016}
+    motivazione: "AOO «Ufficio del Soprintendente speciale per le aree colpite dal sisma del 24 agosto 2016» del Ministero della cultura in IndicePA"
+  - cf: "96647080587"
+    ente: COMANDO INTERFORZE CYBER INTEL - REPARTO INFORMAZIONI E SICUREZZA
+    tipo: aoo
+    livello: V
+    ipa: {cod_amm: m_d, cod_aoo: SCCI}
+    motivazione: "AOO «Comando Interforze Cyber Intel - Reparto Informazioni e Sicurezza» del Ministero della difesa in IndicePA"
+  - cf: "97061500589"
+    ente: CENTRO DI AVIAZIONE GUARDIA DI FINANZA
+    tipo: aoo
+    livello: R
+    ipa: {cod_amm: gdf, cod_aoo: AOOGDiFRM093}
+    motivazione: "AOO «Centro di Aviazione Pratica di Mare» della Guardia di finanza in IndicePA (il Centro di aviazione ha sede a Pratica di Mare): corrispondenza per denominazione e sede, da confermare"
+  - cf: "97915880583"
+    ente: COMANDO UNITA' TUTELA FORESTALE AMBIENTALE E AGROALIMENTARE CARABINIERI
+    tipo: aoo
+    livello: R
+    ipa: {cod_amm: cc, cod_aoo: FRM42537}
+    motivazione: "AOO «C.do Unità Tutela Forestale Ambientale e Agroalimentare CC - Servizio amministrativo» dell'Arma dei Carabinieri: ufficio che gestisce i contratti del Comando; IndicePA non ha un'AOO generale del Comando"
+  - cf: "96569850587"
+    ente: DIPARTIMENTO PER LA TRANSIZIONE DIGITALE DELLA GIUSTIZIA ANALISI STATISTICA E POLITICHE DI COESIONE
+    tipo: aoo
+    livello: R
+    ipa: {cod_amm: m_dg, cod_aoo: DIT}
+    motivazione: "AOO «Dipartimento per l'innovazione tecnologica della Giustizia» del Ministero della giustizia, che ha preso le funzioni informatiche del Dipartimento per la transizione digitale (riorganizzazione del Ministero): da confermare"
+  # --- successori (ente soppresso o riorganizzato)
+  - cf: "97889240582"
+    ente: Agenzia Nazionale per Le Politiche Attive del Lavoro
+    tipo: successore
+    livello: R
+    ente_destinatario: "Ministero del lavoro e delle politiche sociali - Direzione generale delle politiche attive del lavoro"
+    ipa: {cod_amm: m_lps, cod_aoo: DGPALSLIO}
+    motivazione: "ANPAL soppressa dal 1/3/2024, funzioni al Ministero del lavoro (DPCM 22/11/2023 n. 230); in IndicePA l'ANPAL ha ancora la scheda, ma i suoi indirizzi sono registrati con tipo «Altro»"
+  - cf: "95054920632"
+    ente: PROVVEDITORATO INTERREGIONALE PER LE OPERE PUBBLICHE PER LA CAMPANIA MOLISE PUGLIA E BASILICATA
+    tipo: successore
+    livello: R
+    ente_destinatario: "Ministero delle infrastrutture e dei trasporti - Provveditorato OO.PP. Campania, Molise (Napoli)"
+    ipa: {cod_amm: m_inf, cod_aoo: PRNA}
+    motivazione: "in IndicePA il Provveditorato con sede a Napoli è registrato come «OO.PP. Campania, Molise»; nessuna AOO per Puglia e Basilicata: da confermare"
+  - cf: "80027890484"
+    ente: PROVVEDITORATO INTERREGIONALE ALLE OO. PP. TOSCANA-UMBRIA
+    tipo: successore
+    livello: R
+    ente_destinatario: "Ministero delle infrastrutture e dei trasporti - Provveditorato OO.PP. Toscana, Marche, Umbria (Firenze)"
+    ipa: {cod_amm: m_inf, cod_aoo: PRFI}
+    motivazione: "in IndicePA il Provveditorato con sede a Firenze copre Toscana, Marche e Umbria"
+  # --- enti di appartenenza
+  - cf: "91031840068"
+    ente: CENTRALE DI COMMITTENZA CASALE MONFERRATO
+    tipo: ente_padre
+    livello: R
+    ente_destinatario: "Comune di Casale Monferrato (protocollo generale)"
+    ipa: {cod_amm: c_b885, cod_aoo: "001"}
+    motivazione: "centrale di committenza senza personalità giuridica propria con sede presso il Comune di Casale Monferrato: l'istanza va al protocollo del Comune (da confermare il comune capofila)"
+  # --- successori trovati con la ricerca web (pagina archiviata, la PEC deve comparire nel testo)
+  - cf: "08420060017"
+    ente: ACI INFOMOBILITY S.P.A.
+    tipo: successore
+    livello: R
+    ente_destinatario: "ACI Mobility S.p.A. (ex ACI Global, C.F. 10698880159)"
+    url: https://infomobility.aci.it/
+    pec: acimobility@registerpec.it
+    motivazione: "fusione in ACI Mobility S.p.A. deliberata nel 2025 (documento su trasparenza.aci.it); il sito infomobility.aci.it riporta ora dati e PEC di ACI Mobility (ricerca web del 2/12/2026)"
+  - cf: "02298140217"
+    ente: ITS S.R.L.
+    tipo: successore
+    livello: R
+    ente_destinatario: "Azienda Servizi Municipalizzati Merano S.p.A."
+    url: https://swmeran.it/contatti/
+    pec: asmmerano@pec.swmeran.it
+    motivazione: "ITS srl fusa per incorporazione in ASM Merano dal 1/1/2026 (pagina «Rappresentazione grafica» di ASM, https://swmeran.it/trasparenza/rappresentazione-grafica/); its.bz.it non risponde"
+  - cf: "02115960995"
+    ente: ATP ESERCIZIO S.R.L.
+    tipo: successore
+    livello: R
+    ente_destinatario: "AMT S.p.A. Genova"
+    url: https://www.amt.genova.it/amt/
+    pec: amt.spa@pec.amt.genova.it
+    motivazione: "ATP Esercizio incorporata in AMT Genova dal 1/1/2021 (Città metropolitana di Genova); atpesercizio.it non risponde"
+  # --- enti di appartenenza trovati con la ricerca web
+  - cf: "01716880214"
+    ente: ISTITUTO PER LA PROMOZIONE DELLO SVILUPPO ECONOMICO
+    tipo: ente_padre
+    livello: R
+    ente_destinatario: "Camera di commercio di Bolzano"
+    url: https://www.camcom.bz.it/it/privacy
+    pec: info@bz.legalmail.camcom.it
+    motivazione: "azienda speciale della Camera di commercio di Bolzano; la sua sezione trasparenza sul sito camerale non riporta una PEC propria"
+  # --- IndicePA aggiornato (il mirror del 19/11/2026 non ha ancora l'ente)
+  - cf: "02484440207"
+    ente: AQA S.R.L. SOCIETA' BENEFIT
+    tipo: ente
+    livello: V
+    url: "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=d09adf99-dc10-4349-8c53-27b1e5aa97b6&q=02484440207"
+    pec: aqa@pec.teaspa.it
+    motivazione: "domicilio digitale in IndicePA per il CF dell'ente (registrato dopo il mirror del 19/11/2026): proposta di aggiornare il mirror IndicePA"
+  - cf: "10698880159"
+    ente: ACI GLOBAL S.P.A. (oggi ACI MOBILITY S.P.A.)
+    tipo: ente
+    livello: V
+    url: https://infomobility.aci.it/
+    pec: acimobility@registerpec.it
+    motivazione: "ACI Global ha cambiato denominazione in ACI Mobility S.p.A.: il footer di infomobility.aci.it riporta lo stesso C.F. 10698880159 e la PEC (ricerca web del 2/12/2026; il crawler di pec_enti.py ha classificato la pagina come blocco)"

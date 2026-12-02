@@ -45,28 +45,11 @@ enti:
     query: "Sviluppo Toscana S.p.A. PEC contatti"
     data: 2026-12-02
     sito: http://www.sviluppo.toscana.it
-  - cf: "04476151214"
-    ente: SCABEC S.P.A.
-    query: "Scabec S.p.A. PEC contatti"
-    data: 2026-12-02
-    sito: https://www.scabec.it
-  - cf: "00145190922"
-    ente: ARST SPA
-    query: "ARST Sardegna PEC arst"
-    data: 2026-12-02
-    sito: https://www.arst.sardegna.it
   - cf: "03240540165"
     ente: AZIENDA BERGAMASCA FORMAZIONE
     query: "Azienda Bergamasca Formazione ABF PEC"
     data: 2026-12-02
     sito: https://www.abf.eu
-  - cf: "90029060507"
-    ente: EUROPEAN GRAVITATIONAL OBSERVATORY (EGO)
-    query: "European Gravitational Observatory EGO Cascina PEC"
-    data: 2026-12-02
-    sito: https://www.ego-gw.it
-    url: ["https://www.ego-gw.it/?p=36727"]
-    sito_ufficiale: true
   - cf: "97889240582"
     ente: Agenzia Nazionale per Le Politiche Attive del Lavoro
     query: "ANPAL Agenzia nazionale politiche attive del lavoro PEC soppressa Ministero del lavoro"
@@ -82,16 +65,6 @@ enti:
     query: "ACI Editore srl PEC società trasparente"
     data: 2026-12-02
     nota: "nessuna PEC nei risultati; probabile sezione trasparenza su trasparenza.aci.it"
-  - cf: "93042190509"
-    ente: CONSORZIO METIS
-    query: "Consorzio Metis Rimini PEC"
-    data: 2026-12-02
-    nota: "nessuna PEC nei risultati"
-  - cf: "04567910825"
-    ente: SERVIZI AUSILIARI SICILIA S.C.P.A.
-    query: "Servizi Ausiliari Sicilia S.c.p.a. PEC"
-    data: 2026-12-02
-    nota: "nessuna PEC nei risultati (solo decreti della Regione Siciliana)"
   - cf: "05841010019"
     ente: CENTRO AGRO-ALIMENTARE TORINO S.C.P.A. (CAAT)
     query: "CAAT Centro Agro-Alimentare Torino scpa PEC"
@@ -125,3 +98,855 @@ enti:
     query: "ESTEEM srl Ravenna società in house PEC"
     data: 2026-12-02
     nota: "nessuna PEC nei risultati; sede a Livorno secondo un aggregatore"
+  - cf: 08125671001
+    ente: CONINET S.P.A.
+    query: Coninet S.p.A. pec
+    data: 2026-12-02
+    sito: https://www.coninet.it
+    url:
+    - https://www.coninet.it/societa-trasparente/organizzazione/telefono-e-posta-elettronica.html
+    pec: coninet@cert.coni.it
+    sito_ufficiale: true
+    nota: Società trasparente > Organizzazione > Telefono e posta elettronica; la pagina Contatti riporta solo info@coninet.it
+  - cf: 05129581004
+    ente: GRANDI STAZIONI RAIL S.P.A.
+    query: Grandi Stazioni Rail S.p.A. PEC indirizzo; "Grandi Stazioni Rail" società trasparente accesso civico PEC
+    data: 2026-12-02
+    sito: https://www.grandistazioni.it
+    nota: 'Nessuna PEC generale trovata: il sito (contattaci, etica e trasparenza, protezione dati, modello 231) non ne riporta. Ci sono solo PEC di funzione in fonti di terzi: affidamentigsrail@legalmail.it
+      (avviso TED 425023-2026, gare) e parcheggigrandistazioni@legalmail.com (FAQ RFI, parcheggi). Non usate.'
+  - cf: '97284570583'
+    ente: CONSORTIUM GARR
+    query: Consortium GARR PEC garr@pec
+    data: 2026-12-02
+    sito: https://www.garr.it
+    url:
+    - https://www.garr.it/it/contatti
+    pec: garr@postecert.it
+    sito_ufficiale: true
+    nota: Pagina Contatti del sito ufficiale
+  - cf: 03094610726
+    ente: AEROPORTI DI PUGLIA S.P.A.
+    query: '"aeroportidipuglia" "pec.aeroportidipuglia.it" protocollo'
+    data: 2026-12-02
+    sito: https://www.aeroportidipuglia.it
+    url:
+    - https://va.mite.gov.it/File/Documento/984688
+    pec: ufficioprotocollo@pec.aeroportidipuglia.it
+    sito_ufficiale: false
+    nota: PEC di protocollo citata come destinataria in un atto MASE/ENAC (feb. 2024, Master Plan Bari); la stessa compare nell'avviso TED 264376-2026. Il sito ufficiale risponde 403 (WAF), non consultabile
+  - cf: '10698880159'
+    ente: ACI GLOBAL S.P.A. (oggi ACI MOBILITY S.P.A.)
+    query: ACI Global S.p.A. PEC aciglobal
+    data: 2026-12-02
+    sito: https://infomobility.aci.it
+    url:
+    - https://infomobility.aci.it/
+    pec: acimobility@registerpec.it
+    sito_ufficiale: true
+    nota: 'ACI Global ha cambiato denominazione in ACI Mobility S.p.A., stesso C.F. 10698880159 indicato nel footer (''PEC: acimobility@registerpec.it''); aciglobal.it/acimobility.it non raggiungibili dal
+      server'
+  - cf: '90076110577'
+    ente: UFFICIO DEL SOPRINTENDENTE SPECIALE PER LE AREE COLPITE DAL SISMA 24 AGOSTO 2016
+    query: '"uss-sisma2016@pec.cultura.gov.it"'
+    data: 2026-12-02
+    sito: https://uss-sisma2016.cultura.gov.it
+    url:
+    - https://uss-sisma2016.cultura.gov.it/wp-content/uploads/2025/01/ordine-di-servizio-USS-SISMA2016-n.-1-14.01.2025.pdf
+    pec: uss-sisma2016@pec.cultura.gov.it
+    sito_ufficiale: true
+    nota: 'NON VERIFICATA DIRETTAMENTE: il sito rifiuta la connessione (ECONNREFUSED da server e da WebFetch). PEC riportata dagli estratti di ricerca dell''ordine di servizio 1/2025 e di atti 2024-2026.
+      Dominio precedente: mbac-uss-sisma2016@mailcert.beniculturali.it (ancora in un accordo ISPRA 2026)'
+  - cf: 00841510233
+    ente: AEROPORTO VALERIO CATULLO DI VERONA VILLAFRANCA S.P.A.
+    query: aeroportoverona.it PEC società trasparente
+    data: 2026-12-02
+    sito: https://www.aeroportoverona.it
+    url:
+    - https://www.comune.verona.it/ocmultibinary/download/16366/359420/1/f5fc58b5b02c519ca5abc954554d8c78.pdf/file/AEROPORTO%2BV.%2BCATULLO%2BSPA.pdf
+    pec: pec.segreteria@aeroportoverona.telecompost.it
+    sito_ufficiale: false
+    nota: 'Scheda partecipate del Comune di Verona (giugno 2024, anche nella versione 2023). Il sito ufficiale risponde 403 (WAF) anche a WebFetch. PEC acquisti da TED: pec.acquisti@telecompost.aeroportoverona.it'
+  - cf: 03244190827
+    ente: GES.A.P. S.P.A.
+    query: GESAP aeroporto Palermo PEC gesap
+    data: 2026-12-02
+    sito: https://www.aeroportodipalermo.it
+    url:
+    - https://www.aeroportodipalermo.it/wp-content/uploads/2025/02/modulo_accesso_generalizzato_2025-aggiornato_REV.pdf
+    pec: gesap@pec.it
+    sito_ufficiale: true
+    nota: Modulo di accesso generalizzato 2025 linkato da /gesap/procedura-di-accesso-civico/ (nella pagina HTML l'email è offuscata da Cloudflare, quindi usare il PDF). Su TED 2026 compare anche protocollogesap@pec.it
+  - cf: 00826040156
+    ente: SOCIETA' PER AZIONI ESERCIZI AEROPORTUALI S.E.A.
+    query: SEA Aeroporti di Milano accesso civico società trasparente pec indirizzo istanza
+    data: 2026-12-02
+    sito: https://milanairports.com
+    url:
+    - https://milanairports.com/sites/default/files/business/regolamento_per_laccesso_ai_documenti_amministrativi_presso_sea_rev.3.pdf
+    pec: legale@pec.seamilano.eu
+    sito_ufficiale: true
+    nota: 'Regolamento SEA sull''accesso (rev. 3, 2024): istanze non di gara a Legal and Corporate Affairs (legale@pec.seamilano.eu); atti di gara ad appr.app@pec.seamilano.eu. È una PEC di funzione indicata
+      per l''accesso, non un protocollo generale. seamilano.eu non raggiungibile dal server'
+  - cf: '00225430164'
+    ente: ALER BERGAMO - LECCO - SONDRIO
+    query: sito ufficiale > contatti
+    data: 2026-12-02
+    sito: https://www.aler-bg-lc-so.it
+    url:
+    - https://www.aler-bg-lc-so.it/contatti/dove-e-quando/
+    pec: direzione@pec.alerbg.it
+    sito_ufficiale: true
+    nota: PEC della sede di Bergamo (direzione); sedi territoriali aler.lc@pec.alerbg.it e aler.so@pec.alerbg.it
+  - cf: 01253590879
+    ente: S.A.C. SOCIETA' AEROPORTO CATANIA S.P.A.
+    query: sito ufficiale aeroporto.catania.it
+    data: 2026-12-02
+    sito: https://www.aeroporto.catania.it
+    url:
+    - https://www.aeroporto.catania.it/
+    pec: sac@pec.aeroporto.catania.it
+    sito_ufficiale: true
+    nota: Footer della home (presente nell'HTML come dato JSON "pec")
+  - cf: 03919620405
+    ente: ENERGIE PER LA CITTA' SRL
+    query: '"Energie per la città" Cesena PEC'
+    data: 2026-12-02
+    sito: https://www.energieperlacitta.com
+    url:
+    - https://www.energieperlacitta.com/SocietaTrasparente/?d=22.02&t=Accesso%20civico
+    - https://www.energieperlacitta.com/SocietaTrasparente/?d=2.04&t=Telefono%20e%20posta%20elettronica
+    pec: direzione@pec.energieperlacitta.it
+    sito_ufficiale: true
+    nota: Società trasparente > Accesso civico e > Telefono e posta elettronica
+  - cf: '80028240234'
+    ente: AZIENDA GESTIONE EDIFICI COMUNALI (A.G.E.C.)
+    query: sito ufficiale agec.it > orari e contatti
+    data: 2026-12-02
+    sito: https://www.agec.it
+    url:
+    - https://www.agec.it/IT/Agec/Orari-e-contatti.html
+    pec: infoagec@pec.agec.it
+    sito_ufficiale: true
+    nota: '''Indirizzo di posta certificata aziendale'', riceve solo da caselle PEC'
+  - cf: 01966320465
+    ente: LUCCA CREA SRL
+    query: Lucca Crea srl PEC luccacrea
+    data: 2026-12-02
+    sito: https://www.luccacrea.it
+    url:
+    - https://www.luccacrea.it/fileadmin/documents/bandi/2024/Bando_CoCoCo_settembre_2024_firmato.pdf
+    pec: info@pec.luccacrea.it
+    sito_ufficiale: true
+    nota: 'Avviso di selezione 2024 sul sito ufficiale; la pagina Contatti non riporta PEC e la sezione amministrazione trasparente risponde 403. Per le gare: requisiti@pec.luccacrea.it'
+  - cf: 02775910132
+    ente: CANTURINA SERVIZI TERRITORIALI S.P.A.
+    query: Canturina Servizi Territoriali Cantù PEC segreteria
+    data: 2026-12-02
+    sito: http://www.canturinaservizi.com
+    url:
+    - http://www.canturinaservizi.com/hh/index.php
+    pec: segreteriacst@postecert.it
+    sito_ufficiale: true
+    nota: 'Footer della home: ''Posta Elettronica Certificata: segreteriacst@postecert.it'' (socio unico Comune di Cantù)'
+  - cf: 04938250729
+    ente: AMET SPA
+    query: AMET S.p.A. Trani PEC ametspa
+    data: 2026-12-02
+    sito: https://www.ametspa.it
+    url:
+    - https://trasparenza.ametspa.it/amm_trasp_2.php?id=8
+    - https://trasparenza.ametspa.it/amm_trasp_3.php?id=56
+    pec: protocollo@pec.ametspa.it
+    sito_ufficiale: true
+    nota: Società trasparente > Telefono e posta elettronica e > Accesso generalizzato; altre PEC di funzione (amministrativo@, legale@, personale@…)
+  - cf: 00127020089
+    ente: ARTE - AZIENDA REGIONALE TERRITORIALE PER L'EDILIZIA (IMPERIA)
+    query: ARTE Imperia Azienda Regionale Territoriale Edilizia PEC
+    data: 2026-12-02
+    sito: http://www.arteim.it
+    nota: 'Non trovata: arteim.it rifiuta la connessione (server e WebFetch), CF assente in IPA, nessun atto di terzi trovato con la PEC; limite di ricerche web esaurito'
+  - cf: 01385770332
+    ente: TEMPI AGENZIA S.R.L.
+    query: '"Tempi Agenzia" Piacenza mobilità pec'
+    data: 2026-12-02
+    nota: 'Non trovata: è l''agenzia per la mobilità/TPL del bacino di Piacenza (P.le Marconi 34/Q); nessun sito ufficiale individuato, CF assente in IPA, nessun atto pubblico trovato con la PEC; limite di
+      ricerche web esaurito'
+  - cf: 02484440207
+    ente: AQA S.R.L. SOCIETA' BENEFIT
+    query: IPA datastore_search q=02484440207
+    data: 2026-12-02
+    sito: https://www.aqamantova.it/aqa/homepage
+    url:
+    - https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=d09adf99-dc10-4349-8c53-27b1e5aa97b6&q=02484440207
+    pec: aqa@pec.teaspa.it
+    sito_ufficiale: false
+    nota: 'Domicilio digitale in IPA (Mail1, tipo Pec), scritto in maiuscolo: AQA@PEC.TEASPA.IT, confronto da fare senza distinguere maiuscole. Il sito aqamantova.it è un''app JavaScript (Mendix); trasparenza.teaspa.it
+      irraggiungibile. Gruppo Tea, servizio idrico di Mantova'
+  - cf: '04476151214'
+    ente: SCABEC S.P.A.
+    query: sitemap scabec.it > trasparenza/organizzazione/telefono-e-posta-elettronica
+    data: 2026-12-02
+    sito: https://www.scabec.it
+    url:
+    - https://www.scabec.it/trasparenza/organizzazione/telefono-e-posta-elettronica
+    pec: amministrazione@pec.scabec.it
+    sito_ufficiale: true
+    nota: 'Società trasparente > Organizzazione > Telefono e posta elettronica: «posta certificata: amministrazione@pec.scabec.it». Esiste anche gare@pec.scabec.it (avvisi 2017), che è di funzione.'
+  - cf: '93042190509'
+    ente: CONSORZIO METIS
+    query: Consorzio Metis Pisa sito consorziometis.it
+    data: 2026-12-02
+    sito: https://www.consorziometis.it
+    url:
+    - https://www.consorziometis.it
+    pec: direzione@pec.metistoscana.it
+    sito_ufficiale: true
+    nota: 'footer della home: «Pec: direzione@pec.metistoscana.it», con C.F. 93042190509 (sede in via Squartini 42, Pisa)'
+  - cf: 01838280202
+    ente: TERRITORIO ENERGIA AMBIENTE MANTOVA S.P.A. SOCIETA' BENEFIT
+    query: '"TEA spa Mantova PEC teaspa"; "\"tea@pec.teaspa.it\""'
+    data: 2026-12-02
+    sito: https://www.teaspa.it
+    nota: 'non trovata. teaspa.it pubblica solo la PEC della controllata Tea Energia (teaenergia@pec.teaspa.it); trasparenza.teaspa.it rifiuta la connessione. tea@pec.teaspa.it è riferita solo da disdici.com
+      (terzi) e non compare nel testo scaricato: non verificata'
+  - cf: 03052780248
+    ente: AGNO-CHIAMPO-AMBIENTE - SRL
+    query: Agno Chiampo Ambiente PEC
+    data: 2026-12-02
+    sito: https://www.agnochiampoambiente.it
+    url:
+    - https://www.agnochiampoambiente.it/azienda/
+    pec: postac@pec.agnochiampoambiente.it
+    sito_ufficiale: true
+    nota: 'pagina Azienda e footer: «PEC: postac@pec.agnochiampoambiente.it» (sede amministrativa a Brendola). Il sito a volte va in timeout'
+  - cf: '03772140160'
+    ente: G.ECO S.R.L.
+    query: G.Eco srl Treviglio sito gecoservizi.eu
+    data: 2026-12-02
+    sito: https://www.gecoservizi.eu
+    url:
+    - https://www.gecoservizi.eu
+    pec: g.eco@legalmail.it
+    sito_ufficiale: true
+    nota: 'footer: «PEC: g.eco@legalmail.it», con P.IVA e C.F. 03772140160'
+  - cf: 02349420980
+    ente: VALLE CAMONICA SERVIZI VENDITE S.P.A.
+    query: Valle Camonica Servizi Vendite PEC
+    data: 2026-12-02
+    sito: https://www.vcsvendite.it
+    url:
+    - https://vcsvendite.it/privacy-policy/
+    pec: cert@pec.vcsvendite.it
+    sito_ufficiale: true
+    nota: 'privacy policy, dati del titolare (via Rigamonti 65, Darfo Boario Terme): «cert@pec.vcsvendite.it»'
+  - cf: 00145190922
+    ente: ARST SPA
+    query: ARST spa Sardegna "arst@pec" OR "pec.arst.sardegna.it"
+    data: 2026-12-02
+    sito: https://www.arst.sardegna.it
+    url:
+    - https://ted.europa.eu/en/notice/416234-2026/pdf
+    pec: arst@pec.arstspa.info
+    sito_ufficiale: false
+    nota: 'avviso TED 2026, buyer ARST S.p.A.: email arst@pec.arstspa.info. La stessa coppia PEC/email ordinaria (arst@arst.sardegna.it) compare in una lettera ARST del 2024. Il sito ufficiale risponde 403
+      al crawler'
+  - cf: '02701420107'
+    ente: AEROPORTO DI GENOVA S.P.A.
+    query: '"Aeroporto di Genova spa PEC indirizzo"; "Aeroporto di Genova società trasparente accesso civico posta elettronica certificata"'
+    data: 2026-12-02
+    sito: https://www.aeroportodigenova.it
+    nota: non trovata. airport.genova.it sta dietro una sfida JavaScript del WAF Sucuri (307), che non ho aggirato. In carte dei servizi, TED e delibere ART ci sono solo email ordinarie (acquisti@, ufficioreclami@airport.genova.it).
+      Va registrato come blocco
+  - cf: 01569570631
+    ente: COMPAGNIA TRASPORTI PUBBLICI SPA
+    query: CTP Compagnia Trasporti Pubblici Napoli spa PEC
+    data: 2026-12-02
+    sito: http://www.ctp.na.it
+    url:
+    - https://astetribunali24.ilsole24ore.com/wp-content/uploads/2023/10/3-Avviso-CTP-Napoli.pdf
+    sito_ufficiale: false
+    nota: società fallita (Fallimento n. 37/2022, Trib. Napoli, 13/4/2022). La PEC è della procedura (curatore) e compare così, con «pecfalimenti», nell'avviso di vendita 2023. Il servizio TPL è passato nel
+      2022 a EAV e AIR Campania (subentro nei servizi, non successione societaria). Il certificato TLS di ctp.na.it non è valido
+  - cf: 03069670275
+    ente: VE.LA SPA
+    query: Vela spa Venezia PEC velaspa
+    data: 2026-12-02
+    sito: https://vela.avmspa.it
+    url:
+    - https://vela.avmspa.it/it/content/chi-siamo-1
+    pec: velaspa@legalmail.it
+    sito_ufficiale: true
+    nota: 'pagina Chi siamo sul sito del gruppo AVM: «P.E.C.: velaspa@legalmail.it», con C.F. e P.I. 03069670275'
+  - cf: '01405600220'
+    ente: NOVARETI SPA
+    query: '"Novareti spa Rovereto PEC"; "\"cert.novareti.eu\""'
+    data: 2026-12-02
+    sito: https://www.novareti.eu
+    nota: non trovata. novareti.eu respinge le richieste («The requested URL was rejected», WAF). info@cert.novareti.eu è riferita solo da un comparatore di terzi, non verificata. Società del gruppo Dolomiti
+      Energia (via Manzoni 24, Rovereto)
+  - cf: 02169270200
+    ente: SEI SERVIZI ENERGETICI INTEGRATI SRL
+    query: SEI Servizi Energetici Integrati srl Mantova PEC
+    data: 2026-12-02
+    sito: https://www.seimantova.it
+    url:
+    - https://www.seimantova.it/
+    pec: sei@pec.seimantova.it
+    sito_ufficiale: true
+    nota: 'footer: C.F. 02169270200 e «sei@pec.seimantova.it». Società del gruppo Tea. Esiste anche bod@pec.seimantova.it, che è di funzione'
+  - cf: 03737190987
+    ente: BLU RETI GAS S.R.L.
+    query: '"Blu Reti Gas srl PEC"; "\"Blu Reti Gas\" Darfo OR Breno OR \"Valle Camonica\""'
+    data: 2026-12-02
+    sito: https://www.blureti.it
+    nota: non trovata. blureti.it risponde 403 al crawler e a WebFetch. Sede in via Rigamonti 65, Darfo Boario Terme (stesso indirizzo di Valle Camonica Servizi), ma nessuna fonte collega la PEC
+  - cf: 02149060978
+    ente: E.S.TR.A. S.P.A.
+    query: '"pec.estraspa.it"'
+    data: 2026-12-02
+    sito: https://corporate.estra.it
+    url:
+    - https://www.papernest.it/luce-gas/fornitori-energia-elettrica/estra/numero-verde-contatti-assistenza/
+    pec: estraspa@pec.estraspa.it
+    sito_ufficiale: false
+    nota: 'solo da un comparatore commerciale (papernest), nella tabella assistenza clienti: verificare. Sul sito corporate (footer con P.IVA 02149060978, direzione e coordinamento di PLURES S.p.A.) e nelle
+      informative PDF ci sono solo email ordinarie (estraspa@estraspa.it, dpo@). estraspa.it rimanda ad aliaestra.it (PLURES)'
+  - cf: '80018510653'
+    ente: CONSORZIO PER L'AREA DI SVILUPPO INDUSTRIALE DI SALERNO
+    query: ASI Salerno consorzio area sviluppo industriale PEC
+    data: 2026-12-02
+    sito: https://www.asisalerno.it/sito/
+    url:
+    - https://ulisseonline.it/wp-content/uploads/2024/07/Osservazione-n.1-FDI1.pdf
+    pec: casi@pec.asisalerno.it
+    sito_ufficiale: false
+    nota: destinatario di un'osservazione al PRTC (2024), sul dominio ufficiale pec.asisalerno.it. Il sito ufficiale è un'app Angular (Publisys) senza testo statico, quindi il crawler non può verificarlo
+      lì
+  - cf: '80004470136'
+    ente: FONDAZIONE CA' D'INDUSTRIA ONLUS
+    query: Fondazione Ca' d'Industria Como sito
+    data: 2026-12-02
+    sito: https://www.cadindustria.it
+    url:
+    - https://www.cadindustria.it
+    pec: cadindustria@cadindustriapec.it
+    sito_ufficiale: true
+    nota: 'footer: «Ca'' d''Industria – ETS, via Brambilla 61, Como … PEC: cadindustria@cadindustriapec.it». Il C.F. non compare nel footer'
+  - cf: '00727560526'
+    ente: SIENA AMBIENTE S.P.A.
+    query: '"Siena Ambiente spa PEC sienambiente"; "\"pec.sienambiente.it\" OR \"sienambiente@pec\""'
+    data: 2026-12-02
+    sito: https://www.sienambiente.it
+    nota: 'non trovata. Controllate contatti, privacy e 55 sottosezioni di Società trasparente: solo email ordinarie (info@, privacy@). Società consolidata nel gruppo Iren dal 2024'
+  - cf: 00120820212
+    ente: TERME MERANO SPA
+    query: Terme Merano spa PEC termemerano
+    data: 2026-12-02
+    sito: https://www.termemerano.it
+    url:
+    - https://bandi-altoadige.it/special-notice/download/idN/50810
+    pec: contratti@pec.termemerano.it
+    sito_ufficiale: false
+    nota: PEC di funzione (contratti) dell'avviso 2019 sul portale appalti della Provincia di Bolzano; compare anche negli avvisi idN 47022 e 49889. Il sito ufficiale e termemerano.portaletrasparenza.net
+      hanno solo email ordinarie (info@, rpd@)
+  - cf: 00299340174
+    ente: BANCO NAZIONALE DI PROVA PER LE ARMI DA FUOCO PORT. E PER LE MUNIZ. C.
+    query: Banco nazionale di prova Gardone sito bancoprova.it
+    data: 2026-12-02
+    sito: https://www.bancoprova.it
+    url:
+    - https://www.bancoprova.it
+    pec: bancoprova@pec.it
+    sito_ufficiale: true
+    nota: 'footer: «Posta Elettronica Certificata : bancoprova@pec.it», con C.F. IT 00299340174'
+  - cf: '90029060507'
+    ente: EUROPEAN GRAVITATIONAL OBSERVATORY (EGO) (OSSERVATORIO GRAVITAZIONALE EUROPEO)
+    query: '"European Gravitational Observatory EGO \"pec\" ego-gw \"@pec\" OR \"legalmail\""; "\"European Gravitational Observatory\" Cascina gara \"PEC\""'
+    data: 2026-12-02
+    sito: https://www.ego-gw.it
+    nota: 'non trovata. Transparency, Data privacy statement, Amministrazione e avvisi PDF hanno solo email ordinarie (privacy@, jobs@). Un riassunto di ricerca cita ego-gw@pec.it «nella privacy policy»,
+      ma la pagina non la contiene: non verificata (ricerche web esaurite). ?p=36727 ora rimanda a /calendar/'
+  - cf: 04152790962
+    ente: RETIPIU' SRL
+    query: Retipiù Desio sito retipiu.it
+    data: 2026-12-02
+    sito: https://www.retipiu.it
+    url:
+    - https://www.retipiu.it
+    pec: info@pec.retipiu.it
+    sito_ufficiale: true
+    nota: 'footer Contatti: «via Giusti 38, Desio … info@pec.retipiu.it», con P.Iva 04152790962'
+  - cf: 00779970151
+    ente: AUTODROMO NAZIONALE MONZA S.I.A.S. SOCIETA' INCREMENTO AUTOMOBILISMO E SPORT -S.P.A.
+    query: Autodromo Nazionale Monza SIAS sito monzanet.it
+    data: 2026-12-02
+    sito: https://www.monzanet.it
+    url:
+    - https://www.monzanet.it
+    pec: sias-spa@pec.it
+    sito_ufficiale: true
+    nota: 'footer: «C.F.: 00779970151 … PEC sias-spa@pec.it»'
+  - cf: 04567910825
+    ente: SERVIZI AUSILIARI SICILIA SOCIETA' CONSORTILE PER AZIONI
+    query: Servizi Ausiliari Sicilia scpa PEC
+    data: 2026-12-02
+    sito: https://www.serviziausiliarisicilia.it
+    url:
+    - https://www.serviziausiliarisicilia.it
+    pec: serviziausiliarisicilia@pecsoluzioni.it
+    sito_ufficiale: true
+    nota: 'footer: «Piazza Castelnuovo 35, Palermo … PEC: serviziausiliarisicilia@pecsoluzioni.it», con P.IVA 04567910825'
+  - cf: 01770460549
+    ente: 3A - PARCO TECNOLOGICO AGRO-ALIMENTARE DELL'UMBRIA - SOCIETA' CONSORTILE A R.L.
+    query: Parco Tecnologico Agroalimentare dell'Umbria 3A PTA Todi PEC
+    data: 2026-12-02
+    sito: https://www.parco3a.org
+    url:
+    - https://parco3a.portaletrasparenza.net
+    pec: segreteria.protocollo@parco3apec.org
+    sito_ufficiale: true
+    nota: 'home di Società trasparente (sottodominio dedicato; C.F. 01770460549): «PEC: segreteria.protocollo@parco3apec.org». Il portale è un servizio di terzi, ma è la sezione ufficiale della società'
+  - cf: 01180920256
+    ente: VALPE AMBIENTE SRL
+    query: Valpe Ambiente srl pec contatti
+    data: 2026-12-02
+    sito: https://valpeambiente.it
+    url:
+    - https://valpeambiente.it/contatti
+    pec: valpeambiente@legalmail.it
+    sito_ufficiale: true
+    nota: 'Pagina Contatti, «PEC: valpeambiente@legalmail.it». Il sito presunto gare.valpeambiente.it è il portale gare; il dominio principale non esclude /contatti nel robots.'
+  - cf: '91029720074'
+    ente: AZIENDA PUBBLICI SERVIZI AOSTA SPA
+    query: Azienda Pubblici Servizi Aosta APS spa pec
+    data: 2026-12-02
+    sito: https://apsaosta.it
+    url:
+    - https://apsaosta.it/contatti/
+    pec: protocolloaps@pec.aps.aosta.it
+    sito_ufficiale: true
+    nota: Pagina Contatti, PEC del protocollo (ci sono anche contrattiaps@ e tributi@). Il server risponde a intermittenza (errori HTTP/2); verificata con curl e WebFetch. Robots senza esclusioni.
+  - cf: 01989190366
+    ente: FONDAZIONE DEMOCENTER-SIPE
+    query: Fondazione Democenter-Sipe pec
+    data: 2026-12-02
+    sito: https://www.democentersipe.it
+    url:
+    - https://www.democentersipe.it/
+    pec: democentersipe@pcert.it
+    sito_ufficiale: true
+    nota: 'Footer della home: «Pec: democentersipe@pcert.it» (email ordinaria info@fondazionedemocenter.it).'
+  - cf: 01110410196
+    ente: AZIENDA FARMACEUTICA MUNICIPALE SRL IN ACRONIMO A.F.M. S.R.L.
+    query: '"farmacia.casalmaggiore@legalmail.it"'
+    data: 2026-12-02
+    sito: https://afmcasalmaggiore.it
+    url:
+    - https://www.oglioponews.it/2014/03/27/vicobellignano-ecco-il-bando-per-il-direttore-della-nuova-farmacia/
+    pec: farmacia.casalmaggiore@legalmail.it
+    sito_ufficiale: false
+    nota: 'Sul sito ufficiale (afmcasalmaggiore.it/contatti/, /azienda/, contratto di servizio 2025) la PEC c''è secondo l''indice di ricerca, ma il sito ha robots.txt «Disallow: /» per tutti e un server
+      anti-bot BitNinja che risponde 403 (anche a WebFetch e al sottodominio shop.). Va registrato come blocco su un sito con «Società trasparente». La fonte verificabile è un articolo di stampa del 2014
+      (bando AFM): fonte di terzi e datata.'
+  - cf: '00500670310'
+    ente: ARRIVA UDINE S.P.A.
+    query: Arriva Udine spa pec società trasparente
+    data: 2026-12-02
+    sito: https://www.arrivaudine.it
+    url:
+    - https://www.arrivaudine.it/
+    pec: arrivaudine@legalmail.it
+    sito_ufficiale: true
+    nota: 'Footer della home, «PEC: arrivaudine@legalmail.it». Sito indicato anche dalla scheda enti controllati della Regione FVG. Gruppo Arriva Italia (pec di gruppo arriva@pec.arriva.it, non usata).'
+  - cf: 01580700340
+    ente: CAL - CENTRO AGRO-ALIMENTARE E LOGISTICA S.R.L. CONSORTILE
+    query: '"pec.collabra.it" CAL Parma mercato ortofrutticolo'
+    data: 2026-12-02
+    sito: https://www.calparma.it
+    sito_ufficiale: true
+    nota: 'CAL Parma (Strada del Taglio 5/A). Secondo l''indice di ricerca, footer e privacy-policy di calparma.it riportano «PEC calparma@pec.collabra.it», ma non l''ho potuto verificare: robots.txt «Disallow:
+      /» per tutti e anti-bot BitNinja (403). La scheda del Comune di Parma è generata via JavaScript; calparma.eu reindirizza a calparma.it e i suoi PDF hanno solo info@calparma.eu. Blocco da registrare;
+      PEC non verificata.'
+  - cf: 01560580662
+    ente: ABRUZZO ENGINEERING SOCIETA' CONSORTILE PER AZIONI IN LIQUIDAZIONE
+    query: Abruzzo Engineering in liquidazione pec
+    data: 2026-12-02
+    sito: https://www.abruzzoprogettispa.it
+    url:
+    - https://www.abruzzoprogettispa.it/societa-trasparente/
+    - https://www.abruzzoprogettispa.it/contatti/
+    pec: abruzzoprogetti@pec.it
+    sito_ufficiale: true
+    nota: 'Stessa società rinominata Abruzzo Progetti S.p.A. (assemblea 2022; liquidazione revocata nel 2017; 100% Regione Abruzzo). In Società trasparente la PEC è indicata per l''accesso civico («alla pec
+      della società: abruzzoprogetti@pec.it»). Sulla stessa pagina compare anche info@pec.abruzzoprogettispa.it.'
+  - cf: '11964270158'
+    ente: CONSORZIO SISTEMA BIBLIOTECARIO NORD-OVEST
+    query: CSBNO "Culture Socialità Biblioteche Network Operativo" amministrazione trasparente PEC
+    data: 2026-12-02
+    sito: http://www.csbno.net
+    url:
+    - http://www.csbno.net/company4.html
+    - http://www.csbno.net/ir3.html
+    pec: csbno@legalmail.it
+    sito_ufficiale: true
+    nota: 'Pagina azienda: «Codice Fiscale/Partita IVA: 11964270158 | ... | Pec: csbno@legalmail.it». La home non ha la PEC; in HTTPS il certificato è sbagliato (è quello di bibliodipiu.it), quindi usare
+      http.'
+  - cf: 02945720130
+    ente: A.S.C.L.V. AZIENDA SOCIALE CENTRO LARIO E VALLI
+    query: Azienda Sociale Centro Lario e Valli ASCLV pec Menaggio
+    data: 2026-12-02
+    sito: https://www.aziendasocialeclv.it
+    url:
+    - https://www.aziendasocialeclv.it/
+    pec: asclv@pec.aziendasocialeclv.it
+    sito_ufficiale: true
+    nota: Footer della home, accanto al CF 02945720130. Il sito presunto cloud.urbi.it è una piattaforma di terzi.
+  - cf: 02117340907
+    ente: GE.SE.CO. ARZACHENA - GESTIONE SERVIZI COMUNALI S.R.L.
+    query: sito gesecoarzachena.it, link Società trasparente
+    data: 2026-12-02
+    sito: https://www.gesecoarzachena.it
+    url:
+    - https://gesecoarzachenasurl.portaletrasparenza.net/it/trasparenza/altri-contenuti/accesso-civico.html
+    pec: ge.se.co.srl@pec.it
+    sito_ufficiale: false
+    nota: Il sito ufficiale nasconde email e PEC con l'offuscamento Cloudflare («[email protetta]»). La PEC è nella pagina Accesso civico del portale trasparenza (di terzi) linkato dal sito ufficiale.
+  - cf: '90116910564'
+    ente: FONDAZIONE VULCI
+    query: Fondazione Vulci pec Montalto di Castro Canino
+    data: 2026-12-02
+    sito: https://www.vulci.it
+    sito_ufficiale: false
+    nota: vulci.it non risponde da questo server; le ricerche danno solo telefoni del parco e un atto ANAC (in-house del Comune di Montalto di Castro). PEC non trovata; provare la trasparenza del Comune di
+      Montalto di Castro.
+  - cf: 01372010387
+    ente: A.F.M. FARMACIE COMUNALI FERRARA S.R.L.
+    query: '"afm" ferrara "pec" farmacie comunali'
+    data: 2026-12-02
+    sito: https://www.afm.fe.it
+    url:
+    - https://www.afm.fe.it/wp-content/uploads/2022/01/AFM-Carta-Servizi-2021.pdf
+    - https://www.comune.ferrara.it/it/b/11438/afm-farmacie-comunali-srl
+    pec: posta@pec.afm.fe.it
+    sito_ufficiale: true
+    nota: PEC nella Carta dei servizi 2021 sul sito AFM e nella scheda del Comune di Ferrara (pagina di terzi, non riletta). Il sito presunto holdingferrara.it è della ex capogruppo, incorporata in Ferrara
+      Tua a fine 2022.
+  - cf: 01087440192
+    ente: REI - REINDUSTRIA INNOVAZIONE SOCIETA' CONSORTILE A RESPONSABILITA' LIMITATA
+    query: sito reindustria.com contatti
+    data: 2026-12-02
+    sito: https://www.reindustria.com
+    url:
+    - https://www.reindustria.com/contatti
+    pec: reindustria@pec.it
+    sito_ufficiale: true
+    nota: 'PEC nella pagina Contatti. Sito su Wix: il testo è nell''HTML servito, ma va ricontrollato dal crawler.'
+  - cf: 02570390845
+    ente: GAL SICANI - AGENZIA PER LO SVILUPPO DELLA SICILIA CENTRO OCCIDENTALE - SOCIETA' COOPERATIVA CONSORTILE
+    query: sito galsicani.eu
+    data: 2026-12-02
+    sito: https://www.galsicani.eu
+    url:
+    - https://www.galsicani.eu/
+    pec: galsicani@pec.it
+    sito_ufficiale: true
+    nota: PEC nella home page.
+  - cf: 05400281217
+    ente: FONDAZIONE C.I.V.E.S.
+    query: Fondazione C.I.V.E.S. Napoli pec
+    data: 2026-12-02
+    sito: https://www.fondazionecives.it
+    sito_ufficiale: false
+    nota: fondazionecives.it non risponde da questo server; nessuna fonte pubblica con la PEC. PEC non trovata. Ente padre da verificare (probabilmente Città Metropolitana di Napoli o Regione Campania).
+  - cf: 06770620588
+    ente: ITALFERR S.P.A.
+    query: FS Engineering S.p.A. (ex Italferr) pec indirizzo posta certificata
+    data: 2026-12-02
+    sito: https://www.gruppofsengineering.it
+    sito_ufficiale: true
+    nota: 'Da febbraio 2026 Italferr si chiama FS Engineering S.p.A. (italferr.it reindirizza a gruppofsengineering.it). Né media-e-contatti né gli avvisi di gara riportano la PEC. PEC non trovata. Capogruppo:
+      Ferrovie dello Stato Italiane.'
+  - cf: '92315730280'
+    ente: ECOSISTEMA INNOVAZIONE INEST - INTERCONNECTED NORD-EST INNOVATION ECOSYSTEM
+    query: iNEST Interconnected Nord-Est Innovation Ecosystem fondazione pec
+    data: 2026-12-02
+    sito: https://www.consorzioinest.it
+    sito_ufficiale: true
+    nota: 'Il sito riporta solo l''email ordinaria info@consorzioinest.it; home, /trasparenza/ e privacy senza PEC. PEC non trovata. Capofila: Università di Padova.'
+  - cf: 03309020653
+    ente: SALERNO MOBILITA' -S.P.A.
+    query: sito salernomobilita.it
+    data: 2026-12-02
+    sito: https://www.salernomobilita.it
+    url:
+    - https://www.salernomobilita.it/
+    pec: salernomobilita@pec.grupposistemisalerno.it
+    sito_ufficiale: true
+    nota: PEC nella home page (dominio del gruppo Sistemi Salerno).
+  - cf: '01206200535'
+    ente: NET-SPRING S.R.L.
+    query: sito netspring.it
+    data: 2026-12-02
+    sito: https://www.netspring.it
+    url:
+    - https://www.netspring.it/
+    pec: netspring@postecert.it
+    sito_ufficiale: true
+    nota: 'Nella home la PEC è scritta ''netspring(at)postecert.it'' (la P.IVA coincide): l''indirizzo con @ non compare letteralmente, il controllo automatico potrebbe fallire.'
+  - cf: 02775310739
+    ente: SANITASERVICE ASL TA SRL UNIPERSONALE
+    query: Sanitaservice ASL TA srl pec
+    data: 2026-12-02
+    sito: https://www.sanitaserviceaslta.it
+    sito_ufficiale: false
+    nota: 'sanitaserviceaslta.it e i PDF su sanita.puglia.it non rispondono da qui. Un riassunto di ricerca cita sanitaserviceaslta@pec.it, ma non è verificato nella pagina: non la riporto. Ente padre: ASL
+      Taranto.'
+  - cf: 01699440507
+    ente: AZIENDA PISANA EDILIZIA SOCIALE S.C.P.A. (A.P.E.S.)
+    query: sito apespisa.it contatti
+    data: 2026-12-02
+    sito: https://www.apespisa.it
+    url:
+    - https://www.apespisa.it/contatti-e-informazioni/
+    pec: apespisa@apespisa.it
+    sito_ufficiale: true
+    nota: La pagina Contatti la indica testualmente come «indirizzo di posta elettronica certificata (PEC)», anche se il dominio è quello ordinario.
+  - cf: '16276501000'
+    ente: ENAC SERVIZI S.R.L. UNIPERSONALE
+    query: sito enacservizi.it
+    data: 2026-12-02
+    sito: https://www.enacservizi.it
+    url:
+    - https://www.enacservizi.it/
+    pec: enacservizi.srl@legalmail.it
+    sito_ufficiale: true
+    nota: PEC nel footer della home, accanto alla P.IVA 16276501000.
+  - cf: 02326390404
+    ente: FORLIFARMA SPA - UNIPERSONALE
+    query: sito forlifarma.it amministrazione trasparente selezione del personale
+    data: 2026-12-02
+    sito: https://www.forlifarma.it
+    url:
+    - https://www.forlifarma.it/files/avviso-di-selezione-farmacisti-collaboratori-18-03-2026.pdf
+    pec: forlifarmaspa@assofarm.postecert.it
+    sito_ufficiale: true
+    nota: Le pagine del sito danno solo info@forlifarma.it; la PEC è nell'avviso di selezione pubblicato sul sito, come indirizzo per l'invio delle domande.
+  - cf: 01511580688
+    ente: FONDAZIONE GENTI D'ABRUZZO O.N.L.U.S.
+    query: '"Fondazione Genti d''Abruzzo" Pescara pec'
+    data: 2026-12-02
+    sito: https://www.gentidabruzzo.com
+    sito_ufficiale: true
+    nota: Home e determina PNRR sul sito senza PEC; le fonti esterne danno solo l'email ordinaria fondazione@gentidabruzzo.it. PEC non trovata.
+  - cf: 03605080237
+    ente: ARCHIMEDE SERVIZI S.R.L.
+    query: Archimede Servizi San Martino Buon Albergo pec (crawl sito + PDF)
+    data: 2026-12-02
+    sito: https://www.archimedeservizi.eu/site2025/
+    url:
+    - https://www.archimedeservizi.eu/site2025/wp-content/uploads/2024/09/2019-001.pdf
+    pec: info@pec.archimedeservizi.eu
+    sito_ufficiale: true
+    nota: PEC nell'intestazione di un documento del 2019 (sede, C.F. 03605080237) pubblicato sul sito; la pagina contatti riporta solo posta@archimedeservizi.eu
+  - cf: 04335220481
+    ente: AGENZIA REGIONALE RECUPERO RISORSE S.P.A.
+    query: Agenzia Regionale Recupero Risorse ARRR pec
+    data: 2026-12-02
+    sito: https://www.arrr.it
+    url:
+    - https://www.arrr.it/contatti
+    - https://www.arrr.it
+    pec: arrrspa@legalmail.it
+    sito_ufficiale: true
+    nota: PEC nella pagina contatti e nella home del sito ARRR
+  - cf: '01723300206'
+    ente: A.SE.P. S.R.L.
+    query: A.SE.P. srl Porto Mantovano asep pec
+    data: 2026-12-02
+    sito: http://legge190.3ssolutions.it
+    sito_ufficiale: false
+    nota: 'Società in house di Porto Mantovano (97,8%), servizi cimiteriali; non trovato un sito proprio con PEC; la pagina trasparenza su legge190.3ssolutions.it non riporta PEC. Ente padre Comune di Porto
+      Mantovano: PEC comuneportomantovano@legalmail.it (riferita dalla ricerca, non verificata)'
+  - cf: 04797190826
+    ente: AMIA S.P.A. IN LIQUIDAZIONE
+    query: AMIA spa Palermo in liquidazione pec fallimento curatore
+    data: 2026-12-02
+    nota: 'AMIA Palermo (igiene ambientale), dichiarata fallita; servizi passati a RAP spa (che non è successore legale). Destinatario reale: la curatela fallimentare (curatori Serio, Gemma, Bastia secondo
+      la stampa); nessuna PEC trovata, nessun sito'
+  - cf: 02098700418
+    ente: PESARO PARCHEGGI S.R.L.
+    query: Pesaro Parcheggi srl pec
+    data: 2026-12-02
+    sito: https://www.pesaroparcheggi.it
+    url:
+    - https://www.pesaroparcheggi.it
+    pec: pesaroparcheggi@legalmail.it
+    sito_ufficiale: true
+    nota: PEC nella home del sito ufficiale
+  - cf: 05814551213
+    ente: FONDAZIONE CAMPANIA DEI FESTIVAL
+    query: Fondazione Campania dei Festival pec
+    data: 2026-12-02
+    sito: https://www.fondazionecampaniadeifestival.it
+    url:
+    - https://www.fondazionecampaniadeifestival.it
+    pec: fondazionecampaniadeifestival@pec.it
+    sito_ufficiale: true
+    nota: PEC nella home del sito ufficiale; la stessa compare in avvisi della Regione Campania
+  - cf: 03027910235
+    ente: DOLOMITI ENERGIA TRADING S.P.A.
+    query: Dolomiti Energia Trading spa pec cert.dolomitienergia.it
+    data: 2026-12-02
+    sito: https://www.gruppodolomitienergia.it
+    sito_ufficiale: true
+    nota: 'Nessuna PEC propria trovata; il sito del gruppo è generato da JavaScript e il Modello 231 di DET riporta solo l''email dell''OdV. Ente padre Dolomiti Energia Holding: info.holding@cert.dolomitienergia.it
+      (riferita da una visura citata dalla ricerca, non verificata su una pagina)'
+  - cf: 04819660756
+    ente: GAL VALLE DELLA CUPA SOCIETA' A RESPONSABILITA' LIMITATA
+    query: '"galvalledellacupa@pec.it"'
+    data: 2026-12-02
+    sito: https://www.galvalledellacupa.it
+    url:
+    - https://eu-cap-network.ec.europa.eu/networking/leader/lag-directory/italy/gal-valle-della-cupa_en
+    pec: galvalledellacupa@pec.it
+    sito_ufficiale: false
+    nota: PEC in chiaro solo nella directory LAG dell'EU CAP Network; sul sito del GAL le email sono offuscate con JavaScript (Joomla). Sul sito compare in chiaro solo gare@pec.galvalledellacupa.it (PEC di
+      funzione, gare)
+  - cf: 01229920333
+    ente: TUTOR ORIENTAMENTO FORMAZIONE E CULTURA SOCIETA' CONSORTILE A RESPONSABILITA' LIMITATA
+    query: Tutor società consortile Piacenza 01229920333 pec
+    data: 2026-12-02
+    sito: https://www.tutorspa.it
+    url:
+    - https://www.tutorspa.it/documents/personale-dipendente-al-31-12-2024.pdf
+    pec: tutorscarl@pec.it
+    sito_ufficiale: true
+    nota: PEC nell'intestazione del documento sul personale dipendente al 31/12/2024, pubblicato sul sito tutorspa.it (sede Piacenza)
+  - cf: 02282380746
+    ente: SANITASERVICE ASL BR S.R.L.
+    query: '"sanitaservice.asl.brindisi@pec.rupar.puglia.it"'
+    data: 2026-12-02
+    sito: https://www.sanita.puglia.it/web/asl-brindisi/sanitaservice
+    url:
+    - https://aress.sanita.puglia.it/documents/36031/437257/Avviso+Pubblico+-+Autisti_Soccorritori+Sanitaservice.pdf/6e9d4faa-ce11-4be9-abe1-feef8cebf8e9
+    - https://aress.sanita.puglia.it/documents/36031/1101994/Aggiornamento+PTPCT+2022+-+2024/15887ac9-a8c5-4ccc-bb59-8acc2701725c
+    pec: sanitaservice.asl.brindisi@pec.rupar.puglia.it
+    sito_ufficiale: true
+    nota: PEC nell'intestazione dell'avviso e del PTPCT della società (sezione Sanitaservice del portale ASL Brindisi, ente padre). www.sanita.puglia.it rifiuta le connessioni da qui; aress.sanita.puglia.it
+      serve lo stesso documento
+  - cf: 02031950765
+    ente: GAL LUCUS ESPERIENZE RURALI S.R.L.
+    query: GAL Lucus esperienze rurali pec (crawl sito + PDF)
+    data: 2026-12-02
+    sito: https://www.gallucus.it
+    url:
+    - https://www.gallucus.it/wp-content/uploads/2026/04/Bando-19.2.-A.6.4.pdf
+    pec: gal.lucus@pec.it
+    sito_ufficiale: true
+    nota: PEC del GAL nel bando 19.2.A.6.4 (2021) pubblicato sul sito; la pagina contatti riporta solo email ordinarie
+  - cf: 01789031208
+    ente: MONTECATONE REHABILITATION INSTITUTE S.P.A.
+    query: Montecatone Rehabilitation Institute pec montecatone
+    data: 2026-12-02
+    sito: https://www.montecatone.com
+    sito_ufficiale: true
+    nota: 'Il sito risponde 403 sia a curl sia a WebFetch (anti-bot); in rete si trovano solo email ordinarie (info@, formazione@montecatone.com). PEC non trovata: da consultare a mano'
+  - cf: '01406060465'
+    ente: FONDAZIONE FESTIVAL PUCCINIANO
+    query: Fondazione Festival Pucciniano pec Torre del Lago
+    data: 2026-12-02
+    sito: https://www.puccinifestival.it
+    sito_ufficiale: true
+    nota: Sito 403 (anti-bot) a curl e a WebFetch; nessuna PEC nei documenti di terzi trovati (Comitato Puccini, Camera). Da consultare a mano
+  - cf: '02020330342'
+    ente: FORMA FUTURO SOCIETA' CONSORTILE A RESPONSABILITA' LIMITATA
+    query: Forma Futuro scrl Parma pec
+    data: 2026-12-02
+    sito: https://www.formafuturo.it
+    sito_ufficiale: true
+    nota: 'Sito esplorato (60 pagine, PDF compresi): solo email ordinarie (info@formafuturo.it); PEC non trovata'
+  - cf: 01964880387
+    ente: FERRARA TUA SPA UNIPERSONALE
+    query: Ferrara Tua pec (sito ferraratua.it)
+    data: 2026-12-02
+    sito: https://www.ferraratua.it
+    url:
+    - https://www.ferraratua.it
+    pec: ferraratua.pec@legalmail.it
+    sito_ufficiale: true
+    nota: PEC generale nella home di ferraratua.it (sul sito c'è anche poliziamortuaria.ferraratua@legalmail.it, PEC di funzione). Il sito presunto holdingferrara.it è della capogruppo
+  - cf: 00806650255
+    ente: SERVIZI AMPEZZO UNIPERSONALE SRL
+    query: Servizi Ampezzo unipersonale srl pec società trasparente
+    data: 2026-12-02
+    nota: 'serviziampezzo.it non risolve; email ordinaria amministrazione@serviziampezzo.it nella privacy policy di cortina.dolomiti.org. PEC non trovata. Ente padre Comune di Cortina d''Ampezzo: cortina@pec.comunecortinadampezzo.it
+      (riferita dalla ricerca, non verificata)'
+  - cf: 01805620810
+    ente: A.T.M. SPA TRAPANI EX SAU/TRAPANI SOCIO UNICO
+    query: A.T.M. spa Trapani pec azienda trasporti
+    data: 2026-12-02
+    sito: https://www.atmtrapani.it
+    url:
+    - https://cloud.municipiumapp.it/s3/20291/allegati/societ-trasparente/disposizioni-generali/atti-generali/atti-amministrativi-generali/ods/det_00036_22-12-2025.pdf
+    pec: atmtrapani@legalmail.it
+    sito_ufficiale: false
+    nota: PEC nell'intestazione della determina 36 del 22/12/2025 della «Società trasparente» di ATM, ospitata su municipiumapp (piattaforma di terzi); il sito atmtrapani.it non la riporta in chiaro
+  - cf: 00142950088
+    ente: RIVIERA TRASPORTI SOCIETA' PER AZIONI
+    query: Riviera Trasporti pec (home sito)
+    data: 2026-12-02
+    sito: https://www.rivieratrasporti.it
+    url:
+    - https://www.rivieratrasporti.it/
+    pec: rivieratrasporti@pec.it
+    sito_ufficiale: true
+    nota: 'PEC nella home; il certificato TLS del sito non viene validato (raggiungibile solo con curl -k): il crawler potrebbe fallire'
+  - cf: 01679440097
+    ente: LABCAM S.R.L.
+    query: Labcam Albenga pec (crawl sito + PDF avvisi)
+    data: 2026-12-02
+    sito: https://labcam.it
+    url:
+    - https://labcam.it/wp-content/uploads/2026/08/Avviso_selezione_analista-chimico.pdf
+    pec: labcam@legalmail.it
+    sito_ufficiale: true
+    nota: PEC per l'invio delle domande nell'avviso di selezione di settembre 2026 sul sito; le pagine HTML riportano solo info@labcam.it
+  - cf: 01811460227
+    ente: GIUDICARIE ENERGIA ACQUA SERVIZI S.P.A.
+    query: Giudicarie Energia Acqua Servizi GEAS pec
+    data: 2026-12-02
+    sito: https://www.geaservizi.com
+    url:
+    - https://www.geaservizi.com/
+    pec: geas@pec.it
+    sito_ufficiale: true
+    nota: PEC nella home geaservizi.com; la usa anche il Comune di Storo nel 2025
+  - cf: 01032170399
+    ente: ACITOUR SERVICE S.R.L.
+    query: Acitour Service srl pec ACI Ravenna
+    data: 2026-12-02
+    sito: https://trasparenza.aci.it/acpservice/01032170399/
+    url:
+    - https://trasparenza.aci.it/acpservice/01032170399/
+    pec: acitour@ticertifica.it
+    sito_ufficiale: true
+    nota: «PEC:» nella pagina Società trasparente di AciTour sul portale trasparenza ACI (gruppo ACI, controllata da AC Ravenna); acitour.it è in manutenzione, acitour.portaletrasparenza.net non risolve
+  - cf: 01171510389
+    ente: A.C. SERVICE ESTENSE S.R.L.
+    query: A.C. Service Estense Ferrara pec
+    data: 2026-12-02
+    sito: https://trasparenza.aci.it/acpservice/01171510389/
+    url:
+    - https://trasparenza.aci.it/acpservice/01171510389/
+    pec: acservicestense@mailsicura.info
+    sito_ufficiale: true
+    nota: «PEC:» nella pagina Società trasparente sul portale trasparenza ACI (gruppo ACI, controllata da AC Ferrara); c'è anche l'email ordinaria acservicestense@tin.it
+  - cf: '02711230546'
+    ente: AQUATEMPRA SOCIETA' SPORTIVA DILETTANTISTICA A RESPONSABILITA' LIMITATA
+    query: Aquatempra Empoli pec società sportiva dilettantistica
+    data: 2026-12-02
+    sito: https://www.aquatempra.it
+    sito_ufficiale: true
+    nota: 'Sito esplorato (60 pagine, contatti e amministrazione trasparente compresi): solo email ordinarie (info@, piscina.empoli@, piscina.fucecchio@aquatempra.it); PEC non trovata. Ricerche web esaurite
+      prima di poter cercare negli atti dei Comuni di Empoli e Fucecchio'

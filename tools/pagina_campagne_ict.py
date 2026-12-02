@@ -15,10 +15,15 @@ from pathlib import Path
 import yaml
 
 R = Path(__file__).resolve().parents[1]
-VERSIONE = "0.6"
+VERSIONE = "0.7"
 ACO = "https://hermescenter.github.io/accessociviconline/"
 MODELLO = ACO + "legale/modello-richiesta.html"
-REGISTRO = [("0.6", "2/12/2026", "decisioni di Fabio: nessun limite per gestore o dominio PEC (scenario unico, calendario "
+REGISTRO = [("0.7", "2/12/2026", "recapiti PEC (Fabio: «trovale tu queste pec»): ricerca web di 105 enti registrata in "
+             "`pec-ricerca-web.yaml` e riletta da `pec_enti.py` (179 PEC su 222), nuovo `tools/verifiche/recapiti_pec.py` 0.1 con "
+             "unità IndicePA, successori ed enti di appartenenza (`recapiti-pec-voci.yaml`) e controllo MX e gestore PEC: 197 recapiti su "
+             "231 (154 [V], 43 [R]), enti senza PEC in calendario da 117 a 34; le campagne usano `config/accesso-civico/recapiti-pec.csv` "
+             "(«recapito <tipo>» in `pec_fonte`); raccomandazione ad AgID R95 (#86)"),
+            ("0.6", "2/12/2026", "decisioni di Fabio: nessun limite per gestore o dominio PEC (scenario unico, calendario "
              "ricalcolato; Accesso Civico Online 0.7 con `invii_giorno_dominio` = 0); regola della capogruppo con catena provata "
              "(controllate del Gruppo FS dal bilancio consolidato FS 2025) e consorzi di bonifica dentro come enti pubblici economici "
              "per legge (ambito soggettivo 0.4); strumento 0.5 (#86)"),

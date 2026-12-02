@@ -222,7 +222,7 @@ def con_pec(P, e):
     # quella della tabella; il tipo è il motivo di instradamento
     if x and (not t or x["pec"] != t["pec"]):
         return dict(e, pec=x["pec"], dominio=x["pec"].split("@")[-1], pec_da_trovare=False,
-                    pec_fonte=f"recapito {x['tipo']} [{x['livello']}]" + (f": {x['ente_destinatario']}" if x["tipo"] in ("ente_padre", "successore") else ""))
+                    pec_fonte=f"recapito {x['tipo']} [{x['livello']}]")   # destinatario e fonte in recapiti-pec.csv
     if not t:
         return None
     return dict(e, pec=t["pec"], dominio=t["pec"].split("@")[-1], pec_da_trovare=False,

@@ -3,42 +3,38 @@
  "versione": "0.1",
  "data": "2026-12-02",
  "campagne_da": "esiti/2026-12-02/accesso-civico/campagne",
- "bersagli": 205,
- "trovate": 105,
+ "bersagli": 222,
+ "trovate": 179,
  "per_attendibilita": {
-  "V": 88,
-  "R": 17
+  "V": 148,
+  "R": 31
  },
  "per_livello": {
-  "L3-sito [V]": 44,
-  "L1-indicepa [V]": 43,
-  "L3-sito [R]": 12,
-  "L1-indicepa [R]": 4,
-  "L4-ricerca-web [V]": 1,
-  "L4-ricerca-web [R]": 1
+  "L3-sito [V]": 74,
+  "L1-indicepa [V]": 51,
+  "L4-ricerca-web [V]": 23,
+  "L3-sito [R]": 18,
+  "L4-ricerca-web [R]": 9,
+  "L1-indicepa [R]": 4
  },
  "per_origine": {
-  "IndicePA senza PEC": {
-   "bersagli": 3,
-   "trovate": 0
-  },
   "fuori IndicePA": {
-   "bersagli": 202,
-   "trovate": 105
+   "bersagli": 222,
+   "trovate": 179
   }
  },
- "mancanti": 100,
- "mancanti_richieste": 132,
- "mancanti_importo": 364160071,
+ "mancanti": 43,
+ "mancanti_richieste": 63,
+ "mancanti_importo": 364244943,
  "esiti_visite": {
-  "nessuna-pec": 35,
-  "pec-candidata": 62,
-  "blocco": 12,
-  "robots-escluso": 10,
-  "errore": 18
+  "nessuna-pec": 40,
+  "robots-escluso": 9,
+  "pec-candidata": 166,
+  "blocco": 10,
+  "errore": 12
  },
- "visite": 137,
- "voci_ricerca_web": 20,
+ "visite": 237,
+ "voci_ricerca_web": 105,
  "registro_imprese": [
   {
    "url": "https://www.inipec.gov.it/cerca-pec",
@@ -60,10 +56,10 @@
   }
  ],
  "ingressi": {
-  "esiti/2026-12-02/accesso-civico/campagne/enti-fuori-indicepa-o-societa.csv": "3956079aaeb5e5b31b8ff9fe4afa4daa73e38634c2e325d111ef070f19d09597",
-  "esiti/2026-12-02/accesso-civico/campagne/scarti.csv": "983d1fcbb68a9ec06f1825ea2c14ac1d3591d0be96b2da21df8b04402d82c1bf",
+  "esiti/2026-12-02/accesso-civico/campagne/enti-fuori-indicepa-o-societa.csv": "0bba3cd2019209254a797f07a084a5232ebd057033104cc1991c364e00eb0067",
+  "esiti/2026-12-02/accesso-civico/campagne/scarti.csv": "f5d1778d1ddda9059ed363d163885a906e5449c7b05c69bf256b94096d35181c",
   "dati/ingressi/indicepa-expand/2026-12r1/extension.csv.gz": "4c56bf43de780aecd768aace8a04c06115bda045bc0fe8412ab59744fe5b7d99",
   "dati/ingressi/indicepa-expand/2026-12r1/not-included.csv.gz": "f4a82778a82eda0a1bd3e63a3af6acbcb7658fc637d14fad7d2fba70ce2cbf1f",
-  "config/accesso-civico/pec-ricerca-web.yaml": "0a8e951fab4e3f381257ed31ae9b161023a0f727cf8e4feff661a575a34f728b"
+  "config/accesso-civico/pec-ricerca-web.yaml": "fcc2924dda36d7f5ecf43d408fcea0290bcc55f0da6065891e23325bde577c73"
  }
 }

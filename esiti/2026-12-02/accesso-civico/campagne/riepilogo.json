@@ -1448,8 +1448,8 @@
   "dati/ingressi/indicepa-expand/2026-12r1/extension.csv.gz": "4c56bf43de780aecd768aace8a04c06115bda045bc0fe8412ab59744fe5b7d99",
   "dati/ingressi/indicepa-expand/2026-12r1/not-included.csv.gz": "f4a82778a82eda0a1bd3e63a3af6acbcb7658fc637d14fad7d2fba70ce2cbf1f",
   "dati/inhouse/societa-ict-pa.csv": "b7b6417f88207b658f575d4136e4c2bd8e09599a001881e354c093490096a2c3",
-  "dati/accesso-civico/pec-enti.csv": "dc61cc02f710fc9c5dc6629971a892874ea385698b2bb530cea5d31980f8ecb5",
-  "config/accesso-civico/recapiti-pec.csv": "0075d5350de45ec79816041da3bb18e4ea96bf398803b5dae4d687922f86f070",
+  "dati/accesso-civico/pec-enti.csv": "dde2eb27b2cfa5dc43d56b185bc07da8ede023c858e628aa0b351cecc7e0c899",
+  "config/accesso-civico/recapiti-pec.csv": "a8de703ba8d3f2a32d62a11cf78eb7b13256d61bbab7495c2d3d200dad23c3d2",
   "config/ambito_soggettivo.yaml": "fbce36020ad2bb0014b0c4710da6eb6c07221dc9285109f79b9c0845779cc915",
   "dati/ambito-soggettivo/enti.csv": "e86f192ce41dffea02b1e00e28b6855014fa7a80e394d0ac6d9d76ab3ed9a161",
   "archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv": "c3c29c9d982879248e5f8dfa49b5cf6b63f6703e8839245ed017afe2dd278d2b",
@@ -2076,11 +2076,11 @@
  "domini_pec_piu_carichi": [
   [
    "pec.it",
-   1223
+   1236
   ],
   [
    "legalmail.it",
-   1092
+   1104
   ],
   [
    "pec.istruzione.it",
@@ -2108,7 +2108,7 @@
   ],
   [
    "pec.rupar.puglia.it",
-   278
+   279
   ],
   [
    "cert.ip-veneto.net",
@@ -2212,21 +2212,22 @@
    "fuori IndicePA, indicepa-expand public_economic_entity_category": 4,
    "fuori IndicePA e indicepa-expand, società ICT pubblica": 2
   },
-  "enti_con_pec_da_trovare": 101,
-  "richieste_con_pec_da_trovare": 134,
+  "enti_con_pec_da_trovare": 34,
+  "richieste_con_pec_da_trovare": 43,
   "enti_con_pec_da_tabella": {
+   "L3-sito [V]": 74,
    "L1-indicepa [V]": 51,
-   "L3-sito [V]": 47,
-   "L3-sito [R]": 12,
+   "L4-ricerca-web [V]": 23,
+   "L3-sito [R]": 17,
+   "L4-ricerca-web [R]": 8,
+   "recapito successore [R]": 4,
    "L1-indicepa [R]": 4,
-   "recapito ente [R]": 2,
-   "recapito successore [R]: Ministero del lavoro e delle politiche sociali - Direzione generale delle politiche attive del lavoro": 1,
-   "recapito ente_padre [R]: Comune di Casale Monferrato (protocollo generale)": 1,
-   "recapito aoo [V]": 1,
-   "L4-ricerca-web [R]": 1,
-   "L4-ricerca-web [V]": 1
+   "recapito ente [R]": 3,
+   "recapito ente_padre [R]": 2,
+   "recapito ente [V]": 1,
+   "recapito aoo [V]": 1
   },
-  "richieste_con_pec_da_tabella": 260,
+  "richieste_con_pec_da_tabella": 351,
   "enti_societa_o_fuori_indicepa": 740
  }
 }

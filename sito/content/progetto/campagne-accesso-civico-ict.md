@@ -1,12 +1,12 @@
 ---
 title: "Campagne di accesso civico sulla spesa ICT"
 date: 2026-12-02
-description: "Cinque campagne di accesso civico generalizzato, solo sulla spesa ICT: documenti mancanti delle convenzioni, acquisti fatti con le convenzioni, progetti PSN, contratti ICT incerti, residuo dei contratti PNRR cloud dopo la ricerca in rete. Obiettivi, documenti chiesti e non chiesti, richieste ed enti calcolati dai dati, calendario stimato. In preparazione: nessuna richiesta inviata. Versione 0.6."
+description: "Cinque campagne di accesso civico generalizzato, solo sulla spesa ICT: documenti mancanti delle convenzioni, acquisti fatti con le convenzioni, progetti PSN, contratti ICT incerti, residuo dei contratti PNRR cloud dopo la ricerca in rete. Obiettivi, documenti chiesti e non chiesti, richieste ed enti calcolati dai dati, calendario stimato. In preparazione: nessuna richiesta inviata. Versione 0.7."
 weight: 47
 gruppo: documenti
 ---
 
-**Stato: in preparazione, versione 0.6 (2/12/2026), #86 e #58.** Nessuna richiesta è stata inviata. Perimetro, testi, calendario e approvazione spettano a Fabio; per la sua decisione del 19/11/2026 le richieste partono solo dopo il rendiconto del risultato parziale (#78). Ciò che segue è una **proposta per Fabio**, con numeri calcolati dai dati.
+**Stato: in preparazione, versione 0.7 (2/12/2026), #86 e #58.** Nessuna richiesta è stata inviata. Perimetro, testi, calendario e approvazione spettano a Fabio; per la sua decisione del 19/11/2026 le richieste partono solo dopo il rendiconto del risultato parziale (#78). Ciò che segue è una **proposta per Fabio**, con numeri calcolati dai dati.
 
 **Decisioni di Fabio del 2/12/2026** ([DECISIONI.md](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/DECISIONI.md)):
 
@@ -59,7 +59,7 @@ Due scenari per i giri successivi allo stesso ente: **minimo** (7 giorni, la sol
 
 Nello scenario prudente la fine dipende dai giri verso pochi enti (Trenitalia): l'ordine degli invii può spostarla di qualche settimana anche nella direzione opposta a quella attesa.
 
-Il collo di bottiglia non è la casella ma la **coda dei singoli enti** con molti contratti: un'azienda sanitaria con decine di CIG incerti riceve una richiesta a settimana per mesi. I domini PEC più carichi (solo informazione: nessun limite per dominio): pec.it (1.223), legalmail.it (1.092), pec.istruzione.it (628), pec.regione.lombardia.it (455), asmepec.it (423), postacert.toscana.it (392).
+Il collo di bottiglia non è la casella ma la **coda dei singoli enti** con molti contratti: un'azienda sanitaria con decine di CIG incerti riceve una richiesta a settimana per mesi. I domini PEC più carichi (solo informazione: nessun limite per dominio): pec.it (1.236), legalmail.it (1.104), pec.istruzione.it (628), pec.regione.lombardia.it (455), asmepec.it (423), postacert.toscana.it (392).
 
 ## Campagna A
 
@@ -306,7 +306,7 @@ L'accesso civico generalizzato vale per le pubbliche amministrazioni e, «in qua
 
 5. **[analisi dell'ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/)** (0.4, proposta; criterio dell'art. 2-bis verificato su fonte primaria; emittenti di obbligazioni secondo la verifica dei titoli): degli enti scartati dalle regole automatiche entrano quelli che l'analisi classifica «includere» (ente-pubblico-economico 31, societa-controllo-pubblico 24, pa 1 enti: soprattutto consorzi di bonifica, enti pubblici economici dell'art. 2-bis c. 2 lett. a per legge, e le società non più «quotate»: gruppo FS (controllate con catena provata nel bilancio consolidato FS), RAI, Invitalia, società locali; gli altri esiti («solo attività di pubblico interesse», «incerto», «all'ente di appartenenza») restano scarti, con l'esito annotato nel motivo in `scarti.csv`.
 
-Enti con almeno una richiesta, per base: IndicePA 7.321, IndicePA, gestore o stazione appaltante in controllo pubblico 432, fuori IndicePA, indicepa-expand public_control_mef 110, ambito soggettivo: includere 56, ricondotto all'ente di appartenenza o al successore 52, fuori IndicePA, indicepa-expand public_administration_category 44, fuori IndicePA e indicepa-expand, controllo pubblico MEF 2023 37, fuori IndicePA, indicepa-expand public_economic_entity_category 4, fuori IndicePA e indicepa-expand, società ICT pubblica 2. Enti che non sono semplici voci di IndicePA (società in controllo pubblico, enti ricondotti, enti fuori da IndicePA): **740** (elenco in `enti-fuori-indicepa-o-societa.csv`); la PEC di 121 enti viene dalla [ricerca delle PEC](#pec-degli-enti-che-ne-sono-privi) (L1-indicepa [V] 51, L3-sito [V] 47, L3-sito [R] 12, L1-indicepa [R] 4, recapito ente [R] 2, recapito successore [R]: Ministero del lavoro e delle politiche sociali - Direzione generale delle politiche attive del lavoro 1, recapito ente_padre [R]: Comune di Casale Monferrato (protocollo generale) 1, recapito aoo [V] 1, L4-ricerca-web [R] 1, L4-ricerca-web [V] 1); per **101** la **PEC manca ancora** (134 richieste).
+Enti con almeno una richiesta, per base: IndicePA 7.321, IndicePA, gestore o stazione appaltante in controllo pubblico 432, fuori IndicePA, indicepa-expand public_control_mef 110, ambito soggettivo: includere 56, ricondotto all'ente di appartenenza o al successore 52, fuori IndicePA, indicepa-expand public_administration_category 44, fuori IndicePA e indicepa-expand, controllo pubblico MEF 2023 37, fuori IndicePA, indicepa-expand public_economic_entity_category 4, fuori IndicePA e indicepa-expand, società ICT pubblica 2. Enti che non sono semplici voci di IndicePA (società in controllo pubblico, enti ricondotti, enti fuori da IndicePA): **740** (elenco in `enti-fuori-indicepa-o-societa.csv`); la PEC di 188 enti viene dalla [ricerca delle PEC](#pec-degli-enti-che-ne-sono-privi) (L3-sito [V] 74, L1-indicepa [V] 51, L4-ricerca-web [V] 23, L3-sito [R] 17, L4-ricerca-web [R] 8, recapito successore [R] 4, L1-indicepa [R] 4, recapito ente [R] 3, recapito ente_padre [R] 2, recapito ente [V] 1, recapito aoo [V] 1); per **34** la **PEC manca ancora** (43 richieste).
 
 **Esclusioni (accesso civico non applicabile)**, ciascuna registrata come problema (R93 in [raccomandazioni](/progetto/raccomandazioni/)):
 
@@ -342,16 +342,16 @@ Ogni pagina letta è archiviata (sha256). **[V] verificata**: PEC di IndicePA pe
 | | enti |
 |---|---|
 | bersagli (fuori da IndicePA o senza PEC in IndicePA) | 222 |
-| PEC trovate | **117** ([V] 99, [R] 18) |
+| PEC trovate | **179** ([V] 148, [R] 31) |
+| di cui L3-sito [V] | 74 |
 | di cui L1-indicepa [V] | 51 |
-| di cui L3-sito [V] | 47 |
-| di cui L3-sito [R] | 13 |
+| di cui L4-ricerca-web [V] | 23 |
+| di cui L3-sito [R] | 18 |
+| di cui L4-ricerca-web [R] | 9 |
 | di cui L1-indicepa [R] | 4 |
-| di cui L4-ricerca-web [V] | 1 |
-| di cui L4-ricerca-web [R] | 1 |
-| **ancora mancanti** | **105** (141 richieste) |
+| **ancora mancanti** | **43** (63 richieste) |
 
-Esiti delle visite ai siti: nessuna-pec 38, pec-candidata 66, blocco 12, robots-escluso 10, errore 19. Tabella usata dalle campagne: `dati/accesso-civico/pec-enti.csv` (una riga per ente, con URL, data, sha256, livello, metodo e attendibilità); tutti i bersagli con l'esito: `esiti/2026-12-02/accesso-civico/pec/esiti.csv`. INI-PEC e registro delle imprese non consultabili senza CAPTCHA sono una richiesta in [raccomandazioni](/progetto/raccomandazioni/) (R94).
+Esiti delle visite ai siti: nessuna-pec 40, robots-escluso 9, pec-candidata 166, blocco 10, errore 12. Tabella usata dalle campagne: `dati/accesso-civico/pec-enti.csv` (una riga per ente, con URL, data, sha256, livello, metodo e attendibilità); tutti i bersagli con l'esito: `esiti/2026-12-02/accesso-civico/pec/esiti.csv`. INI-PEC e registro delle imprese non consultabili senza CAPTCHA sono una richiesta in [raccomandazioni](/progetto/raccomandazioni/) (R94).
 
 ### Recapiti: unità IndicePA, ente padre, successore
 
@@ -367,20 +367,23 @@ Controlli su ogni indirizzo: sintassi, record MX del dominio, **gestore PEC noto
 | | enti |
 |---|---|
 | bersagli (ricerca delle PEC più scarti «ente di appartenenza» e voci curate) | 231 |
-| con recapito | **130** ([V] 104, [R] 26) |
-| di cui pec_enti L3-sito | ente | [V] | 47 |
-| di cui pec_enti L1-indicepa | uo | [V] | 43 |
-| di cui pec_enti L3-sito | ente | [R] | 13 |
-| di cui pec_enti L1-indicepa | ente | [V] | 8 |
-| di cui voce ipa | aoo | [V] | 5 |
-| di cui pec_enti L1-indicepa | uo | [R] | 4 |
-| di cui voce ipa | aoo | [R] | 3 |
-| di cui voce ipa | successore | [R] | 3 |
-| di cui voce ipa | ente_padre | [R] | 1 |
-| di cui ipa-altro | ente | [R] | 1 |
-| di cui pec_enti L4-ricerca-web | ente | [V] | 1 |
-| di cui pec_enti L4-ricerca-web | ente | [R] | 1 |
-| **senza recapito** | **101** (134 richieste) |
+| con recapito | **197** ([V] 154, [R] 43) |
+| di cui pec_enti L3-sito, ente [V] | 74 |
+| di cui pec_enti L1-indicepa, uo [V] | 43 |
+| di cui pec_enti L4-ricerca-web, ente [V] | 22 |
+| di cui pec_enti L3-sito, ente [R] | 18 |
+| di cui pec_enti L4-ricerca-web, ente [R] | 9 |
+| di cui pec_enti L1-indicepa, ente [V] | 8 |
+| di cui voce ipa, aoo [V] | 5 |
+| di cui pec_enti L1-indicepa, uo [R] | 4 |
+| di cui voce ipa, aoo [R] | 3 |
+| di cui voce ipa, successore [R] | 3 |
+| di cui voce url, successore [R] | 3 |
+| di cui voce url, ente [V] | 2 |
+| di cui voce ipa, ente_padre [R] | 1 |
+| di cui voce url, ente_padre [R] | 1 |
+| di cui ipa-altro, ente [R] | 1 |
+| **senza recapito** | **34** (43 richieste) |
 
 Gli scarti «includere-ente-di-appartenenza» dell'ambito soggettivo hanno ora un recapito (AOO dell'ente o ente padre) ma restano scarti finché Fabio non decide di includerli. Senza recapito, con il motivo: `esiti/2026-12-02/accesso-civico/recapiti/mancanti.csv`; tutti i candidati con i controlli: `candidati.csv`. In IndicePA 54 amministrazioni su 23.775 non hanno un indirizzo di tipo PEC; 6 di queste hanno una PEC registrata come «Altro» (raccomandazione ad AgID R95).
 
@@ -411,10 +414,10 @@ Elenco completo (una riga per ente, con codice IPA, dominio PEC e date stimate):
 ## Proposte e dubbi per Fabio
 
 1. **Ordine (da decidere più avanti).** Proposta: A e C per prime (A tocca le centrali di committenza; C il valore PSN di cui non si conosce il servizio), B dopo la risposta di Consip ad A (se Consip consegna ordinativi e transato per marchio, molte richieste B diventano inutili), poi D, ed E a ricerca in rete finita.
-2. **Limite per dominio PEC: deciso (Fabio, 2/12/2026), nessun limite.** Fine stimata 10/3/2028 (minimo) / 11/10/2030 (prudente). Il ritmo dipende dalla rampa e dalla casella del richiedente (100 invii al giorno: da verificare sul contratto del gestore). Gestore più carico: pec.it riceve 1.223 richieste in tutto, distribuite nel calendario.
+2. **Limite per dominio PEC: deciso (Fabio, 2/12/2026), nessun limite.** Fine stimata 10/3/2028 (minimo) / 11/10/2030 (prudente). Il ritmo dipende dalla rampa e dalla casella del richiedente (100 invii al giorno: da verificare sul contratto del gestore). Gestore più carico: pec.it riceve 1.236 richieste in tutto, distribuite nel calendario.
 3. **Giri allo stesso ente: 7 o 37 giorni?** Per esempio Trenitalia S.p.A. ha 53 richieste (52 in D, già con 10 CIG ciascuna): con 7 giorni l'ultima parte il 10/3/2028, aspettando ogni risposta il 11/10/2030.
 4. **Emittenti di obbligazioni: decide la verifica dei titoli (0.4).** Per decisione di Fabio del 2/12 una società è «quotata» solo se ha ancora in circolazione titoli emessi entro il 31/12/2015 (31/12/2021 per il comparto energetico) su un mercato regolamentato ([ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/) 0.2, con ISIN, date e prove). FS Italiane ha rimborsato nel 2020-2021 i titoli del 2013: entrano FS, Trenitalia (506 CIG), RFI (86) e le altre società del gruppo; entrano anche RAI (titolo del 2015 rimborsato nel 2020), Invitalia (primo titolo nel 2017) e 10 società locali. Restano escluse CDP (titoli 2006 e 2013 fino al 2028-2029), SACE (perpetuo del 2015), Alto Garda Servizi, Alperia e Dolomiti Energia. **Rischio:** RAI e Veritas sono state trattate come quotate dal giudice o si dichiarano tali anche dopo il rimborso; il criterio è una lettura da sottoporre agli avvocati (R93). Le sole 53 richieste a Trenitalia (10 CIG ciascuna, una ogni 7 o 37 giorni) portano la fine stimata al 10/3/2028 / 11/10/2030: proposta per Fabio, più CIG per richiesta o un canale concordato con Trenitalia. Infratel Italia e Autostrade dello Stato, prima escluse come «stazioni appaltanti» senza prova di controllo pubblico, entrano per il c. 2 lett. b verificato su fonti primarie (ambito soggettivo 0.3); ANCI resta fuori (c. 3). Herambiente, Iren Energia e Ireti entrano per «controllo congiunto per effetto di norme di legge» dichiarato nel censimento MEF, ma sono controllate da società quotate (Hera, Iren): da confermare con l'analisi dell'ambito soggettivo. Tutte le esclusioni sono registrate come problema (R93).
-5. **PEC ancora mancanti e PEC [R].** 101 enti restano in calendario senza PEC; le PEC [R] (riferite: unità IndicePA scelta fra più unità con lo stesso codice fiscale, sito non confermato, atti di terzi) vanno controllate a mano prima dell'invio. Proposta per Fabio: per i residui, una consultazione a mano del registro delle imprese (visura) o una telefonata all'ente, registrata come voce `manuale`.
+5. **PEC ancora mancanti e PEC [R].** 34 enti restano in calendario senza PEC; le PEC [R] (riferite: unità IndicePA scelta fra più unità con lo stesso codice fiscale, sito non confermato, atti di terzi) vanno controllate a mano prima dell'invio. Proposta per Fabio: per i residui, una consultazione a mano del registro delle imprese (visura) o una telefonata all'ente, registrata come voce `manuale`.
 6. **Campagna E provvisoria.** I numeri di E contano tutti i 8.301 CIG PNRR candidati (di cui 3.063 sotto 5.000 €): la ricerca in rete (`tools/acquisizione/pnrr12.sh`, avviata il 2/12) li ridurrà; stato in `lavoro/pnrr12/STATO.md`.
 7. **Ambito soggettivo applicato solo per «includere» [S].** L'analisi giuridica è una proposta: qui entrano soltanto gli enti che classifica «includere» (per esempio 30 consorzi di bonifica, ora per categoria giuridica con le fonti di legge, e ISMEA). Da confermare: ANPAL (soppressa dal 1/3/2024, funzioni al Ministero del lavoro) e il Consorzio industriale di Rieti (fuso nel Consorzio industriale del Lazio) sono «includere» ma andrebbero ricondotti al successore; Infratel si dichiara fuori dal d.lgs. 33/2013 dal 2017 come controllata di Invitalia (emittente di obbligazioni), ma Invitalia non ha mai emesso titoli quotati prima del 2016 (verifica 0.2): entrambe incluse; i «solo pubblico interesse» (91 enti) restano fuori finché non decidi se chiedere solo i contratti strumentali.
 8. **Testo e richiedente.** Richiedente: Associazione Hermes nella persona del legale rappresentante. Indirizzo pubblico dell'istanza da decidere (forse sotto hermescenter.org). La lista di 10 CIG per richiesta e il limite per tipo di documento sono stati portati nel modello di Accesso Civico Online.
@@ -435,6 +438,7 @@ Ingressi con sha256 in `riepilogo.json`: elenco unico dei mancanti del 20/11/202
 
 | versione | data | modifica |
 |---|---|---|
+| 0.7 | 2/12/2026 | recapiti PEC (Fabio: «trovale tu queste pec»): ricerca web di 105 enti registrata in `pec-ricerca-web.yaml` e riletta da `pec_enti.py` (179 PEC su 222), nuovo `tools/verifiche/recapiti_pec.py` 0.1 con unità IndicePA, successori ed enti di appartenenza (`recapiti-pec-voci.yaml`) e controllo MX e gestore PEC: 197 recapiti su 231 (154 [V], 43 [R]), enti senza PEC in calendario da 117 a 34; le campagne usano `config/accesso-civico/recapiti-pec.csv` («recapito <tipo>» in `pec_fonte`); raccomandazione ad AgID R95 (#86) |
 | 0.6 | 2/12/2026 | decisioni di Fabio: nessun limite per gestore o dominio PEC (scenario unico, calendario ricalcolato; Accesso Civico Online 0.7 con `invii_giorno_dominio` = 0); regola della capogruppo con catena provata (controllate del Gruppo FS dal bilancio consolidato FS 2025) e consorzi di bonifica dentro come enti pubblici economici per legge (ambito soggettivo 0.4); strumento 0.5 (#86) |
 | 0.5 | 2/12/2026 | correzioni di Fabio: niente inclusioni a mano (tolte `inclusioni_manuali` e `cf_esclusi`); Infratel Italia e Autostrade dello Stato entrano per c. 2 lett. b verificato su fonti primarie, ANCI esce (c. 3: organo non tutto designato da PA), ambito soggettivo 0.3; il limite di 3 invii al giorno per dominio PEC non è stato deciso (era registrato per errore come decisione): calendario con due scenari, default prudente con limite; strumento 0.4 (#86) |
 | 0.4 | 2/12/2026 | decisione di Fabio del 2/12: nessuna società inclusa o esclusa a priori; le emittenti di obbligazioni sono «quotate» solo se hanno ancora in circolazione titoli emessi entro il 31/12/2015 (31/12/2021 per il comparto energetico) su un mercato regolamentato. Con la verifica dei titoli (ambito soggettivo 0.2) entrano FS Italiane, Trenitalia, RFI e il gruppo FS, RAI, Invitalia, ATM, MM, SMAT, CAP, Veritas, TPER, SEA, AGSM AIM, TEA ed ESTRA; restano escluse CDP, SACE, Alto Garda Servizi, Alperia e Dolomiti Energia; la fine stimata si allunga per le 53 richieste a Trenitalia; `ambito_soggettivo.py` 0.2 conserva gli enti già classificati (prima una regenerazione li perdeva) (#86) |
