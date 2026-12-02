@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""Società con obbligazioni quotate: pagina pubblica con una scheda per società e dati aperti dell'ambito soggettivo (#86).
+Versione 0.1 (2/12/2026).
+
+Ingresso unico: config/ambito_soggettivo.yaml (schede per ente con `slug`, `obbligazioni`, `titoli`, `catena`, prove) e le
+prove in report/metodo/prove-ambito-soggettivo/ (SHA256SUMS, LAVORO-SHA256SUMS).
+Uscite:
+  sito/content/progetto/societa-quotate-obbligazioni.md     pagina, una scheda per società con ancora stabile (#<slug>);
+  sito/static/dati/ambito-soggettivo/ambito.json            tutte le schede per ente (formato spesaict.ambito-soggettivo-dati/1);
+  sito/static/dati/ambito-soggettivo/ambito.csv             una riga per ente;
+  sito/static/dati/ambito-soggettivo/titoli.csv             una riga per titolo;
+  sito/static/dati/ambito-soggettivo/ambito.schema.json     JSON Schema del file JSON.
+Il sito li pubblica in https://analisi-spesa-ict.mxmap.it/dati/ambito-soggettivo/. L'URL della scheda di una società è
+quello da citare nelle richieste di accesso civico a quella società (Accesso Civico Online lo importa con `aco ambito aggiorna`).
+Uso: python3 tools/pagina_societa_quotate.py   (pochi secondi, nessun accesso in rete)
+"""
+import csv
+import hashlib
+import json
+from pathlib import Path
+
+import yaml
+
+VERSIONE = "0.1"
+R = Path(__file__).resolve().parents[1]
+CONF = R / "config/ambito_soggettivo.yaml"
+PROVE = R / "report/metodo/prove-ambito-soggettivo"
+PAGINA = R / "sito/content/progetto/societa-quotate-obbligazioni.md"
+DATI = R / "sito/static/dati/ambito-soggettivo"
+SITO = "https://analisi-spesa-ict.mxmap.it"
+URL_PAGINA = SITO + "/progetto/societa-quotate-obbligazioni/"
+URL_AMBITO = SITO + "/progetto/ambito-soggettivo-accesso-civico/"
+GH = "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/"
+FORMATO = "spesaict.ambito-soggettivo-dati/1"
+MIC = {"XMSM": "Euronext Dublin, Main Securities Market (regolamentato)", "XLUX": "Borsa del Lussemburgo (regolamentato)",
+       "WBAH": "Borsa di Vienna, Amtlicher Handel (regolamentato)", "MOTX": "Borsa Italiana MOT (regolamentato)"}
+REGISTRO = [("0.1", "2/12/2026", "prima versione: quadro normativo, criterio della circolazione, una scheda per ognuna delle 22 "
+             "società verificate con catena di controllo, tabella dei titoli e prove con sha256; dati aperti ambito.json, "
+             "ambito.csv, titoli.csv con schema (#86)")]
+ESITI = {"includere": "dentro: l'accesso civico si applica", "escludere": "fuori: «società quotata» o partecipata da quotata",
+         "includere-pubblico-interesse": "solo attività di pubblico interesse (c. 3): fuori dalle campagne",
+         "incerto": "incerto: da verificare", "includere-ente-di-appartenenza": "richiesta all'ente di appartenenza"}
+
+
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def somme():
+    """percorso (relativo alla radice del progetto) -> sha256, da tutti i file SHA256SUMS delle prove."""
+    out = {}
+    for f in PROVE.rglob("*SHA256SUMS"):
+        for riga in f.read_text(encoding="utf-8").splitlines():
+            if "  " not in riga:
+                continue
+            h, nome = riga.split("  ", 1)
+            p = nome if nome.startswith("lavoro/") else str((f.parent / nome).relative_to(R))
+            out[p] = h
+    return out
+
+
+def prova(voce, S):
+    """voce di `prove` della scheda -> {file, sha256, url, nota}."""
+    v = str(voce).strip()
+    if v.startswith("lavoro/"):
+        return {"file": v, "sha256": S.get(v), "url": None, "nota": "copia di lavoro non in git, ripristinabile dall'URL d'origine"}
+    p = PROVE / v
+    if p.exists():
+        rel = str(p.relative_to(R))
+        return {"file": rel, "sha256": S.get(rel) or sha(p), "url": GH + rel, "nota": None}
+    return {"file": None, "sha256": None, "url": None, "nota": v}
+
+
+def prova_titolo(isin, prove, S):
+    """La prova più specifica per un ISIN: il record FIRDS dell'ISIN, altrimenti il file FIRDS per LEI che lo contiene."""
+    if not isin:
+        return None
+    for p in sorted((PROVE / "obbligazioni").glob(f"*-esma-firds-{isin}-*.json")):
+        return prova(str(p.relative_to(PROVE)), S)
+    for pr in prove:
+        f = pr.get("file")
+        if f and "esma-firds-lei" in f and isin in (R / f).read_text(encoding="utf-8", errors="replace"):
+            return pr
+    return None
+
+
+def record(cf, e, conf, S):
+    t = {x["id"]: x for x in conf["tipi"]}[e["tipo"]]
+    ob = e.get("obbligazioni") or {}
+    prove = [prova(v, S) for v in (ob.get("prove") or [])]
+    for k in e.get("fonti") or []:   # le prove delle fonti citate dalla scheda (statuti, prospetti, norme archiviate)
+        f = conf["fonti"].get(k) or {}
+        if isinstance(f.get("prova"), str) and f["prova"].startswith("report/") and (R / f["prova"]).exists():
+            rel = f["prova"]
+            if all(p.get("file") != rel for p in prove):
+                prove.append({"file": rel, "sha256": S.get(rel) or sha(R / rel), "url": GH + rel, "nota": f.get("titolo")})
+    titoli = []
+    for x in e.get("titoli") or []:
+        x = dict(x)
+        x["mercato_descrizione"] = MIC.get(x.get("mercato") or "", x.get("mercato"))
+        x["fonte"] = prova_titolo(x.get("isin"), prove, S)
+        titoli.append(x)
+    slug = e.get("slug")
+    return {
+        "cf": cf, "slug": slug, "denominazione": e["denominazione"], "tipo": e["tipo"],
+        "categoria_art2bis": t["base"], "esito": e.get("esito") or t["esito"], "livello": e["livello"],
+        "motivazione": e.get("motivazione", ""), "catena": e.get("catena") or [], "lett_c": e.get("lett_c"),
+        "obbligazioni": {k: ob[k] for k in ("esito", "termine", "livello") if k in ob} or None,
+        "titoli": titoli, "prove": prove, "fonti": e.get("fonti") or [],
+        "url_analisi": f"{URL_PAGINA}#{slug}" if slug else URL_AMBITO,
+    }
+
+
+def schema():
+    titolo = {"type": "object", "properties": {
+        "isin": {"type": ["string", "null"]}, "emissione": {"type": ["string", "null"]}, "scadenza": {"type": ["string", "null"]},
+        "mercato": {"type": ["string", "null"], "description": "codice MIC ISO 10383 o nome della sede"},
+        "regolamentato": {"type": ["boolean", "null"]}, "rimborso": {"type": ["string", "null"]},
+        "in_circolazione": {"type": ["boolean", "null"]}, "entro_termine": {"type": ["boolean", "null"],
+                                                                            "description": "emesso entro il termine della lett. p"},
+        "livello": {"enum": ["V", "R"]}, "nota": {"type": ["string", "null"]},
+        "mercato_descrizione": {"type": ["string", "null"]}, "fonte": {"$ref": "#/$defs/prova"}},
+        "required": ["isin", "emissione", "mercato", "livello"]}
+    return {"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": SITO + "/dati/ambito-soggettivo/ambito.schema.json",
+            "title": "Ambito soggettivo dell'accesso civico per ente (analisi-spesa-ict)", "type": "object",
+            "required": ["formato", "versione", "data", "fonte", "enti"],
+            "properties": {
+                "formato": {"const": FORMATO}, "versione": {"type": "string"}, "data": {"type": "string"},
+                "fonte": {"type": "object", "required": ["file", "sha256", "url"]},
+                "enti": {"type": "array", "items": {"type": "object",
+                         "required": ["cf", "denominazione", "tipo", "categoria_art2bis", "esito", "livello", "url_analisi"],
+                         "properties": {
+                             "cf": {"type": "string", "pattern": "^[0-9]{11}$"}, "slug": {"type": ["string", "null"]},
+                             "denominazione": {"type": "string"}, "tipo": {"type": "string"},
+                             "categoria_art2bis": {"type": "string"},
+                             "esito": {"enum": list(ESITI)}, "livello": {"enum": ["V", "R"]},
+                             "motivazione": {"type": "string"},
+                             "catena": {"type": "array", "items": {"type": "object"}},
+                             "lett_c": {"type": ["object", "null"]}, "obbligazioni": {"type": ["object", "null"]},
+                             "titoli": {"type": "array", "items": titolo},
+                             "prove": {"type": "array", "items": {"$ref": "#/$defs/prova"}},
+                             "fonti": {"type": "array", "items": {"type": "string"}},
+                             "url_analisi": {"type": "string", "format": "uri"}}}}},
+            "$defs": {"prova": {"type": ["object", "null"], "properties": {
+                "file": {"type": ["string", "null"]}, "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+                "url": {"type": ["string", "null"]}, "nota": {"type": ["string", "null"]}}}}}
+
+
+def cella(x):
+    return "–" if x in (None, "") else str(x).replace("|", "/")
+
+
+def link_prova(p):
+    if not p:
+        return "–"
+    nome = (p.get("file") or "").rsplit("/", 1)[-1] or p.get("nota") or ""
+    h = f" (sha256 `{p['sha256'][:12]}…`)" if p.get("sha256") else ""
+    return (f"[{nome}]({p['url']}){h}" if p.get("url") else f"{cella(nome)}{h}")
+
+
+def pagina(rr, conf, fonte):
+    F = conf["fonti"]
+    cq = conf["criterio_quotate"]
+    soc = [r for r in rr if r["slug"]]
+    w = []
+    w.append(f"""---
+title: "Società con obbligazioni quotate: chi è escluso dall'accesso civico e perché"
+date: 2026-12-02
+description: "Le società pubbliche che hanno emesso obbligazioni quotate: cosa dice la legge (art. 2-bis d.lgs. 33/2013, art. 2 c. 1 lett. p e art. 26 c. 5-bis TUSP), il criterio della circolazione dei titoli, una scheda per società con catena di controllo, titoli (ISIN, date, mercato, rimborso) e prove con sha256. Versione {VERSIONE}."
+weight: 49
+gruppo: documenti
+---
+
+**Stato: versione {VERSIONE} ({fonte['data']}), #86. Analisi nostra, non un parere legale.** Regole: `config/ambito_soggettivo.yaml` {conf['versione']} (sha256 `{fonte['sha256'][:12]}…`). Livelli: **[V]** verificato da noi sulla fonte primaria, **[R]** riferito, da verificare; **[S]** nostra interpretazione. Dati aperti: [ambito.json]({SITO}/dati/ambito-soggettivo/ambito.json) ([schema]({SITO}/dati/ambito-soggettivo/ambito.schema.json)), [ambito.csv]({SITO}/dati/ambito-soggettivo/ambito.csv), [titoli.csv]({SITO}/dati/ambito-soggettivo/titoli.csv). Quadro generale: [ambito soggettivo dell'accesso civico](/progetto/ambito-soggettivo-accesso-civico/).
+
+**A cosa serve.** Ogni scheda qui sotto ha un indirizzo stabile, per esempio `{URL_PAGINA}#rai`. Le richieste di accesso civico a quella società lo citano nel blocco «Ambito di applicazione»: se la società ritiene di non rientrare nell'ambito, deve dire perché, con riferimento ai titoli elencati.
+
+## Cosa dice la legge
+
+| norma | testo che conta | livello |
+|---|---|---|
+| [d.lgs. 33/2013, art. 2-bis c. 2 lett. b]({F['dlgs33-art2bis']['url']}) | trasparenza e accesso civico «in quanto compatibile» alle società in controllo pubblico, **escluse** «le società quotate come definite dall'articolo 2, comma 1, lettera p)» del TUSP «nonché ... le società da esse partecipate, salvo che queste ultime siano, non per il tramite di società quotate, controllate o partecipate da amministrazioni pubbliche» | [V] |
+| [d.lgs. 175/2016 (TUSP), art. 2 c. 1 lett. p]({F['tusp-art2']['url']}) | «società quotate»: quelle che emettono azioni quotate in mercati regolamentati e «le società che hanno emesso, alla data del 31 dicembre 2015, strumenti finanziari, diversi dalle azioni, quotati in mercati regolamentati» | [V] |
+| [TUSP, art. 26 c. 5-bis]({F['tusp-art26c5bis']['url']}) | alle emittenti di strumenti diversi dalle azioni le esenzioni «continuano ad applicarsi» anche «in virtù della proroga dello strumento finanziario o di successive emissioni effettuate in sostanziale continuità» | [V] testo ([prova]({GH}{F['tusp-art26c5bis']['prova']})) |
+| d.l. 50/2022, art. 52 c. 1-bis (l. 91/2022) | per le società del comparto energetico il termine della lett. p è il **31/12/2021** | [V] sul testo dell'art. 2 TUSP annotato da normattiva; testo dell'art. 52 [da verificare] |
+| [TAR Lazio, sez. III, n. 7333/2021]({F['tar-lazio-7333-2021']['url']}) (RAI) | la RAI, che emette strumenti quotati dal 28/5/2015, è «società quotata»: accesso civico inammissibile; resta l'accesso documentale (l. 241/1990), perché è gestore di pubblico servizio | [V] ([prova]({GH}{F['tar-lazio-7333-2021']['prova']})); il numero della sentenza è dal nome del file [da verificare] |
+| Consiglio di Stato, sez. VI, n. 7896/2022 e n. 2655/2022 (RAI) | conferma l'esclusione della RAI dall'accesso civico | [R] letto su una banca dati, [da verificare] sul testo ufficiale |
+| [ANAC, atto di segnalazione n. 3/2020]({F['anac-segnalazione-3-2020']['url']}) | l'esclusione delle emittenti di obbligazioni è un difetto di coordinamento: propone di escludere solo le società con azioni quotate | [V] ([prova]({GH}{F['anac-segnalazione-3-2020']['prova']})) |
+
+## Perché alcune società restano escluse e altre no
+
+**Il criterio della circolazione (decisione di Fabio del 2/12/2026, lettura [S]).** {cq['regola'][0].upper()}{cq['regola'][1:]}.
+
+- **Restano escluse** le società che hanno **ancora in circolazione** un titolo emesso entro il termine e quotato su un mercato regolamentato: per queste la lett. p si applica senza dubbi, oggi come nel 2015. Oggi sono Cassa depositi e prestiti, SACE, Alto Garda Servizi, Alperia e Dolomiti Energia.
+- **Le riportiamo dentro** quando quei titoli sono **tutti rimborsati** e restano solo emissioni successive: la società non ha più strumenti «emessi al 31 dicembre 2015» sul mercato, e il motivo dell'esclusione (le regole di mercato al posto della trasparenza) non c'è più. Si qualifica allora per il controllo: c. 2 lett. b se è in controllo pubblico, c. 3 se è solo partecipata.
+- **Le controllate** seguono la capogruppo: sono escluse come «partecipate da quotata» solo se la capogruppo resta quotata. Si verificano anche i loro titoli.
+- **Mercato regolamentato.** {cq['mercato_regolamentato'][0].upper()}{cq['mercato_regolamentato'][1:]}.
+
+**Gli argomenti contrari** (domanda per gli avvocati, [R93](/progetto/raccomandazioni/)). {cq['dubbio_giuridico'][0].upper()}{cq['dubbio_giuridico'][1:]}. Per questo le richieste alle società «riportate dentro» vanno preparate sapendo che un diniego è possibile, e il blocco «Ambito di applicazione» chiede di motivarlo titolo per titolo.
+
+## Metodo e fonti
+
+1. **Titoli:** ESMA FIRDS per LEI e per ISIN (sede MIC, richiesta dell'emittente, date di ammissione e di fine negoziazione; FIRDS copre gli strumenti attivi dal 3/1/2018, quindi un titolo ante-2016 ancora in circolazione su un mercato UE vi compare per forza), GLEIF per i LEI, ISO 10383 per la natura della sede, poi siti investor relations, final terms, prospetti e bilanci per date di emissione e rimborsi.
+2. **Catena di controllo:** fonte primaria (bilancio, statuto, prospetto approvato, legge o DPCM istitutivo, censimento MEF delle partecipazioni). Dove non è stata verificata la scheda lo dice ([R]).
+3. **Prove:** ogni documento è archiviato con sha256 in `report/metodo/prove-ambito-soggettivo/` (i bilanci grandi in copia di lavoro, con sha256 in `LAVORO-SHA256SUMS`).
+4. **Riproducibilità:** pagina e dati sono generati da `tools/pagina_societa_quotate.py` a partire da `config/ambito_soggettivo.yaml`; l'esito per ente entra nelle [campagne ICT](/progetto/campagne-accesso-civico-ict/) tramite `tools/verifiche/ambito_soggettivo.py`.
+
+## Le società
+
+| società | esito | titoli entro il termine ancora in circolazione | livello |
+|---|---|---|---|
+""")
+    for r in soc:
+        aperti = [x["isin"] or "ISIN ?" for x in r["titoli"] if x.get("entro_termine") and x.get("regolamentato") and x.get("in_circolazione")]
+        w.append(f"| [{r['denominazione']}](#{r['slug']}) | {ESITI.get(r['esito'], r['esito'])} | {', '.join(aperti) or 'nessuno'} | [{r['livello']}] |\n")
+    for r in soc:
+        w.append(f"""
+### {r['denominazione']} {{#{r['slug']}}}
+
+Codice fiscale {r['cf']}. Scheda versione {conf['versione']} del {fonte['data']} (regole sha256 `{fonte['sha256'][:12]}…`). URL da citare: `{r['url_analisi']}`.
+
+**Esito: {ESITI.get(r['esito'], r['esito'])}** ({r['categoria_art2bis']}; tipo `{r['tipo']}`) [{r['livello']}].
+
+{r['motivazione']}
+""")
+        if r["catena"]:
+            w.append("\n**Catena di controllo:** " + " ← ".join(
+                f"{c['socio']} {c['quota']} ([fonte]({(conf['fonti'].get(c.get('fonte')) or {}).get('url', '')}))" for c in r["catena"]) + "\n")
+        if r["obbligazioni"]:
+            o = r["obbligazioni"]
+            w.append(f"\n**Titoli (termine {o.get('termine', '–')}):** {o.get('esito', '')} [{o.get('livello', '')}].\n")
+        if r["titoli"]:
+            w.append("\n| ISIN | emissione | mercato | scadenza | rimborso | entro il termine | in circolazione | fonte | livello |\n|---|---|---|---|---|---|---|---|---|\n")
+            for x in r["titoli"]:
+                b = lambda v: "sì" if v is True else "no" if v is False else "?"
+                w.append(f"| {cella(x.get('isin'))} | {cella(x.get('emissione'))} | {cella(x.get('mercato_descrizione'))} | "
+                         f"{cella(x.get('scadenza'))} | {cella(x.get('rimborso'))} | {b(x.get('entro_termine'))} | {b(x.get('in_circolazione'))} | "
+                         f"{link_prova(x.get('fonte'))} | [{x.get('livello')}] |\n")
+            note = [f"{x['isin'] or 'senza ISIN'}: {x['nota']}" for x in r["titoli"] if x.get("nota")]
+            if note:
+                w.append("\nNote: " + "; ".join(note) + ".\n")
+        pr = [p for p in r["prove"] if p.get("file")]
+        if pr:
+            w.append("\n**Prove:** " + "; ".join(link_prova(p) for p in pr) + ".\n")
+    w.append("\n## Registro delle revisioni\n\n| versione | data | modifiche |\n|---|---|---|\n")
+    w.extend(f"| {v} | {d} | {m} |\n" for v, d, m in REGISTRO)
+    return "".join(w)
+
+
+def main():
+    conf = yaml.safe_load(CONF.read_text(encoding="utf-8"))
+    S = somme()
+    fonte = {"file": str(CONF.relative_to(R)), "sha256": sha(CONF), "url": GH + str(CONF.relative_to(R)),
+             "versione": conf["versione"], "data": str(conf["data"])}
+    rr = [record(cf, e, conf, S) for cf, e in conf["enti"].items()]
+    DATI.mkdir(parents=True, exist_ok=True)
+    out = {"formato": FORMATO, "versione": conf["versione"], "data": str(conf["data"]), "strumento": f"tools/pagina_societa_quotate.py {VERSIONE}",
+           "fonte": fonte, "pagina": URL_PAGINA, "esiti": ESITI, "enti": rr}
+    (DATI / "ambito.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (DATI / "ambito.schema.json").write_text(json.dumps(schema(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    with open(DATI / "ambito.csv", "w", newline="", encoding="utf-8") as f:
+        c = csv.writer(f, lineterminator="\n")
+        c.writerow(["cf", "slug", "denominazione", "tipo", "categoria_art2bis", "esito", "livello", "catena", "titoli",
+                    "titoli_entro_termine_in_circolazione", "url_analisi", "versione", "sha256_regole"])
+        for r in rr:
+            c.writerow([r["cf"], r["slug"] or "", r["denominazione"], r["tipo"], r["categoria_art2bis"], r["esito"], r["livello"],
+                        " ← ".join(f"{x['socio']} {x['quota']}" for x in r["catena"]), len(r["titoli"]),
+                        " ".join(x["isin"] or "?" for x in r["titoli"] if x.get("entro_termine") and x.get("regolamentato") and x.get("in_circolazione")),
+                        r["url_analisi"], conf["versione"], fonte["sha256"]])
+    with open(DATI / "titoli.csv", "w", newline="", encoding="utf-8") as f:
+        c = csv.writer(f, lineterminator="\n")
+        c.writerow(["cf", "denominazione", "isin", "emissione", "scadenza", "mercato", "regolamentato", "rimborso",
+                    "in_circolazione", "entro_termine", "livello", "nota", "fonte_url", "fonte_sha256", "url_analisi"])
+        for r in rr:
+            for x in r["titoli"]:
+                p = x.get("fonte") or {}
+                c.writerow([r["cf"], r["denominazione"], x.get("isin") or "", x.get("emissione") or "", x.get("scadenza") or "",
+                            x.get("mercato") or "", x.get("regolamentato"), x.get("rimborso") or "", x.get("in_circolazione"),
+                            x.get("entro_termine"), x.get("livello"), x.get("nota") or "", p.get("url") or "", p.get("sha256") or "",
+                            r["url_analisi"]])
+    PAGINA.write_text(pagina(rr, conf, fonte), encoding="utf-8")
+    print(f"{len(rr)} enti, {sum(1 for r in rr if r['slug'])} schede società, {sum(len(r['titoli']) for r in rr)} titoli; "
+          f"{PAGINA.relative_to(R)} e {DATI.relative_to(R)}/")
+
+
+if __name__ == "__main__":
+    main()

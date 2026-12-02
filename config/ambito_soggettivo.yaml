@@ -354,6 +354,7 @@ regole_motivo: # dal motivo dello scarto delle campagne (testo prima dei due pun
 # ------------------------------------------------------------------ schede per ente (vincono sulle regole)
 enti:
   "06359501001":
+    slug: ferrovie-dello-stato-italiane   # ancora stabile in /progetto/societa-quotate-obbligazioni/#ferrovie-dello-stato-italiane (non cambiare)
     denominazione: "Ferrovie dello Stato Italiane S.p.A."
     tipo: societa-controllo-pubblico
     motivazione: "100 % MEF. I soli titoli quotati su mercato regolamentato emessi entro il 31/12/2015 (EMTN serie 1 e 2, Irish Stock Exchange, 2013) sono rimborsati nel 2020 e nel 2021; la serie 3 (sottoscritta dalla BEI il 23/12/2015) è regolata il 12/1/2016 ed è rimborsata; i prestiti Eurofima non sono quotati. Restano solo emissioni dal 25/7/2016 (16 serie al 31/12/2025, 6.740 M€). Per il criterio della circolazione non è più «quotata»: società in controllo pubblico (c. 2 lett. b) [S sul criterio; fatti V]. Fino alla 0.1 era esclusa come quotata (ANAC 3/2020, quando le serie 1 e 2 erano in circolazione)"
@@ -368,9 +369,14 @@ enti:
       livello: V
     esito: includere
     decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: XS0954248729, emissione: '2013-07-22', scadenza: '2020-07-22', mercato: XMSM, regolamentato: true, rimborso: '2020-07-22', in_circolazione: false, entro_termine: true, livello: V, nota: '750 M€ 4,00 %; rimborso dal bilancio FS 2020'}
+      - {isin: XS1004118904, emissione: '2013-12-13', scadenza: '2021-12-13', mercato: XMSM, regolamentato: true, rimborso: '2021-12-13', in_circolazione: false, entro_termine: true, livello: V, nota: '600 M€ 3,50 %; rimborso dal bilancio FS 2022'}
+      - {isin: XS1339002500, emissione: '2016-01-12', scadenza: '2025-12-31', mercato: null, regolamentato: null, rimborso: rimborsato, in_circolazione: false, entro_termine: false, livello: V, nota: 'final terms del 23/12/2015, regolamento il 12/1/2016: emesso dopo il termine'}
     fonti: [tusp-art2, dlgs33-art2bis, esma-firds]
     livello: R
   "05403151003":
+    slug: trenitalia   # ancora stabile in /progetto/societa-quotate-obbligazioni/#trenitalia (non cambiare)
     denominazione: "Trenitalia S.p.A."
     tipo: societa-controllo-pubblico
     motivazione: "controllata al 100 % da FS Italiane, che per il criterio della circolazione non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021): controllata dal MEF non per il tramite di quotate, c. 2 lett. b [S sul criterio]; nessuna emissione propria quotata al 31/12/2015 (debito consolidato del gruppo = debito della capogruppo nel bilancio FS 2015) [V]. gestore del trasporto ferroviario passeggeri"
@@ -380,6 +386,7 @@ enti:
     fonti: [dlgs33-art2bis, tusp-art2, esma-firds]
     livello: R
   "01585570581":
+    slug: rete-ferroviaria-italiana   # ancora stabile in /progetto/societa-quotate-obbligazioni/#rete-ferroviaria-italiana (non cambiare)
     denominazione: "Rete Ferroviaria Italiana S.p.A."
     tipo: societa-controllo-pubblico
     motivazione: "controllata al 100 % da FS Italiane, che per il criterio della circolazione non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021): controllata dal MEF non per il tramite di quotate, c. 2 lett. b [S sul criterio]; nessuna emissione propria quotata al 31/12/2015 (debito consolidato del gruppo = debito della capogruppo nel bilancio FS 2015) [V]. gestore dell'infrastruttura ferroviaria nazionale"
@@ -403,6 +410,7 @@ enti:
     fonti: [dlgs33-art2bis]
     livello: R
   "06382641006":
+    slug: rai   # ancora stabile in /progetto/societa-quotate-obbligazioni/#rai (non cambiare)
     denominazione: "RAI - Radiotelevisione italiana S.p.A."
     tipo: societa-controllo-pubblico
     motivazione: "99,56 % MEF. Unico titolo ante-2016: XS1237519571 (28/5/2015, 350 M€, Euronext Dublin MSM, regolamentato), rimborsato a scadenza il 28/5/2020; poi solo emissioni 2019 (rimborsata 12/2024) e 2024 (scad. 2029). Per il criterio della circolazione non è più «quotata»: c. 2 lett. b [S]. ATTENZIONE: TAR Lazio 7333/2021 e Cons. Stato 2655 e 7896/2022 l'hanno trattata come quotata quando il titolo 2015 era già rimborsato: diniego probabile; resta l'accesso documentale come gestore del servizio pubblico"
@@ -411,11 +419,15 @@ enti:
       termine: "2015-12-31"
       ante_2016:
         - {isin: XS1237519571, emissione: 2015-05-28, scadenza: 2020-05-28, importo: "350 M€ 1,5%", mercato: "Euronext Dublin MSM (XMSM)", stato: "rimborsato 5/2020 (bilancio RAI 2020; FIRDS fine negoziazione 28/5/2020)"}
-      post_2015: [XS2089322098 (2019-2024, rimborsato), XS2844410287 (2024-2029, in circolazione)]
+      post_2015: ["XS2089322098 (2019-2024, rimborsato)", "XS2844410287 (2024-2029, in circolazione)"]
       prove: [obbligazioni/rai-esma-firds-lei-2026.json, obbligazioni/rai-esma-firds-XS1237519571-2026.json, obbligazioni/rai-ise-quotazione-2015-mondovisione.html, obbligazioni/rai-admission-notice-2024.pdf, "lavoro: rai-bilancio-2017/2020/2024/2025.pdf"]
       livello: V
     esito: includere
     decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: XS1237519571, emissione: '2015-05-28', scadenza: '2020-05-28', mercato: XMSM, regolamentato: true, rimborso: '2020-05-28', in_circolazione: false, entro_termine: true, livello: V, nota: '350 M€ 1,5 %; bilancio RAI 2020; FIRDS: fine negoziazione 28/5/2020'}
+      - {isin: XS2089322098, emissione: '2019', scadenza: '2024', mercato: XMSM, regolamentato: true, rimborso: '2024', in_circolazione: false, entro_termine: false, livello: V, nota: emesso dopo il termine}
+      - {isin: XS2844410287, emissione: '2024', scadenza: '2029', mercato: XMSM, regolamentato: true, rimborso: null, in_circolazione: true, entro_termine: false, livello: V, nota: emesso dopo il termine}
     fonti: [tusp-art2, esma-firds, tar-lazio-7333-2021, cds-7896-2022]
     livello: R
   "05820021003":
@@ -425,6 +437,7 @@ enti:
     fonti: [mef-partecipazioni-2023, dlgs33-art2bis]
     livello: R
   "80199230584":
+    slug: cassa-depositi-e-prestiti   # ancora stabile in /progetto/societa-quotate-obbligazioni/#cassa-depositi-e-prestiti (non cambiare)
     denominazione: "Cassa depositi e prestiti S.p.A."
     tipo: societa-quotata-strumenti
     motivazione: "82,77 % MEF. Ha ancora in circolazione due titoli EMTN emessi prima del 2016 e ammessi su richiesta dell'emittente al mercato regolamentato della Borsa del Lussemburgo (XLUX): IT0004980394 (11/12/2013, scad. 11/12/2028, 200 M€) e IT0004124464 (31/10/2006, scad. 31/10/2029, 44 M€) [V, FIRDS 29/11/2026 ed elenco attivo su cdp.it]: resta «società quotata» anche per il criterio della circolazione, esclusa con le partecipate controllate tramite CDP; da rivalutare dopo il 31/10/2029 (salvo riacquisti). Nota: quota su mercato regolamentato dal 2005, non dal 2014 come scrive ANAC"
@@ -437,26 +450,37 @@ enti:
         - {isin: IT0005105488, emissione: 2015-04-09, scadenza: 2025-04-09, importo: "750 M€", mercato: "XLUX", stato: "scaduto"}
       prove: [obbligazioni/cdp-esma-firds-lei-2026.json, obbligazioni/cdp-esma-firds-IT0004980394-2026.json, obbligazioni/cdp-esma-firds-IT0004124464-2026.json, obbligazioni/cdp-pagina-dip-emtn-2026.html, obbligazioni/cdp-emtn-base-prospectus-2014.pdf]
       livello: V
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: IT0004124464, emissione: '2006-10-31', scadenza: '2029-10-31', mercato: XLUX, regolamentato: true, rimborso: null, in_circolazione: true, entro_termine: true, livello: V, nota: '44 M€ tasso variabile, EMTN'}
+      - {isin: IT0004980394, emissione: '2013-12-11', scadenza: '2028-12-11', mercato: XLUX, regolamentato: true, rimborso: null, in_circolazione: true, entro_termine: true, livello: V, nota: '200 M€ 4,5 %, EMTN'}
+      - {isin: IT0005105488, emissione: '2015-04-09', scadenza: '2025-04-09', mercato: XLUX, regolamentato: true, rimborso: '2025-04-09', in_circolazione: false, entro_termine: true, livello: V, nota: '750 M€, scaduto'}
     fonti: [anac-segnalazione-3-2020, dlgs33-art2bis, tusp-art2, esma-firds]
     livello: V
   "05678721001":
+    slug: invitalia   # ancora stabile in /progetto/societa-quotate-obbligazioni/#invitalia (non cambiare)
     denominazione: "Invitalia S.p.A. (Agenzia nazionale per l'attrazione degli investimenti e lo sviluppo d'impresa)"
     tipo: societa-controllo-pubblico
     motivazione: "100 % MEF. Nessun titolo emesso entro il 31/12/2015 (bilancio 2015: «titoli in circolazione» vuota nel 2014 e 2015); primo prestito quotato XS1649668792 del 20/7/2017 (XLUX), deliberato dall'assemblea il 22/12/2016, dopo il 30/6/2016, quindi l'art. 26 c. 5 non si applica; poi XS2530435473 (2022-2025, estinto) e XS3114394995 (2025-2030). Non è «quotata»: c. 2 lett. b [V sui fatti]. Si dichiara esclusa dal 2017 (pagina di Infratel): diniego possibile"
     obbligazioni:
       esito: "mai emessi strumenti quotati prima del 2016"
       termine: "2015-12-31"
-      post_2015: [XS1649668792 (2017-2022, rimborsato), XS2530435473 (2022-2025, estinto), XS3114394995 (2025-2030)]
+      post_2015: ["XS1649668792 (2017-2022, rimborsato)", "XS2530435473 (2022-2025, estinto)", "XS3114394995 (2025-2030)"]
       prove: [obbligazioni/invitalia-bilancio-2015.pdf, obbligazioni/invitalia-cortedeiconti-esercizio2015-p65.pdf, obbligazioni/invitalia-cs-2017-07-19.pdf, obbligazioni/invitalia-esma-firds-lei-2026.json, obbligazioni/invitalia-prospectus-2025.pdf]
       livello: V
     esito: includere
     decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: XS1649668792, emissione: '2017-07-20', scadenza: '2022', mercato: XLUX, regolamentato: true, rimborso: '2022', in_circolazione: false, entro_termine: false, livello: V, nota: 'primo prestito quotato, deliberato il 22/12/2016'}
+      - {isin: XS2530435473, emissione: '2022', scadenza: '2025', mercato: XLUX, regolamentato: true, rimborso: '2025', in_circolazione: false, entro_termine: false, livello: V, nota: estinto (comunicato del 18/7/2025)}
+      - {isin: XS3114394995, emissione: '2025', scadenza: '2030', mercato: XLUX, regolamentato: true, rimborso: null, in_circolazione: true, entro_termine: false, livello: V, nota: emesso dopo il termine}
     fonti: [tusp-art2, tusp-art26c5, esma-firds, infratel-societa-trasparente]
     livello: V
   "07791571008":
+    slug: infratel-italia   # ancora stabile in /progetto/societa-quotate-obbligazioni/#infratel-italia (non cambiare)
     denominazione: "Infratel Italia S.p.A."
     tipo: societa-controllo-pubblico
     motivazione: "c. 2 lett. b [V]. Catena di controllo: Infratel «wholly owned by Invitalia», Invitalia «sole shareholder ... the Ministry of the Economy and Finance» (prospetto Invitalia 2025, fonte primaria; conferma: pagina «chi siamo» di Infratel, «Controllata al 100% da Invitalia», sha256 6d0a8c3f…). Nessuna società della catena è «quotata»: Invitalia non ha titoli emessi entro il 31/12/2015 (scheda Invitalia, criterio_quotate) e Infratel non ha un LEI (GLEIF, 2/12/2026), quindi nessuno strumento proprio su una sede di negoziazione UE. Si dichiara esclusa dal d.lgs. 33/2013 dal luglio 2017 (art. 2-bis c. 2 lett. b e art. 26 TUSP): diniego prevedibile, argomento in R93"
+    obbligazioni: {esito: "nessun titolo proprio: nessun LEI in GLEIF (2/12/2026); segue la capogruppo Invitalia, non «quotata»", termine: "2015-12-31", prove: [enti/infratel-gleif-lei-20261202.json, obbligazioni/invitalia-prospectus-2025.pdf], livello: V}
     catena: [{socio: "Invitalia S.p.A. (05678721001)", quota: "100 %", fonte: invitalia-prospetto-2025}, {socio: "Ministero dell'economia e delle finanze", quota: "100 % di Invitalia", fonte: invitalia-prospetto-2025}]
     esito: includere
     fonti: [invitalia-prospetto-2025, gleif-lei, infratel-societa-trasparente, tusp-art2, dlgs33-art2bis]
@@ -478,6 +502,7 @@ enti:
     fonti: [dl121-2021-art2, ads-dpcm-statuto-bilancio, gleif-lei, dlgs33-art2bis, tusp-art2]
     livello: V
   "80208450587":
+    slug: anas   # ancora stabile in /progetto/societa-quotate-obbligazioni/#anas (non cambiare)
     denominazione: "ANAS S.p.A."
     tipo: societa-controllo-pubblico
     motivazione: "nel Gruppo FS dal 18/1/2018: ANAC (3/2020) la riteneva esclusa come partecipata di FS quotata; con FS non più quotata per il criterio della circolazione è controllata da PA non per il tramite di quotate (c. 2 lett. b) [S]. Emissioni proprie quotate al 31/12/2015: nessuna evidenza (Corte dei conti sull'esercizio 2015; bilancio 2024) [R, da verificare sul bilancio ANAS 2015]"
@@ -535,6 +560,7 @@ enti:
     fonti: [dlgs33-art2bis]
     livello: R
   "05804521002":
+    slug: sace   # ancora stabile in /progetto/societa-quotate-obbligazioni/#sace (non cambiare)
     denominazione: "SACE S.p.A."
     tipo: societa-quotata-strumenti
     motivazione: "100 % MEF. Subordinato perpetuo XS1182150950 (500 M€, emesso 2/2015) ammesso su richiesta dell'emittente al mercato regolamentato della Borsa del Lussemburgo (XLUX) dal 10/2/2015, senza fine negoziazione; il richiamo di 2/2025 risulta non esercitato (cedola ricalcolata, record FIRDS del 14/2/2025) [V FIRDS; avviso ufficiale da verificare]; Corte dei conti: passività subordinate 493,5 M€ al 31/12/2024. Resta «società quotata»"
@@ -544,9 +570,12 @@ enti:
       ante_2016: [{isin: XS1182150950, emissione: 2015-02-10, scadenza: perpetuo, importo: "500 M€ 3,875% poi reset", mercato: "XLUX (regolamentato)", stato: "in circolazione"}]
       prove: [obbligazioni/sace-esma-firds-lei-2026.json, obbligazioni/sace-esma-firds-XS1182150950-2026.json, "lavoro: sace-cortedeiconti-relazione-2024-doc-xxxv-3.pdf"]
       livello: V
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: XS1182150950, emissione: '2015-02-10', scadenza: perpetuo, mercato: XLUX, regolamentato: true, rimborso: null, in_circolazione: true, entro_termine: true, livello: V, nota: '500 M€ subordinato perpetuo 3,875 % poi reset; mancato richiamo dedotto da FIRDS'}
     fonti: [tusp-art2, esma-firds]
     livello: V
   "97230720159":
+    slug: atm   # ancora stabile in /progetto/societa-quotate-obbligazioni/#atm (non cambiare)
     denominazione: "ATM - Azienda Trasporti Milanesi S.p.A."
     tipo: societa-controllo-pubblico
     motivazione: "100 % Comune di Milano [R]. Primo prestito quotato XS1653969953 dell'8/8/2017 (ISE regolamentato, scad. 2024); al 31/12/2016 prestiti obbligazionari a zero: mai «quotata» per la lett. p (resta il tema art. 26 c. 5, transitorio)"
@@ -558,9 +587,12 @@ enti:
       livello: V
     esito: includere
     decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: XS1653969953, emissione: '2017', scadenza: '2024', mercato: null, regolamentato: null, rimborso: '2024', in_circolazione: false, entro_termine: false, livello: V, nota: 'unico titolo: emesso dopo il termine'}
     fonti: [tusp-art2, esma-firds]
     livello: R
   "01742310152":
+    slug: mm   # ancora stabile in /progetto/societa-quotate-obbligazioni/#mm (non cambiare)
     denominazione: "MM S.p.A."
     tipo: societa-controllo-pubblico
     motivazione: "100 % Comune di Milano [R]. Project bond idrico 100 M€ (IT0005225898 [R]), dicembre 2016, Euronext Dublin regolamentato, scad. 2035: emesso dopo il 31/12/2015"
@@ -572,9 +604,12 @@ enti:
       livello: R
     esito: includere
     decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: IT0005225898, emissione: 2016-12, scadenza: '2035', mercato: null, regolamentato: null, rimborso: null, in_circolazione: true, entro_termine: false, livello: R, nota: 'da stampa specializzata [R]'}
     fonti: [tusp-art2, esma-firds]
     livello: R
   "07937540016":
+    slug: smat   # ancora stabile in /progetto/societa-quotate-obbligazioni/#smat (non cambiare)
     denominazione: "SMAT - Società Metropolitana Acque Torino S.p.A."
     tipo: societa-controllo-pubblico
     motivazione: "Comuni della Città metropolitana di Torino [R]. Bond 135 M€ 1,95 % del 2017 su ISE regolamentato (ISIN da verificare): emesso dopo il 31/12/2015"
@@ -586,9 +621,12 @@ enti:
       livello: R
     esito: includere
     decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: null, emissione: '2017', scadenza: null, mercato: null, regolamentato: null, rimborso: null, in_circolazione: null, entro_termine: false, livello: R, nota: bond 135 M€; ISIN da verificare}
     fonti: [tusp-art2, esma-firds]
     livello: R
   "13187590156":
+    slug: cap-holding   # ancora stabile in /progetto/societa-quotate-obbligazioni/#cap-holding (non cambiare)
     denominazione: "CAP Holding S.p.A."
     tipo: societa-controllo-pubblico
     motivazione: "Comuni della Città metropolitana di Milano [R]. Il bond 2005 IT0003853568 è «ordinario e non quotato» (ultima rata 2019); primo quotato XS1656754873 del 2/8/2017 (ISE MSM): mai «quotata» per la lett. p; la società invoca l'art. 26 c. 5 (atti comunicati alla Corte dei conti il 21/11/2016), regime transitorio [S]"
@@ -600,9 +638,13 @@ enti:
       livello: V
     esito: includere
     decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: IT0003853568, emissione: '2005', scadenza: null, mercato: null, regolamentato: false, rimborso: null, in_circolazione: null, entro_termine: true, livello: V, nota: 'non quotato: non rileva per la lett. p'}
+      - {isin: XS1656754873, emissione: '2017', scadenza: '2024', mercato: null, regolamentato: null, rimborso: '2024', in_circolazione: false, entro_termine: false, livello: V, nota: emesso dopo il termine}
     fonti: [tusp-art2, esma-firds]
     livello: R
   "03341820276":
+    slug: veritas   # ancora stabile in /progetto/societa-quotate-obbligazioni/#veritas (non cambiare)
     denominazione: "Veritas S.p.A."
     tipo: societa-controllo-pubblico
     motivazione: "Comuni del bacino veneziano [R]. Bond 100 M€ 4,25 % di novembre 2014 sull'ISE Main Securities Market (regolamentato), rimborsato il 14/5/2021; dopo solo il SLB 2020 (scad. 2027). La società si dichiara «quotata» per la lett. p e invoca la continuità delle emissioni (art. 26 c. 5-bis): per il criterio della circolazione non lo è più [S]; diniego probabile"
@@ -614,9 +656,13 @@ enti:
       livello: V
     esito: includere
     decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: null, emissione: 2014-11, scadenza: null, mercato: null, regolamentato: true, rimborso: '2021-05-14', in_circolazione: false, entro_termine: true, livello: V, nota: '100 M€; ISIN da verificare [R]'}
+      - {isin: null, emissione: 2020-12, scadenza: '2027', mercato: null, regolamentato: null, rimborso: null, in_circolazione: true, entro_termine: false, livello: V, nota: 'sustainability-linked bond, emesso dopo il termine'}
     fonti: [tusp-art2, esma-firds]
     livello: R
   "03182161202":
+    slug: tper   # ancora stabile in /progetto/societa-quotate-obbligazioni/#tper (non cambiare)
     denominazione: "TPER S.p.A."
     tipo: societa-controllo-pubblico
     motivazione: "Regione Emilia-Romagna 46 %, Comune di Bologna 30 % e altri enti [R]: controllo pubblico congiunto (la società si dice «non di controllo») [S]. Primo bond 15/9/2017 (ISE MSM): mai «quotata» per la lett. p; invoca l'art. 26 c. 5"
@@ -628,9 +674,13 @@ enti:
       livello: V
     esito: includere
     decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: null, emissione: '2017', scadenza: '2024', mercato: null, regolamentato: null, rimborso: '2024', in_circolazione: false, entro_termine: false, livello: V, nota: 95 M€; ISIN non riportato}
+      - {isin: null, emissione: '2024', scadenza: '2029', mercato: null, regolamentato: null, rimborso: null, in_circolazione: true, entro_termine: false, livello: V, nota: 100 M€; ISIN non riportato}
     fonti: [tusp-art2, esma-firds]
     livello: R
   "01581060223":
+    slug: alto-garda-servizi   # ancora stabile in /progetto/societa-quotate-obbligazioni/#alto-garda-servizi (non cambiare)
     denominazione: "Alto Garda Servizi S.p.A."
     tipo: societa-quotata-strumenti
     motivazione: "IT0005031528 emesso il 15/7/2014 e ammesso al mercato regolamentato WBAH della Borsa di Vienna, in FIRDS con scadenza 30/6/2033: ancora in circolazione, resta «quotata»"
@@ -640,9 +690,12 @@ enti:
       titoli: "IT0005031528 (2014-2033, WBAH regolamentato)"
       prove: [obbligazioni/altogardaservizi-esma-firds-lei-2026.json, obbligazioni/altogardaservizi-comunicato-bilancio-2019.pdf, obbligazioni/altogardaservizi-comunicato-assemblea-2026.pdf]
       livello: V
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: IT0005031528, emissione: '2014', scadenza: '2033', mercato: WBAH, regolamentato: true, rimborso: null, in_circolazione: true, entro_termine: true, livello: V, nota: 'Borsa di Vienna, mercato regolamentato'}
     fonti: [tusp-art2, esma-firds]
     livello: V
   "00826040156":
+    slug: sea   # ancora stabile in /progetto/societa-quotate-obbligazioni/#sea (non cambiare)
     denominazione: "SEA - Società Esercizi Aeroportuali S.p.A."
     tipo: societa-controllo-pubblico
     motivazione: "Comune di Milano 54,8 % [R]. Bond 300 M€ 3,125 % del 17/4/2014 su ISE regolamentato (XS1059994373 [R]), rimborsato ad aprile 2021; dopo solo emissioni 10/2020 (scad. 10/2025) e 1/2025 (scad. 2032), fatte per mantenere la qualifica di EIP: per il criterio della circolazione non è più «quotata» [S]"
@@ -654,9 +707,14 @@ enti:
       livello: V
     esito: includere
     decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: XS1059994373, emissione: '2014-04-17', scadenza: '2021-04-17', mercato: XMSM, regolamentato: true, rimborso: 2021-04, in_circolazione: false, entro_termine: true, livello: R, nota: '300 M€ 3,125 %; ISIN [R]; rimborso dal bilancio SEA 2021'}
+      - {isin: XS2238279181, emissione: 2020-10, scadenza: 2025-10, mercato: null, regolamentato: null, rimborso: 2025-10, in_circolazione: false, entro_termine: false, livello: R, nota: emesso dopo il termine}
+      - {isin: XS2968570684, emissione: 2025-01, scadenza: '2032', mercato: null, regolamentato: null, rimborso: null, in_circolazione: true, entro_termine: false, livello: R, nota: emesso dopo il termine}
     fonti: [tusp-art2, esma-firds]
     livello: R
   "00215120239":
+    slug: agsm-aim   # ancora stabile in /progetto/societa-quotate-obbligazioni/#agsm-aim (non cambiare)
     denominazione: "AGSM AIM S.p.A. (oggi MAGIS S.p.A.)"
     tipo: societa-controllo-pubblico
     motivazione: "Comuni di Verona e Vicenza [R]. Comparto energetico: termine 31/12/2021. Titoli entro il termine su XMSM: XS1683476268 (2017) e XS1878280749 (2018), entrambi scaduti il 20/9/2024 (rimborso dedotto dalla scadenza); dopo solo il green bond XS2856134858 (8/2024-2031): non più «quotata» [S]"
@@ -668,9 +726,14 @@ enti:
       livello: V
     esito: includere
     decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: XS1683476268, emissione: '2017', scadenza: '2024-09-20', mercato: XMSM, regolamentato: true, rimborso: '2024-09-20', in_circolazione: false, entro_termine: true, livello: V, nota: comparto energetico (termine 31/12/2021); rimborso dedotto dalla scadenza}
+      - {isin: XS1878280749, emissione: '2018', scadenza: '2024-09-20', mercato: XMSM, regolamentato: true, rimborso: '2024-09-20', in_circolazione: false, entro_termine: true, livello: V, nota: comparto energetico; rimborso dedotto dalla scadenza}
+      - {isin: XS2856134858, emissione: 2024-08, scadenza: '2031', mercato: null, regolamentato: null, rimborso: null, in_circolazione: true, entro_termine: false, livello: V, nota: 'green bond, emesso dopo il termine'}
     fonti: [tusp-art2, esma-firds]
     livello: R
   "02858310218":
+    slug: alperia   # ancora stabile in /progetto/societa-quotate-obbligazioni/#alperia (non cambiare)
     denominazione: "Alperia S.p.A."
     tipo: societa-quotata-strumenti
     motivazione: "Provincia di Bolzano e Comuni [R]. Comparto energetico, termine 31/12/2021: su XMSM restano in circolazione XS1540956593 (23/12/2016-23/12/2026) e XS1703060746 (18/10/2017-18/10/2027): resta «quotata» fino al rimborso del 2027. Nessun titolo prima del 2016 (primo bond 30/6/2016)"
@@ -680,9 +743,13 @@ enti:
       titoli: "XS1540956593 (scad. 23/12/2026), XS1703060746 (scad. 18/10/2027)"
       prove: [obbligazioni/alperia-esma-firds-lei-2026.json, lavoro/obbligazioni/alperia-bilancio-2016.pdf]
       livello: V
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: XS1540956593, emissione: '2016-12-23', scadenza: '2026-12-23', mercato: XMSM, regolamentato: true, rimborso: null, in_circolazione: true, entro_termine: true, livello: V, nota: comparto energetico (termine 31/12/2021)}
+      - {isin: XS1703060746, emissione: '2017-10-18', scadenza: '2027-10-18', mercato: XMSM, regolamentato: true, rimborso: null, in_circolazione: true, entro_termine: true, livello: V, nota: comparto energetico}
     fonti: [tusp-art2, esma-firds]
     livello: V
   "01838280202":
+    slug: tea   # ancora stabile in /progetto/societa-quotate-obbligazioni/#tea (non cambiare)
     denominazione: "TEA - Territorio Energia Ambiente Mantova S.p.A."
     tipo: societa-controllo-pubblico
     motivazione: "Comuni del Mantovano [R]. Comparto energetico, termine 31/12/2021: XS1608363690 (XMSM dal 7/6/2017, scad. 7/12/2025, rimborso non verificato); dopo XS3248228523 (12/2025-2030): non più «quotata» [S; rimborso R]"
@@ -694,9 +761,13 @@ enti:
       livello: R
     esito: includere
     decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: XS1608363690, emissione: '2017-06-07', scadenza: '2025-12-07', mercato: XMSM, regolamentato: true, rimborso: '2025-12-07 [da verificare]', in_circolazione: false, entro_termine: true, livello: R, nota: comparto energetico; rimborso dedotto dalla scadenza}
+      - {isin: XS3248228523, emissione: 2025-12, scadenza: '2030', mercato: null, regolamentato: null, rimborso: null, in_circolazione: true, entro_termine: false, livello: V, nota: emesso dopo il termine}
     fonti: [tusp-art2, esma-firds]
     livello: R
   "02149060978":
+    slug: estra   # ancora stabile in /progetto/societa-quotate-obbligazioni/#estra (non cambiare)
     denominazione: "ESTRA S.p.A."
     tipo: societa-controllo-pubblico
     motivazione: "soci pubblici toscani (Coingas, Intesa, Multiservizi) [R]. Il bond 2015 XS1258827069 era sul Global Exchange Market di Dublino (MTF); comparto energetico, termine 31/12/2021: XS1521807724 (XMSM, 2016-28/11/2023) scaduto; dopo XS2464501886 (XMSM 2022-2027) e un titolo su Vienna MTF: non più «quotata» [S; rimborso R]"
@@ -708,9 +779,14 @@ enti:
       livello: R
     esito: includere
     decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: XS1258827069, emissione: '2015', scadenza: null, mercato: Euronext Dublin GEM, regolamentato: false, rimborso: null, in_circolazione: null, entro_termine: true, livello: V, nota: 'MTF, non mercato regolamentato: non rileva'}
+      - {isin: XS1521807724, emissione: '2016', scadenza: '2023-11-28', mercato: XMSM, regolamentato: true, rimborso: '2023-11-28 [da verificare]', in_circolazione: false, entro_termine: true, livello: R, nota: comparto energetico; rimborso dedotto dalla scadenza}
+      - {isin: XS2464501886, emissione: '2022', scadenza: '2027', mercato: XMSM, regolamentato: true, rimborso: null, in_circolazione: true, entro_termine: false, livello: V, nota: emesso dopo il termine del 31/12/2021}
     fonti: [tusp-art2, esma-firds]
     livello: R
   "01614640223":
+    slug: dolomiti-energia-holding   # ancora stabile in /progetto/societa-quotate-obbligazioni/#dolomiti-energia-holding (non cambiare)
     denominazione: "Dolomiti Energia Holding S.p.A."
     tipo: societa-quotata-strumenti
     motivazione: "Comparto energetico, termine 31/12/2021: IT0004576580 (subordinated FRN 5,05 M€, ammesso a XMSM il 14/7/2017, scad. 1/8/2029) è in circolazione: resta «quotata». Data di emissione e quotazione prima del 2017 [da verificare]"
@@ -720,6 +796,9 @@ enti:
       titoli: "IT0004576580 (XMSM dal 2017, scad. 2029); IT0005669400 (10/2025)"
       prove: [obbligazioni/dolomitienergia-esma-firds-lei-2026.json]
       livello: V
+    titoli:  # tabella dei titoli (societa-quotate-obbligazioni)
+      - {isin: IT0004576580, emissione: '[da verificare]', scadenza: '2029-08-01', mercato: XMSM, regolamentato: true, rimborso: null, in_circolazione: true, entro_termine: true, livello: R, nota: 'subordinated FRN 5,05 M€, ammesso a XMSM il 14/7/2017'}
+      - {isin: IT0005669400, emissione: 2025-10, scadenza: null, mercato: null, regolamentato: null, rimborso: null, in_circolazione: true, entro_termine: false, livello: V, nota: emesso dopo il termine}
     fonti: [tusp-art2, esma-firds]
     livello: R
   "13032990155":

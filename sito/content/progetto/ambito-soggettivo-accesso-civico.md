@@ -8,7 +8,7 @@ gruppo: documenti
 
 **Stato: versione 0.3 (2/12/2026), #86. Analisi giuridica nostra, proposta per Fabio: non è un parere legale.** Ogni affermazione porta il livello **[V]** (verificata da noi sul testo della fonte primaria, con sha256 quando l'abbiamo archiviata) o **[R]** (riferita da una fonte secondaria o da un dataset, da verificare). Le nostre interpretazioni sono marcate **[S]**.
 
-Regole leggibili dalla macchina: [`config/ambito_soggettivo.yaml`](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/ambito_soggettivo.yaml). Tabella per ente: [`dati/ambito-soggettivo/enti.csv`](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/dati/ambito-soggettivo/enti.csv), rigenerata da `python3 tools/verifiche/ambito_soggettivo.py` dagli scarti delle [campagne ICT](/progetto/campagne-accesso-civico-ict/). Prove archiviate: `report/metodo/prove-ambito-soggettivo/` (SHA256SUMS).
+Regole leggibili dalla macchina: [`config/ambito_soggettivo.yaml`](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/ambito_soggettivo.yaml). Tabella per ente: [`dati/ambito-soggettivo/enti.csv`](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/dati/ambito-soggettivo/enti.csv), rigenerata da `python3 tools/verifiche/ambito_soggettivo.py` dagli scarti delle [campagne ICT](/progetto/campagne-accesso-civico-ict/). Prove archiviate: `report/metodo/prove-ambito-soggettivo/` (SHA256SUMS). Una scheda per ogni società con obbligazioni quotate (catena di controllo, titoli, prove), con URL stabile da citare nelle richieste: [società con obbligazioni quotate](/progetto/societa-quotate-obbligazioni/); dati aperti in [ambito.json](https://analisi-spesa-ict.mxmap.it/dati/ambito-soggettivo/ambito.json).
 
 ## In breve
 
