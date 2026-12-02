@@ -1,0 +1,1716 @@
+{
+ "formato": "spesaict.accesso-civico-campagne-ict/1",
+ "versione": "0.1",
+ "data": "2026-12-02",
+ "programma": {
+  "limiti": {
+   "giorni_fra_richieste_per_ente": 7,
+   "richieste_aperte_per_ente_per_campagna": 1,
+   "max_documenti_per_richiesta": 5,
+   "invii_giorno_dominio_pec": 3,
+   "rampa_campagna": [
+    50,
+    200,
+    500
+   ],
+   "giorni_invio": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "niente_vigilia_festivi": true,
+   "pausa_agosto": [
+    "08-05",
+    "08-25"
+   ]
+  },
+  "casella": {
+   "caselle": 1,
+   "max_per_giorno": 100
+  },
+  "inizio_ipotetico": "2027-01-11",
+  "scenari": {
+   "minimo": 7,
+   "prudente": 37
+  },
+  "ordine_campagne": [
+   "cmp-ict-a-convenzioni-documenti",
+   "cmp-ict-c-psn-progetti",
+   "cmp-ict-b-convenzioni-acquisti",
+   "cmp-ict-d-contratti-incerti"
+  ]
+ },
+ "campagne": {
+  "cmp-ict-a-convenzioni-documenti": {
+   "richieste": 37,
+   "enti": 11,
+   "documenti": 157,
+   "cig": 0,
+   "voci_o_cig": 195,
+   "importo": 3031542723,
+   "giri_max": 12,
+   "primo_minimo": "2027-01-11",
+   "ultimo_minimo": "2027-03-29",
+   "settimane_minimo": 12,
+   "giorni_invio_minimo": 12,
+   "primo_prudente": "2027-01-11",
+   "ultimo_prudente": "2028-03-10",
+   "settimane_prudente": 61,
+   "giorni_invio_prudente": 19,
+   "titolo": "Convenzioni e accordi quadro ICT: documenti non pubblicati dalle centrali di committenza",
+   "lettera": "A",
+   "priorita": 1,
+   "conteggi": {
+    "voci": 537
+   },
+   "scarti": {
+    "unita": 342,
+    "enti": 7,
+    "importo": 302763127613,
+    "per_motivo": {
+     "tipologia esclusa": 342
+    },
+    "per_tipologia_esclusa": {
+     "Societa' in Conto Economico Consolidato": 309,
+     "Gestori di Pubblici Servizi": 16,
+     "Stazioni Appaltanti": 17
+    }
+   },
+   "sotto_campagne": {
+    "a1-consip-cloud-licenze": {
+     "richieste": 0,
+     "enti": 0,
+     "documenti": 0,
+     "cig": 0,
+     "voci_o_cig": 0,
+     "importo": 0,
+     "giri_max": 0,
+     "titolo": "Consip: iniziative cloud e licenze (IaaS/PaaS, SaaS, SPC Cloud, Cloud enabling, Microsoft EA, multibrand)",
+     "priorita": 1,
+     "per_categoria": {},
+     "per_fascia": {},
+     "per_anno_cig": {}
+    },
+    "a2-psn-dtd": {
+     "richieste": 1,
+     "enti": 1,
+     "documenti": 4,
+     "cig": 0,
+     "voci_o_cig": 4,
+     "importo": 2077886386,
+     "giri_max": 1,
+     "primo_minimo": "2027-01-11",
+     "ultimo_minimo": "2027-01-11",
+     "settimane_minimo": 1,
+     "giorni_invio_minimo": 1,
+     "primo_prudente": "2027-01-11",
+     "ultimo_prudente": "2027-01-11",
+     "settimane_prudente": 1,
+     "giorni_invio_prudente": 1,
+     "titolo": "PSN: convenzione, listino, flussi (Presidenza del Consiglio, Dipartimento per la trasformazione digitale)",
+     "priorita": 1,
+     "per_categoria": {
+      "centrali": {
+       "richieste": 1,
+       "enti": 1,
+       "cig": 0,
+       "importo": 2077886386
+      }
+     },
+     "per_fascia": {
+      "5000000+": 1
+     },
+     "per_anno_cig": {}
+    },
+    "a3-aggregatori": {
+     "richieste": 36,
+     "enti": 10,
+     "documenti": 153,
+     "cig": 0,
+     "voci_o_cig": 191,
+     "importo": 953656337,
+     "giri_max": 12,
+     "primo_minimo": "2027-01-11",
+     "ultimo_minimo": "2027-03-29",
+     "settimane_minimo": 12,
+     "giorni_invio_minimo": 12,
+     "primo_prudente": "2027-01-11",
+     "ultimo_prudente": "2028-03-10",
+     "settimane_prudente": 61,
+     "giorni_invio_prudente": 19,
+     "titolo": "Soggetti aggregatori regionali e altre centrali pubbliche",
+     "priorita": 2,
+     "per_categoria": {
+      "centrali": {
+       "richieste": 4,
+       "enti": 2,
+       "cig": 0,
+       "importo": 298303706
+      },
+      "comuni": {
+       "richieste": 10,
+       "enti": 3,
+       "cig": 0,
+       "importo": 261830619
+      },
+      "regioni": {
+       "richieste": 22,
+       "enti": 5,
+       "cig": 0,
+       "importo": 393522012
+      }
+     },
+     "per_fascia": {
+      "5000000+": 29,
+      "1000000-5000000": 7
+     },
+     "per_anno_cig": {}
+    },
+    "a4-consip-altre-ict": {
+     "richieste": 0,
+     "enti": 0,
+     "documenti": 0,
+     "cig": 0,
+     "voci_o_cig": 0,
+     "importo": 0,
+     "giri_max": 0,
+     "titolo": "Consip: altre iniziative ICT (servizi applicativi, sanità digitale, system management, reti, PC, sicurezza)",
+     "priorita": 3,
+     "per_categoria": {},
+     "per_fascia": {},
+     "per_anno_cig": {}
+    }
+   }
+  },
+  "cmp-ict-c-psn-progetti": {
+   "richieste": 413,
+   "enti": 411,
+   "documenti": 1652,
+   "cig": 777,
+   "voci_o_cig": 777,
+   "importo": 2434589033,
+   "giri_max": 3,
+   "primo_minimo": "2027-01-11",
+   "ultimo_minimo": "2027-04-05",
+   "settimane_minimo": 13,
+   "giorni_invio_minimo": 13,
+   "primo_prudente": "2027-01-11",
+   "ultimo_prudente": "2027-04-05",
+   "settimane_prudente": 13,
+   "giorni_invio_prudente": 12,
+   "titolo": "Polo Strategico Nazionale: piani dei fabbisogni, progetti e contratti di utenza degli enti",
+   "lettera": "C",
+   "priorita": 1,
+   "conteggi": {
+    "fuori anni o importo 0": 17,
+    "documenti già acquisiti": 21
+   },
+   "scarti": {
+    "unita": 199,
+    "enti": 111,
+    "importo": 2300783588,
+    "per_motivo": {
+     "tipologia esclusa": 148,
+     "cf non in IndicePA": 49,
+     "senza PEC in IndicePA": 1,
+     "senza codice fiscale": 1
+    },
+    "per_tipologia_esclusa": {
+     "Stazioni Appaltanti": 18,
+     "Societa' in Conto Economico Consolidato": 81,
+     "Gestori di Pubblici Servizi": 49
+    }
+   },
+   "sotto_campagne": {
+    "c1-centrali": {
+     "richieste": 60,
+     "enti": 58,
+     "documenti": 240,
+     "cig": 119,
+     "voci_o_cig": 119,
+     "importo": 1072532005,
+     "giri_max": 3,
+     "primo_minimo": "2027-01-11",
+     "ultimo_minimo": "2027-02-01",
+     "settimane_minimo": 4,
+     "giorni_invio_minimo": 8,
+     "primo_prudente": "2027-01-11",
+     "ultimo_prudente": "2027-04-05",
+     "settimane_prudente": 13,
+     "giorni_invio_prudente": 8,
+     "titolo": "Amministrazioni centrali (PNRR Misura 1.1 PAC)",
+     "priorita": 1,
+     "per_categoria": {
+      "centrali": {
+       "richieste": 60,
+       "enti": 58,
+       "cig": 119,
+       "importo": 1072532005
+      }
+     },
+     "per_fascia": {
+      "40000-140000": 5,
+      "5000000+": 26,
+      "1000000-5000000": 18,
+      "140000-1000000": 10,
+      "0-40000": 1
+     },
+     "per_anno_cig": {
+      "2022": 2,
+      "2023": 15,
+      "2024": 27,
+      "2025": 33,
+      "2026": 7
+     }
+    },
+    "c2-sanita": {
+     "richieste": 140,
+     "enti": 140,
+     "documenti": 560,
+     "cig": 339,
+     "voci_o_cig": 339,
+     "importo": 837921062,
+     "giri_max": 1,
+     "primo_minimo": "2027-01-11",
+     "ultimo_minimo": "2027-01-20",
+     "settimane_minimo": 2,
+     "giorni_invio_minimo": 8,
+     "primo_prudente": "2027-01-11",
+     "ultimo_prudente": "2027-01-20",
+     "settimane_prudente": 2,
+     "giorni_invio_prudente": 8,
+     "titolo": "Aziende sanitarie e ospedaliere (PNRR Misura 1.1 ASL/AO)",
+     "priorita": 1,
+     "per_categoria": {
+      "sanita": {
+       "richieste": 140,
+       "enti": 140,
+       "cig": 339,
+       "importo": 837921062
+      }
+     },
+     "per_fascia": {
+      "1000000-5000000": 49,
+      "0-40000": 5,
+      "140000-1000000": 33,
+      "40000-140000": 12,
+      "5000000+": 41
+     },
+     "per_anno_cig": {
+      "2022": 3,
+      "2023": 50,
+      "2024": 85,
+      "2025": 58,
+      "2026": 35
+     }
+    },
+    "c3-regioni-enti-locali": {
+     "richieste": 180,
+     "enti": 180,
+     "documenti": 720,
+     "cig": 276,
+     "voci_o_cig": 276,
+     "importo": 481257830,
+     "giri_max": 1,
+     "primo_minimo": "2027-01-14",
+     "ultimo_minimo": "2027-04-05",
+     "settimane_minimo": 12,
+     "giorni_invio_minimo": 10,
+     "primo_prudente": "2027-01-14",
+     "ultimo_prudente": "2027-01-22",
+     "settimane_prudente": 2,
+     "giorni_invio_prudente": 7,
+     "titolo": "Regioni, agenzie regionali, comuni e altri enti locali",
+     "priorita": 2,
+     "per_categoria": {
+      "comuni": {
+       "richieste": 152,
+       "enti": 152,
+       "cig": 206,
+       "importo": 112475493
+      },
+      "regioni": {
+       "richieste": 28,
+       "enti": 28,
+       "cig": 70,
+       "importo": 368782338
+      }
+     },
+     "per_fascia": {
+      "40000-140000": 46,
+      "5000000+": 14,
+      "0-40000": 17,
+      "140000-1000000": 81,
+      "1000000-5000000": 22
+     },
+     "per_anno_cig": {
+      "2022": 6,
+      "2023": 52,
+      "2024": 65,
+      "2025": 83,
+      "2026": 28
+     }
+    },
+    "c4-altri": {
+     "richieste": 33,
+     "enti": 33,
+     "documenti": 132,
+     "cig": 43,
+     "voci_o_cig": 43,
+     "importo": 42878136,
+     "giri_max": 1,
+     "primo_minimo": "2027-01-18",
+     "ultimo_minimo": "2027-01-22",
+     "settimane_minimo": 1,
+     "giorni_invio_minimo": 5,
+     "primo_prudente": "2027-01-18",
+     "ultimo_prudente": "2027-01-22",
+     "settimane_prudente": 1,
+     "giorni_invio_prudente": 5,
+     "titolo": "Università, scuole e altri enti",
+     "priorita": 3,
+     "per_categoria": {
+      "altre": {
+       "richieste": 27,
+       "enti": 27,
+       "cig": 37,
+       "importo": 38660859
+      },
+      "istruzione-ricerca": {
+       "richieste": 6,
+       "enti": 6,
+       "cig": 6,
+       "importo": 4217277
+      }
+     },
+     "per_fascia": {
+      "1000000-5000000": 5,
+      "40000-140000": 11,
+      "140000-1000000": 15,
+      "5000000+": 1,
+      "0-40000": 1
+     },
+     "per_anno_cig": {
+      "2023": 7,
+      "2024": 10,
+      "2025": 12,
+      "2026": 9
+     }
+    }
+   }
+  },
+  "cmp-ict-b-convenzioni-acquisti": {
+   "richieste": 788,
+   "enti": 551,
+   "documenti": 2754,
+   "cig": 1981,
+   "voci_o_cig": 1981,
+   "importo": 3640386675,
+   "giri_max": 2,
+   "primo_minimo": "2027-01-11",
+   "ultimo_minimo": "2027-04-20",
+   "settimane_minimo": 15,
+   "giorni_invio_minimo": 30,
+   "primo_prudente": "2027-01-11",
+   "ultimo_prudente": "2027-03-17",
+   "settimane_prudente": 10,
+   "giorni_invio_prudente": 36,
+   "titolo": "Acquisti con le convenzioni cloud e licenze: ordinativi, piani dei fabbisogni, prodotti e quantità",
+   "lettera": "B",
+   "priorita": 3,
+   "conteggi": {
+    "fuori anni o importo 0": 11,
+    "già chiesto in cmp-ict-c-psn-progetti": 1
+   },
+   "scarti": {
+    "unita": 937,
+    "enti": 202,
+    "importo": 2259574194,
+    "per_motivo": {
+     "tipologia esclusa": 691,
+     "cf non in IndicePA": 241,
+     "senza PEC in IndicePA": 5
+    },
+    "per_tipologia_esclusa": {
+     "Societa' in Conto Economico Consolidato": 303,
+     "Gestori di Pubblici Servizi": 281,
+     "Stazioni Appaltanti": 107
+    }
+   },
+   "sotto_campagne": {
+    "b1-microsoft-ea": {
+     "richieste": 309,
+     "enti": 306,
+     "documenti": 927,
+     "cig": 1001,
+     "voci_o_cig": 1001,
+     "importo": 2276251538,
+     "giri_max": 2,
+     "primo_minimo": "2027-01-11",
+     "ultimo_minimo": "2027-04-12",
+     "settimane_minimo": 14,
+     "giorni_invio_minimo": 18,
+     "primo_prudente": "2027-01-11",
+     "ultimo_prudente": "2027-03-03",
+     "settimane_prudente": 8,
+     "giorni_invio_prudente": 18,
+     "titolo": "Microsoft Enterprise Agreement 6, 7, 8, 9 e ID 2871",
+     "priorita": 1,
+     "per_categoria": {
+      "altre": {
+       "richieste": 10,
+       "enti": 10,
+       "cig": 27,
+       "importo": 3681977
+      },
+      "centrali": {
+       "richieste": 46,
+       "enti": 44,
+       "cig": 174,
+       "importo": 885776961
+      },
+      "comuni": {
+       "richieste": 72,
+       "enti": 72,
+       "cig": 201,
+       "importo": 130483127
+      },
+      "regioni": {
+       "richieste": 35,
+       "enti": 35,
+       "cig": 112,
+       "importo": 91905968
+      },
+      "sanita": {
+       "richieste": 146,
+       "enti": 145,
+       "cig": 487,
+       "importo": 1164403504
+      }
+     },
+     "per_fascia": {
+      "0-40000": 12,
+      "140000-1000000": 134,
+      "1000000-5000000": 111,
+      "40000-140000": 23,
+      "5000000+": 29
+     },
+     "per_anno_cig": {
+      "2020": 14,
+      "2021": 69,
+      "2022": 87,
+      "2023": 104,
+      "2024": 151,
+      "2025": 161,
+      "2026": 113
+     }
+    },
+    "b2-iaas-paas": {
+     "richieste": 90,
+     "enti": 90,
+     "documenti": 360,
+     "cig": 126,
+     "voci_o_cig": 126,
+     "importo": 757386962,
+     "giri_max": 1,
+     "primo_minimo": "2027-01-14",
+     "ultimo_minimo": "2027-02-08",
+     "settimane_minimo": 4,
+     "giorni_invio_minimo": 15,
+     "primo_prudente": "2027-01-14",
+     "ultimo_prudente": "2027-02-04",
+     "settimane_prudente": 4,
+     "giorni_invio_prudente": 15,
+     "titolo": "Crediti IaaS/PaaS: AQ Cloud IaaS e PaaS 2 (ID 2746, sei lotti per provider) e AQ ID 2213 lotto 1",
+     "priorita": 2,
+     "per_categoria": {
+      "altre": {
+       "richieste": 2,
+       "enti": 2,
+       "cig": 2,
+       "importo": 655606
+      },
+      "centrali": {
+       "richieste": 30,
+       "enti": 30,
+       "cig": 46,
+       "importo": 734032432
+      },
+      "comuni": {
+       "richieste": 16,
+       "enti": 16,
+       "cig": 24,
+       "importo": 9673372
+      },
+      "istruzione-ricerca": {
+       "richieste": 4,
+       "enti": 4,
+       "cig": 6,
+       "importo": 3910050
+      },
+      "regioni": {
+       "richieste": 10,
+       "enti": 10,
+       "cig": 13,
+       "importo": 1381299
+      },
+      "sanita": {
+       "richieste": 28,
+       "enti": 28,
+       "cig": 35,
+       "importo": 7734203
+      }
+     },
+     "per_fascia": {
+      "40000-140000": 21,
+      "140000-1000000": 41,
+      "1000000-5000000": 7,
+      "0-40000": 18,
+      "5000000+": 3
+     },
+     "per_anno_cig": {
+      "2021": 1,
+      "2022": 8,
+      "2023": 15,
+      "2024": 8,
+      "2026": 68
+     }
+    },
+    "b3-saas": {
+     "richieste": 89,
+     "enti": 89,
+     "documenti": 267,
+     "cig": 121,
+     "voci_o_cig": 121,
+     "importo": 116159013,
+     "giri_max": 1,
+     "primo_minimo": "2027-01-14",
+     "ultimo_minimo": "2027-02-08",
+     "settimane_minimo": 4,
+     "giorni_invio_minimo": 15,
+     "primo_prudente": "2027-01-14",
+     "ultimo_prudente": "2027-02-03",
+     "settimane_prudente": 3,
+     "giorni_invio_prudente": 14,
+     "titolo": "SaaS: PRINCO (ID 2297 e 2928), ITSM (ID 2453), CRM e marketing (ID 2700)",
+     "priorita": 2,
+     "per_categoria": {
+      "altre": {
+       "richieste": 3,
+       "enti": 3,
+       "cig": 5,
+       "importo": 418484
+      },
+      "centrali": {
+       "richieste": 13,
+       "enti": 13,
+       "cig": 16,
+       "importo": 90848022
+      },
+      "comuni": {
+       "richieste": 54,
+       "enti": 54,
+       "cig": 77,
+       "importo": 14470918
+      },
+      "istruzione-ricerca": {
+       "richieste": 1,
+       "enti": 1,
+       "cig": 2,
+       "importo": 463537
+      },
+      "regioni": {
+       "richieste": 6,
+       "enti": 6,
+       "cig": 9,
+       "importo": 1480504
+      },
+      "sanita": {
+       "richieste": 12,
+       "enti": 12,
+       "cig": 12,
+       "importo": 8477547
+      }
+     },
+     "per_fascia": {
+      "40000-140000": 21,
+      "0-40000": 31,
+      "140000-1000000": 25,
+      "5000000+": 3,
+      "1000000-5000000": 9
+     },
+     "per_anno_cig": {
+      "2023": 25,
+      "2024": 45,
+      "2025": 17,
+      "2026": 9
+     }
+    },
+    "b4-spc-cloud-toscana": {
+     "richieste": 300,
+     "enti": 291,
+     "documenti": 1200,
+     "cig": 733,
+     "voci_o_cig": 733,
+     "importo": 490589162,
+     "giri_max": 2,
+     "primo_minimo": "2027-01-15",
+     "ultimo_minimo": "2027-04-20",
+     "settimane_minimo": 14,
+     "giorni_invio_minimo": 23,
+     "primo_prudente": "2027-01-15",
+     "ultimo_prudente": "2027-03-17",
+     "settimane_prudente": 9,
+     "giorni_invio_prudente": 27,
+     "titolo": "SPC Cloud lotto 1 (contratto quadro 2016) e Sistema Cloud Toscana",
+     "priorita": 3,
+     "per_categoria": {
+      "altre": {
+       "richieste": 17,
+       "enti": 17,
+       "cig": 24,
+       "importo": 5237708
+      },
+      "centrali": {
+       "richieste": 34,
+       "enti": 34,
+       "cig": 91,
+       "importo": 121999770
+      },
+      "comuni": {
+       "richieste": 111,
+       "enti": 108,
+       "cig": 206,
+       "importo": 57788757
+      },
+      "istruzione-ricerca": {
+       "richieste": 11,
+       "enti": 11,
+       "cig": 20,
+       "importo": 4988260
+      },
+      "regioni": {
+       "richieste": 32,
+       "enti": 28,
+       "cig": 119,
+       "importo": 138201444
+      },
+      "sanita": {
+       "richieste": 95,
+       "enti": 93,
+       "cig": 273,
+       "importo": 162373224
+      }
+     },
+     "per_fascia": {
+      "0-40000": 53,
+      "140000-1000000": 104,
+      "1000000-5000000": 59,
+      "40000-140000": 58,
+      "5000000+": 26
+     },
+     "per_anno_cig": {
+      "2020": 143,
+      "2021": 164,
+      "2022": 103,
+      "2023": 11,
+      "2024": 31,
+      "2025": 32,
+      "2026": 14
+     }
+    }
+   }
+  },
+  "cmp-ict-d-contratti-incerti": {
+   "richieste": 6787,
+   "enti": 4176,
+   "documenti": 20361,
+   "cig": 14726,
+   "voci_o_cig": 14726,
+   "importo": 3604253683,
+   "giri_max": 28,
+   "primo_minimo": "2027-01-21",
+   "ultimo_minimo": "2028-01-21",
+   "settimane_minimo": 53,
+   "giorni_invio_minimo": 220,
+   "primo_prudente": "2027-01-21",
+   "ultimo_prudente": "2029-12-27",
+   "settimane_prudente": 154,
+   "giorni_invio_prudente": 254,
+   "titolo": "Contratti ICT incerti: determine e contratti non trovati dopo i livelli L0-L6",
+   "lettera": "D",
+   "priorita": 4,
+   "conteggi": {
+    "non più incerto in stati-finali": 5314,
+    "già chiesto in cmp-ict-b-convenzioni-acquisti": 660,
+    "già chiesto in cmp-ict-c-psn-progetti": 761,
+    "pnrr incerti senza L0-L6 (non chiesti)": 8281
+   },
+   "scarti": {
+    "unita": 6680,
+    "enti": 1334,
+    "importo": 8092713403,
+    "per_motivo": {
+     "cf non in IndicePA": 2387,
+     "tipologia esclusa": 4283,
+     "senza PEC in IndicePA": 9,
+     "senza codice fiscale": 1
+    },
+    "per_tipologia_esclusa": {
+     "Societa' in Conto Economico Consolidato": 845,
+     "Gestori di Pubblici Servizi": 2757,
+     "Stazioni Appaltanti": 681
+    }
+   },
+   "sotto_campagne": {
+    "d1-pnrr-cloud": {
+     "richieste": 1553,
+     "enti": 1552,
+     "documenti": 4659,
+     "cig": 1744,
+     "voci_o_cig": 1744,
+     "importo": 210606649,
+     "giri_max": 2,
+     "primo_minimo": "2027-01-21",
+     "ultimo_minimo": "2027-05-04",
+     "settimane_minimo": 15,
+     "giorni_invio_minimo": 72,
+     "primo_prudente": "2027-01-21",
+     "ultimo_prudente": "2027-05-04",
+     "settimane_prudente": 15,
+     "giorni_invio_prudente": 72,
+     "titolo": "Fondi PNRR cloud (Misure 1.1 e 1.2)",
+     "priorita": 1,
+     "per_categoria": {
+      "centrali": {
+       "richieste": 1,
+       "enti": 1,
+       "cig": 1,
+       "importo": 3372227
+      },
+      "comuni": {
+       "richieste": 1477,
+       "enti": 1476,
+       "cig": 1652,
+       "importo": 133370278
+      },
+      "istruzione-ricerca": {
+       "richieste": 46,
+       "enti": 46,
+       "cig": 46,
+       "importo": 120084
+      },
+      "regioni": {
+       "richieste": 1,
+       "enti": 1,
+       "cig": 3,
+       "importo": 194680
+      },
+      "sanita": {
+       "richieste": 28,
+       "enti": 28,
+       "cig": 42,
+       "importo": 73549381
+      }
+     },
+     "per_fascia": {
+      "40000-140000": 1258,
+      "0-40000": 153,
+      "140000-1000000": 130,
+      "1000000-5000000": 9,
+      "5000000+": 3
+     },
+     "per_anno_cig": {
+      "2022": 164,
+      "2023": 1148,
+      "2024": 128,
+      "2025": 174,
+      "2026": 12
+     }
+    },
+    "d2-oltre-1m": {
+     "richieste": 187,
+     "enti": 175,
+     "documenti": 561,
+     "cig": 331,
+     "voci_o_cig": 331,
+     "importo": 1853045152,
+     "giri_max": 3,
+     "primo_minimo": "2027-02-10",
+     "ultimo_minimo": "2027-05-10",
+     "settimane_minimo": 13,
+     "giorni_invio_minimo": 23,
+     "primo_prudente": "2027-02-10",
+     "ultimo_prudente": "2027-05-10",
+     "settimane_prudente": 13,
+     "giorni_invio_prudente": 23,
+     "titolo": "Importo da 1 M€",
+     "priorita": 2,
+     "per_categoria": {
+      "altre": {
+       "richieste": 4,
+       "enti": 4,
+       "cig": 4,
+       "importo": 7873588
+      },
+      "centrali": {
+       "richieste": 35,
+       "enti": 30,
+       "cig": 71,
+       "importo": 717074779
+      },
+      "comuni": {
+       "richieste": 36,
+       "enti": 36,
+       "cig": 47,
+       "importo": 130935912
+      },
+      "istruzione-ricerca": {
+       "richieste": 14,
+       "enti": 14,
+       "cig": 17,
+       "importo": 32580895
+      },
+      "regioni": {
+       "richieste": 21,
+       "enti": 19,
+       "cig": 57,
+       "importo": 176405020
+      },
+      "sanita": {
+       "richieste": 77,
+       "enti": 72,
+       "cig": 135,
+       "importo": 788174958
+      }
+     },
+     "per_fascia": {
+      "1000000-5000000": 138,
+      "5000000+": 49
+     },
+     "per_anno_cig": {
+      "2020": 28,
+      "2021": 55,
+      "2022": 58,
+      "2023": 70,
+      "2024": 30,
+      "2025": 11,
+      "2026": 10
+     }
+    },
+    "d3-140k-1m": {
+     "richieste": 954,
+     "enti": 730,
+     "documenti": 2862,
+     "cig": 2567,
+     "voci_o_cig": 2567,
+     "importo": 793512885,
+     "giri_max": 16,
+     "primo_minimo": "2027-02-12",
+     "ultimo_minimo": "2027-06-17",
+     "settimane_minimo": 18,
+     "giorni_invio_minimo": 76,
+     "primo_prudente": "2027-02-11",
+     "ultimo_prudente": "2028-09-04",
+     "settimane_prudente": 82,
+     "giorni_invio_prudente": 96,
+     "titolo": "Importo da 140.000 € a 1 M€ (sopra la soglia dell'affidamento diretto di servizi)",
+     "priorita": 3,
+     "per_categoria": {
+      "altre": {
+       "richieste": 40,
+       "enti": 40,
+       "cig": 67,
+       "importo": 17662382
+      },
+      "centrali": {
+       "richieste": 95,
+       "enti": 71,
+       "cig": 277,
+       "importo": 92255025
+      },
+      "comuni": {
+       "richieste": 341,
+       "enti": 319,
+       "cig": 610,
+       "importo": 184773893
+      },
+      "istruzione-ricerca": {
+       "richieste": 94,
+       "enti": 65,
+       "cig": 275,
+       "importo": 78276099
+      },
+      "regioni": {
+       "richieste": 72,
+       "enti": 49,
+       "cig": 220,
+       "importo": 73176699
+      },
+      "sanita": {
+       "richieste": 312,
+       "enti": 186,
+       "cig": 1118,
+       "importo": 347368787
+      }
+     },
+     "per_fascia": {
+      "140000-1000000": 658,
+      "1000000-5000000": 296
+     },
+     "per_anno_cig": {
+      "2020": 241,
+      "2021": 263,
+      "2022": 295,
+      "2023": 301,
+      "2024": 291,
+      "2025": 310,
+      "2026": 202
+     }
+    },
+    "d4-sotto-140k": {
+     "richieste": 4093,
+     "enti": 3188,
+     "documenti": 12279,
+     "cig": 10084,
+     "voci_o_cig": 10084,
+     "importo": 747088997,
+     "giri_max": 28,
+     "primo_minimo": "2027-02-23",
+     "ultimo_minimo": "2028-01-21",
+     "settimane_minimo": 48,
+     "giorni_invio_minimo": 197,
+     "primo_prudente": "2027-02-22",
+     "ultimo_prudente": "2029-12-27",
+     "settimane_prudente": 149,
+     "giorni_invio_prudente": 230,
+     "titolo": "Importo sotto 140.000 € (proposta: solo un campione)",
+     "priorita": 4,
+     "per_categoria": {
+      "altre": {
+       "richieste": 230,
+       "enti": 216,
+       "cig": 427,
+       "importo": 31783847
+      },
+      "centrali": {
+       "richieste": 220,
+       "enti": 105,
+       "cig": 866,
+       "importo": 71659862
+      },
+      "comuni": {
+       "richieste": 2295,
+       "enti": 2106,
+       "cig": 4408,
+       "importo": 309176623
+      },
+      "istruzione-ricerca": {
+       "richieste": 640,
+       "enti": 459,
+       "cig": 1544,
+       "importo": 112809422
+      },
+      "regioni": {
+       "richieste": 143,
+       "enti": 88,
+       "cig": 479,
+       "importo": 38678433
+      },
+      "sanita": {
+       "richieste": 565,
+       "enti": 214,
+       "cig": 2360,
+       "importo": 182980811
+      }
+     },
+     "per_fascia": {
+      "40000-140000": 2015,
+      "140000-1000000": 1695,
+      "0-40000": 383
+     },
+     "per_anno_cig": {
+      "2020": 386,
+      "2021": 594,
+      "2022": 759,
+      "2023": 1126,
+      "2024": 1803,
+      "2025": 1613,
+      "2026": 1278
+     }
+    }
+   }
+  }
+ },
+ "totale": {
+  "richieste": 8025,
+  "enti": 4259,
+  "documenti": 24924,
+  "cig": 17484,
+  "voci_o_cig": 17679,
+  "importo": 12710772114,
+  "giri_max": 28,
+  "primo_minimo": "2027-01-11",
+  "ultimo_minimo": "2028-01-21",
+  "settimane_minimo": 54,
+  "giorni_invio_minimo": 228,
+  "primo_prudente": "2027-01-11",
+  "ultimo_prudente": "2029-12-27",
+  "settimane_prudente": 155,
+  "giorni_invio_prudente": 262,
+  "giorni_lavorativi_minimo": 244,
+  "giorni_lavorativi_prudente": 692
+ },
+ "ingressi": {
+  "config/accesso-civico/campagne-ict.yaml": "48ba3b5ba69eb9a64c5dd905f24e609e48df5f9d345b248bd631260c40fe4d88",
+  "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/502ff370-1b2c-4310-94c7-f39ceb7500e3/resource/3ed63523-ff9c-41f6-a6fe-980f3d9e501f/download/amministrazioni.txt": "ef7b1a8d10037c35cb94a1dbc8d2d6c595465321370e7a6c55193b8f43cbd912",
+  "config/accesso-civico/campagne/cmp-ict-a-convenzioni-documenti.yaml": "59f0db6299084aec4f7310a00a961cb0ab8cc54d7854df7c9f590597e7bbb678",
+  "config/accesso-civico/campagne/cmp-ict-c-psn-progetti.yaml": "c3de817226045f8a3ae905311b506078f6525c5552f2254370fabb9d30666eae",
+  "config/accesso-civico/campagne/cmp-ict-b-convenzioni-acquisti.yaml": "4c5a83500f7ad420ace24f38278cc78262966273c2e6d641657682a52b9c9849",
+  "config/accesso-civico/campagne/cmp-ict-d-contratti-incerti.yaml": "7644151a66eb1237c3adb41806f8b6b7c216895eab0d3a7f0923ec2c7bbb1ccf",
+  "lavoro/imbuto/ict.csv": "9604940172cd6f80b52617cf302fcaa7c7002fd06a1162ea93c782c9f8a2fd5c",
+  "report/convenzioni/psn-database/documenti-psn.csv": "e6e8705d46bcb44cbe7d5fca206385ec2eca5eba740426d258a05d59dc310bc4",
+  "esiti/2026-11-20/accesso-civico/elenco-mancanti.csv.gz": "d8065b7cbeec120e458db15f72264ace7b708ae5c93ba240627ea85f8400a754",
+  "lavoro/imbuto/stati-finali.csv.gz": "5014261ba76861118dbbc7a70506685ec728bc62c4e7d10c9478f28631e0494d",
+  "report/metodo/pnrr-contratti-v3.csv": "fdd44ebc425f53395e671cc67c5a934287e8df502e86f6480361de7dacfc1b20"
+ },
+ "bdncp": {
+  "righe": 3944,
+  "zip": [
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_01.zip",
+    "byte": 4811166,
+    "sha256": "33f59347d4d63123a7198bec48d30596a71f81c030f4ca3327df32764c4761a7"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_02.zip",
+    "byte": 5322018,
+    "sha256": "c35ff0e49e9eb09cfbf315d6e1f692373108b763da247a7a20990950d1eacf15"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_03.zip",
+    "byte": 4908069,
+    "sha256": "3ea3cd19b0021e65d0b00299ccca58d7abcd9e22f3c8dd2acf7de77f6792299b"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_04.zip",
+    "byte": 4407669,
+    "sha256": "7d09ab9a2ab55944cc593cc0c35c4903dc6c7e1afcc43ad30b4c6bae9050fbaa"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_05.zip",
+    "byte": 5336284,
+    "sha256": "a7184c5458bbf68fde5552904b6b50d8d4018ff3d246f2d48140fa0f0bad33ce"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_06.zip",
+    "byte": 5463096,
+    "sha256": "0f0714a37b7342d20c0441676fb12a4fcb13133b8121a8782ed876b052e45b8f"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_07.zip",
+    "byte": 6162410,
+    "sha256": "64990ee7d3eec38578397ed5bcfa3080178349e1451ea1b994c15b3efd5811ac"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_08.zip",
+    "byte": 4591447,
+    "sha256": "0392362ab28c72a5ebc70f59b6f72f21d8e3d9b62ab459615986801fe005321f"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_09.zip",
+    "byte": 6175950,
+    "sha256": "330de36675e791f47436ec5bae90cd93d75ac8c15aac7df599da6ab65d56a5c4"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_10.zip",
+    "byte": 6318223,
+    "sha256": "aa7b58fc58a452343a39cd587d518cb9556fb94409cd749212142b97bf70bea4"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_11.zip",
+    "byte": 7229465,
+    "sha256": "b41072a7ff1dbdd79d965a1d300fcae618060fedaac1b1d5ccb577fc002aa0b1"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2020/filesystem/cig_csv_2020_12.zip",
+    "byte": 7896908,
+    "sha256": "9587773750dfbd19c73bf9d7eb90e51551801e667c1befa26b3490328a769151"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_01.zip",
+    "byte": 4832237,
+    "sha256": "6895a0b8f4361674d68990f58422bf6155423292c5a9c53934f3a42354049b95"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_02.zip",
+    "byte": 5927582,
+    "sha256": "72cbef0fc6c55430a7594a6f4f80578b15f9c5210e153f8b207029bfc17a0618"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_03.zip",
+    "byte": 6766565,
+    "sha256": "da6567857e7d1fb861fdc2e2522fb94be1b0a7632dbb0ac32ff249147254cf44"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_04.zip",
+    "byte": 6941075,
+    "sha256": "cbe80adc41a6112f263a8fc9bd5a234695ca8c50f9cbdb3b080b62e265667a50"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_05.zip",
+    "byte": 6779302,
+    "sha256": "c87567ba9ba5b2be977e64a9cacb80d9765c85909030745815a47ee61a36dca0"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_06.zip",
+    "byte": 6298762,
+    "sha256": "62f5271d2c490774da22bf869e0ce40ba1becaa55c6a013741eb7cbd25640de0"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_07.zip",
+    "byte": 7137595,
+    "sha256": "3a8ff826f5ca14817fb77a5690d1f2e8bfb1d82f3a034500bb749809027d4497"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_08.zip",
+    "byte": 5297001,
+    "sha256": "bf43a1e4e0977bb995c722c7a39b9cd2a7e09aa52b26df448a60f610595c8434"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_09.zip",
+    "byte": 6900373,
+    "sha256": "1fd07d0f65a5f63eddc049b217c10b3f62ec61d7b0951610547f9d3631b145fd"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_10.zip",
+    "byte": 6435831,
+    "sha256": "dfc149ff5c32289c32ff1fd7c2f1c800565e0c523b5f9e3c893fd22105287eb3"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_11.zip",
+    "byte": 6721819,
+    "sha256": "4bf52a5e9cd2607d87ed01eda20d12fe7c6fbce8ed672dc6ede09425e9a3cc94"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2021/filesystem/cig_csv_2021_12.zip",
+    "byte": 8558690,
+    "sha256": "a9f05e85d1f6516357efe2d2029e8ab26aa68666338e05329b954ac8721f6019"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_01.zip",
+    "byte": 5147225,
+    "sha256": "629b45ddfeed214c72852d78b470a1a8f4c3ad836cabafd4d2209747318c6ff9"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_02.zip",
+    "byte": 5911660,
+    "sha256": "614fe27ef3bc22759242606532fd31743f13defea14639c780071b1841a6b1d4"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_03.zip",
+    "byte": 7670715,
+    "sha256": "ccb4adda672c75ff724468b16f303bac50ede72f7cc9e501737836967107a6b0"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_04.zip",
+    "byte": 7130003,
+    "sha256": "1ea9314d0e95a088f2d86b907c7671cf380f9ed3369c4df51a9440a33416586c"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_05.zip",
+    "byte": 7565365,
+    "sha256": "fd444e00bbe0eef701dd76160e7c2803e425248a4aa591549ee37f2cafab43b2"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_06.zip",
+    "byte": 7417742,
+    "sha256": "720f0409f5cc2d02667a1eb2dc98a874bcd712686b71466bb8af2a7abbd47f89"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_07.zip",
+    "byte": 8452879,
+    "sha256": "9bb0aedb4855742286913e489b1c37a331984d5ce55f8d830ce97c19fc83979a"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_08.zip",
+    "byte": 6272208,
+    "sha256": "60186d4797d803477fdaee13ed1c3523a717f57cc011566dda11ade9b2c9a040"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_09.zip",
+    "byte": 7720917,
+    "sha256": "141da7fb2e34ba680bc7ba62fb0ad5f6df76240ce7bd259aca59d3cbdcadca80"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_10.zip",
+    "byte": 7126589,
+    "sha256": "b0322181dad83da0c2f6c5d9f3e18c73d6656514c4f3cf3ce9fcc54c01d8412f"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_11.zip",
+    "byte": 8653260,
+    "sha256": "fd7ac608d3b9fdc0da598f053605f86221da9f1b4b0283d53699a6174b2649a4"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2022/filesystem/cig_csv_2022_12.zip",
+    "byte": 11425011,
+    "sha256": "5e93f9e59b670ec3b8499094ed97a0c368b8885a79b783caadb9c151a7eb0728"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_01.zip",
+    "byte": 7805075,
+    "sha256": "0cebb2b0c503f98361103328cac4fbcbd6d7e904988fded2b5fcbe92455dc537"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_02.zip",
+    "byte": 9227617,
+    "sha256": "3fef993470898f84a1b02cd3f8e35ab37d713335c654491b5f8ad9ecfb7ca270"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_03.zip",
+    "byte": 11242786,
+    "sha256": "97bd7531b5481bb3776f3c37c2dfecc63a309318854824a3d026be09e10b628b"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_04.zip",
+    "byte": 7481244,
+    "sha256": "5670d98b9470b80591fcec55ee5dfa7b9da490d36e8ec98f0503810484ad4133"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_05.zip",
+    "byte": 10314991,
+    "sha256": "993633748bc95656af7517c4e63163ad2be8b444a50fcb137e1550198b2c29f9"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_06.zip",
+    "byte": 15515897,
+    "sha256": "56ec481441eb7376458089bad9fa49209aa20f00ef09ed603f05524b8800ac27"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_07.zip",
+    "byte": 8437392,
+    "sha256": "ee70954d7fde4113268895a416e0791855165746e09ef03d068cc2f6351b38ec"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_08.zip",
+    "byte": 6675848,
+    "sha256": "0a7a7b28c0d3a6ca4d2ce5854e862eb4139862efe7fa5839225193288aa88129"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_09.zip",
+    "byte": 10233636,
+    "sha256": "1ad5f6c6fc11ab21096316180e930d21475eba3fd72b6a730dc33ce3c8a00a7c"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_10.zip",
+    "byte": 10255429,
+    "sha256": "4d52ebd6a508142c51ffbb7f846a185e3badbb644c00571512f8d1d685700e7c"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_11.zip",
+    "byte": 11199356,
+    "sha256": "1acbed137d4d982b4b4db6dca61a30fc7823d3769eb42d32c5404e3907631280"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2023/filesystem/cig_csv_2023_12.zip",
+    "byte": 13770060,
+    "sha256": "47f3437e6bfae2bc8e11a92f3726434de6332404d99c44b86dba720134c2a095"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_01.zip",
+    "byte": 6461968,
+    "sha256": "efe81759821aa292c5f1476b103e6e4a3965b18de825d19277376bfdbefa4cee"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_02.zip",
+    "byte": 15157271,
+    "sha256": "498c6a358a882943ecd4a66f78a3b275714136370a03f521cc4837a626b491fe"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_03.zip",
+    "byte": 15450070,
+    "sha256": "a83be3c989c67d370e4890904700f68303749fbdd1b2835f0190ae5c4e1cf126"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_04.zip",
+    "byte": 16516958,
+    "sha256": "28d02a34ae63d8aeb8fb002297da886200d80f812a4b79bc40a3836fbc921e29"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_05.zip",
+    "byte": 19922526,
+    "sha256": "3aa17c7166bda16728e24cd4ad3ae6b093d9ffa417cb2f4396bfbe1f03d81e93"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_06.zip",
+    "byte": 19118654,
+    "sha256": "ca7954fd97ac300638ae6c8b9a646730e96cd81c7c2362608c04359a49870566"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_07.zip",
+    "byte": 20390614,
+    "sha256": "2fc3900190dbde984bbbcc20b1a06fcdb67501fae0f9c4dc28e4f4b986ccb0b6"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_08.zip",
+    "byte": 13098230,
+    "sha256": "1b538d4e4d698758fee5a58e9a0b45d5b5d1c512b513ce83c9820eb6ca05f898"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_09.zip",
+    "byte": 18818013,
+    "sha256": "a9c13999d805c92f8501e8fc928f9a0a9ab958dd42fb1864282dd0f17fb1495b"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_10.zip",
+    "byte": 24105388,
+    "sha256": "617825370125354056dcee2726b4c146e4ee27d33bd7a376e9e763a2089b009c"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_11.zip",
+    "byte": 23090511,
+    "sha256": "f9ac3ebbb1de6d51d67bf4f1ffe4656661b0d65662e0485ae8860e2f9f1e5e73"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2024/filesystem/cig_csv_2024_12.zip",
+    "byte": 27337899,
+    "sha256": "eafee656b2941f15e75bff5c05d381282db9bedcc6727bfab3aff9d5473905d4"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_01.zip",
+    "byte": 20798988,
+    "sha256": "8133cd5ea2b592b4e48afa1eb0ec2db1a831f00a254de077518f8263818a371c"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_02.zip",
+    "byte": 21674004,
+    "sha256": "ddeb33a5c46fd3f1c4f2988c73e28ca148628670848b8a2a86fd12bffd02045f"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_03.zip",
+    "byte": 22468395,
+    "sha256": "231c2f7713af92c1aef4314a42ccafddb2914d5a6730d8159d13bd54590f3a1f"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_04.zip",
+    "byte": 23640461,
+    "sha256": "2b8651f49312bca7e356a63b29dc47da5945dfbf7b78bed57ce9aaff54ba1055"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_05.zip",
+    "byte": 23204302,
+    "sha256": "8f4ef20c3d7a3bf43ff2181341b063e86abc10e0e09232cffd11d3e193aac7b4"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_06.zip",
+    "byte": 22724612,
+    "sha256": "9006c457b0604f7040a2826ba0294da55379f75cd2756dcf1ad93a90276ebf34"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_07.zip",
+    "byte": 24551620,
+    "sha256": "ad0c6265c81e78749d703e6a474e387e043ec69f2e5400264fcd4f91599315e8"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_08.zip",
+    "byte": 14864424,
+    "sha256": "c16e7aa06d6fb0e0880cf797e6d04fdedf37e076c2fd83563dc4f4973e6b539f"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_09.zip",
+    "byte": 22343431,
+    "sha256": "1b7d009a7120b92444f9ffc8d986a75bdd008cf86623721692e7f74bbf9ff154"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_10.zip",
+    "byte": 25872938,
+    "sha256": "6e7e467cbb008cc846ee096d3b8e1955fe338d3426a913f0750218bca52901d5"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_11.zip",
+    "byte": 21871608,
+    "sha256": "cb40213cb6b294650099bf6a6ccd656d9139c374796c903302d17359accc2e60"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig-2025/filesystem/cig_csv_2025_12.zip",
+    "byte": 32708524,
+    "sha256": "6f696155e0b2ab4b2d608fe403e1bdc88a8a2c0d08812de325dd97ddedc6013a"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260401-cig_csv.zip",
+    "byte": 122415625,
+    "sha256": "e28d7e1baf014cce351277e8556a4b3f3d0acaada65eef5c8544198e8f697ac1"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260501-cig_csv.zip",
+    "byte": 247452968,
+    "sha256": "8dc8134d225e7c5e3320b31290fa422a1fabb5a1e1668351d44a3662b06667bf"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260601-cig_csv.zip",
+    "byte": 85774124,
+    "sha256": "cc0fd616ff3b47d8737e7bbc5953e587749a063dc86b92a2e3974e3b1ce93483"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260701-cig_csv.zip",
+    "byte": 45644853,
+    "sha256": "925d561d26a5af5ba1ed9563ee67725566890f3de13d1419b5c43da98808991d"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260801-cig_csv.zip",
+    "byte": 60455938,
+    "sha256": "b0358e9338e44295ce5240cf629ef22d5a87870dca026c27a241e2d99345c5cb"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20260901-cig_csv.zip",
+    "byte": 32639848,
+    "sha256": "ec7f96dbb6a5d21731fb1ab58fcbbd20616a2957363d2a05918adfbf3e8c435a"
+   },
+   {
+    "file": "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261001-cig_csv.zip",
+    "byte": 107879691,
+    "sha256": "204f820f5222f6c975c45998b2bd8f69bec0ca90a4cbeea55e7a25ec09c0924a"
+   }
+  ]
+ },
+ "code_per_ente": {
+  "enti": 4259,
+  "enti_in_piu_campagne": 644,
+  "per_combinazione": {
+   "BCD": 229,
+   "BD": 269,
+   "CD": 131,
+   "ABCD": 8,
+   "ACD": 1,
+   "AD": 1,
+   "BC": 5
+  },
+  "distribuzione_richieste_per_ente": {
+   ">10": 50,
+   "4-10": 371,
+   "2-3": 1010,
+   "1": 2828
+  },
+  "primi_15": [
+   {
+    "ente": "Azienda Sanitaria dell'Alto Adige - Suedtiroler Sanitaetsbetrieb",
+    "campagne": "BCD",
+    "richieste": 49,
+    "richieste_A": 0,
+    "richieste_B": 1,
+    "richieste_C": 1,
+    "richieste_D": 47,
+    "ultimo_minimo": "2028-01-21",
+    "ultimo_prudente": "2029-12-27"
+   },
+   {
+    "ente": "Asst Fatebenefratelli Sacco",
+    "campagne": "BCD",
+    "richieste": 46,
+    "richieste_A": 0,
+    "richieste_B": 2,
+    "richieste_C": 1,
+    "richieste_D": 43,
+    "ultimo_minimo": "2027-12-23",
+    "ultimo_prudente": "2029-07-30"
+   },
+   {
+    "ente": "Consiglio Nazionale delle Ricerche - CNR",
+    "campagne": "BD",
+    "richieste": 37,
+    "richieste_A": 0,
+    "richieste_B": 1,
+    "richieste_C": 0,
+    "richieste_D": 36,
+    "ultimo_minimo": "2027-11-04",
+    "ultimo_prudente": "2029-10-12"
+   },
+   {
+    "ente": "Azienda Ospedaliero Universitaria Consorziale Policlinico di Bari",
+    "campagne": "CD",
+    "richieste": 30,
+    "richieste_A": 0,
+    "richieste_B": 0,
+    "richieste_C": 1,
+    "richieste_D": 29,
+    "ultimo_minimo": "2027-09-23",
+    "ultimo_prudente": "2028-12-18"
+   },
+   {
+    "ente": "Estar Ente di Supporto Tecnico Amministrativo Regionale",
+    "campagne": "ABCD",
+    "richieste": 24,
+    "richieste_A": 12,
+    "richieste_B": 2,
+    "richieste_C": 1,
+    "richieste_D": 9,
+    "ultimo_minimo": "2027-06-30",
+    "ultimo_prudente": "2028-03-10"
+   },
+   {
+    "ente": "ROMA CAPITALE",
+    "campagne": "BCD",
+    "richieste": 23,
+    "richieste_A": 0,
+    "richieste_B": 4,
+    "richieste_C": 1,
+    "richieste_D": 18,
+    "ultimo_minimo": "2027-06-17",
+    "ultimo_prudente": "2027-12-27"
+   },
+   {
+    "ente": "Universita' degli Studi di Napoli Federico II",
+    "campagne": "BD",
+    "richieste": 20,
+    "richieste_A": 0,
+    "richieste_B": 1,
+    "richieste_C": 0,
+    "richieste_D": 19,
+    "ultimo_minimo": "2027-06-17",
+    "ultimo_prudente": "2028-05-19"
+   },
+   {
+    "ente": "Universita' degli Studi di Padova",
+    "campagne": "BD",
+    "richieste": 20,
+    "richieste_A": 0,
+    "richieste_B": 1,
+    "richieste_C": 0,
+    "richieste_D": 19,
+    "ultimo_minimo": "2027-07-01",
+    "ultimo_prudente": "2028-08-02"
+   },
+   {
+    "ente": "Comune di Milano",
+    "campagne": "BCD",
+    "richieste": 19,
+    "richieste_A": 0,
+    "richieste_B": 5,
+    "richieste_C": 1,
+    "richieste_D": 13,
+    "ultimo_minimo": "2027-05-19",
+    "ultimo_prudente": "2027-12-27"
+   },
+   {
+    "ente": "Azienda Socio Sanitaria Territoriale di Cremona",
+    "campagne": "BCD",
+    "richieste": 19,
+    "richieste_A": 0,
+    "richieste_B": 1,
+    "richieste_C": 1,
+    "richieste_D": 17,
+    "ultimo_minimo": "2027-06-03",
+    "ultimo_prudente": "2027-11-17"
+   },
+   {
+    "ente": "Azienda Ospedaliera Universitaria Integrata Verona",
+    "campagne": "BD",
+    "richieste": 18,
+    "richieste_A": 0,
+    "richieste_B": 1,
+    "richieste_C": 0,
+    "richieste_D": 17,
+    "ultimo_minimo": "2027-07-05",
+    "ultimo_prudente": "2028-04-07"
+   },
+   {
+    "ente": "Azienda Socio Sanitaria Territoriale di Lodi",
+    "campagne": "BD",
+    "richieste": 17,
+    "richieste_A": 0,
+    "richieste_B": 2,
+    "richieste_C": 0,
+    "richieste_D": 15,
+    "ultimo_minimo": "2027-05-19",
+    "ultimo_prudente": "2027-12-20"
+   },
+   {
+    "ente": "Regione Marche",
+    "campagne": "ABCD",
+    "richieste": 16,
+    "richieste_A": 2,
+    "richieste_B": 3,
+    "richieste_C": 1,
+    "richieste_D": 10,
+    "ultimo_minimo": "2027-04-27",
+    "ultimo_prudente": "2027-08-04"
+   },
+   {
+    "ente": "Universita' degli Studi di Roma La Sapienza",
+    "campagne": "D",
+    "richieste": 16,
+    "richieste_A": 0,
+    "richieste_B": 0,
+    "richieste_C": 0,
+    "richieste_D": 16,
+    "ultimo_minimo": "2027-06-24",
+    "ultimo_prudente": "2028-06-21"
+   },
+   {
+    "ente": "Presidenza del Consiglio dei Ministri",
+    "campagne": "ABCD",
+    "richieste": 15,
+    "richieste_A": 1,
+    "richieste_B": 2,
+    "richieste_C": 3,
+    "richieste_D": 9,
+    "ultimo_minimo": "2027-05-11",
+    "ultimo_prudente": "2027-11-22"
+   }
+  ]
+ },
+ "domini_pec_piu_carichi": [
+  [
+   "pec.it",
+   658
+  ],
+  [
+   "legalmail.it",
+   500
+  ],
+  [
+   "pec.istruzione.it",
+   420
+  ],
+  [
+   "postacert.toscana.it",
+   338
+  ],
+  [
+   "pecveneto.it",
+   276
+  ],
+  [
+   "pec.rupar.puglia.it",
+   238
+  ],
+  [
+   "asmepec.it",
+   207
+  ],
+  [
+   "pec.regione.lombardia.it",
+   205
+  ],
+  [
+   "emarche.it",
+   109
+  ],
+  [
+   "postacert.umbria.it",
+   94
+  ]
+ ],
+ "scarti_totali": {
+  "unita": 8158,
+  "per_motivo": {
+   "tipologia esclusa": 5464,
+   "cf non in IndicePA": 2677,
+   "senza PEC in IndicePA": 15,
+   "senza codice fiscale": 2
+  }
+ }
+}
