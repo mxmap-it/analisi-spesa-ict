@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-02T23:16:14",
+ "generato": "2026-12-02T23:56:17",
  "data": "2026-12-02",
  "ticket": "#86",
  "definizione": "CIG PNRR 1.1/1.2 (report/metodo/pnrr-contratti-v3.csv) incerti in stati-finali.csv.gz, fuori dalle fonti B/C dell'elenco unico dei mancanti del 20/11/2026 (mai passati per L0-L6)",
@@ -13,8 +13,8 @@
  },
  "l3_l4_finito": false,
  "cig_ingresso": 8301,
- "cig_provati": 3488,
- "cig_trovati": 867,
+ "cig_provati": 3606,
+ "cig_trovati": 882,
  "cig_con_documento_che_cita_cig": 28,
  "residuo_cig": 8273,
  "residuo_euro": 129625260.53,
@@ -36,12 +36,12 @@
    "cig": 8300,
    "euro": 132723830.86,
    "con_link_pvl": 1115,
-   "provati": 3487,
-   "euro_provati": 106397024.69,
+   "provati": 3605,
+   "euro_provati": 107889256.48,
    "residuo": 8273,
    "euro_residuo": 129625260.53,
-   "trovati": 866,
-   "euro_trovati": 38114793.99,
+   "trovati": 881,
+   "euro_trovati": 38294654.01,
    "con_documento_che_cita_cig": 27,
    "euro_con_documento_che_cita_cig": 3098570.33
   },
@@ -49,12 +49,12 @@
    "cig": 8301,
    "euro": 137181519.46,
    "con_link_pvl": 1115,
-   "provati": 3488,
-   "euro_provati": 110854713.29,
+   "provati": 3606,
+   "euro_provati": 112346945.08,
    "residuo": 8273,
    "euro_residuo": 129625260.53,
-   "trovati": 867,
-   "euro_trovati": 42572482.59,
+   "trovati": 882,
+   "euro_trovati": 42752342.61,
    "con_documento_che_cita_cig": 28,
    "euro_con_documento_che_cita_cig": 7556258.93
   }
@@ -66,8 +66,8 @@
    "cita_cig": 26
   },
   "L4": {
-   "provati": 2955,
-   "trovati": 745,
+   "provati": 3093,
+   "trovati": 761,
    "cita_cig": 2
   },
   "L3-mepa": {
@@ -87,7 +87,7 @@
   "blocco": 23,
   "cig-in-sottopagina": 1
  },
- "enti_l4": 1963,
+ "enti_l4": 2061,
  "enti_l4js": 0,
  "token": 0
 }
