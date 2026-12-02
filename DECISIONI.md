@@ -353,3 +353,6 @@ per toglierlo. L'export continua a oscurarlo nei dati nuovi (scelta prudente di 
 **Come:** `config/ambito_soggettivo.yaml` 0.3, `tools/verifiche/ambito_soggettivo.py` 0.3, `tools/verifiche/ambito_anci_lett_c.py` 0.1, `config/accesso-civico/campagne-ict.yaml` 0.5, `tools/verifiche/campagne_accesso_civico_ict.py` 0.4 (calendario per scenario di limite PEC), pagine ambito soggettivo 0.3 e campagne 0.5, R93.
 **Perché:** un perimetro «a mano» non è riproducibile né difendibile davanti a un ente che nega l'accesso; una decisione non presa non va presentata come presa (AGENTS.md § 3 e § 7).
 
+
+- **2026-12-02 — Nomi di persone fisiche già pubblici all'origine** (Fabio Pietrosanti): si pubblicano per intero, con fonte e data (es. nomi degli RPCT in `esiti/2026-11-09/accesso-civico/destinatari.csv.gz`). Perché: sono già pubblici per obbligo di legge e servono a instradare richieste e riesami. Regola aggiornata in AGENTS.md § 6.
+- **2026-12-02 — IndicePA arricchito mensile, monitoraggio AT canonico in transparency-monitor** (Fabio; scelta del canonico delegata): rilascio mensile «molto arricchito» con fonte per valore e conflitti espliciti, sincronizzazione per versioni e poi convergenza; il monitoraggio della sezione AT converge su transparency-monitor dopo un confronto pubblicato su tutti gli enti in comune. Dettagli: mxmap-it/transparency-monitor#4.
