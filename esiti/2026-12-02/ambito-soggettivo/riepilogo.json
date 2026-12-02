@@ -1,40 +1,40 @@
 {
- "strumento": "tools/verifiche/ambito_soggettivo.py 0.1",
+ "strumento": "tools/verifiche/ambito_soggettivo.py 0.2",
  "data": "2026-12-02",
- "regole": "config/ambito_soggettivo.yaml 0.1 (proposta)",
+ "regole": "config/ambito_soggettivo.yaml 0.2 (proposta)",
  "enti": 407,
  "per_esito": {
-  "escludere": {
-   "enti": 52,
-   "cig": 1072,
-   "importo": 974041791
+  "includere": {
+   "enti": 60,
+   "cig": 1081,
+   "importo": 848104375
   },
-  "incerto": {
-   "enti": 218,
-   "cig": 800,
-   "importo": 263381753
+  "escludere": {
+   "enti": 43,
+   "cig": 353,
+   "importo": 381114060
   },
   "includere-ente-di-appartenenza": {
    "enti": 9,
    "cig": 85,
    "importo": 180371635
   },
-  "includere": {
-   "enti": 37,
-   "cig": 129,
-   "importo": 132198298
+  "incerto": {
+   "enti": 202,
+   "cig": 511,
+   "importo": 130551377
   },
   "includere-pubblico-interesse": {
-   "enti": 91,
-   "cig": 294,
-   "importo": 53704747
+   "enti": 93,
+   "cig": 350,
+   "importo": 63556777
   }
  },
  "per_tipo": {
-  "partecipata-da-quotata": {
-   "enti": 29,
-   "cig": 729,
-   "importo": 706757016
+  "societa-controllo-pubblico": {
+   "enti": 25,
+   "cig": 970,
+   "importo": 739172204
   },
   "societa-quotata-azioni": {
    "enti": 13,
@@ -46,10 +46,10 @@
    "cig": 85,
    "importo": 180371635
   },
-  "emittente-strumenti-data-ignota": {
-   "enti": 16,
-   "cig": 289,
-   "importo": 132830376
+  "partecipata-da-quotata": {
+   "enti": 18,
+   "cig": 91,
+   "importo": 142946313
   },
   "non-determinato": {
    "enti": 202,
@@ -61,30 +61,25 @@
    "cig": 19,
    "importo": 98065684
   },
-  "societa-quotata-strumenti": {
-   "enti": 3,
-   "cig": 148,
-   "importo": 60348301
-  },
   "ente-privato-pubblico-interesse": {
    "enti": 83,
    "cig": 264,
    "importo": 49335847
   },
-  "societa-controllo-pubblico": {
-   "enti": 2,
-   "cig": 18,
-   "importo": 23266127
+  "societa-quotata-strumenti": {
+   "enti": 5,
+   "cig": 67,
+   "importo": 31231273
+  },
+  "partecipata-non-controllo": {
+   "enti": 10,
+   "cig": 86,
+   "importo": 14220930
   },
   "ente-pubblico-economico": {
    "enti": 31,
    "cig": 92,
    "importo": 10866487
-  },
-  "partecipata-non-controllo": {
-   "enti": 8,
-   "cig": 30,
-   "importo": 4368900
   },
   "cessato": {
    "enti": 7,
@@ -93,15 +88,55 @@
   }
  },
  "per_livello": {
-  "V": 6,
-  "R": 401
+  "R": 402,
+  "V": 5
  },
  "da_riconsiderare": {
   "includere": [
    [
+    "05403151003",
+    "Trenitalia S.p.A.",
+    506
+   ],
+   [
+    "01585570581",
+    "Rete Ferroviaria Italiana S.p.A.",
+    86
+   ],
+   [
+    "15032391003",
+    "FSTechnology S.p.A.",
+    8
+   ],
+   [
     "80118510587",
     "Associazione nazionale dei Comuni italiani (ANCI)",
     9
+   ],
+   [
+    "05678721001",
+    "Invitalia S.p.A. (Agenzia nazionale per l'attrazione degli investimenti e lo sviluppo d'impresa)",
+    58
+   ],
+   [
+    "06382641006",
+    "RAI - Radiotelevisione italiana S.p.A.",
+    90
+   ],
+   [
+    "97230720159",
+    "ATM - Azienda Trasporti Milanesi S.p.A.",
+    48
+   ],
+   [
+    "01742310152",
+    "MM S.p.A.",
+    36
+   ],
+   [
+    "05129581004",
+    "GRANDI STAZIONI RAIL S.P.A.",
+    6
    ],
    [
     "07791571008",
@@ -114,6 +149,26 @@
     7
    ],
    [
+    "07937540016",
+    "SMAT - Società Metropolitana Acque Torino S.p.A.",
+    25
+   ],
+   [
+    "13187590156",
+    "CAP Holding S.p.A.",
+    32
+   ],
+   [
+    "03341820276",
+    "Veritas S.p.A.",
+    20
+   ],
+   [
+    "03182161202",
+    "TPER S.p.A.",
+    4
+   ],
+   [
     "08037790584",
     "ISMEA - Istituto di servizi per il mercato agricolo alimentare",
     13
@@ -124,6 +179,16 @@
     9
    ],
    [
+    "06473721006",
+    "Busitalia - Sita Nord S.R.L.",
+    8
+   ],
+   [
+    "00826040156",
+    "SEA - Società Esercizi Aeroportuali S.p.A.",
+    5
+   ],
+   [
     "02829620307",
     "CONSORZIO DI BONIFICA PIANURA FRIULANA",
     8
@@ -132,6 +197,11 @@
     "80017830169",
     "Consorzio di Bonifica della Media Pianura Bergamasca",
     5
+   ],
+   [
+    "00215120239",
+    "AGSM AIM S.p.A. (oggi MAGIS S.p.A.)",
+    9
    ],
    [
     "91149320359",
@@ -164,9 +234,24 @@
     2
    ],
    [
+    "04207001001",
+    "FERSERVIZI SPA",
+    1
+   ],
+   [
+    "06359501001",
+    "Ferrovie dello Stato Italiane S.p.A.",
+    1
+   ],
+   [
     "91096830335",
     "Consorzio di Bonifica di Piacenza",
     3
+   ],
+   [
+    "01838280202",
+    "TEA - Territorio Energia Ambiente Mantova S.p.A.",
+    4
    ],
    [
     "93076450381",
@@ -189,9 +274,19 @@
     3
    ],
    [
+    "02149060978",
+    "ESTRA S.p.A.",
+    2
+   ],
+   [
     "90022600952",
     "Consorzio di Bonifica dell'Oristanese",
     3
+   ],
+   [
+    "06667530486",
+    "BUSITALIA CAMPANIA SPA",
+    1
    ],
    [
     "92071350398",
@@ -206,6 +301,11 @@
    [
     "97113430793",
     "CONSORZIO DI BONIFICA DELLA CALABRIA",
+    1
+   ],
+   [
+    "06770620588",
+    "ITALFERR S.P.A.",
     1
    ],
    [
@@ -229,6 +329,11 @@
     1
    ],
    [
+    "04874020284",
+    "Busitalia Veneto Spa",
+    1
+   ],
+   [
     "91022300288",
     "CONSORZIO DI BONIFICA ADIGE EUGANEO",
     2
@@ -237,41 +342,11 @@
     "02199110020",
     "Consorzio di Bonifica della Baraggia Biellese e Vercellese",
     1
-   ],
-   [
-    "93216480231",
-    "Consorzio di Bonifica Veronese",
-    1
-   ],
-   [
-    "90013790283",
-    "CONSORZIO DI BONIFICA BRENTA",
-    1
-   ],
-   [
-    "91168270592",
-    "CONSORZIO DI BONIFICA LAZIO SUD OVEST",
-    1
-   ],
-   [
-    "94072730271",
-    "Consorzio di Bonifica Acque Risorgive",
-    1
-   ],
-   [
-    "80000230211",
-    "Consorzio di Bonifica Foce Passirio Foce Dell Isarco",
-    1
-   ],
-   [
-    "93079890872",
-    "Consorzio di Bonifica 9 Catania",
-    1
    ]
   ],
   "includere-pubblico-interesse": {
-   "enti": 91,
-   "cig": 294
+   "enti": 93,
+   "cig": 350
   },
   "includere-ente-di-appartenenza": {
    "enti": 9,
@@ -279,11 +354,11 @@
   }
  },
  "ingressi": {
-  "esiti/2026-12-02/accesso-civico/campagne/scarti.csv": "30b807287ddd7f8ba5aa886930045b113fa6aebf879d00702efe34178eb3854a",
-  "config/ambito_soggettivo.yaml": "c71ad6b71f50aa0e00bed599edef923176a7aba21c76d18a1acd3a411c2b97ed",
+  "esiti/2026-12-02/accesso-civico/campagne/scarti.csv": "4ff56ae1df242a45a04bbfff199322aaa4378a47fa47d77ff37123e6c34906f1",
+  "config/ambito_soggettivo.yaml": "28740058115c31b4a7780b46dd07e35cf9dd97260b5cab1694b28887823bb544",
   "archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv": "c3c29c9d982879248e5f8dfa49b5cf6b63f6703e8839245ed017afe2dd278d2b"
  },
  "uscita": {
-  "dati/ambito-soggettivo/enti.csv": "13ef148a7e017c093ac86da60ca494c8e1df35af99c394defea906c8241364cf"
+  "dati/ambito-soggettivo/enti.csv": "30ce0534f83cc53092d1c0247e12896bb29b516708ea5838bc2a35006325cb02"
  }
 }

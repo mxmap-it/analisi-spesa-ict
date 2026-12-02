@@ -313,12 +313,13 @@ def _ente(P, prog, cf, nome="", _liv=0):
     if not a:
         return e, mot
     if a["esito"] != "includere":
-        return e, f"{mot} [ambito soggettivo 0.1: {a['esito']}]" if ":" in mot else f"{mot}: [ambito soggettivo 0.1: {a['esito']}]"
+        return e, f"{mot} [ambito soggettivo 0.2: {a['esito']}]" if ":" in mot else f"{mot}: [ambito soggettivo 0.2: {a['esito']}]"
     if (cf, "ambito") not in P["visti"]:
         P["visti"].add((cf, "ambito"))
-        P["risolti"].update([f"ambito soggettivo 0.1: includere ({a['tipo']})"])
+        P["risolti"].update([f"ambito soggettivo 0.2: includere ({a['tipo']})"])
     e = dict(e or {}, cf=cf)
-    base = f"ambito soggettivo 0.1: {a['tipo']} ({a['base_giuridica']})"
+    base = (f"ambito soggettivo 0.2: inclusione per decisione ({a['decisione']}); qualificazione {a['tipo']}"
+            if a.get("decisione") else f"ambito soggettivo 0.2: {a['tipo']} ({a['base_giuridica']})")
     if e.get("pec"):
         return dict(e, base=base, categoria=categoria(prog, e.get("tipologia_istat", "")), dominio=e["pec"].split("@")[-1]), None
     e = {"cf": cf, "codice_ipa": e.get("codice_ipa", ""), "ente": e.get("ente") or a["denominazione"], "pec": "",
@@ -864,7 +865,7 @@ def _base_breve(b):
     if b == "IndicePA":
         return "IndicePA"
     if b.startswith("ambito soggettivo"):
-        return "ambito soggettivo 0.1: includere"
+        return "ambito soggettivo 0.2: includere"
     if "inclusione manuale" in b:
         return "IndicePA, inclusione manuale motivata"
     if b.startswith("IndicePA (") and "ricondotto" not in b:

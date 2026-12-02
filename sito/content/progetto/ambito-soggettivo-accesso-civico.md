@@ -1,22 +1,25 @@
 ---
 title: "A chi si può chiedere: l'ambito soggettivo dell'accesso civico"
 date: 2026-12-02
-description: "Quali stazioni appaltanti sono tenute all'accesso civico generalizzato e quali no (società quotate, Gruppo FS, RAI, CDP, gestori, partecipate), con le norme, la giurisprudenza e la conseguenza per le campagne sulla spesa ICT. Versione 0.1, proposta per Fabio."
+description: "Quali stazioni appaltanti sono tenute all'accesso civico generalizzato e quali no (società quotate, Gruppo FS, RAI, CDP, gestori, partecipate), con le norme, la giurisprudenza e la conseguenza per le campagne sulla spesa ICT. Versione 0.2: verifica delle obbligazioni quotate emesse entro il 2015, proposta per Fabio."
 weight: 48
 gruppo: documenti
 ---
 
-**Stato: versione 0.1 (2/12/2026), #86. Analisi giuridica nostra, proposta per Fabio: non è un parere legale.** Ogni affermazione porta il livello **[V]** (verificata da noi sul testo della fonte primaria, con sha256 quando l'abbiamo archiviata) o **[R]** (riferita da una fonte secondaria o da un dataset, da verificare). Le nostre interpretazioni sono marcate **[S]**.
+**Stato: versione 0.2 (2/12/2026), #86. Analisi giuridica nostra, proposta per Fabio: non è un parere legale.** Ogni affermazione porta il livello **[V]** (verificata da noi sul testo della fonte primaria, con sha256 quando l'abbiamo archiviata) o **[R]** (riferita da una fonte secondaria o da un dataset, da verificare). Le nostre interpretazioni sono marcate **[S]**.
 
 Regole leggibili dalla macchina: [`config/ambito_soggettivo.yaml`](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/ambito_soggettivo.yaml). Tabella per ente: [`dati/ambito-soggettivo/enti.csv`](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/dati/ambito-soggettivo/enti.csv), rigenerata da `python3 tools/verifiche/ambito_soggettivo.py` dagli scarti delle [campagne ICT](/progetto/campagne-accesso-civico-ict/). Prove archiviate: `report/metodo/prove-ambito-soggettivo/` (SHA256SUMS).
 
 ## In breve
 
-- **Ferrovie dello Stato, Trenitalia e RFI non sono tenute all'accesso civico generalizzato.** Il motivo è nella legge. L'art. 2-bis c. 2 lett. b d.lgs. 33/2013 esclude le «società quotate come definite dall'articolo 2, comma 1, lettera p)» del TUSP, «nonché ... le società da esse partecipate, salvo che queste ultime siano, non per il tramite di società quotate, controllate o partecipate da amministrazioni pubbliche» [V]. Per l'art. 2 c. 1 lett. p del TUSP (d.lgs. 175/2016) è quotata anche la società che ha emesso **entro il 31/12/2015** strumenti finanziari diversi dalle azioni quotati in mercati regolamentati [V]. FS Italiane emette obbligazioni sul mercato regolamentato di Dublino dal 2013 [V: ANAC, atto di segnalazione 3/2020, p. 4]. Trenitalia, RFI e le altre società del gruppo (ANAS compresa) sono controllate dal MEF solo per il tramite di FS, quindi sono escluse anche loro. ANAC lo scrive per ANAS: resta esclusa «sia per quanto riguarda gli obblighi di pubblicazione che per quanto attiene alla disciplina dell'accesso civico cd. generalizzato» [V]. **Escluse dalle campagne**, come già fanno.
-- **RAI e CDP:** stessa causa (obbligazioni quotate prima del 2016). Sulla RAI c'è giurisprudenza: TAR Lazio sez. III n. 7333/2021 [V] e Consiglio di Stato sez. VI n. 2655/2022 e n. 7896/2022 [R]. **Escluse.**
-- **Invitalia** ha emesso il primo prestito quotato **il 20/7/2017** [V, dichiarazione di Infratel]. Questo è dopo la data della definizione. Secondo il testo non sarebbe quindi «quotata», ma si considera esclusa. **Incerta**: serve una decisione, e la stessa decisione vale per **Infratel**, sua controllata.
-- **ANCI** (associazione di Comuni, art. 1 c. 2 d.lgs. 165/2001) e **Autostrade dello Stato** (in house del MIT, 100 % MEF) sono **tenute**. Lo sono anche ISMEA e i consorzi di bonifica (enti pubblici economici, art. 2-bis c. 2 lett. a), che le campagne oggi scartano.
-- **Gestori privati e partecipate di minoranza:** l'accesso civico si applica, ma solo per l'«attività di pubblico interesse» (art. 2-bis c. 3). Le campagne oggi li scartano tutti: **proposta [S]**: includerli con richieste limitate ai contratti strumentali al servizio pubblico.
+- **Criterio (decisione di Fabio del 2/12/2026).** Nessuna società si include o si esclude a priori. Una società che non ha azioni quotate è «quotata» ai fini dell'art. 2-bis c. 2 lett. b d.lgs. 33/2013 solo se ha **ancora in circolazione** uno strumento finanziario diverso dalle azioni emesso entro il 31/12/2015 (31/12/2021 per il comparto energetico) e quotato su un mercato regolamentato. Se quei titoli sono tutti rimborsati e restano solo emissioni successive, la società non è più «quotata» e si qualifica per il controllo. Le sue controllate seguono la capogruppo. **È una lettura [S]**: la lettera p usa il passato («hanno emesso, alla data del 31 dicembre 2015») e un giudice l'ha già letta in senso contrario per la RAI (§ 2-bis, domanda per gli avvocati).
+- **Ferrovie dello Stato, Trenitalia e RFI: dentro.** FS ha emesso nel 2013 due titoli EMTN quotati sul mercato regolamentato di Dublino. Sono stati rimborsati nel 2020 e nel 2021. Dal 25/7/2016 ci sono solo emissioni nuove [V: pagina EMTN di FS, final terms, bilanci 2015, 2020, 2022 e 2025]. FS è al 100 % del MEF, quindi è una società in controllo pubblico. Trenitalia, RFI e le altre società del gruppo, ANAS compresa, sono controllate tramite una società non più quotata (c. 2 lett. b).
+- **RAI: dentro, con rischio di diniego.** L'unico titolo ante-2016 (28/5/2015, Dublino) è stato rimborsato il 28/5/2020 [V]. Però il TAR Lazio (n. 7333/2021) e il Consiglio di Stato (2022) l'hanno trattata come quotata dopo quel rimborso.
+- **Invitalia: dentro.** Non ha mai emesso titoli prima del 2016. Il primo prestito quotato è del 20/7/2017, deliberato il 22/12/2016, quindi l'art. 26 c. 5 non si applica [V]. Infratel, sua controllata, resta inclusa.
+- **Cassa depositi e prestiti: fuori.** Ha ancora sul mercato regolamentato del Lussemburgo due titoli EMTN del 2006 e del 2013, in scadenza nel 2029 e nel 2028 [V: ESMA FIRDS]. Restano fuori anche le partecipate controllate tramite CDP. **SACE: fuori** per un subordinato perpetuo del 2015 quotato in Lussemburgo e non richiamato [V].
+- **Società locali con il flag MEF «emittente di strumenti quotati».** Dentro ATM, MM, SMAT, CAP, TPER, Veritas, SEA, AGSM AIM, TEA ed ESTRA: hanno emesso dopo il termine, oppure i titoli ante-termine sono rimborsati. Fuori Alto Garda Servizi (titolo del 2014 a Vienna fino al 2033), Alperia e Dolomiti Energia (comparto energetico, titoli fino al 2027 e al 2029). Aeroporti di Roma non è in controllo pubblico (c. 3).
+- **ANCI, Infratel Italia e Autostrade dello Stato:** incluse a mano con la fonte (decisione di Fabio).
+- **Gestori privati e partecipate di minoranza:** l'accesso civico si applica solo per l'«attività di pubblico interesse» (art. 2-bis c. 3). **Proposta [S]:** includerli con richieste limitate ai contratti strumentali al servizio pubblico.
 
 ## 1. Il quadro normativo
 
@@ -30,6 +33,8 @@ Regole leggibili dalla macchina: [`config/ambito_soggettivo.yaml`](https://githu
 | ANAC, delibera 1134/2017 (Linee guida per società ed enti controllati e partecipati) | espunge la parte sulle quotate, rinviata a un approfondimento con MEF e CONSOB; legge il c. 3 in modo estensivo, includendo anche società interamente private che svolgono attività di pubblico interesse (§§ 2.3.1, 2.3.3); per le controllate che operano anche sul mercato, trasparenza e accesso generalizzato solo per l'attività di pubblico interesse (§ 3.1.3) | [V] dalla Relazione AIR (sha256 `8d5b8c0d…`); paragrafi delle LG [R] |
 | ANAC, atto di segnalazione n. 3 del 1/7/2020 | l'esclusione delle emittenti di obbligazioni è un «non perfetto coordinamento tra normative»; cita CDP (Lussemburgo, dal 2014), FS (Dublino, dal 2013), ANAS; propone di escludere solo le società con azioni quotate e di portare le altre nel c. 2 o nel c. 3 | [V] (sha256 `96fddd4e…`) |
 | d.lgs. 36/2023, art. 35 c. 1 | le stazioni appaltanti assicurano l'accesso agli atti di gara ed esecuzione «ai sensi degli articoli 3-bis e 22 e seguenti della legge 7 agosto 1990, n. 241 e degli articoli 5 e 5-bis del decreto legislativo 14 marzo 2013, n. 33» | [V]; se questo rinvio estenda l'accesso generalizzato alle stazioni appaltanti escluse dall'art. 2-bis: [da verificare] |
+| TUSP art. 26 c. 5-bis | alle emittenti di strumenti diversi dalle azioni le esenzioni «continuano ad applicarsi ... in virtù della proroga dello strumento finanziario o di successive emissioni effettuate in sostanziale continuità» | [V] testo (sha256 in `obbligazioni/SHA256SUMS`); è l'argomento più forte **contro** il criterio della circolazione [S] |
+| d.l. 50/2022, art. 52 c. 1-bis (l. 91/2022) | per le società del comparto energetico il termine della lett. p è il **31/12/2021** | [V] (nota di normattiva all'art. 2 TUSP) |
 | l. 241/1990, art. 22 c. 1 lett. e, art. 23 | accesso documentale anche verso soggetti di diritto privato «limitatamente alla loro attività di pubblico interesse» e verso i gestori di pubblici servizi; serve un interesse diretto, concreto e attuale | [V] |
 
 **Perché queste società hanno CIG in BDNCP pur senza accesso civico.** Il codice dei contratti si applica per una ragione diversa dalla trasparenza: il soggetto è un'amministrazione aggiudicatrice, un organismo di diritto pubblico o un'impresa pubblica nei settori speciali (trasporti, energia, acqua, poste). Per questo FS, Trenitalia, RFI, ANAS, RAI, ENAV, Poste e le multiutility hanno CIG e trasmettono i dati alla BDNCP, ma per l'art. 2-bis non sono tenute all'accesso civico. Le due cose non coincidono: è la lacuna che la [R93](/progetto/raccomandazioni/) chiede di chiudere.
@@ -51,9 +56,9 @@ Abbreviazioni: ACS = accesso civico semplice (art. 5 c. 1); ACG = accesso civico
 | società in controllo pubblico, anche indiretto, non tramite quotate | c. 2 lett. b | in quanto compatibile | sì / sì | sì | organismo di diritto pubblico o impresa pubblica | **includere** [V] |
 | ente privato in controllo pubblico (bilancio, finanziamento, organi designati da PA) | c. 2 lett. c | in quanto compatibile | sì / sì | sì | se organismo di diritto pubblico | **includere** [V] |
 | società con azioni quotate (ENAV, Poste, Hera, Acea, Terna, Rai Way) | c. 2 lett. b, esclusione | no | no / no | sì se gestore, con interesse qualificato | impresa pubblica o organismo di diritto pubblico | **escludere**; via alternativa [V] |
-| emittente di strumenti quotati entro il 31/12/2015 (FS, CDP, RAI) | c. 2 lett. b, esclusione; TUSP lett. p | no | no / no (anche c. 3, TAR Lazio 2022 [R]) | sì se gestore (TAR 7333/2021) | impresa pubblica o organismo di diritto pubblico | **escludere**; via alternativa [V] |
-| partecipata da una quotata, non controllata da PA in altro modo (Trenitalia, RFI, ANAS, FSTechnology, Busitalia, Trenord, e-distribuzione, Autostrade per l'Italia) | c. 2 lett. b, esclusione | no | no / no | sì se gestore | impresa pubblica (settori speciali) o organismo di diritto pubblico | **escludere**; via alternativa [V] per il gruppo FS, [R] per gli altri |
-| flag MEF «emittente strumenti quotati» senza data o mercato provati (Invitalia, ATM, MM, CAP, SMAT, Veritas, ADR, SACE…) | TUSP lett. p (requisito della data) | dipende | incerto | sì | come controllo pubblico | **incerto**: verificare data e mercato della prima emissione [R] |
+| emittente con titoli ante-2016 (ante-2022 per l'energia) ancora in circolazione su un mercato regolamentato (CDP, SACE, Alto Garda Servizi, Alperia, Dolomiti Energia) | c. 2 lett. b, esclusione; TUSP lett. p | no | no / no (anche c. 3, TAR Lazio 2022 [R]) | sì se gestore (TAR 7333/2021) | impresa pubblica o organismo di diritto pubblico | **escludere**; via alternativa [V] |
+| partecipata da una quotata, non controllata da PA in altro modo (e-distribuzione, Autostrade per l'Italia, Terna Rete Italia, Hera Comm, Areti) | c. 2 lett. b, esclusione | no | no / no | sì se gestore | impresa pubblica (settori speciali) o organismo di diritto pubblico | **escludere**; via alternativa [R] |
+| flag MEF «emittente strumenti quotati» senza verifica dei titoli | TUSP lett. p (requisito della data) | dipende | incerto | sì | come controllo pubblico | **incerto**: verificare i titoli (§ 2-bis). Dopo la 0.2 nessuna delle società delle campagne resta in questo tipo |
 | partecipata di minoranza non quotata | c. 3 | solo pubblico interesse | sì / sì, solo per l'attività di pubblico interesse | sì, stesso limite | dipende | **includere solo per l'attività di pubblico interesse** [V] norma, [S] applicazione |
 | gestore privato, fondazione o associazione con bilancio > 500.000 € (fondazioni ITS, Croce Rossa Italiana, gestori aeroportuali privati) | c. 3, secondo periodo; LG 1134 | solo pubblico interesse | sì / sì, stesso limite | sì (artt. 22-23) | se organismo di diritto pubblico o ente aggiudicatore | **includere solo per l'attività di pubblico interesse** [V] norma, [S] applicazione |
 | natura o controllo non determinabili con IndicePA, MEF e indicepa-expand | – | ? | ? | ? | stazione appaltante | **incerto**: visura o statuto [R] |
@@ -65,17 +70,52 @@ Abbreviazioni: ACS = accesso civico semplice (art. 5 c. 1); ACG = accesso civico
 3. **Dati BDNCP e pubblicazione per art. 28 d.lgs. 36/2023**: valgono per tutte le stazioni appaltanti. Si usano per l'imbuto, senza richiesta.
 4. **Prova pilota sull'art. 35 c. 1 d.lgs. 36/2023**: poche richieste di accesso agli atti di gara, per esempio 3 CIG ICT di RFI e Trenitalia, citando il rinvio agli artt. 5 e 5-bis. Servono a vedere se il rinvio regge [S, decisione di Fabio].
 
+## 2-bis. Verifica delle obbligazioni quotate (2/12/2026)
+
+**Come.** Per ogni società il registro ESMA FIRDS, interrogato per LEI (da GLEIF) e per ISIN, dà la sede di negoziazione (codice MIC), le date di ammissione e di fine negoziazione e se l'ammissione l'ha chiesta l'emittente. Il codice MIC dice se la sede è un mercato regolamentato secondo la ISO 10383. Sono regolamentati XLUX (Borsa del Lussemburgo), XMSM (Euronext Dublin MSM), MOTX (MOT) e WBAH (Borsa di Vienna). Non lo sono Euro MTF, ExtraMOT, Global Exchange Market di Dublino e Vienna MTF. Le date e i rimborsi si controllano sui siti investor relations, sulle final terms, sui bilanci e sulle relazioni della Corte dei conti. FIRDS copre gli strumenti attivi dal 3/1/2018: un titolo ante-2016 ancora in circolazione su un mercato regolamentato UE vi compare per forza. Prove in `report/metodo/prove-ambito-soggettivo/obbligazioni/` (`SHA256SUMS`). I bilanci sopra i 3 MB restano in `lavoro/obbligazioni/` con l'URL e lo sha256 nel YAML. Regola e schede: `criterio_quotate` ed `enti.*.obbligazioni` in `config/ambito_soggettivo.yaml` 0.2.
+
+| società | titoli emessi entro il termine su mercato regolamentato | stato oggi | esito | livello |
+|---|---|---|---|---|
+| Ferrovie dello Stato Italiane | XS0954248729 (22/7/2013-2020, 750 M€) e XS1004118904 (13/12/2013-2021, 600 M€), ISE regolamentato; XS1339002500 sottoscritta il 23/12/2015 ma regolata il 12/1/2016 | rimborsati nel 2020, nel 2021 e nel 2025 | **dentro** (controllo pubblico, MEF 100 %), con Trenitalia, RFI, Italferr, Ferservizi, Busitalia, Grandi Stazioni Rail, FSTechnology, ANAS | [V] (ANAS [R]) |
+| RAI | XS1237519571 (28/5/2015-2020, 350 M€, XMSM) | rimborsato il 28/5/2020; poi titoli 2019 e 2024 | **dentro**, diniego probabile (TAR 7333/2021) | [V] |
+| Invitalia | nessuno: il primo è XS1649668792 (20/7/2017, XLUX) | – | **dentro**; Infratel segue | [V] |
+| Cassa depositi e prestiti | IT0004980394 (11/12/2013-11/12/2028, 200 M€) e IT0004124464 (31/10/2006-31/10/2029, 44 M€), XLUX | **in circolazione** | **fuori** almeno fino al 2029 | [V] |
+| SACE | XS1182150950 (2/2015, perpetuo, 500 M€, XLUX) | **in circolazione** (richiamo del 2025 non esercitato [V FIRDS; avviso da verificare]) | **fuori** | [V] |
+| ATM | nessuno: primo titolo XS1653969953 dell'8/8/2017 | – | **dentro** | [V] |
+| MM | nessuno: project bond di 12/2016 | – | **dentro** | [R] |
+| SMAT | nessuno: bond del 2017 | – | **dentro** | [R] |
+| CAP Holding | nessuno: il bond 2005 non era quotato; primo quotato XS1656754873 del 2/8/2017 | – | **dentro** | [V] |
+| TPER | nessuno: primo titolo del 15/9/2017 | – | **dentro** (controllo pubblico congiunto [S]) | [V] |
+| Veritas | bond di 11/2014 sull'ISE MSM | rimborsato il 14/5/2021; poi SLB 2020-2027 | **dentro**; si dichiara quotata per continuità (art. 26 c. 5-bis) | [V] |
+| SEA | XS1059994373 (17/4/2014-2021, 300 M€, ISE) | rimborsato ad aprile 2021; poi titoli 2020 e 2025 | **dentro** | [V] (ISIN [R]) |
+| AGSM AIM (MAGIS) | energia, termine 2021: XS1683476268 e XS1878280749 (XMSM) | scaduti il 20/9/2024; poi green bond 2024 | **dentro** | [V] |
+| TEA Mantova | energia: XS1608363690 (XMSM, 2017-7/12/2025) | scaduto [rimborso da verificare] | **dentro** | [R] |
+| ESTRA | energia: il bond 2015 era su un MTF; XS1521807724 (XMSM, 2016-2023) | scaduto [rimborso da verificare] | **dentro** | [R] |
+| Alto Garda Servizi | IT0005031528 (15/7/2014, WBAH Vienna regolamentato, scad. 30/6/2033) | **in circolazione** | **fuori** | [V] |
+| Alperia | energia: XS1540956593 (2016-23/12/2026) e XS1703060746 (2017-18/10/2027), XMSM | **in circolazione** | **fuori** fino al 2027 | [V] |
+| Dolomiti Energia Holding | energia: IT0004576580 (XMSM dal 14/7/2017, scad. 2029) | **in circolazione** | **fuori** | [V] FIRDS, emissione [da verificare] |
+| Aeroporti di Roma | non verificati | – | non in controllo pubblico (Mundys 99,4 %): c. 3 | [V] azionariato |
+
+**Domanda per gli avvocati (R93).** Lo status di «società quotata» dell'art. 2 c. 1 lett. p TUSP («società che hanno emesso, alla data del 31 dicembre 2015, strumenti finanziari, diversi dalle azioni, quotati in mercati regolamentati»), richiamato dall'art. 2-bis c. 2 lett. b d.lgs. 33/2013:
+1. è un fatto storico, per cui chi ha emesso resta quotato per sempre, o vale finché quei titoli sono in circolazione?
+2. l'art. 26 c. 5-bis («successive emissioni effettuate in sostanziale continuità») lo conserva anche a chi ha rimborsato i titoli ante-2016 ma ha continuato a emettere, come FS, Veritas e SEA?
+3. come si concilia con TAR Lazio 7333/2021 e Cons. Stato 2655 e 7896/2022, che trattano la RAI come quotata dopo il rimborso del 2020?
+4. le controllate di una capogruppo non più quotata (Trenitalia, RFI) tornano nel c. 2 lett. b?
+5. l'accesso civico generalizzato vale verso le emittenti per gli atti di gara, in forza dell'art. 35 c. 1 d.lgs. 36/2023?
+
+Finché manca una risposta, le richieste alle società «non più quotate» vanno preparate sapendo che il diniego è probabile. Ogni diniego si registra come esito in R93.
+
 ## 3. I soggetti chiesti da Fabio
 
 | soggetto | qualificazione | esito | fonti |
 |---|---|---|---|
-| **Ferrovie dello Stato Italiane S.p.A.** | 100 % MEF; obbligazioni sul mercato regolamentato di Dublino dal 2013, quindi «società quotata» (TUSP lett. p) | **escludere** [V] | art. 2-bis c. 2 lett. b; TUSP art. 2 lett. p; ANAC 3/2020 p. 4 |
-| **Trenitalia S.p.A.**, **RFI S.p.A.** (e FSTechnology, Busitalia, Italferr, Ferservizi, Grandi Stazioni Rail) | controllate da FS (quotata), nessun controllo pubblico diretto: «società da esse partecipate» | **escludere** [V] (gruppo [R] per le minori); accesso documentale come gestori; contratti di servizio e di programma presso MIT e Regioni | art. 2-bis c. 2 lett. b ultimo periodo; ANAC 3/2020 (caso ANAS) |
-| **ANAS S.p.A.** | nel gruppo FS dal 18/1/2018 | **escludere** [V] | ANAC 3/2020 p. 4 |
-| **RAI S.p.A.** | strumenti quotati dal 28/5/2015 | **escludere** [V]; accesso documentale (gestore del servizio pubblico) | TAR Lazio 7333/2021; CdS 2655/2022 e 7896/2022 [R] |
-| **Cassa depositi e prestiti S.p.A.** | 82,77 % MEF; strumenti sul mercato regolamentato del Lussemburgo dal 2014 | **escludere** [V]; escluse anche le partecipate controllate tramite CDP (es. Autostrade per l'Italia, Terna tramite CDP Reti) [R] | ANAC 3/2020 p. 4 |
-| **Invitalia S.p.A.** | 100 % MEF; prestito quotato su mercato regolamentato emesso il 20/7/2017 (dopo il 31/12/2015). Si considera esclusa (art. 2-bis c. 2 lett. b e art. 26 TUSP, secondo Infratel) | **incerto**. Lettura del testo [S]: non quotata, quindi società in controllo pubblico da **includere**. Da verificare se vale l'art. 26 c. 5 (atti adottati entro il 30/6/2016) e se ci sono orientamenti ANAC o sentenze | pagina Infratel archiviata (sha256 `ddde2da1…`); TUSP artt. 2 e 26 |
-| **Infratel Italia S.p.A.** | 100 % Invitalia, in house del MIMIT; si dichiara esclusa da luglio 2017 come controllata di Invitalia | **includere** per decisione di Fabio del 2/12; il suo esito segue quello di Invitalia [S]; prevedibile un diniego motivato | come sopra |
+| **Ferrovie dello Stato Italiane S.p.A.** | 100 % MEF; titoli del 2013 (Dublino) rimborsati nel 2020-2021, poi solo emissioni dal 2016: non più «quotata» per il criterio della circolazione | **includere** (0.2; nella 0.1 escludere) [V fatti, S criterio] | § 2-bis; TUSP art. 2 lett. p; ANAC 3/2020 p. 4 (scritto quando i titoli 2013 erano in circolazione) |
+| **Trenitalia S.p.A.**, **RFI S.p.A.** (e FSTechnology, Busitalia, Italferr, Ferservizi, Grandi Stazioni Rail) | controllate da FS, che non è più quotata; nessuna emissione propria quotata al 31/12/2015 (debito del gruppo = debito della capogruppo nel bilancio FS 2015) | **includere** (c. 2 lett. b) [S criterio]; catena di controllo delle minori [R] | art. 2-bis c. 2 lett. b; § 2-bis |
+| **ANAS S.p.A.** | nel gruppo FS dal 18/1/2018; nessuna evidenza di emissioni proprie [R] | **includere** come il gruppo FS [S] | ANAC 3/2020 p. 4 (allora esclusa) |
+| **RAI S.p.A.** | titolo del 28/5/2015 rimborsato il 28/5/2020; poi titoli 2019 e 2024 | **includere** [V fatti, S criterio]; diniego probabile per la giurisprudenza; resta l'accesso documentale | § 2-bis; TAR Lazio 7333/2021; CdS 2655/2022 e 7896/2022 [R] |
+| **Cassa depositi e prestiti S.p.A.** | 82,77 % MEF; titoli EMTN del 2006 e del 2013 ancora in circolazione su XLUX (scad. 2029 e 2028); sul mercato regolamentato dal 2005, non dal 2014 | **escludere** [V]; escluse anche le partecipate controllate tramite CDP (es. Autostrade per l'Italia, Terna tramite CDP Reti) [R]; da rivedere dopo il 31/10/2029 | § 2-bis; ESMA FIRDS |
+| **Invitalia S.p.A.** | 100 % MEF; nessun titolo prima del 2016; primo prestito quotato il 20/7/2017, deliberato il 22/12/2016 (art. 26 c. 5 non applicabile). Si considera esclusa (secondo Infratel) | **includere** [V] | § 2-bis; bilancio 2015; Corte dei conti; pagina Infratel (sha256 `ddde2da1…`) |
+| **Infratel Italia S.p.A.** | 100 % Invitalia, in house del MIMIT; si dichiara esclusa da luglio 2017 come controllata di Invitalia | **includere** (decisione di Fabio del 2/12, confermata dalla verifica su Invitalia); prevedibile un diniego motivato | come sopra |
 | **ANCI** | associazione dei Comuni: l'art. 1 c. 2 d.lgs. 165/2001 comprende i Comuni «e loro consorzi e associazioni» [V]; S13 nel censimento MEF [R] | **includere** (c. 1; in subordine c. 2 lett. c) [R] | d.lgs. 165/2001 art. 1 c. 2 |
 | **Autostrade dello Stato S.p.A.** | in house del MIT, 100 % MEF (d.l. 121/2021 art. 2 c. 2-sexies; DPCM 9/4/2024 [R]) | **includere** (c. 2 lett. b) [R] | pagina «chi siamo» archiviata dall'altro agente |
 | **Società quotate e emittenti** in genere | vedi tabella § 2 | **escludere** se la data e il mercato sono provati; altrimenti **incerto** | TUSP lett. p |
@@ -87,19 +127,20 @@ Abbreviazioni: ACS = accesso civico semplice (art. 5 c. 1); ACG = accesso civico
 
 ## 4. Cosa cambia per le campagne (proposta per Fabio)
 
-Dati del 2/12/2026 (`esiti/2026-12-02/ambito-soggettivo/riepilogo.json`): ai 407 codici fiscali scartati o con scheda si applicano le regole.
-- **escludere** 52 enti, 1.072 CIG, 974 M€: quotate e partecipate da quotate (di cui Trenitalia 506 CIG e RFI 86).
-- **incerto** 218 enti, 800 CIG: 16 emittenti senza data (Invitalia, ATM, MM, CAP…) e 202 enti con natura non determinabile.
-- **includere** 37 enti, 129 CIG, oggi scartati: ANCI, Infratel e Autostrade dello Stato (incluse a mano nella versione in corso delle campagne), ISMEA, 30 consorzi di bonifica e 3 enti scartati solo perché manca la PEC.
-- **includere verso l'ente di appartenenza** 9 articolazioni, 85 CIG, tra cui 37 CIG del Dipartimento per la transizione digitale della Giustizia.
-- **includere solo per l'attività di pubblico interesse** 91 enti, 294 CIG: fondazioni ITS, gestori, partecipate di minoranza.
+Dati del 2/12/2026, versione 0.2 (`esiti/2026-12-02/ambito-soggettivo/riepilogo.json`). Le regole si applicano a 407 codici fiscali: quelli scartati dalle campagne, quelli con una scheda e quelli già classificati.
+- **includere** 60 enti, 1.081 CIG, 848 M€. Sono le società non più «quotate» (gruppo FS con Trenitalia 506 CIG e RFI 86, RAI, Invitalia, ATM, MM, SMAT, CAP, Veritas, TPER, SEA, AGSM AIM, TEA, ESTRA), ANCI, Infratel, Autostrade dello Stato, ISMEA, 30 consorzi di bonifica e gli enti scartati solo per la PEC.
+- **escludere** 43 enti, 353 CIG, 381 M€: società con azioni quotate, emittenti con titoli ante-termine in circolazione (CDP, SACE, Alto Garda Servizi, Alperia, Dolomiti Energia), partecipate da quotate e cessati.
+- **incerto** 202 enti, 511 CIG: natura non determinabile.
+- **includere verso l'ente di appartenenza** 9 articolazioni, 85 CIG.
+- **includere solo per l'attività di pubblico interesse** 93 enti, 350 CIG: fondazioni ITS, gestori, partecipate di minoranza, Trenord e Aeroporti di Roma.
 
-Le regole sono pronte per essere lette dalla pipeline delle campagne (`ambito_soggettivo` in `campagne-ict.yaml`). Se e come usarle lo decide Fabio. Questa pagina non ricalcola le campagne.
+**Effetto sulle [campagne ICT](/progetto/campagne-accesso-civico-ict/) (0.4).** Le campagne usano solo l'esito «includere». Il totale passa da 12.754 richieste a 8.037 enti (27.422 CIG) a **12.894 richieste a 8.059 enti (28.373 CIG)**. La fine stimata passa dal 9/9/2027 / 28/7/2028 al **10/3/2028 / 11/10/2030**. A spostarla sono le sole 53 richieste a Trenitalia, che devono partire a 7 o a 37 giorni di distanza l'una dall'altra. Senza Trenitalia, l'ultimo ente finirebbe il 2/9/2027 / 2/8/2028.
 
 ## Limiti
 
 - Non è un parere legale. Non abbiamo letto il testo integrale delle LG 1134/2017 (solo la Relazione AIR) né le sentenze del Consiglio di Stato su giustizia-amministrativa.it [R].
-- Le date di emissione dei titoli sono verificate solo per FS, CDP e RAI (da ANAC e dal TAR). Per le altre emittenti vale il flag MEF, che non distingue la data né il mercato [R].
+- I titoli sono verificati (§ 2-bis) per le 18 emittenti con CIG nelle campagne. Sono [R] i rimborsi di TEA ed ESTRA (dedotti dalla scadenza), gli ISIN di Veritas 2014 e SMAT 2017, i titoli di MM e SMAT (da stampa specializzata), la data di emissione del titolo di Dolomiti Energia, le emissioni proprie di ANAS e il mancato richiamo del perpetuo SACE (dedotto da FIRDS). Il codice fiscale di CDP Reti è 12084871008 (GLEIF).
+- Il criterio della circolazione è una lettura [S] decisa da Fabio, non un orientamento di ANAC o del giudice (domanda per gli avvocati, § 2-bis).
 - La catena di controllo delle società dei gruppi FS, Enel, Hera, Acea e Terna è [R], dal censimento MEF o da notizie pubbliche, non da visure.
 - La natura di ente pubblico economico dei consorzi di bonifica dipende dalla legge regionale [R].
 
@@ -107,4 +148,5 @@ Le regole sono pronte per essere lette dalla pipeline delle campagne (`ambito_so
 
 | versione | data | modifiche |
 |---|---|---|
+| 0.2 | 2/12/2026 | decisione di Fabio: «quotata» solo con titoli ante-termine ancora in circolazione su un mercato regolamentato, nessuna inclusione a priori. Verifica dei titoli di 18 emittenti (ESMA FIRDS, ISO 10383, investor relations, bilanci; prove con sha256 in `obbligazioni/`): FS e gruppo, RAI, Invitalia e 10 società locali dentro; CDP, SACE, Alto Garda Servizi, Alperia e Dolomiti Energia fuori. Aggiunti l'art. 26 c. 5-bis TUSP e il termine del 2021 per l'energia (d.l. 50/2022), la domanda per gli avvocati, l'effetto sulle campagne. `ambito_soggettivo.py` 0.2: esito deciso per ente e conservazione degli enti già classificati (#86) |
 | 0.1 | 2/12/2026 | prima versione: quadro normativo, tabella per tipo, esiti per FS, RAI, CDP, Invitalia, Infratel, ANCI, Autostrade dello Stato; regole `config/ambito_soggettivo.yaml` 0.1 e tabella `dati/ambito-soggettivo/enti.csv` (#86) |

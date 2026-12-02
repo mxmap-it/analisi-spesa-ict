@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Ambito soggettivo dell'accesso civico per gli enti esclusi o incerti delle campagne ICT (#86). Versione 0.1 (2/12/2026).
+"""Ambito soggettivo dell'accesso civico per gli enti esclusi o incerti delle campagne ICT (#86). Versione 0.2 (2/12/2026).
+
+0.2: una scheda per ente può fissare `esito` (con `decisione`, es. «Fabio 2/12/2026»): l'esito deciso vince su quello
+del tipo, che resta come qualificazione giuridica; colonna `decisione` in enti.csv. Schede `obbligazioni` (verifica dei
+titoli quotati emessi entro il 31/12/2015) riportate nella colonna `verifica`.
 
 Applica le regole conoscitive di config/ambito_soggettivo.yaml (tipi di soggetto con base giuridica, fonti, esito) agli
 scarti delle campagne di accesso civico (esiti/<data>/accesso-civico/campagne/scarti.csv, prodotto da
 tools/verifiche/campagne_accesso_civico_ict.py, che questo strumento NON ricalcola) e al censimento MEF 2023.
-Per ogni codice fiscale scartato (più quelli con una scheda nel YAML, anche se le campagne li includono), in ordine (la prima che corrisponde vince):
+Per ogni codice fiscale scartato (più quelli con una scheda nel YAML e quelli già nella tabella precedente, anche se le campagne li includono), in ordine (la prima che corrisponde vince):
   1. scheda per ente (`enti` nel YAML, verificata a mano con le fonti);
   2. regole sulla denominazione (`regole_nome`);
   3. flag del censimento MEF 2023 (`regole_mef`: azioni quotate, controllata da quotata, strumenti quotati);
@@ -27,7 +31,7 @@ from pathlib import Path
 
 import yaml
 
-VERSIONE = "0.1"
+VERSIONE = "0.2"
 R = Path(__file__).resolve().parents[2]
 CONF = R / "config/ambito_soggettivo.yaml"
 MEF = R / ("archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/"
@@ -35,7 +39,7 @@ MEF = R / ("archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrim
 OUT = R / "dati/ambito-soggettivo/enti.csv"
 CIG_RE = re.compile(r"\b([0-9A-Z]{10})\b")
 CAMPI = ["cf", "denominazione", "tipo", "regola", "esito", "base_giuridica", "livello", "fonti", "motivazione",
-         "motivo_campagne", "campagne", "cig", "importo", "verifica"]
+         "motivo_campagne", "campagne", "cig", "importo", "verifica", "decisione"]
 
 
 def sha(p):
@@ -114,6 +118,15 @@ def main():
     flag = mef_flag()
     righe = []
     ee = scarti_per_ente(scarti)
+    # 0.2: gli enti già classificati restano nella tabella anche se le campagne, grazie a questa stessa tabella, non li
+    # scartano più (altrimenti un ente incluso uscirebbe alla rigenerazione successiva: dipendenza circolare)
+    prec = {r["cf"]: r for r in csv.DictReader(open(OUT, encoding="utf-8"))} if OUT.exists() else {}
+    for cf, r in prec.items():
+        if cf not in ee:
+            ee[cf] = {"nome": collections.Counter([r["denominazione"]]),
+                      "motivi": collections.Counter({re.sub(r" \(\d+\)$", "", r["motivo_campagne"].split("; ")[0]): 1}),
+                      "campagne": set(r["campagne"]), "cig": {f"_{i}": 0.0 for i in range(int(r["cig"] or 0))},
+                      "importo_prec": float(r["importo"] or 0)}
     for cf in conf["enti"]:  # le schede compaiono sempre, anche se l'ente non è (più) fra gli scarti
         ee.setdefault(cf, {"nome": collections.Counter([conf["enti"][cf]["denominazione"]]),
                            "motivi": collections.Counter({"non scartato dalle campagne": 1}), "campagne": set(), "cig": {}})
@@ -122,15 +135,19 @@ def main():
         motivo = e["motivi"].most_common(1)[0][0]
         tipo, regola, liv, mot, fonti = classifica(conf, cf, nome, motivo, flag.get(cf, set()))
         t = tipi[tipo]
+        sch = conf["enti"].get(cf, {})
+        ob = sch.get("obbligazioni") or {}
         righe.append({
             "cf": cf, "denominazione": conf["enti"].get(cf, {}).get("denominazione", nome), "tipo": tipo,
-            "regola": regola, "esito": t["esito"], "base_giuridica": t["base"],
+            "regola": regola, "esito": sch.get("esito") or t["esito"], "base_giuridica": t["base"],
             # il livello dell'ente non può essere più forte di quello del tipo
             "livello": "V" if liv == "V" and t["livello"] == "V" else "R",
             "fonti": " ".join(dict.fromkeys(list(fonti) + list(t.get("fonti", [])))),
             "motivazione": mot, "motivo_campagne": "; ".join(f"{k} ({n})" for k, n in e["motivi"].most_common()),
             "campagne": "".join(sorted(e["campagne"])), "cig": len(e["cig"]),
-            "importo": round(sum(e["cig"].values())), "verifica": t.get("verifica", "")})
+            "importo": round(e.get("importo_prec") or sum(e["cig"].values())),
+            "verifica": (f"obbligazioni ante-2016: {ob['esito']}" if ob else t.get("verifica", "")),
+            "decisione": sch.get("decisione", "")})
     righe.sort(key=lambda r: (-r["importo"], r["cf"]))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="") as f:

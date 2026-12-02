@@ -7,9 +7,22 @@
 # Lo usa tools/verifiche/ambito_soggettivo.py, che produce dati/ambito-soggettivo/enti.csv dagli scarti delle campagne.
 # Pagina: sito/content/progetto/ambito-soggettivo-accesso-civico.md
 formato: spesaict.ambito-soggettivo/1
-versione: "0.1"
+versione: "0.2"
 data: 2026-12-02
 stato: proposta   # diventa «approvata» solo con decisione di Fabio in DECISIONI.md
+# 0.2 (2/12/2026, decisione di Fabio): una società è «quotata» per strumenti diversi dalle azioni solo se ha ANCORA IN
+# CIRCOLAZIONE uno strumento emesso entro il termine della lett. p e quotato su un mercato regolamentato (criterio_quotate).
+
+# ------------------------------------------------------------------ criterio per le emittenti di strumenti diversi dalle azioni
+criterio_quotate:
+  decisione: "Fabio, 2/12/2026 (DECISIONI.md): nessuna inclusione o esclusione a priori di FS, Trenitalia, RFI, RAI, CDP, Invitalia; decide la verifica dei titoli"
+  regola: "la società è «quotata» ai fini dell'art. 2-bis c. 2 lett. b d.lgs. 33/2013 solo se ha in circolazione oggi almeno uno strumento finanziario diverso dalle azioni emesso entro il 31/12/2015 (31/12/2021 per il comparto energetico, art. 52 c. 1-bis d.l. 50/2022) e ammesso, su richiesta dell'emittente, a un mercato regolamentato UE; se tutti quei titoli sono rimborsati restano solo emissioni successive e la società non è più «quotata»: si qualifica per il controllo (c. 2 lett. b se in controllo pubblico, c. 3 se partecipata)"
+  controllate: "una controllata è «partecipata da quotata» (esclusa) solo se la capogruppo resta quotata per questo criterio o per azioni; se la capogruppo non è più quotata, la controllata è controllata da PA non per il tramite di quotate (c. 2 lett. b). Si verificano anche le emissioni proprie della controllata"
+  mercato_regolamentato: "dal codice MIC (ISO 10383, campo MARKET CATEGORY CODE = RMKT) delle sedi in ESMA FIRDS: XLUX (Borsa del Lussemburgo), XMSM (Euronext Dublin MSM), MOTX (MOT) sono regolamentati; EMTF (Euro MTF), XMOT (ExtraMOT), Euronext Dublin GEM, Vienna MTF, EuroTLX no"
+  fonti_dei_fatti: "ESMA FIRDS per LEI e ISIN (sedi, date di ammissione e di fine negoziazione), GLEIF (LEI), siti investor relations, final terms, bilanci, Corte dei conti"
+  livello: S
+  dubbio_giuridico: "la lettera p usa il passato («hanno emesso, alla data del 31 dicembre 2015»): letta come fatto storico, chi ha emesso resta quotata per sempre; l'art. 26 c. 5-bis TUSP fa salve per le emittenti le esenzioni anche «in virtù della proroga dello strumento finanziario o di successive emissioni effettuate in sostanziale continuità»; il TAR Lazio 7333/2021 ha trattato la RAI come quotata quando il bond del 2015 era già rimborsato (5/2020). Domanda per gli avvocati in R93 [da verificare]"
+
 
 # ------------------------------------------------------------------ esiti per le campagne
 esiti:
@@ -40,6 +53,23 @@ fonti:
     url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2016-08-19;175~art26!vig="
     livello: V
     nota: "esonera dal TUSP per dodici mesi dall'entrata in vigore; non modifica la definizione dell'art. 2 lett. p, a cui rinvia l'art. 2-bis d.lgs. 33/2013 [S]"
+  tusp-art26c5bis:
+    titolo: "d.lgs. 175/2016, art. 26 c. 5-bis: alle emittenti di strumenti diversi dalle azioni «continuano ad applicarsi» le esenzioni dei commi 1 c. 5 e 26 c. 5 «in virtù della proroga dello strumento finanziario o di successive emissioni effettuate in sostanziale continuità»"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2016-08-19;175~art26!vig="
+    prova: report/metodo/prove-ambito-soggettivo/obbligazioni/tusp-art26-normattiva-2026.html
+    livello: V
+    nota: "argomento contro il criterio della circolazione: la continuità delle emissioni conserva il regime delle emittenti [S]"
+  dl50-2022-art52c1bis:
+    titolo: "d.l. 17 maggio 2022, n. 50, art. 52 c. 1-bis (conv. l. 91/2022): per le società del comparto energetico il termine della lett. p è il 31/12/2021"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2016-08-19;175~art2!vig="
+    prova: report/metodo/prove-ambito-soggettivo/obbligazioni/tusp-art2-normattiva-2026.html
+    livello: V
+  esma-firds:
+    titolo: "ESMA, Financial Instruments Reference Data System (FIRDS): strumenti ammessi a negoziazione per LEI e ISIN, con sede (MIC), richiesta dell'emittente, date di ammissione e di fine (ultimo aggiornamento 29/11/2026)"
+    url: "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=lei:<LEI>"
+    prova: report/metodo/prove-ambito-soggettivo/obbligazioni/*-esma-firds-*.json e iso10383-mic-2026.csv
+    livello: V
+    nota: "copre gli strumenti attivi dal 3/1/2018: un titolo ante-2016 ancora in circolazione su un mercato regolamentato UE vi compare per forza"
   dlgs165-art1c2:
     titolo: "d.lgs. 30 marzo 2001, n. 165, art. 1 c. 2 («le Regioni, le Province, i Comuni, le Comunità montane, e loro consorzi e associazioni»)"
     url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2001-03-30;165~art1!vig="
@@ -170,7 +200,7 @@ tipi:
     fonti: [dlgs33-art2bis, tusp-art2, tar-lazio-7333-2021, cds-7896-2022, anac-segnalazione-3-2020]
     livello: V
   - id: societa-quotata-strumenti
-    descrizione: "società a partecipazione pubblica che ha emesso entro il 31/12/2015 strumenti finanziari diversi dalle azioni quotati in mercati regolamentati (es. FS Italiane dal 2013, CDP dal 2014, RAI dal 28/5/2015)"
+    descrizione: "società a partecipazione pubblica con ancora in circolazione strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 (31/12/2021 per il comparto energetico) e quotati in mercati regolamentati (criterio_quotate 0.2: CDP fino al 2029, SACE con un perpetuo); FS e RAI hanno rimborsato i titoli ante-2016 e non lo sono più"
     base: "art. 2-bis c. 2 lett. b, ultimo periodo; TUSP art. 2 lett. p, secondo periodo"
     trasparenza: "esclusa"
     acs: "no"
@@ -182,7 +212,7 @@ tipi:
     fonti: [dlgs33-art2bis, tusp-art2, anac-segnalazione-3-2020, tar-lazio-7333-2021, cds-7896-2022, tar-lazio-2022-quotate]
     livello: V
   - id: partecipata-da-quotata
-    descrizione: "società partecipata o controllata da una quotata e non controllata o partecipata da PA se non per il tramite di quotate (es. Trenitalia, RFI, ANAS, FSTechnology, Busitalia: Gruppo FS; Rai Way è anche quotata in proprio)"
+    descrizione: "società partecipata o controllata da una quotata e non controllata o partecipata da PA se non per il tramite di quotate (es. partecipate di CDP come Autostrade per l'Italia, gruppi Enel, Hera, Acea, Terna; il Gruppo FS non più dalla 0.2)"
     base: "art. 2-bis c. 2 lett. b, ultimo periodo («nonché delle società da esse partecipate...»)"
     trasparenza: "esclusa"
     acs: "no"
@@ -257,7 +287,7 @@ tipi:
 regole_nome:   # regex sulla denominazione (maiuscole e minuscole indifferenti)
   - {regex: "consorzio (di|per la) bonifica", tipo: ente-pubblico-economico, livello: R, nota: "ente pubblico economico per la legge regionale [da verificare per regione]"}
   - {regex: "^(I\\.?T\\.?S\\.?|ITS|fondazione its|fondazione istituto tecnico superiore)\\b|istituto tecnico superiore", tipo: ente-privato-pubblico-interesse, livello: R, nota: "fondazione ITS Academy (l. 99/2022): requisiti del c. 2 lett. c (organo tutto designato da PA) da verificare; almeno c. 3"}
-  - {regex: "trenitalia|rete ferroviaria italiana|\\bRFI\\b|fstechnology|busitalia|italferr|ferservizi|mercitalia|fs sistemi urbani|grandi stazioni|\\banas\\b|fs logistix|fs security|fs international", tipo: partecipata-da-quotata, livello: R, nota: "Gruppo Ferrovie dello Stato Italiane: controllata da FS Italiane S.p.A., società quotata (strumenti diversi dalle azioni sul mercato regolamentato di Dublino dal 2013; ANAC, atto di segnalazione 3/2020, p. 4)"}
+  - {regex: "trenitalia|rete ferroviaria italiana|\\bRFI\\b|fstechnology|busitalia|italferr|ferservizi|mercitalia|fs sistemi urbani|grandi stazioni|\\banas\\b|fs logistix|fs security|fs international", tipo: societa-controllo-pubblico, livello: R, nota: "Gruppo Ferrovie dello Stato Italiane: controllata da FS Italiane S.p.A., che dalla 0.2 non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021, criterio_quotate): c. 2 lett. b [S sul criterio; catena di controllo R]"}
   - {regex: "^(comando|dipartimento|reparto|legione|centro .*(guardia di finanza|carabinieri|esercito|marina|aeronautica)|scuola nazionale dell.amministrazione|istituto centrale per gli archivi|segretariato|direzione (generale|regionale)|provveditorato|prefettura|questura)", tipo: articolazione-pa, livello: R, nota: "articolazione di un ministero o di un'amministrazione centrale: richiesta all'ente di appartenenza"}
 
 regole_mef:    # dai campi del censimento MEF 2023 per il codice fiscale
@@ -282,40 +312,69 @@ regole_motivo: # dal motivo dello scarto delle campagne (testo prima dei due pun
 enti:
   "06359501001":
     denominazione: "Ferrovie dello Stato Italiane S.p.A."
-    tipo: societa-quotata-strumenti
-    motivazione: "100 % MEF, ma emette dal 2013 strumenti diversi dalle azioni sul mercato regolamentato di Dublino, prima del 31/12/2015: «società quotata» (TUSP art. 2 lett. p), esclusa dall'art. 2-bis c. 2 lett. b con le società da essa partecipate"
-    fonti: [anac-segnalazione-3-2020, dlgs33-art2bis, tusp-art2]
-    livello: V
+    tipo: societa-controllo-pubblico
+    motivazione: "100 % MEF. I soli titoli quotati su mercato regolamentato emessi entro il 31/12/2015 (EMTN serie 1 e 2, Irish Stock Exchange, 2013) sono rimborsati nel 2020 e nel 2021; la serie 3 (sottoscritta dalla BEI il 23/12/2015) è regolata il 12/1/2016 ed è rimborsata; i prestiti Eurofima non sono quotati. Restano solo emissioni dal 25/7/2016 (16 serie al 31/12/2025, 6.740 M€). Per il criterio della circolazione non è più «quotata»: società in controllo pubblico (c. 2 lett. b) [S sul criterio; fatti V]. Fino alla 0.1 era esclusa come quotata (ANAC 3/2020, quando le serie 1 e 2 erano in circolazione)"
+    obbligazioni:
+      esito: "nessuno strumento ante-2016 su mercato regolamentato in circolazione"
+      termine: "2015-12-31"
+      ante_2016:
+        - {isin: XS0954248729, emissione: 2013-07-22, scadenza: 2020-07-22, importo: "750 M€ 4,00%", mercato: "Irish SE regulated market (XMSM)", stato: "rimborsato 7/2020 (bilancio FS 2020)"}
+        - {isin: XS1004118904, emissione: 2013-12-13, scadenza: 2021-12-13, importo: "600 M€ 3,50%", mercato: "Irish SE regulated market (XMSM)", stato: "rimborsato 2021 (bilancio FS 2022)"}
+      a_cavallo: [{isin: XS1339002500, emissione: 2016-01-12, scadenza: 2025-12-31, nota: "final terms del 23/12/2015, regolamento 2016; rimborsato"}]
+      prove: [obbligazioni/fs-pagina-emtn-2026-12-02.html, obbligazioni/fs-final-terms-serie1-2013.pdf, obbligazioni/fs-final-terms-serie2-2013.pdf, obbligazioni/fs-final-terms-serie3-2016.pdf, obbligazioni/fs-annual-report-2015.pdf, "lavoro: fs-annual-report-2020/2022/2025.pdf"]
+      livello: V
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    fonti: [tusp-art2, dlgs33-art2bis, esma-firds]
+    livello: R
   "05403151003":
     denominazione: "Trenitalia S.p.A."
-    tipo: partecipata-da-quotata
-    motivazione: "controllata al 100 % da FS Italiane (quotata); nessuna PA la controlla se non per il tramite di FS: esclusa (art. 2-bis c. 2 lett. b, ultimo periodo). Gestore di pubblico servizio: resta l'accesso documentale (art. 23 l. 241/1990)"
-    fonti: [dlgs33-art2bis, anac-segnalazione-3-2020, l241-art22-23]
-    livello: V
+    tipo: societa-controllo-pubblico
+    motivazione: "controllata al 100 % da FS Italiane, che per il criterio della circolazione non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021): controllata dal MEF non per il tramite di quotate, c. 2 lett. b [S sul criterio]; nessuna emissione propria quotata al 31/12/2015 (debito consolidato del gruppo = debito della capogruppo nel bilancio FS 2015) [V]. gestore del trasporto ferroviario passeggeri"
+    obbligazioni: {esito: "nessuna emissione propria; capogruppo FS non più quotata", termine: "2015-12-31", livello: V}
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    fonti: [dlgs33-art2bis, tusp-art2, esma-firds]
+    livello: R
   "01585570581":
     denominazione: "Rete Ferroviaria Italiana S.p.A."
-    tipo: partecipata-da-quotata
-    motivazione: "controllata al 100 % da FS Italiane (quotata): esclusa come Trenitalia; gestore dell'infrastruttura ferroviaria nazionale, accesso documentale possibile; i contratti di programma stanno anche presso il MIT"
-    fonti: [dlgs33-art2bis, anac-segnalazione-3-2020, l241-art22-23]
-    livello: V
+    tipo: societa-controllo-pubblico
+    motivazione: "controllata al 100 % da FS Italiane, che per il criterio della circolazione non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021): controllata dal MEF non per il tramite di quotate, c. 2 lett. b [S sul criterio]; nessuna emissione propria quotata al 31/12/2015 (debito consolidato del gruppo = debito della capogruppo nel bilancio FS 2015) [V]. gestore dell'infrastruttura ferroviaria nazionale"
+    obbligazioni: {esito: "nessuna emissione propria; capogruppo FS non più quotata", termine: "2015-12-31", livello: V}
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    fonti: [dlgs33-art2bis, tusp-art2, esma-firds]
+    livello: R
   "15032391003":
     denominazione: "FSTechnology S.p.A."
-    tipo: partecipata-da-quotata
-    motivazione: "società ICT del Gruppo FS, controllata da FS Italiane (quotata) [controllo da verificare su visura]"
+    tipo: societa-controllo-pubblico
+    motivazione: "società ICT del Gruppo FS (costituita nel 2019), controllata da FS Italiane, non più quotata per il criterio della circolazione: c. 2 lett. b [S; controllo da verificare su visura]"
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
     fonti: [dlgs33-art2bis]
     livello: R
   "06705490966":
     denominazione: "Trenord S.r.l."
-    tipo: partecipata-da-quotata
-    motivazione: "partecipata in parti uguali da FNM S.p.A. (azioni quotate) e Trenitalia (partecipata da FS, quotata) [quote da verificare]: nessuna PA la controlla se non per il tramite di quotate"
+    tipo: partecipata-non-controllo
+    motivazione: "50 % FNM S.p.A. (azioni quotate) e 50 % Trenitalia [quote da verificare]. Con FS non più quotata, Trenord è partecipata da PA non per il tramite di quotate (tramite Trenitalia), quindi non è esclusa; il controllo è congiunto e non di una sola parte pubblica: almeno c. 3 (attività di pubblico interesse) [S, da verificare su patti parasociali]"
     fonti: [dlgs33-art2bis]
     livello: R
   "06382641006":
     denominazione: "RAI - Radiotelevisione italiana S.p.A."
-    tipo: societa-quotata-strumenti
-    motivazione: "emette strumenti finanziari quotati dal 28/5/2015: «società quotata»; il giudice amministrativo l'ha esclusa dall'accesso civico (TAR Lazio 7333/2021; Cons. Stato VI 2655/2022 e 7896/2022), resta l'accesso documentale come gestore del servizio pubblico radiotelevisivo"
-    fonti: [tar-lazio-7333-2021, cds-7896-2022, tusp-art2]
-    livello: V
+    tipo: societa-controllo-pubblico
+    motivazione: "99,56 % MEF. Unico titolo ante-2016: XS1237519571 (28/5/2015, 350 M€, Euronext Dublin MSM, regolamentato), rimborsato a scadenza il 28/5/2020; poi solo emissioni 2019 (rimborsata 12/2024) e 2024 (scad. 2029). Per il criterio della circolazione non è più «quotata»: c. 2 lett. b [S]. ATTENZIONE: TAR Lazio 7333/2021 e Cons. Stato 2655 e 7896/2022 l'hanno trattata come quotata quando il titolo 2015 era già rimborsato: diniego probabile; resta l'accesso documentale come gestore del servizio pubblico"
+    obbligazioni:
+      esito: "nessuno strumento ante-2016 su mercato regolamentato in circolazione"
+      termine: "2015-12-31"
+      ante_2016:
+        - {isin: XS1237519571, emissione: 2015-05-28, scadenza: 2020-05-28, importo: "350 M€ 1,5%", mercato: "Euronext Dublin MSM (XMSM)", stato: "rimborsato 5/2020 (bilancio RAI 2020; FIRDS fine negoziazione 28/5/2020)"}
+      post_2015: [XS2089322098 (2019-2024, rimborsato), XS2844410287 (2024-2029, in circolazione)]
+      prove: [obbligazioni/rai-esma-firds-lei-2026.json, obbligazioni/rai-esma-firds-XS1237519571-2026.json, obbligazioni/rai-ise-quotazione-2015-mondovisione.html, obbligazioni/rai-admission-notice-2024.pdf, "lavoro: rai-bilancio-2017/2020/2024/2025.pdf"]
+      livello: V
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    fonti: [tusp-art2, esma-firds, tar-lazio-7333-2021, cds-7896-2022]
+    livello: R
   "05820021003":
     denominazione: "Rai Way S.p.A."
     tipo: societa-quotata-azioni
@@ -325,19 +384,36 @@ enti:
   "80199230584":
     denominazione: "Cassa depositi e prestiti S.p.A."
     tipo: societa-quotata-strumenti
-    motivazione: "82,77 % MEF; emette dal 2014 strumenti diversi dalle azioni sul mercato regolamentato del Lussemburgo: «società quotata» esclusa (ANAC lo cita come anomalia da correggere); escluse anche le sue partecipate non controllate da PA in altro modo (es. CDP Reti, Terna, Autostrade per l'Italia tramite Holding Reti Autostradali)"
-    fonti: [anac-segnalazione-3-2020, dlgs33-art2bis, tusp-art2]
+    motivazione: "82,77 % MEF. Ha ancora in circolazione due titoli EMTN emessi prima del 2016 e ammessi su richiesta dell'emittente al mercato regolamentato della Borsa del Lussemburgo (XLUX): IT0004980394 (11/12/2013, scad. 11/12/2028, 200 M€) e IT0004124464 (31/10/2006, scad. 31/10/2029, 44 M€) [V, FIRDS 29/11/2026 ed elenco attivo su cdp.it]: resta «società quotata» anche per il criterio della circolazione, esclusa con le partecipate controllate tramite CDP; da rivalutare dopo il 31/10/2029 (salvo riacquisti). Nota: quota su mercato regolamentato dal 2005, non dal 2014 come scrive ANAC"
+    obbligazioni:
+      esito: "ancora in circolazione"
+      termine: "2015-12-31"
+      ante_2016:
+        - {isin: IT0004980394, emissione: 2013-12-11, scadenza: 2028-12-11, importo: "200 M€ 4,5%", mercato: "XLUX (regolamentato)", stato: "in circolazione"}
+        - {isin: IT0004124464, emissione: 2006-10-31, scadenza: 2029-10-31, importo: "44 M€ variabile", mercato: "XLUX (regolamentato)", stato: "in circolazione"}
+        - {isin: IT0005105488, emissione: 2015-04-09, scadenza: 2025-04-09, importo: "750 M€", mercato: "XLUX", stato: "scaduto"}
+      prove: [obbligazioni/cdp-esma-firds-lei-2026.json, obbligazioni/cdp-esma-firds-IT0004980394-2026.json, obbligazioni/cdp-esma-firds-IT0004124464-2026.json, obbligazioni/cdp-pagina-dip-emtn-2026.html, obbligazioni/cdp-emtn-base-prospectus-2014.pdf]
+      livello: V
+    fonti: [anac-segnalazione-3-2020, dlgs33-art2bis, tusp-art2, esma-firds]
     livello: V
   "05678721001":
     denominazione: "Invitalia S.p.A. (Agenzia nazionale per l'attrazione degli investimenti e lo sviluppo d'impresa)"
-    tipo: emittente-strumenti-data-ignota
-    motivazione: "100 % MEF; si considera esclusa dal 2017 per un prestito obbligazionario quotato su mercato regolamentato emesso il 20/7/2017 (dichiarazione di Infratel, sua controllata). Secondo il testo, la definizione di quotata richiede l'emissione «al 31 dicembre 2015» (TUSP art. 2 lett. p) e l'art. 26 c. 5 dà solo un esonero transitorio di 12 mesi: se l'emissione è del 2017 Invitalia resterebbe società in controllo pubblico (c. 2 lett. b) e andrebbe inclusa [S]. Serve una verifica (atti adottati entro il 30/6/2016? orientamenti ANAC o giurisprudenza su Invitalia) e una decisione di Fabio"
-    fonti: [infratel-societa-trasparente, tusp-art2, tusp-art26c5, mef-partecipazioni-2023]
-    livello: R
+    tipo: societa-controllo-pubblico
+    motivazione: "100 % MEF. Nessun titolo emesso entro il 31/12/2015 (bilancio 2015: «titoli in circolazione» vuota nel 2014 e 2015); primo prestito quotato XS1649668792 del 20/7/2017 (XLUX), deliberato dall'assemblea il 22/12/2016, dopo il 30/6/2016, quindi l'art. 26 c. 5 non si applica; poi XS2530435473 (2022-2025, estinto) e XS3114394995 (2025-2030). Non è «quotata»: c. 2 lett. b [V sui fatti]. Si dichiara esclusa dal 2017 (pagina di Infratel): diniego possibile"
+    obbligazioni:
+      esito: "mai emessi strumenti quotati prima del 2016"
+      termine: "2015-12-31"
+      post_2015: [XS1649668792 (2017-2022, rimborsato), XS2530435473 (2022-2025, estinto), XS3114394995 (2025-2030)]
+      prove: [obbligazioni/invitalia-bilancio-2015.pdf, obbligazioni/invitalia-cortedeiconti-esercizio2015-p65.pdf, obbligazioni/invitalia-cs-2017-07-19.pdf, obbligazioni/invitalia-esma-firds-lei-2026.json, obbligazioni/invitalia-prospectus-2025.pdf]
+      livello: V
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    fonti: [tusp-art2, tusp-art26c5, esma-firds, infratel-societa-trasparente]
+    livello: V
   "07791571008":
     denominazione: "Infratel Italia S.p.A."
     tipo: societa-controllo-pubblico
-    motivazione: "100 % Invitalia (100 % MEF), in house del MIMIT. Si dichiara esclusa dal d.lgs. 33/2013 da luglio 2017 come controllata di Invitalia emittente: vale lo stesso dubbio di Invitalia [S]. Inclusa per decisione di Fabio del 2/12/2026; aspettarsi un diniego motivato con art. 2-bis c. 2 lett. b e art. 26 TUSP. Coerenza: Invitalia e Infratel vanno trattate allo stesso modo"
+    motivazione: "100 % Invitalia (100 % MEF), in house del MIMIT. Si dichiara esclusa dal d.lgs. 33/2013 da luglio 2017 come controllata di Invitalia emittente: vale lo stesso dubbio di Invitalia [S]. Inclusa per decisione di Fabio del 2/12/2026; con la verifica 0.2 Invitalia non è «quotata» (nessun titolo prima del 2016), quindi anche Infratel è in controllo pubblico non per il tramite di quotate; aspettarsi comunque un diniego motivato con art. 2-bis c. 2 lett. b e art. 26 TUSP"
     fonti: [infratel-societa-trasparente, tusp-art2, tusp-art26c5]
     livello: R
   "80118510587":
@@ -354,10 +430,13 @@ enti:
     livello: R
   "80208450587":
     denominazione: "ANAS S.p.A."
-    tipo: partecipata-da-quotata
-    motivazione: "nel Gruppo FS dal 18/1/2018 (art. 49 c. 2 d.l. 50/2017): ANAC rileva che resta esclusa sia dagli obblighi di pubblicazione sia dall'accesso civico generalizzato"
-    fonti: [anac-segnalazione-3-2020]
-    livello: V
+    tipo: societa-controllo-pubblico
+    motivazione: "nel Gruppo FS dal 18/1/2018: ANAC (3/2020) la riteneva esclusa come partecipata di FS quotata; con FS non più quotata per il criterio della circolazione è controllata da PA non per il tramite di quotate (c. 2 lett. b) [S]. Emissioni proprie quotate al 31/12/2015: nessuna evidenza (Corte dei conti sull'esercizio 2015; bilancio 2024) [R, da verificare sul bilancio ANAS 2015]"
+    obbligazioni: {esito: "nessuna evidenza di emissioni proprie [da verificare]", termine: "2015-12-31", livello: R}
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    fonti: [anac-segnalazione-3-2020, dlgs33-art2bis]
+    livello: R
   "97016000586":
     denominazione: "ENAV S.p.A."
     tipo: societa-quotata-azioni
@@ -404,6 +483,200 @@ enti:
     denominazione: "Hera Comm S.p.A."
     tipo: partecipata-da-quotata
     motivazione: "Gruppo Hera (azioni quotate) [R]"
+    fonti: [dlgs33-art2bis]
+    livello: R
+  "05804521002":
+    denominazione: "SACE S.p.A."
+    tipo: societa-quotata-strumenti
+    motivazione: "100 % MEF. Subordinato perpetuo XS1182150950 (500 M€, emesso 2/2015) ammesso su richiesta dell'emittente al mercato regolamentato della Borsa del Lussemburgo (XLUX) dal 10/2/2015, senza fine negoziazione; il richiamo di 2/2025 risulta non esercitato (cedola ricalcolata, record FIRDS del 14/2/2025) [V FIRDS; avviso ufficiale da verificare]; Corte dei conti: passività subordinate 493,5 M€ al 31/12/2024. Resta «società quotata»"
+    obbligazioni:
+      esito: "ancora in circolazione"
+      termine: "2015-12-31"
+      ante_2016: [{isin: XS1182150950, emissione: 2015-02-10, scadenza: perpetuo, importo: "500 M€ 3,875% poi reset", mercato: "XLUX (regolamentato)", stato: "in circolazione"}]
+      prove: [obbligazioni/sace-esma-firds-lei-2026.json, obbligazioni/sace-esma-firds-XS1182150950-2026.json, "lavoro: sace-cortedeiconti-relazione-2024-doc-xxxv-3.pdf"]
+      livello: V
+    fonti: [tusp-art2, esma-firds]
+    livello: V
+  "97230720159":
+    denominazione: "ATM - Azienda Trasporti Milanesi S.p.A."
+    tipo: societa-controllo-pubblico
+    motivazione: "100 % Comune di Milano [R]. Primo prestito quotato XS1653969953 dell'8/8/2017 (ISE regolamentato, scad. 2024); al 31/12/2016 prestiti obbligazionari a zero: mai «quotata» per la lett. p (resta il tema art. 26 c. 5, transitorio)"
+    obbligazioni:
+      esito: "mai emessi strumenti quotati prima del 2016"
+      termine: "2015-12-31"
+      titoli: "XS1653969953 (2017-2024)"
+      prove: [lavoro/obbligazioni/atm-bilancio-2017.pdf]
+      livello: V
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    fonti: [tusp-art2, esma-firds]
+    livello: R
+  "01742310152":
+    denominazione: "MM S.p.A."
+    tipo: societa-controllo-pubblico
+    motivazione: "100 % Comune di Milano [R]. Project bond idrico 100 M€ (IT0005225898 [R]), dicembre 2016, Euronext Dublin regolamentato, scad. 2035: emesso dopo il 31/12/2015"
+    obbligazioni:
+      esito: "mai emessi strumenti quotati prima del 2016"
+      termine: "2015-12-31"
+      titoli: "IT0005225898 (12/2016-2035) [R]"
+      prove: [aziendabanca.it 31/12/2016; presentazione MM 2022]
+      livello: R
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    fonti: [tusp-art2, esma-firds]
+    livello: R
+  "07937540016":
+    denominazione: "SMAT - Società Metropolitana Acque Torino S.p.A."
+    tipo: societa-controllo-pubblico
+    motivazione: "Comuni della Città metropolitana di Torino [R]. Bond 135 M€ 1,95 % del 2017 su ISE regolamentato (ISIN da verificare): emesso dopo il 31/12/2015"
+    obbligazioni:
+      esito: "mai emessi strumenti quotati prima del 2016 [R]"
+      termine: "2015-12-31"
+      titoli: "bond 2017 135 M€ (ISIN da verificare)"
+      prove: [aziendabanca.it; avviso SMAT 20/3/2024]
+      livello: R
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    fonti: [tusp-art2, esma-firds]
+    livello: R
+  "13187590156":
+    denominazione: "CAP Holding S.p.A."
+    tipo: societa-controllo-pubblico
+    motivazione: "Comuni della Città metropolitana di Milano [R]. Il bond 2005 IT0003853568 è «ordinario e non quotato» (ultima rata 2019); primo quotato XS1656754873 del 2/8/2017 (ISE MSM): mai «quotata» per la lett. p; la società invoca l'art. 26 c. 5 (atti comunicati alla Corte dei conti il 21/11/2016), regime transitorio [S]"
+    obbligazioni:
+      esito: "mai emessi strumenti quotati prima del 2016"
+      termine: "2015-12-31"
+      titoli: "IT0003853568 (2005, non quotato); XS1656754873 (2017-2024)"
+      prove: [lavoro/obbligazioni/cap-bilancio-consolidato-2015.pdf, lavoro/obbligazioni/cap-bilancio-consolidato-2017.pdf]
+      livello: V
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    fonti: [tusp-art2, esma-firds]
+    livello: R
+  "03341820276":
+    denominazione: "Veritas S.p.A."
+    tipo: societa-controllo-pubblico
+    motivazione: "Comuni del bacino veneziano [R]. Bond 100 M€ 4,25 % di novembre 2014 sull'ISE Main Securities Market (regolamentato), rimborsato il 14/5/2021; dopo solo il SLB 2020 (scad. 2027). La società si dichiara «quotata» per la lett. p e invoca la continuità delle emissioni (art. 26 c. 5-bis): per il criterio della circolazione non lo è più [S]; diniego probabile"
+    obbligazioni:
+      esito: "ante-2016 su regolamentato, tutti rimborsati"
+      termine: "2015-12-31"
+      titoli: "bond 11/2014 100 M€ (ISIN da verificare), rimborsato 14/5/2021; SLB 12/2020-2027"
+      prove: [lavoro/obbligazioni/veritas-bilancio-2016.pdf, lavoro/obbligazioni/veritas-bilancio-2020.pdf]
+      livello: V
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    fonti: [tusp-art2, esma-firds]
+    livello: R
+  "03182161202":
+    denominazione: "TPER S.p.A."
+    tipo: societa-controllo-pubblico
+    motivazione: "Regione Emilia-Romagna 46 %, Comune di Bologna 30 % e altri enti [R]: controllo pubblico congiunto (la società si dice «non di controllo») [S]. Primo bond 15/9/2017 (ISE MSM): mai «quotata» per la lett. p; invoca l'art. 26 c. 5"
+    obbligazioni:
+      esito: "mai emessi strumenti quotati prima del 2016"
+      termine: "2015-12-31"
+      titoli: "bond 2017-2024 95 M€; bond 2024-2029 100 M€"
+      prove: [lavoro/obbligazioni/tper-bilancio-2018.pdf]
+      livello: V
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    fonti: [tusp-art2, esma-firds]
+    livello: R
+  "01581060223":
+    denominazione: "Alto Garda Servizi S.p.A."
+    tipo: societa-quotata-strumenti
+    motivazione: "IT0005031528 emesso il 15/7/2014 e ammesso al mercato regolamentato WBAH della Borsa di Vienna, in FIRDS con scadenza 30/6/2033: ancora in circolazione, resta «quotata»"
+    obbligazioni:
+      esito: "ancora in circolazione"
+      termine: "2015-12-31 (31/12/2021 se comparto energetico)"
+      titoli: "IT0005031528 (2014-2033, WBAH regolamentato)"
+      prove: [obbligazioni/altogardaservizi-esma-firds-lei-2026.json, obbligazioni/altogardaservizi-comunicato-bilancio-2019.pdf, obbligazioni/altogardaservizi-comunicato-assemblea-2026.pdf]
+      livello: V
+    fonti: [tusp-art2, esma-firds]
+    livello: V
+  "00826040156":
+    denominazione: "SEA - Società Esercizi Aeroportuali S.p.A."
+    tipo: societa-controllo-pubblico
+    motivazione: "Comune di Milano 54,8 % [R]. Bond 300 M€ 3,125 % del 17/4/2014 su ISE regolamentato (XS1059994373 [R]), rimborsato ad aprile 2021; dopo solo emissioni 10/2020 (scad. 10/2025) e 1/2025 (scad. 2032), fatte per mantenere la qualifica di EIP: per il criterio della circolazione non è più «quotata» [S]"
+    obbligazioni:
+      esito: "ante-2016 su regolamentato, tutti rimborsati"
+      termine: "2015-12-31"
+      titoli: "XS1059994373 (2014-2021, rimborsato); XS2238279181; XS2968570684"
+      prove: [lavoro/obbligazioni/sea-bilancio-2021.pdf]
+      livello: V
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    fonti: [tusp-art2, esma-firds]
+    livello: R
+  "00215120239":
+    denominazione: "AGSM AIM S.p.A. (oggi MAGIS S.p.A.)"
+    tipo: societa-controllo-pubblico
+    motivazione: "Comuni di Verona e Vicenza [R]. Comparto energetico: termine 31/12/2021. Titoli entro il termine su XMSM: XS1683476268 (2017) e XS1878280749 (2018), entrambi scaduti il 20/9/2024 (rimborso dedotto dalla scadenza); dopo solo il green bond XS2856134858 (8/2024-2031): non più «quotata» [S]"
+    obbligazioni:
+      esito: "entro il 31/12/2021 su regolamentato, tutti scaduti"
+      termine: "2021-12-31 (comparto energetico)"
+      titoli: "XS1683476268, XS1878280749 (scad. 20/9/2024); XS2856134858 (2024-2031)"
+      prove: [obbligazioni/agsmaim-magis-esma-firds-lei-2026.json]
+      livello: V
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    fonti: [tusp-art2, esma-firds]
+    livello: R
+  "02858310218":
+    denominazione: "Alperia S.p.A."
+    tipo: societa-quotata-strumenti
+    motivazione: "Provincia di Bolzano e Comuni [R]. Comparto energetico, termine 31/12/2021: su XMSM restano in circolazione XS1540956593 (23/12/2016-23/12/2026) e XS1703060746 (18/10/2017-18/10/2027): resta «quotata» fino al rimborso del 2027. Nessun titolo prima del 2016 (primo bond 30/6/2016)"
+    obbligazioni:
+      esito: "entro il 31/12/2021 su regolamentato, ancora in circolazione"
+      termine: "2021-12-31 (comparto energetico)"
+      titoli: "XS1540956593 (scad. 23/12/2026), XS1703060746 (scad. 18/10/2027)"
+      prove: [obbligazioni/alperia-esma-firds-lei-2026.json, lavoro/obbligazioni/alperia-bilancio-2016.pdf]
+      livello: V
+    fonti: [tusp-art2, esma-firds]
+    livello: V
+  "01838280202":
+    denominazione: "TEA - Territorio Energia Ambiente Mantova S.p.A."
+    tipo: societa-controllo-pubblico
+    motivazione: "Comuni del Mantovano [R]. Comparto energetico, termine 31/12/2021: XS1608363690 (XMSM dal 7/6/2017, scad. 7/12/2025, rimborso non verificato); dopo XS3248228523 (12/2025-2030): non più «quotata» [S; rimborso R]"
+    obbligazioni:
+      esito: "entro il 31/12/2021 su regolamentato, scaduti [rimborso da verificare]"
+      termine: "2021-12-31 (comparto energetico)"
+      titoli: "XS1608363690 (2017-2025); XS3248228523 (2025-2030)"
+      prove: [obbligazioni/teamantova-esma-firds-lei-2026.json]
+      livello: R
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    fonti: [tusp-art2, esma-firds]
+    livello: R
+  "02149060978":
+    denominazione: "ESTRA S.p.A."
+    tipo: societa-controllo-pubblico
+    motivazione: "soci pubblici toscani (Coingas, Intesa, Multiservizi) [R]. Il bond 2015 XS1258827069 era sul Global Exchange Market di Dublino (MTF); comparto energetico, termine 31/12/2021: XS1521807724 (XMSM, 2016-28/11/2023) scaduto; dopo XS2464501886 (XMSM 2022-2027) e un titolo su Vienna MTF: non più «quotata» [S; rimborso R]"
+    obbligazioni:
+      esito: "entro il 31/12/2021 su regolamentato, scaduti [rimborso da verificare]"
+      termine: "2021-12-31 (comparto energetico)"
+      titoli: "XS1258827069 (2015, MTF); XS1521807724 (2016-2023); XS2464501886 (2022-2027)"
+      prove: [obbligazioni/estra-esma-firds-lei-2026.json]
+      livello: R
+    esito: includere
+    decisione: "criterio_quotate (Fabio, 2/12/2026)"
+    fonti: [tusp-art2, esma-firds]
+    livello: R
+  "01614640223":
+    denominazione: "Dolomiti Energia Holding S.p.A."
+    tipo: societa-quotata-strumenti
+    motivazione: "Comparto energetico, termine 31/12/2021: IT0004576580 (subordinated FRN 5,05 M€, ammesso a XMSM il 14/7/2017, scad. 1/8/2029) è in circolazione: resta «quotata». Data di emissione e quotazione prima del 2017 [da verificare]"
+    obbligazioni:
+      esito: "entro il 31/12/2021 su regolamentato, ancora in circolazione"
+      termine: "2021-12-31 (comparto energetico)"
+      titoli: "IT0004576580 (XMSM dal 2017, scad. 2029); IT0005669400 (10/2025)"
+      prove: [obbligazioni/dolomitienergia-esma-firds-lei-2026.json]
+      livello: V
+    fonti: [tusp-art2, esma-firds]
+    livello: R
+  "13032990155":
+    denominazione: "Aeroporti di Roma S.p.A."
+    tipo: partecipata-non-controllo
+    motivazione: "Mundys 99,391 %, Città metropolitana di Roma 0,251 %, Comune di Fiumicino 0,100 % (adr.it): nessun controllo pubblico; gestore aeroportuale. Se non quotata per obbligazioni ante-2016 (non verificato), c. 3 (attività di pubblico interesse) [da verificare]"
     fonti: [dlgs33-art2bis]
     livello: R
   "08037790584":
