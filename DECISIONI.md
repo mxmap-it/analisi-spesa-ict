@@ -48,6 +48,7 @@ vecchia.
 | 2026-10-26 | Il tetto è **il 20% del limite settimanale dell'account, diviso per 7 giorni**: 2,86% al giorno. Conta il lavoro interattivo e quello automatico | Fabio | Il limite è condiviso con gli altri progetti |
 | 2026-10-26 | **Il tetto vale a regime, non durante il setup**: fino al completamento di ANAC, che è il macro-obiettivo, si lavora senza tetto | Fabio | Oggi si costruisce |
 | 2026-10-26 | Ogni lavoro è **legato a un ticket**; board di progetto nell'organizzazione | Fabio | — |
+| 2026-12-02 | **IndicePA arricchito mensile** (transparency-monitor#4): sincronizzazione con versioni e poi convergenza; chi cambia un dato per ente aggiorna il proprio file pubblicato e la versione, chi lo consuma dichiara la versione usata (regola in AGENTS.md § 4); licenza dell'insieme CC BY-SA 4.0, parti OSM ODbL a parte; monitor AT canonico = transparency-monitor | Fabio | Versioni disallineate (indicepa-expand 0.5.1 contro 0.5.2), chiavi diverse fra progetti, doppioni; primo rilascio `indicepa-arricchito-2026-12` |
 
 ## Rapporti esterni
 

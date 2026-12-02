@@ -48,6 +48,7 @@ Questo file vale per qualunque agente (Claude Code, Codex, Cursor, Copilot, Gemi
 - **Il server è condiviso con altri progetti** (carico alto, 31 GB di RAM): i job pesanti girano con `nice`, duckdb su disco con `memory_limit` (6 GB) e pochi thread. Il 27/10/2026 un caricamento di tutti i CIG in memoria ha reso il server irraggiungibile.
 - Cron sul server: guardiano ogni 15 minuti, sonda 06:10, metriche 06:40. Esiti in `stato/` (giornalieri, mai sovrascritti).
 - Ogni job dev'essere ripartibile e idempotente; il progresso si scrive su file, non solo nel contesto dell'agente.
+- **Dati per ente e IndicePA arricchito** (Fabio, 2/12/2026; regola completa in AGENTS.md di transparency-monitor, issue mxmap-it/transparency-monitor#4): chi cambia un dato per ente (ambito soggettivo, PEC, destinatari, indisponibilità, SIOPE…) aggiorna il **file pubblicato** e la versione del metodo, mai i file degli altri progetti; chi consuma un dato altrui dichiara la versione usata in `config/` (es. `indicepa_expand.run` in `config/accesso-civico/campagne-ict.yaml`); `tools/indicepa_enriched/check_consumers.py` di transparency-monitor segnala chi è indietro. Il rilascio mensile `indicepa-arricchito-AAAA-MM` lo rigenera transparency-monitor leggendo i nostri file.
 
 ## 5. Codice
 
