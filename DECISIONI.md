@@ -390,3 +390,17 @@ per toglierlo. L'export continua a oscurarlo nei dati nuovi (scelta prudente di 
 
 - **2026-12-02 — Nomi di persone fisiche già pubblici all'origine** (Fabio Pietrosanti): si pubblicano per intero, con fonte e data (es. nomi degli RPCT in `esiti/2026-11-09/accesso-civico/destinatari.csv.gz`). Perché: sono già pubblici per obbligo di legge e servono a instradare richieste e riesami. Regola aggiornata in AGENTS.md § 6.
 - **2026-12-02 — IndicePA arricchito mensile, monitoraggio AT canonico in transparency-monitor** (Fabio; scelta del canonico delegata): rilascio mensile «molto arricchito» con fonte per valore e conflitti espliciti, sincronizzazione per versioni e poi convergenza; il monitoraggio della sezione AT converge su transparency-monitor dopo un confronto pubblicato su tutti gli enti in comune. Dettagli: mxmap-it/transparency-monitor#4.
+
+## 2026-12-02 — Programmazione delle richieste: prima richiesta singola, poi una al mese per ente (Fabio, #86)
+
+Decisione di Fabio: per ogni ente la **prima richiesta riguarda un solo documento** (un tipo di documento di un solo contratto); dopo **30 giorni** parte la seconda con il resto **aggregato** (fino a 10 CIG e 5 tipi di documento per richiesta), poi una al mese finché l'ente ha richieste. Tutte le campagne di uno stesso ente confluiscono in questa sequenza: al massimo una richiesta al mese per ente, la prima singola. Nessun limite per dominio PEC (già deciso). Perché: la prima richiesta piccola misura come risponde l'ente con il minimo carico; le successive restano diluite.
+
+Scelte di attuazione dell'agente, dichiarate e da confermare (proposta per Fabio), in `programmazione_mensile` di `config/accesso-civico/campagne-ict.yaml`:
+- **regola del primo documento**: campagna con priorità più alta in `ordine_campagne` (proposta A, C, B, D, E) fra quelle che hanno richieste per l'ente → sotto-campagna più prioritaria e suo primo giro → contratto (CIG; per A l'iniziativa) di importo maggiore del giro → documento con criticità più alta (il primo dell'elenco del modello della campagna; per A la categoria più critica fra quelle chieste per l'iniziativa);
+- i 30 giorni sono **giorni di calendario dall'invio** (non dalla consegna);
+- **documento** = un tipo di documento per un CIG (per A per un'iniziativa);
+- le richieste aggregate non mescolano campagne (in Accesso Civico Online una richiesta appartiene a una campagna); il primo giro perde il documento già chiesto;
+- casella: default prudente di Accesso Civico Online (1 casella, 100 invii al giorno), perché i limiti del contratto del gestore non sono decisi;
+- quando la casella non basta passa prima l'ente con più richieste ancora da inviare.
+
+Esito (`tools/verifiche/programmazione_mensile_aco.py` 0.1, `esiti/2026-12-02/accesso-civico/programmazione-mensile/`): 8.066 enti, 20.978 PEC (8.066 singole, prima 12.912), 87.642 documenti; nessun ente riceve soltanto la singola; fine stimata 27/6/2031 per le 54 richieste a Trenitalia (prima 10/3/2028 con giri a 7 giorni, 11/10/2030 a 37); con una casella le prime richieste partono entro il mese 6, ne servirebbero 5 per farle partire tutte nel mese 1. In Accesso Civico Online: limiti di campagna `richiesta_singola` e `prima_richiesta_singola` (spec 04 0.12, CAM-R04c e CAM-R04d, commit 8b5eb51).

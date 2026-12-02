@@ -4,6 +4,11 @@ Per chiunque riprenda il lavoro, umano o Claude. Si aggiorna a ogni avanzamento.
 
 **Ultimo aggiornamento:** 2026-12-02
 
+## 2/12/2026 (notte) — #86 programmazione mensile: prima richiesta singola, poi una al mese (agente)
+- Decisione di Fabio (DECISIONI.md): per ogni ente prima richiesta = 1 documento, poi il resto aggregato ogni 30 giorni (dall'invio). Parametri in `programmazione_mensile` di `config/accesso-civico/campagne-ict.yaml` 0.7; regola del primo documento dichiarata (campagna A,C,B,D,E → sotto-campagna → CIG di importo maggiore → documento più critico).
+- `tools/verifiche/programmazione_mensile_aco.py` 0.1 → `esiti/2026-12-02/accesso-civico/programmazione-mensile/` (+ SVG in `sito/static/img/programmazione-mensile/`, CSV per ente in `/dati/accesso-civico/`): 8.066 enti, 20.978 PEC (8.066 singole), 87.642 documenti; mediana 2 richieste per ente, nessuno con 1 sola; prime richieste tutte entro il mese 6 con 1 casella (5 caselle per il mese 1); fine 27/6/2031 (Trenitalia, 54 richieste).
+- `campagne_accesso_civico_ict.py`: ogni richiesta ha `n_doc_cig`, `singola`, `resto_documenti` (uscite invariate). `campagna_aco.py` 0.4 `--singola`; limiti ACO `richiesta_singola`/`prima_richiesta_singola` + `giorni_fra_richieste_per_ente` 30 (ACO 8b5eb51, spec 04 0.12). Pagina campagne 0.9.
+
 ## 2/12/2026 (sera, tardi) — #86 analisi giuridica dell'ambito soggettivo: Gruppo FS ed emittenti (agente)
 - Rendiconto 1.0 `/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/` (analisi del progetto, da revisione legale): lettura «fatto storico» della lett. p più probabile in giudizio (RAI: TAR 7333/2021 su istanza del 29/10/2020, dopo il rimborso; CdS 2655/2022 [R, massima]). FS e controllate, RAI, Veritas, SEA, AGSM AIM, TEA, ESTRA: incluse con rischio alto + basi in subordine nel blocco «Ambito di applicazione» (art. 2-bis c. 3; art. 35 c. 1 e 141 c. 3 lett. c d.lgs. 36/2023). Prove in `report/metodo/prove-ambito-soggettivo/analisi-giuridica/`.
 - `config/ambito_soggettivo.yaml` 0.6 (`analisi_giuridica` per scheda), `pagina_societa_quotate.py` 0.3, campagne 0.6 (9 uffici «ente di appartenenza» dentro verso l'ufficio che detiene gli atti), `recapiti_pec.py` legge gli uffici da `dati/ambito-soggettivo/enti.csv`. IndicePA aggiornato (archivia.py, 23 risorse nuove): 12.912 richieste a 8.066 enti (28.448 CIG), fine invariata.

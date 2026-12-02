@@ -5,7 +5,7 @@
 # limiti di invio dell'istanza, casella, data ipotetica di inizio, scenari e ordine di priorità.
 # Lo usa tools/verifiche/campagne_accesso_civico_ict.py (numeri e calendario) e tools/accesso_civico/campagna_aco.py.
 formato: spesaict.accesso-civico-programma/1
-versione: "0.6"
+versione: "0.7"
 data: 2026-12-02
 stato: proposta            # diventa «approvata» solo con decisione di Fabio in DECISIONI.md
 istanza: "Accesso Civico Online sul server (ACO_URL); approvazione e invio solo da persona (API-R22)"
@@ -26,6 +26,29 @@ limiti:
   giorni_invio: [0, 1, 2, 3, 4]         # lun-ven, 9-12
   niente_vigilia_festivi: true
   pausa_agosto: ["08-05", "08-25"]
+
+# Programmazione mensile (decisione di Fabio del 2/12/2026, DECISIONI.md): per ogni ente la PRIMA richiesta riguarda un
+# solo documento (un tipo di documento di un solo contratto); dopo 30 giorni parte la seconda con il resto aggregato
+# (fino a max_cig_per_richiesta CIG e max_tipi_documento_per_richiesta tipi), poi una al mese finché l'ente ha richieste.
+# Tutte le campagne di uno stesso ente confluiscono nella stessa sequenza: al massimo una richiesta al mese per ente.
+# Calcolo: tools/verifiche/programmazione_mensile_aco.py (esiti/<DATA>/accesso-civico/programmazione-mensile/).
+programmazione_mensile:
+  prima_richiesta_singola: true
+  intervallo_giorni_per_ente: 30      # giorni di calendario contati dall'INVIO della richiesta precedente (non dalla consegna)
+  # Regola riproducibile per il documento della richiesta singola (proposta, da confermare da Fabio):
+  regola_primo_documento:
+    - "campagna con priorità più alta secondo ordine_campagne (proposta A, C, B, D, E) fra quelle che hanno richieste per l'ente"
+    - "nella campagna, la sotto-campagna con priorità più alta e il suo primo giro (lo stesso ordine del calendario)"
+    - "nel giro, il contratto (CIG; per A l'iniziativa) di importo maggiore"
+    - "per quel contratto, il documento con criticità più alta: il primo dell'elenco documenti_richiesti del modello della campagna (per A la categoria con criticità più alta fra quelle chieste per l'iniziativa)"
+  # Una richiesta appartiene a una sola campagna di Accesso Civico Online (CAM-R03): le richieste aggregate non mescolano
+  # campagne; il resto del primo giro (senza il documento già chiesto) resta una richiesta a sé.
+  # Ordine nello stesso giorno quando la casella non basta: prima l'ente con più richieste ancora da inviare (così la coda
+  # lunga non slitta), poi ordine_campagne, priorità della sotto-campagna, importo.
+  ordine_giornaliero: piu_richieste_residue
+  # Rampa: le richieste singole di una campagna formano una campagna di Accesso Civico Online a sé (ict-<lettera>-singola)
+  # con la sua rampa; le aggregate seguono la rampa della loro campagna, come nel calendario precedente.
+  mese_giorni: 30                     # «mese 1» = primi 30 giorni dall'inizio, «mese 2» i successivi 30, ...
 
 # Casella PEC del richiedente: limiti da contratto del gestore, da decidere (Fabio). Default prudente di ACO (PEC-R05b).
 casella:

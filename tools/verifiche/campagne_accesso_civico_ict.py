@@ -436,6 +436,14 @@ def _richieste(camp, sotto, e, docs_unita, per_richiesta, comporre):
                     "cig": [u["cig"] for u in blocco if u.get("cig")], "unita": len(blocco),
                     "importo": round(sum(u.get("importo", 0) for u in blocco), 2),
                     "anni": sorted({str(u.get("anno")) for u in blocco if u.get("anno")})})
+        # programmazione mensile (tools/verifiche/programmazione_mensile_aco.py): documenti = tipo x CIG; candidato alla
+        # richiesta singola = il CIG di importo maggiore del giro con il primo documento del modello (per A: sotto)
+        um = max(blocco, key=lambda u: u.get("importo", 0))
+        out[-1]["n_doc_cig"] = len(docs) * max(1, len(out[-1]["cig"]))
+        out[-1]["singola"] = {"documento": comporre([um])[0], "cig": um.get("cig", ""), "importo": um.get("importo", 0)}
+        # resto del giro dopo la singola: il primo documento senza quel CIG (se ne restano), gli altri per tutti i CIG
+        altri = [u for u in blocco if u is not um]
+        out[-1]["resto_documenti"] = ([comporre(altri)[0]] if altri else []) + docs[1:]
     return out
 
 
@@ -478,22 +486,38 @@ def costruisci_a(camp, prog, ipa, ingressi):
                     esclusi_tec[k["escluso"]] += 1
                     continue
                 acc[k["n"]].setdefault(v["iniziativa"], []).append(v)
+
+            def testo_unita(n, b):
+                el = "; ".join(f"{vv[0]['oggetto'][:90]}" + (f" ({', '.join(sorted({re.sub(r' *[(].*', '', x['documento_atteso'])[:60] for x in vv}))})" if n == 2 else "")
+                               for vv in b)
+                return f"{testi[n - 1][0].upper()}{testi[n - 1][1:]}, per le iniziative: {el}"
             for n, per_ini in sorted(acc.items()):
                 ini = sorted(per_ini.values(), key=lambda vv: -vv[0]["importo"])
                 for i in range(0, len(ini), nmax):
                     b = ini[i:i + nmax]
-                    el = "; ".join(f"{vv[0]['oggetto'][:90]}" + (f" ({', '.join(sorted({re.sub(r' *[(].*', '', x['documento_atteso'])[:60] for x in vv}))})" if n == 2 else "")
-                                   for vv in b)
-                    unita.append({"testo": f"{testi[n - 1][0].upper()}{testi[n - 1][1:]}, per le iniziative: {el}",
+                    unita.append({"testo": testo_unita(n, b),
                                   "ini": {vv[0]["iniziativa"]: vv[0]["importo"] for vv in b},
                                   "crit": max(x["crit"] for vv in b for x in vv), "importo": max(vv[0]["importo"] for vv in b),
-                                  "voci": sum(len(vv) for vv in b)})
+                                  "voci": sum(len(vv) for vv in b),
+                                  # programmazione mensile: testo per la sola iniziativa e testo senza di essa
+                                  "singoli": {vv[0]["iniziativa"]: testo_unita(n, [vv]).replace(", per le iniziative: ", ", per l'iniziativa: ")
+                                              for vv in b},
+                                  "senza": {vv[0]["iniziativa"]: testo_unita(n, [w for w in b if w is not vv]) if len(b) > 1 else None
+                                            for vv in b}})
             unita.sort(key=lambda u: (-u["crit"], -u["importo"]))
             rr = _richieste(camp, s, e, unita, MAXDOC, lambda bl: [u["testo"] for u in bl])
             for x, i in zip(rr, range(0, len(unita), MAXDOC)):
                 x["voci"] = sum(u["voci"] for u in unita[i:i + MAXDOC])
                 x["ini_importi"] = {k: v for u in unita[i:i + MAXDOC] for k, v in u["ini"].items()}
                 x["importo"] = round(sum(x["ini_importi"].values()), 2)  # valore delle iniziative toccate (una volta sola)
+                # documenti = tipo x iniziativa (A non chiede per CIG); singola: l'iniziativa di importo maggiore del
+                # giro, col documento di criticità più alta fra quelli chiesti per essa (unità già ordinate per criticità)
+                bl = unita[i:i + MAXDOC]
+                x["n_doc_cig"] = sum(len(u["ini"]) for u in bl)
+                im = max(x["ini_importi"], key=x["ini_importi"].get)
+                u1 = next(u for u in bl if im in u["ini"])
+                x["singola"] = {"documento": u1["singoli"][im], "cig": "", "iniziativa": im, "importo": x["ini_importi"][im]}
+                x["resto_documenti"] = [t for u in bl for t in ([u["senza"][im]] if u is u1 else [u["testo"]]) if t]
             richieste += rr
     return richieste, scarti, {"voci": len(voci), **{f"voci escluse: {k}": n for k, n in esclusi_tec.items()}}
 

@@ -15,10 +15,15 @@ from pathlib import Path
 import yaml
 
 R = Path(__file__).resolve().parents[1]
-VERSIONE = "0.8"
+VERSIONE = "0.9"
 ACO = "https://hermescenter.github.io/accessociviconline/"
 MODELLO = ACO + "legale/modello-richiesta.html"
-REGISTRO = [("0.8", "2/12/2026", "analisi giuridica del progetto ([rendiconto](/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/)): "
+REGISTRO = [("0.9", "2/12/2026", "decisione di Fabio: per ogni ente la prima richiesta riguarda un solo documento, poi il resto "
+             "aggregato una volta al mese ([programmazione](#programmazione-prima-richiesta-singola-poi-una-al-mese)); nuovo "
+             "`tools/verifiche/programmazione_mensile_aco.py` 0.1 con distribuzione degli enti per richieste e per documenti, "
+             "calendario per mese, coda lunga, caselle necessarie, grafici e CSV per ente; Accesso Civico Online con i limiti "
+             "`richiesta_singola` e `prima_richiesta_singola` (spec 04 0.12); `campagna_aco.py` 0.4 con `--singola` (#86)"),
+            ("0.8", "2/12/2026", "analisi giuridica del progetto ([rendiconto](/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/)): "
              "i 9 uffici «includere-ente-di-appartenenza» entrano, con la richiesta all'ufficio che detiene gli atti e intestata all'ente "
              "di appartenenza (art. 5 c. 3 lett. a d.lgs. 33/2013); Gruppo FS, RAI, Veritas, SEA, AGSM AIM, TEA ed ESTRA restano dentro "
              "con rischio alto di diniego e basi in subordine nel blocco «Ambito di applicazione»; IndicePA aggiornato al 2/12/2026 "
@@ -66,6 +71,127 @@ def n(x):
 
 def data_it(s):
     return dt.date.fromisoformat(s).strftime("%-d/%-m/%Y") if s else "—"
+
+
+CAT = {"comuni": "comuni", "sanita": "sanità", "regioni": "regioni", "centrali": "centrali",
+       "istruzione-ricerca": "università e ricerca", "societa-pubbliche": "società", "altre": "altro"}
+
+
+def pc(x):
+    return f"{x:.1f}".replace(".", ",")
+
+
+def sezione_mensile(w, data, prog, rie):
+    """Programmazione mensile (decisione di Fabio del 2/12/2026) da tools/verifiche/programmazione_mensile_aco.py."""
+    p = R / f"esiti/{data}/accesso-civico/programmazione-mensile/riepilogo.json"
+    if not p.exists():
+        return
+    pm = json.loads(p.read_text(encoding="utf-8"))
+    P, t, d, ca = pm["parametri"], pm["totale"], pm["distribuzione"], pm["caselle"]
+    L = prog["limiti"]
+    nomi = {c: f"{v['lettera']}" for c, v in pm["per_campagna"].items()}
+    w(f"""## Programmazione: prima richiesta singola, poi una al mese
+
+**Decisione di Fabio del 2/12/2026** ([DECISIONI.md](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/DECISIONI.md)): per ogni ente la **prima richiesta riguarda un solo documento**; dopo **{P['intervallo_giorni_per_ente']} giorni** parte la seconda con il resto **aggregato** (fino a {L['max_cig_per_richiesta']} CIG e {L['max_tipi_documento_per_richiesta']} tipi di documento per richiesta), poi una al mese finché l'ente ha richieste. Tutte le campagne di uno stesso ente confluiscono nella stessa sequenza: **al massimo una richiesta al mese per ente**. Nessun limite per dominio PEC. Questa programmazione **sostituisce** il calendario della sezione precedente (giri a 7 o 37 giorni), che resta come confronto.
+
+Come si conta (scelte dichiarate, da confermare da Fabio):
+
+- **documento** = un tipo di documento per un contratto (CIG); per la campagna A, che non chiede per CIG, un tipo di documento per un'iniziativa (convenzione o accordo quadro). Una richiesta con 3 tipi e 10 CIG conta 30 documenti;
+- **regola del primo documento** (proposta, riproducibile): {'; '.join(P['regola_primo_documento'])};
+- i {P['intervallo_giorni_per_ente']} giorni sono **giorni di calendario contati dall'invio** della richiesta precedente (non dalla consegna); se il giorno cade in un giorno senza invii (fine settimana, vigilia di festivo, 5-25 agosto) si va al primo giorno utile;
+- una richiesta appartiene a una sola campagna di [Accesso Civico Online]({ACO}) (un ente compare una volta per campagna): le richieste aggregate sono quelle della sezione precedente, senza mescolare campagne; il primo giro perde il documento già chiesto con la singola;
+- casella del richiedente: {P['casella']['caselle']} casella da {P['casella']['max_per_giorno']} invii al giorno (**default prudente di Accesso Civico Online**: i limiti del contratto del gestore non sono ancora decisi); rampa {'/'.join(map(str, P['limiti']['rampa_campagna']))} al giorno per campagna, con le richieste singole di ogni campagna come campagna a sé;
+- quando la casella non basta, ogni giorno passa prima l'ente con **più richieste ancora da inviare** (così la coda lunga non slitta), poi l'ordine delle campagne;
+- **mese** = 30 giorni dal {data_it(t['primo'])} (data ipotetica, nessuna data decisa): mese 1 dal {data_it(t['primo'])} al {data_it(pm['per_mese'][0]['al'])}, e così via.
+
+In Accesso Civico Online la sequenza si ottiene con una campagna di richieste singole per ogni campagna (`ict-<lettera>-singola`, limite `richiesta_singola`) e con le campagne dei giri (limite `prima_richiesta_singola`), tutte con `giorni_fra_richieste_per_ente` = {P['intervallo_giorni_per_ente']} ([politica di invio]({ACO}limiti-di-invio.html), spec 04 CAM-R04c e CAM-R04d); `tools/accesso_civico/campagna_aco.py --campagna <id> --singola` prepara la prima.
+
+**Totale:** {n(t['enti'])} enti, **{n(t['richieste'])} PEC** ({n(t['singole'])} singole e {n(t['aggregate'])} aggregate; prima erano {n(t['richieste_programmazione_precedente'])}), **{n(t['documenti'])} documenti** (gli stessi di prima). Nessun ente riceve soltanto la richiesta singola: la prima richiesta di ogni ente chiedeva sempre più di un documento, quindi ogni ente ha almeno una richiesta aggregata dopo la singola.
+
+### Enti per numero di richieste e di documenti
+
+![Enti per numero di richieste](/img/programmazione-mensile/enti-per-richieste.svg)
+
+| richieste per ente | enti | % | richieste |
+|---|---|---|---|""")
+    for k, v in d["per_richieste"].items():
+        w(f"| {k} | {n(v['enti'])} | {pc(v['pct'])} | {n(v['richieste'])} |")
+    q, qd = d["percentili_richieste"], d["percentili_documenti"]
+    w(f"""| **totale** | **{n(d['enti'])}** | 100 | **{n(d['richieste'])}** |
+
+Percentili delle richieste per ente: mediana {q['p50']}, 75° {q['p75']}, 90° {q['p90']}, 95° {q['p95']}, 99° {q['p99']}, massimo {q['max']} (media {pc(q['media'])}). Istogramma completo (richieste: enti): {', '.join(f"{k}: {n(v)}" for k, v in pm['istogramma_richieste_per_ente'].items())}.
+
+![Enti per numero di documenti](/img/programmazione-mensile/enti-per-documenti.svg)
+
+| documenti per ente | enti | % | documenti |
+|---|---|---|---|""")
+    for k, v in d["per_documenti"].items():
+        w(f"| {k} | {n(v['enti'])} | {pc(v['pct'])} | {n(v['documenti'])} |")
+    w(f"""| **totale** | **{n(d['enti'])}** | 100 | **{n(d['documenti'])}** |
+
+Percentili dei documenti per ente: mediana {qd['p50']}, 75° {qd['p75']}, 90° {qd['p90']}, 95° {qd['p95']}, 99° {qd['p99']}, massimo {n(qd['max'])} (media {pc(qd['media'])}).
+
+**Per categoria di ente:**
+
+| categoria | enti | richieste | documenti | 2 | 3 | 4 | 5 | 6-10 | 11-20 | >20 | mediana / 90° / max richieste | mediana / 90° / max documenti |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|""")
+    for k, v in pm["per_categoria"].items():
+        r_, q_, d_ = v["per_richieste"], v["percentili_richieste"], v["percentili_documenti"]
+        w(f"| {k} | {n(v['enti'])} | {n(v['richieste'])} | {n(v['documenti'])} | " + " | ".join(n(r_[x]['enti']) for x in ('2', '3', '4', '5', '6-10', '11-20', '>20'))
+          + f" | {q_['p50']} / {q_['p90']} / {q_['max']} | {d_['p50']} / {d_['p90']} / {n(d_['max'])} |")
+    w("""
+**Per campagna** (richieste e documenti di quella campagna nella sequenza di ogni ente, richiesta singola compresa; la colonna «1» conta gli enti con una sola richiesta di quella campagna):
+
+| campagna | enti | singole | aggregate | documenti | 1 | 2 | 3 | 4 | 5 | 6-10 | >10 | prima PEC | ultima PEC | fine precedente (minimo / prudente) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|""")
+    for cid, v in pm["per_campagna"].items():
+        r_ = v["per_richieste"]
+        w(f"| **{v['lettera']}** | {n(v['enti'])} | {n(v['singole'])} | {n(v['aggregate'])} | {n(v['documenti'])} | "
+          + " | ".join(n(r_[x]['enti']) for x in ('1', '2', '3', '4', '5', '6-10')) + f" | {n(r_['11-20']['enti'] + r_['>20']['enti'])} | "
+          f"{data_it(v['prima'])} | **{data_it(v['ultima'])}** | {data_it(v['precedente'].get('minimo'))} / {data_it(v['precedente'].get('prudente'))} |")
+    w(f"""
+La richiesta singola cade nella campagna più prioritaria dell'ente: {', '.join(f"{nomi.get(c, c)} {n(k)}" for c, k in sorted(pm['singola_per_campagna'].items(), key=lambda kv: -kv[1]))} enti (lettere della campagna).
+
+### Calendario per mese
+
+![PEC inviate per mese](/img/programmazione-mensile/pec-per-mese.svg)
+
+| mese | dal | al | enti che ricevono una PEC | PEC inviate | di cui singole | documenti richiesti | prime richieste partite (cumulate) |
+|---|---|---|---|---|---|---|---|""")
+    coda = [m for m in pm["per_mese"] if m["mese"] > 12 and m["pec"]]
+    for m in pm["per_mese"]:
+        if m["pec"] == 0 or m["mese"] > 12:
+            continue
+        w(f"| {m['mese']} | {data_it(m['dal'])} | {data_it(m['al'])} | {n(m['enti'])} | {n(m['pec'])} | {n(m['singole'])} | {n(m['documenti'])} | {n(m['prime_richieste_cumulate'])} |")
+    if coda:
+        w(f"| {coda[0]['mese']}-{coda[-1]['mese']} | {data_it(coda[0]['dal'])} | {data_it(coda[-1]['al'])} | da {coda[0]['enti']} a {coda[-1]['enti']} al mese | "
+          f"{n(sum(m['pec'] for m in coda))} | 0 | {n(sum(m['documenti'] for m in coda))} | {n(t['enti'])} |")
+    w(f"""
+Ogni ente riceve al massimo una PEC per mese, quindi «enti» e «PEC» coincidono. Dal mese 13 restano solo gli enti della coda lunga (dettaglio mese per mese in `riepilogo.json`, chiave `per_mese`).
+
+**Scaglionamento dovuto alla casella.** Con {P['casella']['caselle']} casella da {P['casella']['max_per_giorno']} invii al giorno partono al massimo circa {n(ca['giorni_di_invio_mese_1'] * P['casella']['max_per_giorno'] * P['casella']['caselle'])} PEC nei {ca['giorni_di_invio_mese_1']} giorni di invio del mese 1: le {n(ca['prime_richieste'])} prime richieste non partono tutte nel mese 1 ma si distribuiscono fino al **mese {t['mese_in_cui_partono_tutte_le_prime']}**, mescolate alle seconde richieste degli enti con la coda più lunga. Per far partire **tutte le prime richieste nel mese 1** servirebbero **{ca['caselle_con_rampa'] or '—'} caselle** da {P['casella']['max_per_giorno']} al giorno con la rampa per campagna ({ca['caselle_senza_rampa']} senza rampa); {ca['nota']}. La casella non cambia la fine: la decide la coda degli enti con più richieste.
+
+### Coda lunga: i 20 enti con più richieste
+
+| ente | categoria | campagne | richieste | documenti | mesi | prima PEC | ultima PEC |
+|---|---|---|---|---|---|---|---|""")
+    for r in pm["coda_lunga"]:
+        w(f"| {r['ente']} | {CAT.get(r['categoria'], r['categoria'])} | {r['campagne']} | {r['richieste']} | {n(r['documenti'])} | {r['mesi']} | {data_it(r['prima'])} | {data_it(r['ultima'])} |")
+    fp = t["fine_precedente"]
+    tl = pm["coda_lunga"][0]
+    w(f"""
+### Fine stimata e confronto
+
+| programmazione | PEC | fine stimata |
+|---|---|---|
+| precedente, giri allo stesso ente dopo {prog['scenari']['minimo']} giorni (minimo) | {n(t['richieste_programmazione_precedente'])} | {data_it(fp['minimo'])} |
+| precedente, giri dopo {prog['scenari']['prudente']} giorni (prudente) | {n(t['richieste_programmazione_precedente'])} | {data_it(fp['prudente'])} |
+| **prima singola, poi una al mese** | **{n(t['richieste'])}** | **{data_it(t['fine'])}** (mese {t['mesi']}) |
+
+La fine la decide un solo ente: {tl['ente']} con {tl['richieste']} richieste ({n(tl['documenti'])} documenti) riceve l'ultima il {data_it(tl['ultima'])}. Senza i {len([r for r in pm['coda_lunga'] if r['richieste'] > 20])} enti con più di 20 richieste il programma finirebbe molto prima: il 99 % degli enti ha al massimo {q['p99']} richieste, cioè {q['p99']} mesi. Proposta per Fabio, già nei dubbi sotto: per gli enti della coda lunga più CIG per richiesta o un canale concordato con l'ente.
+
+Esiti: [CSV per ente](/dati/accesso-civico/programmazione-mensile-enti.csv) (cf, denominazione, categoria, richieste, documenti, mesi, data della prima e dell'ultima richiesta, campagne, documento della richiesta singola); in git `esiti/{data}/accesso-civico/programmazione-mensile/` con `riepilogo.json`, `enti.csv`, `richieste.csv.gz` (una riga per PEC con mese, data, campagna, CIG e testo dei documenti) e i grafici. Si rifà con `nice .venv/bin/python tools/verifiche/programmazione_mensile_aco.py {data}`.
+""")
 
 
 def main():
@@ -145,6 +271,7 @@ Nello scenario prudente la fine dipende dai giri verso pochi enti (Trenitalia): 
 
 Il collo di bottiglia non è la casella ma la **coda dei singoli enti** con molti contratti: un'azienda sanitaria con decine di CIG incerti riceve una richiesta a settimana per mesi. I domini PEC più carichi (solo informazione: nessun limite per dominio): {', '.join(f'{d} ({n(k)})' for d, k in rie['domini_pec_piu_carichi'][:6])}.
 """)
+    sezione_mensile(w, data, prog, rie)
     for cid, c in rie["campagne"].items():
         y = camps[cid]
         m = y["modello_richiesta"]
@@ -287,7 +414,7 @@ Elenco completo (una riga per ente, con codice IPA, dominio PEC e date stimate):
 
 1. **Ordine (da decidere più avanti).** Proposta: A e C per prime (A tocca le centrali di committenza; C il valore PSN di cui non si conosce il servizio), B dopo la risposta di Consip ad A (se Consip consegna ordinativi e transato per marchio, molte richieste B diventano inutili), poi D, ed E a ricerca in rete finita.
 2. **Limite per dominio PEC: deciso (Fabio, 2/12/2026), nessun limite.** Fine stimata {data_it(t.get('ultimo_minimo'))} (minimo) / {data_it(t.get('ultimo_prudente'))} (prudente). Il ritmo dipende dalla rampa e dalla casella del richiedente ({prog['casella']['max_per_giorno']} invii al giorno: da verificare sul contratto del gestore). Gestore più carico: {rie['domini_pec_piu_carichi'][0][0]} riceve {n(rie['domini_pec_piu_carichi'][0][1])} richieste in tutto, distribuite nel calendario.
-3. **Giri allo stesso ente: 7 o 37 giorni?** Per esempio {q['primi_15'][0]['ente'].strip()} ha {q['primi_15'][0]['richieste']} richieste ({q['primi_15'][0]['richieste_D']} in D, già con 10 CIG ciascuna): con 7 giorni l'ultima parte il {data_it(q['primi_15'][0]['ultimo_minimo'])}, aspettando ogni risposta il {data_it(q['primi_15'][0]['ultimo_prudente'])}.
+3. **Giri allo stesso ente: superato dalla decisione di Fabio del 2/12/2026** (prima richiesta singola, poi una al mese: [programmazione](#programmazione-prima-richiesta-singola-poi-una-al-mese)). Prima la scelta era fra 7 e 37 giorni: per esempio {q['primi_15'][0]['ente'].strip()} ha {q['primi_15'][0]['richieste']} richieste ({q['primi_15'][0]['richieste_D']} in D, già con 10 CIG ciascuna): con 7 giorni l'ultima parte il {data_it(q['primi_15'][0]['ultimo_minimo'])}, aspettando ogni risposta il {data_it(q['primi_15'][0]['ultimo_prudente'])}.
 4. **Emittenti di obbligazioni: decide la verifica dei titoli (0.4).** Per decisione di Fabio del 2/12 una società è «quotata» solo se ha ancora in circolazione titoli emessi entro il 31/12/2015 (31/12/2021 per il comparto energetico) su un mercato regolamentato ([ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/) 0.2, con ISIN, date e prove). FS Italiane ha rimborsato nel 2020-2021 i titoli del 2013: entrano FS, Trenitalia ({n(506)} CIG), RFI ({n(86)}) e le altre società del gruppo; entrano anche RAI (titolo del 2015 rimborsato nel 2020), Invitalia (primo titolo nel 2017) e 10 società locali. Restano escluse CDP (titoli 2006 e 2013 fino al 2028-2029), SACE (perpetuo del 2015), Alto Garda Servizi, Alperia e Dolomiti Energia. **Rischio:** RAI e Veritas sono state trattate come quotate dal giudice o si dichiarano tali anche dopo il rimborso; il criterio è una lettura da sottoporre agli avvocati (R93). Le sole 53 richieste a Trenitalia (10 CIG ciascuna, una ogni 7 o 37 giorni) portano la fine stimata al {data_it(t.get('ultimo_minimo'))} / {data_it(t.get('ultimo_prudente'))}: proposta per Fabio, più CIG per richiesta o un canale concordato con Trenitalia. Infratel Italia e Autostrade dello Stato, prima escluse come «stazioni appaltanti» senza prova di controllo pubblico, entrano per il c. 2 lett. b verificato su fonti primarie (ambito soggettivo 0.3); ANCI resta fuori (c. 3). Herambiente, Iren Energia e Ireti entrano per «controllo congiunto per effetto di norme di legge» dichiarato nel censimento MEF, ma sono controllate da società quotate (Hera, Iren): da confermare con l'analisi dell'ambito soggettivo. Tutte le esclusioni sono registrate come problema (R93).
 5. **PEC ancora mancanti e PEC [R].** {n(pe['enti_con_pec_da_trovare'])} enti restano in calendario senza PEC; le PEC [R] (riferite: unità IndicePA scelta fra più unità con lo stesso codice fiscale, sito non confermato, atti di terzi) vanno controllate a mano prima dell'invio. Proposta per Fabio: per i residui, una consultazione a mano del registro delle imprese (visura) o una telefonata all'ente, registrata come voce `manuale`.
 6. **Campagna E provvisoria.** I numeri di E contano tutti i {n(rie['campagne']['cmp-ict-e-pnrr-residuo']['conteggi'].get('candidati PNRR incerti senza L0-L6', 0))} CIG PNRR candidati (di cui {n(rie['campagne']['cmp-ict-e-pnrr-residuo']['conteggi'].get('CIG sotto la soglia minima di importo', 0))} sotto 5.000 €): la ricerca in rete (`tools/acquisizione/pnrr12.sh`, avviata il 2/12) li ridurrà; stato in `lavoro/pnrr12/STATO.md`.
@@ -300,6 +427,7 @@ Elenco completo (una riga per ente, con codice IPA, dominio PEC e date stimate):
 nice .venv/bin/python tools/accesso_civico/pec_enti.py {data}                  # PEC degli enti che ne sono privi (rete; ripartibile)
 nice .venv/bin/python tools/verifiche/recapiti_pec.py {data}                  # recapiti: unità IndicePA, ente padre, successore, MX
 nice .venv/bin/python tools/verifiche/campagne_accesso_civico_ict.py {data}   # numeri, code, calendario
+nice .venv/bin/python tools/verifiche/programmazione_mensile_aco.py {data}     # prima singola, poi una al mese
 python3 tools/pagina_campagne_ict.py {data}                                    # questa pagina
 .venv/bin/python tools/accesso_civico/campagna_aco.py --campagna cmp-ict-c-psn-progetti --sotto c1-centrali --solo-costruisci
 ```

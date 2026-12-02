@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Campagna su Accesso Civico Online da un elenco dell'osservatorio (#86, versione 0.3, 2/12/2026). NESSUN INVIO.
+"""Campagna su Accesso Civico Online da un elenco dell'osservatorio (#86, versione 0.4, 2/12/2026). NESSUN INVIO.
 
 Da un elenco di enti prodotto qui (persistenti.json dell'indisponibilità, o un CSV con `cf` o `codice_ipa`)
 costruisce la campagna (oggetto, testo, righe) e la crea su un'istanza di Accesso Civico Online via API privata,
@@ -24,6 +24,14 @@ Ripartibile: se la campagna esiste ed è ancora in bozza o prova a secco, ricari
 ente compare una volta per campagna; codice ACO dal campo `aco.codice` (es. ict-c-c1-centrali-g1), tipo generalizzato,
 variabili della pratica dal blocco `modello_richiesta` (categoria, documenti_esclusi, ripiego_motivi_ostativi, periodo).
   campagna_aco.py --campagna cmp-ict-c-psn-progetti --sotto c1-centrali [--giro 1] [--limite 20] [--pdf 5] [--solo-costruisci]
+
+0.4 (2/12/2026, decisione di Fabio: prima richiesta singola, poi una al mese; `programmazione_mensile` del programma):
+--singola costruisce la campagna delle richieste singole di una campagna ICT (codice ict-<lettera>-singola: per ogni ente
+la cui prima richiesta cade in quella campagna, un solo documento di un solo contratto, scelto come in
+tools/verifiche/programmazione_mensile_aco.py), con i limiti di Accesso Civico Online `richiesta_singola` e
+`giorni_fra_richieste_per_ente` = 30 (CAM-R04c). Le campagne dei giri hanno `prima_richiesta_singola` e lo stesso
+intervallo (CAM-R04d); nel giro 1 l'ente della singola riceve il resto, senza il documento già chiesto.
+  campagna_aco.py --campagna cmp-ict-d-contratti-incerti --singola [--limite 20] [--solo-costruisci]
 
 Testo proposto per l'uso precedente, AT non raggiungibile (superato dalla decisione del 2/12: campagne solo ICT): accesso civico SEMPLICE (art. 5 c. 1 d.lgs. 33/2013) per la
 pubblicazione dei dati obbligatori non consultabili perché la sezione «Amministrazione trasparente» non risponde.
@@ -130,23 +138,68 @@ def costruisci(enti: list[dict], origine: dict, *, codice: str, documenti_comuni
     }
 
 
-def costruisci_ict(campagna: str, sotto: str, giro: int, limite: int | None):
-    """Richieste di un giro di una sotto-campagna ICT, dalle stesse funzioni che producono i numeri della pagina."""
+def _limiti_mensili(prog, singola: bool) -> dict:
+    """Limiti di campagna di Accesso Civico Online per la programmazione mensile (CAM-R04c, CAM-R04d)."""
+    pm = prog.get("programmazione_mensile") or {}
+    if not pm.get("prima_richiesta_singola"):
+        return {}
+    return {"richiesta_singola" if singola else "prima_richiesta_singola": True,
+            "giorni_fra_richieste_per_ente": int(pm["intervallo_giorni_per_ente"])}
+
+
+def costruisci_ict(campagna: str, sotto: str | None, giro: int, limite: int | None, singola: bool = False):
+    """Richieste di un giro di una sotto-campagna ICT (o le richieste singole di una campagna, con `singola`), dalle stesse
+    funzioni che producono i numeri della pagina."""
     sys.path.insert(0, str(R / "tools/verifiche"))
     import campagne_accesso_civico_ict as cai  # noqa: E402
+    import programmazione_mensile_aco as pma  # noqa: E402
     prog = cai.programma()
     camps = cai.campagne(prog)
     c = next((x for x in camps if x["id"] == campagna), None) or sys.exit(f"campagna {campagna} non trovata")
-    if sotto not in {s_["id"] for s_ in c["sotto_campagne"]}:
+    if not singola and sotto not in {s_["id"] for s_ in c["sotto_campagne"]}:
         sys.exit(f"sotto-campagna {sotto} non in {campagna}")
     richieste, scarti, conti, ingressi, _, _ = cai.costruisci(prog, camps)
-    rr = [x for x in richieste if x["campagna"] == campagna and x["sotto"] == sotto and x["giro"] == giro]
-    rr.sort(key=lambda x: -x["importo"])
-    if limite:
-        rr = rr[:limite]
+    mensile = bool((prog.get("programmazione_mensile") or {}).get("prima_richiesta_singola"))
+    seq = pma.sequenze(richieste, prog) if mensile else {}
     m = c["modello_richiesta"]
     var = {"categoria": m["categoria"], "documenti_esclusi": "; ".join(m["documenti_esclusi"]),
            "ripiego_motivi_ostativi": m["ripiego_motivi_ostativi"], "periodo": m.get("periodo", "")}
+    if singola:
+        if not mensile:
+            sys.exit("--singola richiede programmazione_mensile.prima_richiesta_singola: true nel programma")
+        ss = sorted((s_[0] for s_ in seq.values() if s_[0]["campagna"] == campagna), key=lambda x: -x["importo"])
+        if limite:
+            ss = ss[:limite]
+        codice = f"ict-{c['lettera'].lower()}-singola"
+        return {
+            "formato": "spesaict.campagna-aco/1", "creata": datetime.date.today().isoformat(),
+            "origine": {"campagna": campagna, "file": c["_file"], "singola": True, "ingressi": ingressi,
+                        "regola": prog["programmazione_mensile"]["regola_primo_documento"]},
+            "campagna": {"codice": codice, "titolo": f"{c['titolo']} - richiesta singola"[:200],
+                         "tipo": c["aco"].get("tipo", "generalizzato"), "pubblica": bool(c["aco"].get("pubblica")),
+                         "ident_esterno": f"analisi-spesa-ict:{campagna}:singola",
+                         "limiti": _limiti_mensili(prog, True),
+                         "descrizione": (c["scopo"] + " Prima richiesta all'ente: un solo documento. "
+                                         "Proposta per Fabio: testo e perimetro da approvare.")[:2000]},
+            "righe": [{"codice_ipa": x["codice_ipa"], "documenti": [x["testo"]], "cf": x["cf"], "denominazione": x["ente"],
+                       "cig": [x["cig"]] if x["cig"] else [], **var} for x in ss],
+            "scartati": [s_ for s_ in scarti if s_["campagna"] == campagna],
+        }
+    rr = [x for x in richieste if x["campagna"] == campagna and x["sotto"] == sotto and x["giro"] == giro]
+    if mensile:  # il giro che ha dato la singola manda il resto; se non resta nulla l'ente esce dal giro
+        primo = {cf: s_[0] for cf, s_ in seq.items()}
+        rr2 = []
+        for x in rr:
+            p = primo.get(x["cf"])
+            if p and p["campagna"] == campagna and p["sotto"] == sotto and p["giro_origine"] == giro:
+                if not x["resto_documenti"]:
+                    continue
+                x = dict(x, documenti=x["resto_documenti"])
+            rr2.append(x)
+        rr = rr2
+    rr.sort(key=lambda x: -x["importo"])
+    if limite:
+        rr = rr[:limite]
     st = next(s_ for s_ in c["sotto_campagne"] if s_["id"] == sotto)
     codice = c["aco"]["codice"].format(sotto=sotto, giro=giro)
     return {
@@ -155,6 +208,7 @@ def costruisci_ict(campagna: str, sotto: str, giro: int, limite: int | None):
         "campagna": {"codice": codice, "titolo": f"{c['titolo']} - {st['titolo']} (giro {giro})"[:200],
                      "tipo": c["aco"].get("tipo", "generalizzato"), "pubblica": bool(c["aco"].get("pubblica")),
                      "ident_esterno": f"analisi-spesa-ict:{campagna}:{sotto}:g{giro}",
+                     **({"limiti": _limiti_mensili(prog, False)} if mensile else {}),
                      "descrizione": (c["scopo"] + " Proposta per Fabio: testo e perimetro da approvare.")[:2000]},
         "righe": [{"codice_ipa": x["codice_ipa"], "documenti": x["documenti"], "cf": x["cf"], "denominazione": x["ente"],
                    "cig": x["cig"], **var} for x in rr],
@@ -182,7 +236,8 @@ def main():
     a.add_argument("elenco", type=Path, nargs="?")
     a.add_argument("--campagna", help="campagna ICT (config/accesso-civico/campagne/<id>.yaml)")
     a.add_argument("--sotto", help="sotto-campagna (con --campagna)")
-    a.add_argument("--giro", type=int, default=1, help="giro (con --campagna): 1 = primi 5 documenti per ente")
+    a.add_argument("--giro", type=int, default=1, help="giro (con --campagna): 1 = primi 10 CIG per ente")
+    a.add_argument("--singola", action="store_true", help="con --campagna: le richieste singole (prima richiesta all'ente)")
     a.add_argument("--oggetto", help="solo persistenti con questo oggetto (es. «sezione AT»)")
     a.add_argument("--limite", type=int)
     a.add_argument("--codice", default=f"at-irraggiungibili-{datetime.date.today():%Y-%m}")
@@ -192,9 +247,9 @@ def main():
     x = a.parse_args()
 
     if x.campagna:
-        if not x.sotto:
-            sys.exit("--campagna richiede --sotto")
-        c = costruisci_ict(x.campagna, x.sotto, x.giro, x.limite)
+        if not x.sotto and not x.singola:
+            sys.exit("--campagna richiede --sotto o --singola")
+        c = costruisci_ict(x.campagna, x.sotto, x.giro, x.limite, x.singola)
     else:
         if not x.elenco:
             sys.exit("serve un elenco oppure --campagna/--sotto")

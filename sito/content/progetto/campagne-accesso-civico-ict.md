@@ -1,12 +1,12 @@
 ---
 title: "Campagne di accesso civico sulla spesa ICT"
 date: 2026-12-02
-description: "Cinque campagne di accesso civico generalizzato, solo sulla spesa ICT: documenti mancanti delle convenzioni, acquisti fatti con le convenzioni, progetti PSN, contratti ICT incerti, residuo dei contratti PNRR cloud dopo la ricerca in rete. Obiettivi, documenti chiesti e non chiesti, richieste ed enti calcolati dai dati, calendario stimato. In preparazione: nessuna richiesta inviata. Versione 0.8."
+description: "Cinque campagne di accesso civico generalizzato, solo sulla spesa ICT: documenti mancanti delle convenzioni, acquisti fatti con le convenzioni, progetti PSN, contratti ICT incerti, residuo dei contratti PNRR cloud dopo la ricerca in rete. Obiettivi, documenti chiesti e non chiesti, richieste ed enti calcolati dai dati, calendario stimato. In preparazione: nessuna richiesta inviata. Versione 0.9."
 weight: 47
 gruppo: documenti
 ---
 
-**Stato: in preparazione, versione 0.8 (2/12/2026), #86 e #58.** Nessuna richiesta è stata inviata. Perimetro, testi, calendario e approvazione spettano a Fabio; per la sua decisione del 19/11/2026 le richieste partono solo dopo il rendiconto del risultato parziale (#78). Ciò che segue è una **proposta per Fabio**, con numeri calcolati dai dati.
+**Stato: in preparazione, versione 0.9 (2/12/2026), #86 e #58.** Nessuna richiesta è stata inviata. Perimetro, testi, calendario e approvazione spettano a Fabio; per la sua decisione del 19/11/2026 le richieste partono solo dopo il rendiconto del risultato parziale (#78). Ciò che segue è una **proposta per Fabio**, con numeri calcolati dai dati.
 
 **Decisioni di Fabio del 2/12/2026** ([DECISIONI.md](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/DECISIONI.md)):
 
@@ -61,6 +61,142 @@ Due scenari per i giri successivi allo stesso ente: **minimo** (7 giorni, la sol
 Nello scenario prudente la fine dipende dai giri verso pochi enti (Trenitalia): l'ordine degli invii può spostarla di qualche settimana anche nella direzione opposta a quella attesa.
 
 Il collo di bottiglia non è la casella ma la **coda dei singoli enti** con molti contratti: un'azienda sanitaria con decine di CIG incerti riceve una richiesta a settimana per mesi. I domini PEC più carichi (solo informazione: nessun limite per dominio): pec.it (1.236), legalmail.it (1.106), pec.istruzione.it (627), pec.regione.lombardia.it (455), asmepec.it (422), postacert.toscana.it (392).
+
+## Programmazione: prima richiesta singola, poi una al mese
+
+**Decisione di Fabio del 2/12/2026** ([DECISIONI.md](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/DECISIONI.md)): per ogni ente la **prima richiesta riguarda un solo documento**; dopo **30 giorni** parte la seconda con il resto **aggregato** (fino a 10 CIG e 5 tipi di documento per richiesta), poi una al mese finché l'ente ha richieste. Tutte le campagne di uno stesso ente confluiscono nella stessa sequenza: **al massimo una richiesta al mese per ente**. Nessun limite per dominio PEC. Questa programmazione **sostituisce** il calendario della sezione precedente (giri a 7 o 37 giorni), che resta come confronto.
+
+Come si conta (scelte dichiarate, da confermare da Fabio):
+
+- **documento** = un tipo di documento per un contratto (CIG); per la campagna A, che non chiede per CIG, un tipo di documento per un'iniziativa (convenzione o accordo quadro). Una richiesta con 3 tipi e 10 CIG conta 30 documenti;
+- **regola del primo documento** (proposta, riproducibile): campagna con priorità più alta secondo ordine_campagne (proposta A, C, B, D, E) fra quelle che hanno richieste per l'ente; nella campagna, la sotto-campagna con priorità più alta e il suo primo giro (lo stesso ordine del calendario); nel giro, il contratto (CIG; per A l'iniziativa) di importo maggiore; per quel contratto, il documento con criticità più alta: il primo dell'elenco documenti_richiesti del modello della campagna (per A la categoria con criticità più alta fra quelle chieste per l'iniziativa);
+- i 30 giorni sono **giorni di calendario contati dall'invio** della richiesta precedente (non dalla consegna); se il giorno cade in un giorno senza invii (fine settimana, vigilia di festivo, 5-25 agosto) si va al primo giorno utile;
+- una richiesta appartiene a una sola campagna di [Accesso Civico Online](https://hermescenter.github.io/accessociviconline/) (un ente compare una volta per campagna): le richieste aggregate sono quelle della sezione precedente, senza mescolare campagne; il primo giro perde il documento già chiesto con la singola;
+- casella del richiedente: 1 casella da 100 invii al giorno (**default prudente di Accesso Civico Online**: i limiti del contratto del gestore non sono ancora decisi); rampa 50/200/500 al giorno per campagna, con le richieste singole di ogni campagna come campagna a sé;
+- quando la casella non basta, ogni giorno passa prima l'ente con **più richieste ancora da inviare** (così la coda lunga non slitta), poi l'ordine delle campagne;
+- **mese** = 30 giorni dal 11/1/2027 (data ipotetica, nessuna data decisa): mese 1 dal 11/1/2027 al 9/2/2027, e così via.
+
+In Accesso Civico Online la sequenza si ottiene con una campagna di richieste singole per ogni campagna (`ict-<lettera>-singola`, limite `richiesta_singola`) e con le campagne dei giri (limite `prima_richiesta_singola`), tutte con `giorni_fra_richieste_per_ente` = 30 ([politica di invio](https://hermescenter.github.io/accessociviconline/limiti-di-invio.html), spec 04 CAM-R04c e CAM-R04d); `tools/accesso_civico/campagna_aco.py --campagna <id> --singola` prepara la prima.
+
+**Totale:** 8.066 enti, **20.978 PEC** (8.066 singole e 12.912 aggregate; prima erano 12.912), **87.642 documenti** (gli stessi di prima). Nessun ente riceve soltanto la richiesta singola: la prima richiesta di ogni ente chiedeva sempre più di un documento, quindi ogni ente ha almeno una richiesta aggregata dopo la singola.
+
+### Enti per numero di richieste e di documenti
+
+![Enti per numero di richieste](/img/programmazione-mensile/enti-per-richieste.svg)
+
+| richieste per ente | enti | % | richieste |
+|---|---|---|---|
+| 1 | 0 | 0,0 | 0 |
+| 2 | 5.635 | 69,9 | 11.270 |
+| 3 | 1.533 | 19,0 | 4.599 |
+| 4 | 422 | 5,2 | 1.688 |
+| 5 | 146 | 1,8 | 730 |
+| 6-10 | 285 | 3,5 | 2.017 |
+| 11-20 | 40 | 0,5 | 519 |
+| >20 | 5 | 0,1 | 155 |
+| **totale** | **8.066** | 100 | **20.978** |
+
+Percentili delle richieste per ente: mediana 2, 75° 3, 90° 4, 95° 5, 99° 9, massimo 54 (media 2,6). Istogramma completo (richieste: enti): 2: 5.635, 3: 1.533, 4: 422, 5: 146, 6: 120, 7: 87, 8: 36, 9: 20, 10: 22, 11: 9, 12: 18, 13: 4, 14: 1, 15: 2, 16: 1, 17: 1, 18: 2, 19: 1, 20: 1, 21: 1, 24: 1, 27: 1, 29: 1, 54: 1.
+
+![Enti per numero di documenti](/img/programmazione-mensile/enti-per-documenti.svg)
+
+| documenti per ente | enti | % | documenti |
+|---|---|---|---|
+| 1 | 0 | 0,0 | 0 |
+| 2-5 | 4.632 | 57,4 | 13.938 |
+| 6-10 | 2.076 | 25,7 | 14.245 |
+| 11-20 | 615 | 7,6 | 8.858 |
+| 21-50 | 423 | 5,2 | 13.097 |
+| 51-100 | 203 | 2,5 | 14.110 |
+| >100 | 117 | 1,5 | 23.394 |
+| **totale** | **8.066** | 100 | **87.642** |
+
+Percentili dei documenti per ente: mediana 3, 75° 6, 90° 18, 95° 40, 99° 123, massimo 1.519 (media 10,9).
+
+**Per categoria di ente:**
+
+| categoria | enti | richieste | documenti | 2 | 3 | 4 | 5 | 6-10 | 11-20 | >20 | mediana / 90° / max richieste | mediana / 90° / max documenti |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| comuni | 5.899 | 14.059 | 36.605 | 4.268 | 1.241 | 270 | 62 | 55 | 3 | 0 | 2 / 3 / 16 | 3 / 12 / 327 |
+| sanità | 218 | 1.352 | 15.576 | 7 | 19 | 34 | 34 | 115 | 6 | 3 | 6 / 9 / 29 | 57 / 111 / 709 |
+| regioni | 92 | 389 | 3.469 | 29 | 17 | 20 | 8 | 14 | 4 | 0 | 3 / 9 / 12 | 16 / 124 / 209 |
+| centrali | 124 | 648 | 7.019 | 25 | 26 | 14 | 11 | 38 | 9 | 1 | 4 / 9 / 21 | 26 / 152 / 536 |
+| università e ricerca | 721 | 1.629 | 6.459 | 639 | 46 | 13 | 7 | 14 | 2 | 0 | 2 / 3 / 13 | 3 / 9 / 270 |
+| società | 651 | 1.890 | 11.517 | 408 | 124 | 51 | 19 | 39 | 10 | 0 | 2 / 5 / 18 | 6 / 38 / 399 |
+| altro | 361 | 1.011 | 6.997 | 259 | 60 | 20 | 5 | 10 | 6 | 1 | 2 / 4 / 54 | 6 / 27 / 1.519 |
+
+**Per campagna** (richieste e documenti di quella campagna nella sequenza di ogni ente, richiesta singola compresa; la colonna «1» conta gli enti con una sola richiesta di quella campagna):
+
+| campagna | enti | singole | aggregate | documenti | 1 | 2 | 3 | 4 | 5 | 6-10 | >10 | prima PEC | ultima PEC | fine precedente (minimo / prudente) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **A** | 17 | 17 | 19 | 255 | 0 | 16 | 0 | 1 | 0 | 0 | 0 | 11/1/2027 | **8/7/2027** | 25/1/2027 / 1/3/2027 |
+| **C** | 506 | 494 | 511 | 3.844 | 10 | 494 | 1 | 1 | 0 | 0 | 0 | 11/1/2027 | **8/7/2027** | 3/2/2027 / 8/4/2027 |
+| **B** | 660 | 361 | 1.002 | 8.900 | 136 | 390 | 95 | 33 | 6 | 0 | 0 | 11/1/2027 | **27/9/2027** | 1/3/2027 / 26/3/2027 |
+| **D** | 4.854 | 4.068 | 7.239 | 59.031 | 246 | 3.432 | 891 | 167 | 61 | 45 | 12 | 11/1/2027 | **27/6/2031** | 10/3/2028 / 11/10/2030 |
+| **E** | 4.124 | 3.126 | 4.141 | 15.612 | 991 | 3.129 | 2 | 1 | 0 | 1 | 0 | 25/2/2027 | **28/5/2029** | 9/9/2027 / 1/3/2028 |
+
+La richiesta singola cade nella campagna più prioritaria dell'ente: D 4.068, E 3.126, C 494, B 361, A 17 enti (lettere della campagna).
+
+### Calendario per mese
+
+![PEC inviate per mese](/img/programmazione-mensile/pec-per-mese.svg)
+
+| mese | dal | al | enti che ricevono una PEC | PEC inviate | di cui singole | documenti richiesti | prime richieste partite (cumulate) |
+|---|---|---|---|---|---|---|---|
+| 1 | 11/1/2027 | 9/2/2027 | 2.200 | 2.200 | 2.200 | 2.200 | 2.200 |
+| 2 | 10/2/2027 | 11/3/2027 | 2.200 | 2.200 | 667 | 9.322 | 2.867 |
+| 3 | 12/3/2027 | 10/4/2027 | 2.100 | 2.100 | 902 | 9.289 | 3.769 |
+| 4 | 11/4/2027 | 10/5/2027 | 1.900 | 1.900 | 939 | 7.147 | 4.708 |
+| 5 | 11/5/2027 | 9/6/2027 | 2.000 | 2.000 | 1.557 | 6.772 | 6.265 |
+| 6 | 10/6/2027 | 9/7/2027 | 2.200 | 2.200 | 1.801 | 8.199 | 8.066 |
+| 7 | 10/7/2027 | 8/8/2027 | 1.800 | 1.800 | 0 | 16.233 | 8.066 |
+| 8 | 9/8/2027 | 7/9/2027 | 900 | 900 | 0 | 4.471 | 8.066 |
+| 9 | 8/9/2027 | 7/10/2027 | 2.200 | 2.200 | 0 | 8.492 | 8.066 |
+| 10 | 8/10/2027 | 6/11/2027 | 2.000 | 2.000 | 0 | 7.001 | 8.066 |
+| 11 | 7/11/2027 | 6/12/2027 | 1.299 | 1.299 | 0 | 3.836 | 8.066 |
+| 12 | 7/12/2027 | 5/1/2028 | 36 | 36 | 0 | 807 | 8.066 |
+| 13-55 | 6/1/2028 | 18/7/2031 | da 18 a 1 al mese | 143 | 0 | 3.873 | 8.066 |
+
+Ogni ente riceve al massimo una PEC per mese, quindi «enti» e «PEC» coincidono. Dal mese 13 restano solo gli enti della coda lunga (dettaglio mese per mese in `riepilogo.json`, chiave `per_mese`).
+
+**Scaglionamento dovuto alla casella.** Con 1 casella da 100 invii al giorno partono al massimo circa 2.200 PEC nei 22 giorni di invio del mese 1: le 8.066 prime richieste non partono tutte nel mese 1 ma si distribuiscono fino al **mese 6**, mescolate alle seconde richieste degli enti con la coda più lunga. Per far partire **tutte le prime richieste nel mese 1** servirebbero **5 caselle** da 100 al giorno con la rampa per campagna (4 senza rampa); con la rampa 50/200/500 per campagna di Accesso Civico Online. La casella non cambia la fine: la decide la coda degli enti con più richieste.
+
+### Coda lunga: i 20 enti con più richieste
+
+| ente | categoria | campagne | richieste | documenti | mesi | prima PEC | ultima PEC |
+|---|---|---|---|---|---|---|---|
+| Trenitalia S.p.A. | altro | AD | 54 | 1.519 | 55 | 11/1/2027 | 27/6/2031 |
+| Azienda Sanitaria dell'Alto Adige - Suedtiroler Sanitaetsbetrieb | sanità | BCDE | 29 | 709 | 29 | 11/1/2027 | 28/5/2029 |
+| Asst Fatebenefratelli Sacco | sanità | BCDE | 27 | 645 | 27 | 11/1/2027 | 28/3/2029 |
+| Azienda Tutela della Salute Liguria | sanità | BCD | 24 | 575 | 24 | 11/1/2027 | 27/12/2028 |
+| Consiglio Nazionale delle Ricerche - CNR | centrali | BD | 21 | 536 | 21 | 11/1/2027 | 27/9/2028 |
+| Arma dei Carabinieri | centrali | BCD | 20 | 445 | 20 | 11/1/2027 | 28/8/2028 |
+| STATO MAGGIORE ESERCITO UFFICIO GENERALE DEL CENTRO DI RESPONSABILITA' AMMINISTRATIVA "ESERCITO ITALIANO " | altro | BD | 19 | 425 | 19 | 11/1/2027 | 26/7/2028 |
+| Lepida Scpa | società | BDE | 18 | 399 | 18 | 11/1/2027 | 26/6/2028 |
+| Ministero della Difesa | centrali | BCD | 18 | 392 | 18 | 11/1/2027 | 26/6/2028 |
+| Azienda Ospedaliero Universitaria Consorziale Policlinico di Bari | sanità | CD | 17 | 415 | 17 | 11/1/2027 | 26/5/2028 |
+| ROMA CAPITALE | comuni | BCD | 16 | 327 | 16 | 11/1/2027 | 26/4/2028 |
+| ACI Informatica | società | BD | 15 | 329 | 15 | 11/1/2027 | 27/3/2028 |
+| Comune di Milano | comuni | BCD | 15 | 254 | 15 | 11/1/2027 | 27/3/2028 |
+| MINISTERO INTERNO-DIP.VIGILI FUOCO,SOCC.PUBBL.E DIFESA CIVILE | altro | BCD | 14 | 252 | 14 | 11/1/2027 | 25/2/2028 |
+| Consip Spa | società | ABCD | 13 | 276 | 13 | 11/1/2027 | 26/1/2028 |
+| Universita' degli Studi di Padova | università e ricerca | BD | 13 | 270 | 13 | 11/1/2027 | 26/1/2028 |
+| Universita' degli Studi di Napoli Federico II | università e ricerca | BD | 13 | 265 | 13 | 11/1/2027 | 26/1/2028 |
+| Liguria Digitale Spa | società | BCD | 13 | 238 | 13 | 11/1/2027 | 26/1/2028 |
+| RAI - RADIOTELEVISIONE ITALIANA S.P.A. | altro | BD | 12 | 270 | 12 | 11/1/2027 | 27/12/2027 |
+| Guardia di Finanza | centrali | BD | 12 | 262 | 12 | 11/1/2027 | 27/12/2027 |
+
+### Fine stimata e confronto
+
+| programmazione | PEC | fine stimata |
+|---|---|---|
+| precedente, giri allo stesso ente dopo 7 giorni (minimo) | 12.912 | 10/3/2028 |
+| precedente, giri dopo 37 giorni (prudente) | 12.912 | 11/10/2030 |
+| **prima singola, poi una al mese** | **20.978** | **27/6/2031** (mese 55) |
+
+La fine la decide un solo ente: Trenitalia S.p.A. con 54 richieste (1.519 documenti) riceve l'ultima il 27/6/2031. Senza i 5 enti con più di 20 richieste il programma finirebbe molto prima: il 99 % degli enti ha al massimo 9 richieste, cioè 9 mesi. Proposta per Fabio, già nei dubbi sotto: per gli enti della coda lunga più CIG per richiesta o un canale concordato con l'ente.
+
+Esiti: [CSV per ente](/dati/accesso-civico/programmazione-mensile-enti.csv) (cf, denominazione, categoria, richieste, documenti, mesi, data della prima e dell'ultima richiesta, campagne, documento della richiesta singola); in git `esiti/2026-12-02/accesso-civico/programmazione-mensile/` con `riepilogo.json`, `enti.csv`, `richieste.csv.gz` (una riga per PEC con mese, data, campagna, CIG e testo dei documenti) e i grafici. Si rifà con `nice .venv/bin/python tools/verifiche/programmazione_mensile_aco.py 2026-12-02`.
 
 ## Campagna A
 
@@ -416,7 +552,7 @@ Elenco completo (una riga per ente, con codice IPA, dominio PEC e date stimate):
 
 1. **Ordine (da decidere più avanti).** Proposta: A e C per prime (A tocca le centrali di committenza; C il valore PSN di cui non si conosce il servizio), B dopo la risposta di Consip ad A (se Consip consegna ordinativi e transato per marchio, molte richieste B diventano inutili), poi D, ed E a ricerca in rete finita.
 2. **Limite per dominio PEC: deciso (Fabio, 2/12/2026), nessun limite.** Fine stimata 10/3/2028 (minimo) / 11/10/2030 (prudente). Il ritmo dipende dalla rampa e dalla casella del richiedente (100 invii al giorno: da verificare sul contratto del gestore). Gestore più carico: pec.it riceve 1.236 richieste in tutto, distribuite nel calendario.
-3. **Giri allo stesso ente: 7 o 37 giorni?** Per esempio Trenitalia S.p.A. ha 53 richieste (52 in D, già con 10 CIG ciascuna): con 7 giorni l'ultima parte il 10/3/2028, aspettando ogni risposta il 11/10/2030.
+3. **Giri allo stesso ente: superato dalla decisione di Fabio del 2/12/2026** (prima richiesta singola, poi una al mese: [programmazione](#programmazione-prima-richiesta-singola-poi-una-al-mese)). Prima la scelta era fra 7 e 37 giorni: per esempio Trenitalia S.p.A. ha 53 richieste (52 in D, già con 10 CIG ciascuna): con 7 giorni l'ultima parte il 10/3/2028, aspettando ogni risposta il 11/10/2030.
 4. **Emittenti di obbligazioni: decide la verifica dei titoli (0.4).** Per decisione di Fabio del 2/12 una società è «quotata» solo se ha ancora in circolazione titoli emessi entro il 31/12/2015 (31/12/2021 per il comparto energetico) su un mercato regolamentato ([ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/) 0.2, con ISIN, date e prove). FS Italiane ha rimborsato nel 2020-2021 i titoli del 2013: entrano FS, Trenitalia (506 CIG), RFI (86) e le altre società del gruppo; entrano anche RAI (titolo del 2015 rimborsato nel 2020), Invitalia (primo titolo nel 2017) e 10 società locali. Restano escluse CDP (titoli 2006 e 2013 fino al 2028-2029), SACE (perpetuo del 2015), Alto Garda Servizi, Alperia e Dolomiti Energia. **Rischio:** RAI e Veritas sono state trattate come quotate dal giudice o si dichiarano tali anche dopo il rimborso; il criterio è una lettura da sottoporre agli avvocati (R93). Le sole 53 richieste a Trenitalia (10 CIG ciascuna, una ogni 7 o 37 giorni) portano la fine stimata al 10/3/2028 / 11/10/2030: proposta per Fabio, più CIG per richiesta o un canale concordato con Trenitalia. Infratel Italia e Autostrade dello Stato, prima escluse come «stazioni appaltanti» senza prova di controllo pubblico, entrano per il c. 2 lett. b verificato su fonti primarie (ambito soggettivo 0.3); ANCI resta fuori (c. 3). Herambiente, Iren Energia e Ireti entrano per «controllo congiunto per effetto di norme di legge» dichiarato nel censimento MEF, ma sono controllate da società quotate (Hera, Iren): da confermare con l'analisi dell'ambito soggettivo. Tutte le esclusioni sono registrate come problema (R93).
 5. **PEC ancora mancanti e PEC [R].** 34 enti restano in calendario senza PEC; le PEC [R] (riferite: unità IndicePA scelta fra più unità con lo stesso codice fiscale, sito non confermato, atti di terzi) vanno controllate a mano prima dell'invio. Proposta per Fabio: per i residui, una consultazione a mano del registro delle imprese (visura) o una telefonata all'ente, registrata come voce `manuale`.
 6. **Campagna E provvisoria.** I numeri di E contano tutti i 8.301 CIG PNRR candidati (di cui 3.063 sotto 5.000 €): la ricerca in rete (`tools/acquisizione/pnrr12.sh`, avviata il 2/12) li ridurrà; stato in `lavoro/pnrr12/STATO.md`.
@@ -429,6 +565,7 @@ Elenco completo (una riga per ente, con codice IPA, dominio PEC e date stimate):
 nice .venv/bin/python tools/accesso_civico/pec_enti.py 2026-12-02                  # PEC degli enti che ne sono privi (rete; ripartibile)
 nice .venv/bin/python tools/verifiche/recapiti_pec.py 2026-12-02                  # recapiti: unità IndicePA, ente padre, successore, MX
 nice .venv/bin/python tools/verifiche/campagne_accesso_civico_ict.py 2026-12-02   # numeri, code, calendario
+nice .venv/bin/python tools/verifiche/programmazione_mensile_aco.py 2026-12-02     # prima singola, poi una al mese
 python3 tools/pagina_campagne_ict.py 2026-12-02                                    # questa pagina
 .venv/bin/python tools/accesso_civico/campagna_aco.py --campagna cmp-ict-c-psn-progetti --sotto c1-centrali --solo-costruisci
 ```
@@ -439,6 +576,7 @@ Ingressi con sha256 in `riepilogo.json`: elenco unico dei mancanti del 20/11/202
 
 | versione | data | modifica |
 |---|---|---|
+| 0.9 | 2/12/2026 | decisione di Fabio: per ogni ente la prima richiesta riguarda un solo documento, poi il resto aggregato una volta al mese ([programmazione](#programmazione-prima-richiesta-singola-poi-una-al-mese)); nuovo `tools/verifiche/programmazione_mensile_aco.py` 0.1 con distribuzione degli enti per richieste e per documenti, calendario per mese, coda lunga, caselle necessarie, grafici e CSV per ente; Accesso Civico Online con i limiti `richiesta_singola` e `prima_richiesta_singola` (spec 04 0.12); `campagna_aco.py` 0.4 con `--singola` (#86) |
 | 0.8 | 2/12/2026 | analisi giuridica del progetto ([rendiconto](/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/)): i 9 uffici «includere-ente-di-appartenenza» entrano, con la richiesta all'ufficio che detiene gli atti e intestata all'ente di appartenenza (art. 5 c. 3 lett. a d.lgs. 33/2013); Gruppo FS, RAI, Veritas, SEA, AGSM AIM, TEA ed ESTRA restano dentro con rischio alto di diniego e basi in subordine nel blocco «Ambito di applicazione»; IndicePA aggiornato al 2/12/2026 (10 enti nuovi, 6 tolti, 42 con indirizzi cambiati); `campagne_accesso_civico_ict.py` 0.6 (#86) |
 | 0.7 | 2/12/2026 | recapiti PEC (Fabio: «trovale tu queste pec»): ricerca web di 105 enti registrata in `pec-ricerca-web.yaml` e riletta da `pec_enti.py` (179 PEC su 222), nuovo `tools/verifiche/recapiti_pec.py` 0.1 con unità IndicePA, successori ed enti di appartenenza (`recapiti-pec-voci.yaml`) e controllo MX e gestore PEC: 197 recapiti su 231 (154 [V], 43 [R]), enti senza PEC in calendario da 117 a 34; le campagne usano `config/accesso-civico/recapiti-pec.csv` («recapito <tipo>» in `pec_fonte`); raccomandazione ad AgID R95 (#86) |
 | 0.6 | 2/12/2026 | decisioni di Fabio: nessun limite per gestore o dominio PEC (scenario unico, calendario ricalcolato; Accesso Civico Online 0.7 con `invii_giorno_dominio` = 0); regola della capogruppo con catena provata (controllate del Gruppo FS dal bilancio consolidato FS 2025) e consorzi di bonifica dentro come enti pubblici economici per legge (ambito soggettivo 0.4); strumento 0.5 (#86) |
