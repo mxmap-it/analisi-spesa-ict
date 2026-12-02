@@ -29,7 +29,9 @@ e le campagne config/accesso-civico/campagne/cmp-ict-*.yaml (formato spesaict.ac
 - il limite di invio vale per ENTE destinatario: nessun limite per dominio PEC (`limiti.invii_giorno_dominio_pec: null`,
   come la politica di invio di Accesso Civico Online); restano 1 richiesta ogni 7 giorni per ente e la casella;
 - inclusioni manuali motivate (`perimetro_foia.inclusioni_manuali`: ANCI, Infratel Italia, Autostrade dello Stato);
-- PEC degli enti che ne sono privi dalla tabella di tools/accesso_civico/pec_enti.py (`pec_enti.tabella`, [V]/[R]).
+- PEC degli enti che ne sono privi dalla tabella di tools/accesso_civico/pec_enti.py (`pec_enti.tabella`, [V]/[R]);
+- analisi dell'ambito soggettivo (config/ambito_soggettivo.yaml 0.1, dati/ambito-soggettivo/enti.csv): entrano gli enti
+  scartati che l'analisi classifica «includere»; gli altri esiti restano scarti con l'esito annotato nel motivo.
 
 Più richieste allo stesso ente nella stessa campagna (oltre i 10 CIG) sono «giri» successivi (in Accesso Civico Online
 un ente compare una volta per campagna, CAM-R03). Un CIG chiesto da una campagna non torna nelle successive
@@ -180,10 +182,14 @@ def perimetro(prog, ingressi):
         for r in csv.DictReader(open(R / pe["tabella"], encoding="utf-8")):
             if r["pec"] and r["attendibilita"] in pe.get("attendibilita_ammesse", ["V"]):
                 pec[_cf11(r["cf"])] = r
-    amb = prog.get("ambito_soggettivo")
-    if amb and (R / amb).exists():
+    amb, ambito = prog.get("ambito_soggettivo"), {}
+    if amb and (R / amb).exists():   # analisi giuridica 0.1 (tools/verifiche/ambito_soggettivo.py): si applica solo «includere»
         ingressi[amb] = sha(R / amb)
-    return {"ipa": per_cf, "ipa_cod": per_cod, "expand": exp, "mef": mef_controllo(ingressi), "inhouse": inh, "pec": pec,
+        t = R / "dati/ambito-soggettivo/enti.csv"
+        if t.exists():
+            ingressi[str(t.relative_to(R))] = sha(t)
+            ambito = {_cf11(r["cf"]): r for r in csv.DictReader(open(t, encoding="utf-8"))}
+    return {"ipa": per_cf, "ipa_cod": per_cod, "expand": exp, "mef": mef_controllo(ingressi), "inhouse": inh, "pec": pec, "ambito": ambito,
             "risolti": collections.Counter(), "visti": set()}
 
 
@@ -299,6 +305,29 @@ def bdncp(padri, extra, rifai=False):
 
 # ---------------------------------------------------------------- costruzione delle richieste
 def _ente(P, prog, cf, nome="", _liv=0):
+    """Come _ente_regole, poi l'analisi dell'ambito soggettivo (config/ambito_soggettivo.yaml 0.1): un ente scartato dalle
+    regole automatiche che l'analisi classifica «includere» (art. 2-bis c. 1 o c. 2) entra; gli altri esiti
+    («includere-pubblico-interesse», «incerto», «includere-ente-di-appartenenza») restano scarti, col motivo annotato."""
+    e, mot = _ente_regole(P, prog, cf, nome, _liv)
+    a = P.get("ambito", {}).get(_cf11(cf)) if mot else None
+    if not a:
+        return e, mot
+    if a["esito"] != "includere":
+        return e, f"{mot} [ambito soggettivo 0.1: {a['esito']}]" if ":" in mot else f"{mot}: [ambito soggettivo 0.1: {a['esito']}]"
+    if (cf, "ambito") not in P["visti"]:
+        P["visti"].add((cf, "ambito"))
+        P["risolti"].update([f"ambito soggettivo 0.1: includere ({a['tipo']})"])
+    e = dict(e or {}, cf=cf)
+    base = f"ambito soggettivo 0.1: {a['tipo']} ({a['base_giuridica']})"
+    if e.get("pec"):
+        return dict(e, base=base, categoria=categoria(prog, e.get("tipologia_istat", "")), dominio=e["pec"].split("@")[-1]), None
+    e = {"cf": cf, "codice_ipa": e.get("codice_ipa", ""), "ente": e.get("ente") or a["denominazione"], "pec": "",
+         "dominio": f"pec-da-trovare:{cf}", "tipologia_amm": e.get("tipologia_amm", "fuori IndicePA"),
+         "tipologia_istat": e.get("tipologia_istat", ""), "categoria": "altre", "base": base, "pec_da_trovare": True}
+    return con_pec(P, e) or e, None
+
+
+def _ente_regole(P, prog, cf, nome="", _liv=0):
     """-> (ente, None) se la richiesta si può fare, (ente o None, motivo) se no. Annota in P["risolti"] la via."""
     cf = (cf or "").strip()
     if not cf:
@@ -834,6 +863,8 @@ def giorni_lavorativi(a, b, lim):
 def _base_breve(b):
     if b == "IndicePA":
         return "IndicePA"
+    if b.startswith("ambito soggettivo"):
+        return "ambito soggettivo 0.1: includere"
     if "inclusione manuale" in b:
         return "IndicePA, inclusione manuale motivata"
     if b.startswith("IndicePA (") and "ricondotto" not in b:

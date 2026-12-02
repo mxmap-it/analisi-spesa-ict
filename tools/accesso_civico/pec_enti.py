@@ -116,9 +116,11 @@ def bersagli():
     out = {}
     f = CAMP / "enti-fuori-indicepa-o-societa.csv"
     for r in csv.DictReader(open(f, encoding="utf-8")):
-        if r["pec_da_trovare"] == "True":
+        if r["pec_da_trovare"] == "True" or r.get("pec_fonte"):   # senza PEC, o con la PEC già trovata da questo strumento
             out[r["cf"]] = {"cf": r["cf"], "ente": r["ente"].strip(), "base": r["base"], "campagne": r["campagne"],
-                            "richieste": int(r["richieste"]), "importo": float(r["importo"]), "origine": "fuori IndicePA"}
+                            "richieste": int(r["richieste"]), "importo": float(r["importo"]),
+                            "origine": "IndicePA senza PEC" if r["base"].startswith(("IndicePA", "ambito soggettivo 0.1: pa"))
+                            else "fuori IndicePA"}
     agg = collections.defaultdict(lambda: {"richieste": 0, "importo": 0.0, "campagne": set()})
     for r in csv.DictReader(open(CAMP / "scarti.csv", encoding="utf-8")):
         if r["motivo"].startswith("senza PEC in IndicePA"):

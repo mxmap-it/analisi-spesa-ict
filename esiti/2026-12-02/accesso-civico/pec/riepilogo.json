@@ -3,16 +3,16 @@
  "versione": "0.1",
  "data": "2026-12-02",
  "campagne_da": "esiti/2026-12-02/accesso-civico/campagne",
- "bersagli": 204,
- "trovate": 104,
+ "bersagli": 205,
+ "trovate": 105,
  "per_attendibilita": {
   "V": 88,
-  "R": 16
+  "R": 17
  },
  "per_livello": {
   "L3-sito [V]": 44,
   "L1-indicepa [V]": 43,
-  "L3-sito [R]": 11,
+  "L3-sito [R]": 12,
   "L1-indicepa [R]": 4,
   "L4-ricerca-web [V]": 1,
   "L4-ricerca-web [R]": 1
@@ -23,21 +23,21 @@
    "trovate": 0
   },
   "fuori IndicePA": {
-   "bersagli": 201,
-   "trovate": 104
+   "bersagli": 202,
+   "trovate": 105
   }
  },
  "mancanti": 100,
- "mancanti_richieste": 143,
- "mancanti_importo": 414779109,
+ "mancanti_richieste": 132,
+ "mancanti_importo": 364160071,
  "esiti_visite": {
   "nessuna-pec": 35,
-  "pec-candidata": 61,
+  "pec-candidata": 62,
   "blocco": 12,
   "robots-escluso": 10,
   "errore": 18
  },
- "visite": 136,
+ "visite": 137,
  "voci_ricerca_web": 20,
  "registro_imprese": [
   {
@@ -60,8 +60,8 @@
   }
  ],
  "ingressi": {
-  "esiti/2026-12-02/accesso-civico/campagne/enti-fuori-indicepa-o-societa.csv": "3a1fd705b3f70cc1e13f3402c62448466c5e2c9ea5c5c324fea9a6684a053d11",
-  "esiti/2026-12-02/accesso-civico/campagne/scarti.csv": "30b807287ddd7f8ba5aa886930045b113fa6aebf879d00702efe34178eb3854a",
+  "esiti/2026-12-02/accesso-civico/campagne/enti-fuori-indicepa-o-societa.csv": "3956079aaeb5e5b31b8ff9fe4afa4daa73e38634c2e325d111ef070f19d09597",
+  "esiti/2026-12-02/accesso-civico/campagne/scarti.csv": "983d1fcbb68a9ec06f1825ea2c14ac1d3591d0be96b2da21df8b04402d82c1bf",
   "dati/ingressi/indicepa-expand/2026-12r1/extension.csv.gz": "4c56bf43de780aecd768aace8a04c06115bda045bc0fe8412ab59744fe5b7d99",
   "dati/ingressi/indicepa-expand/2026-12r1/not-included.csv.gz": "f4a82778a82eda0a1bd3e63a3af6acbcb7658fc637d14fad7d2fba70ce2cbf1f",
   "config/accesso-civico/pec-ricerca-web.yaml": "0a8e951fab4e3f381257ed31ae9b161023a0f727cf8e4feff661a575a34f728b"
