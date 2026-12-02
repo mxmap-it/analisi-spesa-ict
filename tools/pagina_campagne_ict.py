@@ -15,10 +15,15 @@ from pathlib import Path
 import yaml
 
 R = Path(__file__).resolve().parents[1]
-VERSIONE = "0.9"
+VERSIONE = "0.10"
 ACO = "https://hermescenter.github.io/accessociviconline/"
 MODELLO = ACO + "legale/modello-richiesta.html"
-REGISTRO = [("0.9", "2/12/2026", "decisione di Fabio: per ogni ente la prima richiesta riguarda un solo documento, poi il resto "
+REGISTRO = [("0.10", "2/12/2026", "limiti della casella dal contratto del gestore invece del default di 100 al giorno, che non "
+             "aveva fonte ([analisi dei gestori PEC](https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html) di Accesso Civico Online 0.1): proposta una casella "
+             "Legalmail Massiva/Maxi Essential (60 al minuto e 10.000 al giorno da contratto, configurata a 30/1.000/5.000); "
+             "programmazione ricalcolata con `programmazione_mensile_aco.py` 0.2 in quattro scenari di casella e calendario con "
+             "`campagne_accesso_civico_ict.py` (tetto della casella come SCH-R42 di ACO) (#86)"),
+            ("0.9", "2/12/2026", "decisione di Fabio: per ogni ente la prima richiesta riguarda un solo documento, poi il resto "
              "aggregato una volta al mese ([programmazione](#programmazione-prima-richiesta-singola-poi-una-al-mese)); nuovo "
              "`tools/verifiche/programmazione_mensile_aco.py` 0.1 con distribuzione degli enti per richieste e per documenti, "
              "calendario per mese, coda lunga, caselle necessarie, grafici e CSV per ente; Accesso Civico Online con i limiti "
@@ -61,6 +66,13 @@ REGISTRO = [("0.9", "2/12/2026", "decisione di Fabio: per ogni ente la prima ric
              "richiesta, numeri e calendario stimato da `campagne_accesso_civico_ict.py` 0.1 (#86)")]
 
 
+def cai_tetto(cas):
+    """Tetto giornaliero di una casella nella finestra 9-12 (SCH-R42 di Accesso Civico Online), come le verifiche."""
+    v = [x for x in (cas.get("max_per_giorno"), cas.get("max_per_ora") and cas["max_per_ora"] * 3,
+                     cas.get("max_per_minuto") and cas["max_per_minuto"] * 180) if x]
+    return min(v)
+
+
 def mi(x):
     return f"{x / 1e6:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
@@ -100,7 +112,7 @@ Come si conta (scelte dichiarate, da confermare da Fabio):
 - **regola del primo documento** (proposta, riproducibile): {'; '.join(P['regola_primo_documento'])};
 - i {P['intervallo_giorni_per_ente']} giorni sono **giorni di calendario contati dall'invio** della richiesta precedente (non dalla consegna); se il giorno cade in un giorno senza invii (fine settimana, vigilia di festivo, 5-25 agosto) si va al primo giorno utile;
 - una richiesta appartiene a una sola campagna di [Accesso Civico Online]({ACO}) (un ente compare una volta per campagna): le richieste aggregate sono quelle della sezione precedente, senza mescolare campagne; il primo giro perde il documento già chiesto con la singola;
-- casella del richiedente: {P['casella']['caselle']} casella da {P['casella']['max_per_giorno']} invii al giorno (**default prudente di Accesso Civico Online**: i limiti del contratto del gestore non sono ancora decisi); rampa {'/'.join(map(str, P['limiti']['rampa_campagna']))} al giorno per campagna, con le richieste singole di ogni campagna come campagna a sé;
+- casella del richiedente (**proposta per Fabio**): {P['casella']['caselle']} casella {P['casella'].get('gestore', '')}, configurata a {P['casella'].get('max_per_minuto') or '—'} invii al minuto, {n(P['casella'].get('max_per_ora') or 0) if P['casella'].get('max_per_ora') else '—'} all'ora e {n(P['casella']['max_per_giorno'])} al giorno, cioè al massimo {n(pm['tetto_giorno_casella'])} al giorno nella finestra 9-12 ([limiti dei gestori PEC](https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html): il vecchio default di 100 al giorno non aveva fonte); rampa {'/'.join(map(str, P['limiti']['rampa_campagna']))} al giorno per campagna, con le richieste singole di ogni campagna come campagna a sé;
 - quando la casella non basta, ogni giorno passa prima l'ente con **più richieste ancora da inviare** (così la coda lunga non slitta), poi l'ordine delle campagne;
 - **mese** = 30 giorni dal {data_it(t['primo'])} (data ipotetica, nessuna data decisa): mese 1 dal {data_it(t['primo'])} al {data_it(pm['per_mese'][0]['al'])}, e così via.
 
@@ -169,7 +181,13 @@ La richiesta singola cade nella campagna più prioritaria dell'ente: {', '.join(
     w(f"""
 Ogni ente riceve al massimo una PEC per mese, quindi «enti» e «PEC» coincidono. Dal mese 13 restano solo gli enti della coda lunga (dettaglio mese per mese in `riepilogo.json`, chiave `per_mese`).
 
-**Scaglionamento dovuto alla casella.** Con {P['casella']['caselle']} casella da {P['casella']['max_per_giorno']} invii al giorno partono al massimo circa {n(ca['giorni_di_invio_mese_1'] * P['casella']['max_per_giorno'] * P['casella']['caselle'])} PEC nei {ca['giorni_di_invio_mese_1']} giorni di invio del mese 1: le {n(ca['prime_richieste'])} prime richieste non partono tutte nel mese 1 ma si distribuiscono fino al **mese {t['mese_in_cui_partono_tutte_le_prime']}**, mescolate alle seconde richieste degli enti con la coda più lunga. Per far partire **tutte le prime richieste nel mese 1** servirebbero **{ca['caselle_con_rampa'] or '—'} caselle** da {P['casella']['max_per_giorno']} al giorno con la rampa per campagna ({ca['caselle_senza_rampa']} senza rampa); {ca['nota']}. La casella non cambia la fine: la decide la coda degli enti con più richieste.
+**Casella e mese delle prime richieste.** Con la casella proposta tutte le {n(ca['prime_richieste'])} prime richieste partono **entro il mese {t['mese_in_cui_partono_tutte_le_prime']}**{": a frenare è la rampa per campagna di Accesso Civico Online, non la casella" if pm['tetto_giorno_casella'] * P['casella']['caselle'] > pm['giorno_piu_carico']['pec'] else ""} (giorno più carico: {n(pm['giorno_piu_carico']['pec'])} PEC il {data_it(pm['giorno_piu_carico']['data'])}, contro un tetto di {n(pm['tetto_giorno_casella'] * P['casella']['caselle'])}). La casella non cambia la fine: la decide la coda degli enti con più richieste. Scenari (stesse richieste e regole, cambiano solo caselle e limiti; `scenari_casella` nel programma):
+
+| scenario | invii al giorno (finestra 9-12) | PEC nel mese 1 | giorno più carico | tutte le prime partite entro il mese | ultima prima richiesta | fine |
+|---|---|---|---|---|---|---|
+""" + "\n".join(f"| {x['nome']} | {n(x['tetto_giorno_totale'])} | {n(x['pec_mese_1'])} | {n(x['giorno_piu_carico']['pec'])} | {x['mese_in_cui_partono_tutte_le_prime']} | {data_it(x['ultima_prima'])} | {data_it(x['fine'])} (mese {x['mesi']}) |" for x in pm.get('scenari_casella', [])) + f"""
+
+Il vecchio scenario (1 casella da 100 al giorno) scaglionava le prime richieste fino al mese 6. Le caselle PEC ordinarie non vanno usate da un programma: Poste/Postel le limitano a 200 invii al giorno «senza l'uso di software automatici», Legalmail ordinaria a 6 al minuto con divieto di «programmi software automatizzati»; più caselle ordinarie aggirerebbero i limiti, cosa che Aruba vieta. Dettaglio, fonti e sha256 nell'[analisi di Accesso Civico Online](https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html).
 
 ### Coda lunga: i 20 enti con più richieste
 
@@ -257,7 +275,7 @@ Simulazione giorno per giorno dal **{data_it(str(prog['inizio_ipotetico']))}** (
 
 - al massimo **1 richiesta ogni {L['giorni_fra_richieste_per_ente']} giorni per ente**, contando tutte le campagne;
 - al massimo **{L['max_tipi_documento_per_richiesta']} tipi di documento e {L['max_cig_per_richiesta']} CIG per richiesta**, e un ente compare **una volta per campagna**: oltre i primi {L['max_cig_per_richiesta']} CIG servono «giri» successivi (una campagna di Accesso Civico Online per giro);
-- {"nessun limite per gestore o dominio PEC (decisione di Fabio del 2/12/2026)" if not L.get('invii_giorno_dominio_pec') else f"al massimo {L['invii_giorno_dominio_pec']} invii al giorno verso lo stesso dominio PEC"}; rampa {'/'.join(map(str, L['rampa_campagna']))} invii al giorno per campagna; casella del richiedente: {prog['casella']['max_per_giorno']} invii al giorno (default prudente di Accesso Civico Online, da verificare sul contratto del gestore);
+- {"nessun limite per gestore o dominio PEC (decisione di Fabio del 2/12/2026)" if not L.get('invii_giorno_dominio_pec') else f"al massimo {L['invii_giorno_dominio_pec']} invii al giorno verso lo stesso dominio PEC"}; rampa {'/'.join(map(str, L['rampa_campagna']))} invii al giorno per campagna; casella del richiedente: tetto di {n(cai_tetto(prog['casella']))} invii al giorno (proposta: una casella Legalmail Massiva/Maxi Essential, [limiti dei gestori PEC](https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html));
 - solo lunedì-venerdì 9-12, niente vigilie di festivi né 5-25 agosto.
 
 Due scenari per i giri successivi allo stesso ente: **minimo** ({prog['scenari']['minimo']} giorni, la sola regola della piattaforma) e **prudente** ({prog['scenari']['prudente']} giorni: si aspetta la risposta, 30 giorni per legge, prima del giro successivo).
@@ -413,7 +431,7 @@ Elenco completo (una riga per ente, con codice IPA, dominio PEC e date stimate):
 ## Proposte e dubbi per Fabio
 
 1. **Ordine (da decidere più avanti).** Proposta: A e C per prime (A tocca le centrali di committenza; C il valore PSN di cui non si conosce il servizio), B dopo la risposta di Consip ad A (se Consip consegna ordinativi e transato per marchio, molte richieste B diventano inutili), poi D, ed E a ricerca in rete finita.
-2. **Limite per dominio PEC: deciso (Fabio, 2/12/2026), nessun limite.** Fine stimata {data_it(t.get('ultimo_minimo'))} (minimo) / {data_it(t.get('ultimo_prudente'))} (prudente). Il ritmo dipende dalla rampa e dalla casella del richiedente ({prog['casella']['max_per_giorno']} invii al giorno: da verificare sul contratto del gestore). Gestore più carico: {rie['domini_pec_piu_carichi'][0][0]} riceve {n(rie['domini_pec_piu_carichi'][0][1])} richieste in tutto, distribuite nel calendario.
+2. **Limite per dominio PEC: deciso (Fabio, 2/12/2026), nessun limite.** Fine stimata {data_it(t.get('ultimo_minimo'))} (minimo) / {data_it(t.get('ultimo_prudente'))} (prudente). Il ritmo dipende dalla rampa e dalla casella del richiedente (proposta: una casella Legalmail Massiva/Maxi Essential, tetto {n(cai_tetto(prog['casella']))} al giorno; [limiti dei gestori PEC](https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html)). Gestore più carico: {rie['domini_pec_piu_carichi'][0][0]} riceve {n(rie['domini_pec_piu_carichi'][0][1])} richieste in tutto, distribuite nel calendario.
 3. **Giri allo stesso ente: superato dalla decisione di Fabio del 2/12/2026** (prima richiesta singola, poi una al mese: [programmazione](#programmazione-prima-richiesta-singola-poi-una-al-mese)). Prima la scelta era fra 7 e 37 giorni: per esempio {q['primi_15'][0]['ente'].strip()} ha {q['primi_15'][0]['richieste']} richieste ({q['primi_15'][0]['richieste_D']} in D, già con 10 CIG ciascuna): con 7 giorni l'ultima parte il {data_it(q['primi_15'][0]['ultimo_minimo'])}, aspettando ogni risposta il {data_it(q['primi_15'][0]['ultimo_prudente'])}.
 4. **Emittenti di obbligazioni: decide la verifica dei titoli (0.4).** Per decisione di Fabio del 2/12 una società è «quotata» solo se ha ancora in circolazione titoli emessi entro il 31/12/2015 (31/12/2021 per il comparto energetico) su un mercato regolamentato ([ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/) 0.2, con ISIN, date e prove). FS Italiane ha rimborsato nel 2020-2021 i titoli del 2013: entrano FS, Trenitalia ({n(506)} CIG), RFI ({n(86)}) e le altre società del gruppo; entrano anche RAI (titolo del 2015 rimborsato nel 2020), Invitalia (primo titolo nel 2017) e 10 società locali. Restano escluse CDP (titoli 2006 e 2013 fino al 2028-2029), SACE (perpetuo del 2015), Alto Garda Servizi, Alperia e Dolomiti Energia. **Rischio:** RAI e Veritas sono state trattate come quotate dal giudice o si dichiarano tali anche dopo il rimborso; il criterio è una lettura da sottoporre agli avvocati (R93). Le sole 53 richieste a Trenitalia (10 CIG ciascuna, una ogni 7 o 37 giorni) portano la fine stimata al {data_it(t.get('ultimo_minimo'))} / {data_it(t.get('ultimo_prudente'))}: proposta per Fabio, più CIG per richiesta o un canale concordato con Trenitalia. Infratel Italia e Autostrade dello Stato, prima escluse come «stazioni appaltanti» senza prova di controllo pubblico, entrano per il c. 2 lett. b verificato su fonti primarie (ambito soggettivo 0.3); ANCI resta fuori (c. 3). Herambiente, Iren Energia e Ireti entrano per «controllo congiunto per effetto di norme di legge» dichiarato nel censimento MEF, ma sono controllate da società quotate (Hera, Iren): da confermare con l'analisi dell'ambito soggettivo. Tutte le esclusioni sono registrate come problema (R93).
 5. **PEC ancora mancanti e PEC [R].** {n(pe['enti_con_pec_da_trovare'])} enti restano in calendario senza PEC; le PEC [R] (riferite: unità IndicePA scelta fra più unità con lo stesso codice fiscale, sito non confermato, atti di terzi) vanno controllate a mano prima dell'invio. Proposta per Fabio: per i residui, una consultazione a mano del registro delle imprese (visura) o una telefonata all'ente, registrata come voce `manuale`.

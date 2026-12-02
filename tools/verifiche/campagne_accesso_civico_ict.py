@@ -847,12 +847,20 @@ def giorno_valido(d, lim):
     return True
 
 
+def tetto_casella(cas):
+    """Invii al giorno di UNA casella nella finestra 9-12 (3 ore), come SCH-R42 di Accesso Civico Online:
+    min(max_per_giorno, max_per_ora x 3, max_per_minuto x 180); i limiti assenti o nulli non contano."""
+    v = [x for x in (cas.get("max_per_giorno"), cas.get("max_per_ora") and cas["max_per_ora"] * 3,
+                     cas.get("max_per_minuto") and cas["max_per_minuto"] * 180) if x]
+    return min(v)
+
+
 def simula(richieste, prog, attesa_giri, lim_dominio=None):
     """Assegna una data stimata a ogni richiesta. Ordine: campagna, priorità della sotto-campagna, giro, importo.
     lim_dominio: invii al giorno per dominio PEC (None = nessun limite)."""
     lim, cas = prog["limiti"], prog["casella"]
     gap = lim["giorni_fra_richieste_per_ente"]
-    cap = cas["caselle"] * cas["max_per_giorno"]
+    cap = cas["caselle"] * tetto_casella(cas)
     rampa = lim["rampa_campagna"]
     rango = {c: i for i, c in enumerate(prog["ordine_campagne"])}
     coda = sorted((i for i in range(len(richieste)) if richieste[i]["calendario"]), key=lambda i: (rango.get(richieste[i]["campagna"], 99), richieste[i]["sotto_priorita"],

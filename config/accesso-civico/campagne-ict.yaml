@@ -5,7 +5,7 @@
 # limiti di invio dell'istanza, casella, data ipotetica di inizio, scenari e ordine di priorità.
 # Lo usa tools/verifiche/campagne_accesso_civico_ict.py (numeri e calendario) e tools/accesso_civico/campagna_aco.py.
 formato: spesaict.accesso-civico-programma/1
-versione: "0.7"
+versione: "0.8"
 data: 2026-12-02
 stato: proposta            # diventa «approvata» solo con decisione di Fabio in DECISIONI.md
 istanza: "Accesso Civico Online sul server (ACO_URL); approvazione e invio solo da persona (API-R22)"
@@ -50,10 +50,34 @@ programmazione_mensile:
   # con la sua rampa; le aggregate seguono la rampa della loro campagna, come nel calendario precedente.
   mese_giorni: 30                     # «mese 1» = primi 30 giorni dall'inizio, «mese 2» i successivi 30, ...
 
-# Casella PEC del richiedente: limiti da contratto del gestore, da decidere (Fabio). Default prudente di ACO (PEC-R05b).
+# Casella PEC del richiedente (PROPOSTA per Fabio, 2/12/2026): una casella per invii automatizzati, Legalmail Massiva/Maxi
+# Essential di InfoCert, 450 EUR + IVA l'anno, contrattualmente 60 messaggi al minuto e 10.000 al giorno, ricevute escluse
+# (https://www.infocert.it/pec/legalmail-maxi; Allegato tecnico Legalmail v7 dell'11/5/2026, https://qtsp.infocert.it/pdf/Allegato_Tecnico_LegalMail.pdf,
+# sha256 eaf6b8e008f00f1dd327dd83789199d65200e35630478746c2a39a78ba66c812). Valori con margine: metà del minuto, metà del
+# giorno, ora non documentata dal gestore (1.000 nostra scelta). Tetto di una casella nella finestra 9-12 (SCH-R42 di ACO):
+# min(5000, 1000 x 3, 30 x 180) = 3.000 al giorno. Il vecchio 100 era il default prudente di Accesso Civico Online (metà dei
+# «circa 200 al giorno di Poste» riferiti da un forum nella spec 0.3 del 1/12/2026), mai verificato. Le caselle PEC ordinarie
+# non vanno usate da un programma: Poste/Postel (art. 11.3 d CGS: «senza l'uso di software automatici», 200 invii al giorno)
+# e Legalmail standard (Allegato tecnico § 3.1: 6 al minuto, divieto di «programmi software automatizzati») lo vietano.
+# Analisi completa: https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html (0.1, 2/12/2026).
 casella:
   caselle: 1
-  max_per_giorno: 100
+  gestore: "InfoCert Legalmail Massiva/Maxi Essential"
+  max_per_minuto: 30
+  max_per_ora: 1000
+  max_per_giorno: 5000
+
+# Scenari di casella per la programmazione mensile (tools/verifiche/programmazione_mensile_aco.py 0.2): ciascuno sostituisce
+# caselle e limiti di `casella`; la rampa 50/200/500 per campagna e tutte le altre regole restano.
+scenari_casella:
+  - {nome: "precedente: 1 casella da 100 al giorno", caselle: 1, max_per_minuto: null, max_per_ora: null, max_per_giorno: 100,
+     nota: "default prudente di Accesso Civico Online fino alla spec 02 0.10, senza fonte"}
+  - {nome: "1 casella ordinaria, nuovi default di ACO (5/60/150)", caselle: 1, max_per_minuto: 5, max_per_ora: 60, max_per_giorno: 150,
+     nota: "default di ACO 0.11 per gestore sconosciuto; una casella ordinaria non andrebbe usata da un programma (Poste, Legalmail)"}
+  - {nome: "3 caselle ordinarie (5/60/150)", caselle: 3, max_per_minuto: 5, max_per_ora: 60, max_per_giorno: 150,
+     nota: "più caselle ordinarie: Aruba vieta di aggirare i limiti con più account (policy § 5); sconsigliato"}
+  - {nome: "1 casella Legalmail Massiva/Maxi Essential (30/1000/5000)", caselle: 1, max_per_minuto: 30, max_per_ora: 1000, max_per_giorno: 5000,
+     nota: "proposta: limiti contrattuali 60 al minuto, 10.000 al giorno, con margine"}
 
 # Richiedente (decisione di Fabio del 2/12/2026): persona giuridica, nella persona del legale rappresentante.
 # L'indirizzo pubblico dell'istanza (forse sotto hermescenter.org) è ANCORA DA DECIDERE.

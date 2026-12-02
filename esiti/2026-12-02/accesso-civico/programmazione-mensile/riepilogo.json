@@ -1,6 +1,6 @@
 {
  "formato": "spesaict.accesso-civico-programmazione-mensile/1",
- "versione": "0.1",
+ "versione": "0.2",
  "data": "2026-12-02",
  "parametri": {
   "prima_richiesta_singola": true,
@@ -15,7 +15,10 @@
   "mese_giorni": 30,
   "casella": {
    "caselle": 1,
-   "max_per_giorno": 100
+   "gestore": "InfoCert Legalmail Massiva/Maxi Essential (proposta)",
+   "max_per_minuto": 30,
+   "max_per_ora": 1000,
+   "max_per_giorno": 5000
   },
   "inizio_ipotetico": "2027-01-11",
   "limiti": {
@@ -50,10 +53,10 @@
   "primo": "2027-01-11",
   "fine": "2031-06-27",
   "mesi": 55,
-  "mese_in_cui_partono_tutte_le_prime": 6,
+  "mese_in_cui_partono_tutte_le_prime": 1,
   "fine_precedente": {
-   "minimo": "2028-03-10",
-   "prudente": "2030-10-11"
+   "minimo": "2028-02-11",
+   "prudente": "2030-08-26"
   }
  },
  "istogramma_richieste_per_ente": {
@@ -1006,8 +1009,8 @@
    "singole": 17,
    "aggregate": 19,
    "prima": "2027-01-11",
-   "ultima": "2027-07-08",
-   "ultima_mese": 6,
+   "ultima": "2027-04-12",
+   "ultima_mese": 4,
    "precedente": {
     "minimo": "2027-01-25",
     "prudente": "2027-03-01"
@@ -1119,11 +1122,11 @@
    "singole": 494,
    "aggregate": 511,
    "prima": "2027-01-11",
-   "ultima": "2027-07-08",
-   "ultima_mese": 6,
+   "ultima": "2027-05-12",
+   "ultima_mese": 5,
    "precedente": {
-    "minimo": "2027-02-03",
-    "prudente": "2027-04-08"
+    "minimo": "2027-02-02",
+    "prudente": "2027-04-05"
    },
    "richieste_precedenti": 511
   },
@@ -1236,7 +1239,7 @@
    "ultima_mese": 9,
    "precedente": {
     "minimo": "2027-03-01",
-    "prudente": "2027-03-26"
+    "prudente": "2027-03-31"
    },
    "richieste_precedenti": 1002
   },
@@ -1348,8 +1351,8 @@
    "ultima": "2031-06-27",
    "ultima_mese": 55,
    "precedente": {
-    "minimo": "2028-03-10",
-    "prudente": "2030-10-11"
+    "minimo": "2028-02-11",
+    "prudente": "2030-08-26"
    },
    "richieste_precedenti": 7239
   },
@@ -1457,12 +1460,12 @@
    "lettera": "E",
    "singole": 3126,
    "aggregate": 4141,
-   "prima": "2027-02-25",
+   "prima": "2027-01-11",
    "ultima": "2029-05-28",
    "ultima_mese": 29,
    "precedente": {
-    "minimo": "2027-09-09",
-    "prudente": "2028-03-01"
+    "minimo": "2027-07-22",
+    "prudente": "2027-11-10"
    },
    "richieste_precedenti": 4141
   }
@@ -1479,121 +1482,121 @@
    "mese": 1,
    "dal": "2027-01-11",
    "al": "2027-02-09",
-   "enti": 2200,
-   "pec": 2200,
-   "documenti": 2200,
-   "singole": 2200,
+   "enti": 8066,
+   "pec": 8066,
+   "documenti": 8066,
+   "singole": 8066,
    "aggregate": 0,
-   "prime_richieste_cumulate": 2200
+   "prime_richieste_cumulate": 8066
   },
   {
    "mese": 2,
    "dal": "2027-02-10",
    "al": "2027-03-11",
-   "enti": 2200,
-   "pec": 2200,
-   "documenti": 9322,
-   "singole": 667,
-   "aggregate": 1533,
-   "prime_richieste_cumulate": 2867
+   "enti": 8066,
+   "pec": 8066,
+   "documenti": 26737,
+   "singole": 0,
+   "aggregate": 8066,
+   "prime_richieste_cumulate": 8066
   },
   {
    "mese": 3,
    "dal": "2027-03-12",
    "al": "2027-04-10",
-   "enti": 2100,
-   "pec": 2100,
-   "documenti": 9289,
-   "singole": 902,
-   "aggregate": 1198,
-   "prime_richieste_cumulate": 3769
+   "enti": 2431,
+   "pec": 2431,
+   "documenti": 16137,
+   "singole": 0,
+   "aggregate": 2431,
+   "prime_richieste_cumulate": 8066
   },
   {
    "mese": 4,
    "dal": "2027-04-11",
    "al": "2027-05-10",
-   "enti": 1900,
-   "pec": 1900,
-   "documenti": 7147,
-   "singole": 939,
-   "aggregate": 961,
-   "prime_richieste_cumulate": 4708
+   "enti": 898,
+   "pec": 898,
+   "documenti": 8954,
+   "singole": 0,
+   "aggregate": 898,
+   "prime_richieste_cumulate": 8066
   },
   {
    "mese": 5,
    "dal": "2027-05-11",
    "al": "2027-06-09",
-   "enti": 2000,
-   "pec": 2000,
-   "documenti": 6772,
-   "singole": 1557,
-   "aggregate": 443,
-   "prime_richieste_cumulate": 6265
+   "enti": 476,
+   "pec": 476,
+   "documenti": 6682,
+   "singole": 0,
+   "aggregate": 476,
+   "prime_richieste_cumulate": 8066
   },
   {
    "mese": 6,
    "dal": "2027-06-10",
    "al": "2027-07-09",
-   "enti": 2200,
-   "pec": 2200,
-   "documenti": 8199,
-   "singole": 1801,
-   "aggregate": 399,
+   "enti": 330,
+   "pec": 330,
+   "documenti": 5427,
+   "singole": 0,
+   "aggregate": 330,
    "prime_richieste_cumulate": 8066
   },
   {
    "mese": 7,
    "dal": "2027-07-10",
    "al": "2027-08-08",
-   "enti": 1800,
-   "pec": 1800,
-   "documenti": 16233,
+   "enti": 210,
+   "pec": 210,
+   "documenti": 3851,
    "singole": 0,
-   "aggregate": 1800,
+   "aggregate": 210,
    "prime_richieste_cumulate": 8066
   },
   {
    "mese": 8,
    "dal": "2027-08-09",
    "al": "2027-09-07",
-   "enti": 900,
-   "pec": 900,
-   "documenti": 4471,
+   "enti": 123,
+   "pec": 123,
+   "documenti": 2474,
    "singole": 0,
-   "aggregate": 900,
+   "aggregate": 123,
    "prime_richieste_cumulate": 8066
   },
   {
    "mese": 9,
    "dal": "2027-09-08",
    "al": "2027-10-07",
-   "enti": 2200,
-   "pec": 2200,
-   "documenti": 8492,
+   "enti": 87,
+   "pec": 87,
+   "documenti": 1898,
    "singole": 0,
-   "aggregate": 2200,
+   "aggregate": 87,
    "prime_richieste_cumulate": 8066
   },
   {
    "mese": 10,
    "dal": "2027-10-08",
    "al": "2027-11-06",
-   "enti": 2000,
-   "pec": 2000,
-   "documenti": 7001,
+   "enti": 67,
+   "pec": 67,
+   "documenti": 1584,
    "singole": 0,
-   "aggregate": 2000,
+   "aggregate": 67,
    "prime_richieste_cumulate": 8066
   },
   {
    "mese": 11,
    "dal": "2027-11-07",
    "al": "2027-12-06",
-   "enti": 1299,
-   "pec": 1299,
-   "documenti": 3836,
+   "enti": 45,
+   "pec": 45,
+   "documenti": 1152,
    "singole": 0,
-   "aggregate": 1299,
+   "aggregate": 45,
    "prime_richieste_cumulate": 8066
   },
   {
@@ -2084,11 +2087,106 @@
  "caselle": {
   "giorni_di_invio_mese_1": 22,
   "prime_richieste": 8066,
-  "caselle_senza_rampa": 4,
-  "caselle_con_rampa": 5,
+  "caselle_senza_rampa": 1,
+  "caselle_con_rampa": 1,
   "max_prime_nel_mese_1_con_rampa": 8066,
   "nota": "con la rampa 50/200/500 per campagna di Accesso Civico Online"
  },
+ "tetto_giorno_casella": 3000,
+ "giorno_piu_carico": {
+  "data": "2027-01-25",
+  "pec": 1000
+ },
+ "scenari_casella": [
+  {
+   "nome": "precedente: 1 casella da 100 al giorno",
+   "caselle": 1,
+   "giorno_piu_carico": {
+    "data": "2027-01-11",
+    "pec": 100
+   },
+   "limiti_casella": {
+    "max_per_minuto": null,
+    "max_per_ora": null,
+    "max_per_giorno": 100
+   },
+   "tetto_giorno_casella": 100,
+   "tetto_giorno_totale": 100,
+   "pec_mese_1": 2200,
+   "prime_nel_mese_1": 2200,
+   "mese_in_cui_partono_tutte_le_prime": 6,
+   "ultima_prima": "2027-07-08",
+   "fine": "2031-06-27",
+   "mesi": 55,
+   "nota": "default prudente di Accesso Civico Online fino alla spec 02 0.10, senza fonte"
+  },
+  {
+   "nome": "1 casella ordinaria, nuovi default di ACO (5/60/150)",
+   "caselle": 1,
+   "giorno_piu_carico": {
+    "data": "2027-01-11",
+    "pec": 150
+   },
+   "limiti_casella": {
+    "max_per_minuto": 5,
+    "max_per_ora": 60,
+    "max_per_giorno": 150
+   },
+   "tetto_giorno_casella": 150,
+   "tetto_giorno_totale": 150,
+   "pec_mese_1": 3300,
+   "prime_nel_mese_1": 3300,
+   "mese_in_cui_partono_tutte_le_prime": 4,
+   "ultima_prima": "2027-05-04",
+   "fine": "2031-06-27",
+   "mesi": 55,
+   "nota": "default di ACO 0.11 per gestore sconosciuto; una casella ordinaria non andrebbe usata da un programma (Poste, Legalmail)"
+  },
+  {
+   "nome": "3 caselle ordinarie (5/60/150)",
+   "caselle": 3,
+   "giorno_piu_carico": {
+    "data": "2027-01-18",
+    "pec": 450
+   },
+   "limiti_casella": {
+    "max_per_minuto": 5,
+    "max_per_ora": 60,
+    "max_per_giorno": 150
+   },
+   "tetto_giorno_casella": 150,
+   "tetto_giorno_totale": 450,
+   "pec_mese_1": 8066,
+   "prime_nel_mese_1": 8066,
+   "mese_in_cui_partono_tutte_le_prime": 1,
+   "ultima_prima": "2027-02-08",
+   "fine": "2031-06-27",
+   "mesi": 55,
+   "nota": "più caselle ordinarie: Aruba vieta di aggirare i limiti con più account (policy § 5); sconsigliato"
+  },
+  {
+   "nome": "1 casella Legalmail Massiva/Maxi Essential (30/1000/5000)",
+   "caselle": 1,
+   "giorno_piu_carico": {
+    "data": "2027-01-25",
+    "pec": 1000
+   },
+   "limiti_casella": {
+    "max_per_minuto": 30,
+    "max_per_ora": 1000,
+    "max_per_giorno": 5000
+   },
+   "tetto_giorno_casella": 3000,
+   "tetto_giorno_totale": 3000,
+   "pec_mese_1": 8066,
+   "prime_nel_mese_1": 8066,
+   "mese_in_cui_partono_tutte_le_prime": 1,
+   "ultima_prima": "2027-02-01",
+   "fine": "2031-06-27",
+   "mesi": 55,
+   "nota": "proposta: limiti contrattuali 60 al minuto, 10.000 al giorno, con margine"
+  }
+ ],
  "coda_lunga": [
   {
    "ente": "Trenitalia S.p.A.",
@@ -2292,7 +2390,7 @@
   }
  ],
  "ingressi": {
-  "config/accesso-civico/campagne-ict.yaml": "6f4e9b60dce505ea332b49de5711999d9b301925d0995ade55a077a8c93e40a4",
+  "config/accesso-civico/campagne-ict.yaml": "e4105162f2b02f6a16adb4e4953835b7ce50b286c10696b53f792cb6cfa4eb64",
   "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/502ff370-1b2c-4310-94c7-f39ceb7500e3/resource/3ed63523-ff9c-41f6-a6fe-980f3d9e501f/download/amministrazioni.txt": "112159030856758f85f723bd67380c80613bd1b90f85eba9bee8d4082b1268b1",
   "config/accesso-civico/campagne/cmp-ict-a-convenzioni-documenti.yaml": "0a7fcab8920e3d05be2ba06b6dd143e7b224b115ebcc60e0ee9aa052033242db",
   "config/accesso-civico/campagne/cmp-ict-c-psn-progetti.yaml": "6eb2fc15a96bf622eef4344d1de33ae522d1bf32a8b3f556dbfc5660ad55bb9f",

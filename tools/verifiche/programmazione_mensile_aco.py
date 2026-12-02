@@ -17,10 +17,13 @@ Documento = un tipo di documento per un contratto (CIG); per la campagna A, che 
 un'iniziativa (convenzione o accordo quadro). Una richiesta con 3 tipi e 10 CIG conta 30 documenti.
 
 Calendario: simulazione giorno per giorno da `inizio_ipotetico`, lun-ven, niente vigilie di festivi né 5-25 agosto, tetto
-della casella (`casella.caselle` x `casella.max_per_giorno`: se non deciso, il default prudente di Accesso Civico Online, 100
-al giorno), rampa 50/200/500 per campagna (le singole di una campagna sono una campagna a sé, `ict-<lettera>-singola`).
+della casella (`casella.caselle` x tetto di una casella; tetto = min(max_per_giorno, max_per_ora x 3, max_per_minuto x 180) nella
+finestra 9-12, come SCH-R42 di Accesso Civico Online), rampa 50/200/500 per campagna (le singole di una campagna sono una campagna a sé, `ict-<lettera>-singola`).
 Ogni giorno passa prima l'ente con più richieste ancora da inviare (la coda lunga non slitta). «Mese k» = giorni
 [30(k-1), 30k) dall'inizio. Calcola anche quante caselle servirebbero perché tutte le prime richieste partano nel mese 1.
+0.2 (2/12/2026): limiti della casella dal gestore consigliato (analisi dei limiti dei gestori PEC di Accesso Civico Online,
+docs/analisi/limiti-gestori-pec.md) al posto del default 100 al giorno; scenari `scenari_casella` (numero di caselle e limiti)
+con mese in cui partono tutte le prime richieste e fine.
 Confronto con la programmazione precedente: gli scenari `minimo` e `prudente` di campagne_accesso_civico_ict.simula.
 
 Uscite in esiti/<DATA>/accesso-civico/programmazione-mensile/: riepilogo.json, enti.csv (una riga per ente),
@@ -44,7 +47,7 @@ R = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import campagne_accesso_civico_ict as cai  # noqa: E402
 
-VERSIONE = "0.1"
+VERSIONE = "0.2"
 FASCE_RICH = [("1", 1, 1), ("2", 2, 2), ("3", 3, 3), ("4", 4, 4), ("5", 5, 5), ("6-10", 6, 10), ("11-20", 11, 20), (">20", 21, 10**9)]
 FASCE_DOC = [("1", 1, 1), ("2-5", 2, 5), ("6-10", 6, 10), ("11-20", 11, 20), ("21-50", 21, 50), ("51-100", 51, 100), (">100", 101, 10**9)]
 CATEGORIE = {"comuni": "comuni", "sanita": "sanità", "regioni": "regioni", "centrali": "centrali",
@@ -104,7 +107,7 @@ def simula_mensile(seq, prog, caselle=None, fino_a=None):
     """Assegna la data a ogni richiesta della sequenza. fino_a: ferma la simulazione a quella data (per la ricerca delle caselle)."""
     lim, cas, pm = prog["limiti"], prog["casella"], prog["programmazione_mensile"]
     gap = max(pm["intervallo_giorni_per_ente"], lim["giorni_fra_richieste_per_ente"])
-    cap = (caselle or cas["caselle"]) * cas["max_per_giorno"]
+    cap = (caselle or cas["caselle"]) * cai.tetto_casella(cas)
     rampa = lim["rampa_campagna"]
     rango = {c: i for i, c in enumerate(prog["ordine_campagne"])}
     pos = {cf: 0 for cf in seq}
@@ -152,7 +155,7 @@ def caselle_per_mese_1(seq, prog):
     lim = prog["limiti"]
     utili = sum(cai.giorno_valido(ini + dt.timedelta(days=i), lim) for i in range((fine - ini).days + 1))
     n1 = len(seq)
-    senza_rampa = math.ceil(n1 / (utili * prog["casella"]["max_per_giorno"]))
+    senza_rampa = math.ceil(n1 / (utili * cai.tetto_casella(prog["casella"])))
     solo_prime = {cf: s[:1] for cf, s in seq.items()}
     con_rampa = None
     for k in range(1, 60):
@@ -161,12 +164,36 @@ def caselle_per_mese_1(seq, prog):
             con_rampa = k
             break
     # massimo di prime richieste nel mese 1 con la sola rampa (caselle illimitate)
-    d = simula_mensile(solo_prime, prog, caselle=10**6 // prog["casella"]["max_per_giorno"], fino_a=fine)
+    d = simula_mensile(solo_prime, prog, caselle=10**6 // cai.tetto_casella(prog["casella"]), fino_a=fine)
     return {"giorni_di_invio_mese_1": utili, "prime_richieste": n1, "caselle_senza_rampa": senza_rampa,
             "caselle_con_rampa": con_rampa, "max_prime_nel_mese_1_con_rampa": len(d),
             "nota": ("con la rampa 50/200/500 per campagna di Accesso Civico Online" if con_rampa else
                      "la rampa per campagna non lo consente con nessun numero di caselle: servono più campagne di "
                      "richieste singole (per esempio una per sotto-campagna) o una rampa più ripida")}
+
+
+def scenari_casella(seq, prog):
+    """Per ogni scenario di `scenari_casella` (caselle e limiti che sostituiscono quelli di `casella`): tetto giornaliero,
+    PEC nel mese 1, mese in cui partono tutte le prime richieste, fine."""
+    ini = dt.date.fromisoformat(str(prog["inizio_ipotetico"]))
+    MG = prog["programmazione_mensile"]["mese_giorni"]
+    mese = lambda d: (d - ini).days // MG + 1  # noqa: E731
+    out = []
+    for sc in prog.get("scenari_casella") or []:
+        cas = {**prog["casella"], **{k: v for k, v in sc.items() if k in ("caselle", "max_per_minuto", "max_per_ora", "max_per_giorno")}}
+        d = simula_mensile(seq, dict(prog, casella=cas))
+        prime = max(d[(cf, 0)] for cf in seq)
+        fine = max(d.values())
+        pg = collections.Counter(d.values()).most_common(1)[0]
+        out.append({"nome": sc["nome"], "caselle": cas["caselle"],
+                    "giorno_piu_carico": {"data": str(pg[0]), "pec": pg[1]},
+                    "limiti_casella": {k: cas.get(k) for k in ("max_per_minuto", "max_per_ora", "max_per_giorno")},
+                    "tetto_giorno_casella": cai.tetto_casella(cas), "tetto_giorno_totale": cas["caselle"] * cai.tetto_casella(cas),
+                    "pec_mese_1": sum(1 for x in d.values() if mese(x) == 1),
+                    "prime_nel_mese_1": sum(1 for cf in seq if mese(d[(cf, 0)]) == 1),
+                    "mese_in_cui_partono_tutte_le_prime": mese(prime), "ultima_prima": str(prime),
+                    "fine": str(fine), "mesi": mese(fine), "nota": sc.get("nota", "")})
+    return out
 
 
 def svg_barre(titolo, sottotitolo, etichette, valori, nota_valori=None, colore="#0066cc"):
@@ -303,6 +330,7 @@ def main():
         m["prime_richieste_cumulate"] = cumul
     mese_tutte_prime = next(m["mese"] for m in per_mese if m["prime_richieste_cumulate"] == len(seq))
     casel = caselle_per_mese_1(seq, prog)
+    scen_cas = scenari_casella(seq, prog)
 
     tot_pec = len(righe)
     fine = max(x["data"] for x in righe)
@@ -330,6 +358,9 @@ def main():
         "singola_per_campagna": dict(collections.Counter(r["campagna_singola"] for r in enti)),
         "per_mese": per_mese,
         "caselle": casel,
+        "tetto_giorno_casella": cai.tetto_casella(prog["casella"]),
+        "giorno_piu_carico": (lambda g: {"data": str(g[0]), "pec": g[1]})(collections.Counter(date.values()).most_common(1)[0]),
+        "scenari_casella": scen_cas,
         "coda_lunga": [{k: r[k] for k in ("ente", "categoria", "campagne", "richieste", "documenti", "mesi", "prima", "ultima")}
                        for r in enti[:20]],
         "ingressi": ingressi,
@@ -375,6 +406,9 @@ def main():
     t = rie["totale"]
     print(f"{t['enti']} enti, {t['richieste']} PEC ({t['singole']} singole), {t['documenti']} documenti; fine {t['fine']} "
           f"(mese {t['mesi']}); precedente {fine_prec}; prime tutte entro il mese {mese_tutte_prime}; caselle {casel}")
+    for x in scen_cas:
+        print(f"  scenario {x['nome']}: {x['tetto_giorno_totale']}/giorno, PEC mese 1 {x['pec_mese_1']}, "
+              f"prime tutte entro il mese {x['mese_in_cui_partono_tutte_le_prime']} ({x['ultima_prima']}), fine {x['fine']} (mese {x['mesi']})")
     print("uscite in", out.relative_to(R))
 
 

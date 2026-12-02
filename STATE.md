@@ -4,6 +4,11 @@ Per chiunque riprenda il lavoro, umano o Claude. Si aggiorna a ogni avanzamento.
 
 **Ultimo aggiornamento:** 2026-12-02
 
+## 2/12/2026 (notte, tardi) — #86 limiti reali della casella PEC (agente)
+
+- Il «100 al giorno» della casella era il default prudente di Accesso Civico Online (metà dei «circa 200 di Poste» riferiti da un forum), senza fonte. Analisi dei gestori: https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html (ACO #6). Poste/Postel e Legalmail ordinaria vietano per contratto l'invio da programma.
+- Proposta per Fabio: 1 casella Legalmail Massiva/Maxi Essential (450 € + IVA, 60/min e 10.000/giorno da contratto) configurata a 30/1.000/5.000 (`casella` in campagne-ict.yaml 0.8, scenari in `scenari_casella`). `programmazione_mensile_aco.py` 0.2: tutte le 8.066 prime richieste nel mese 1 (ultima 1/2/2027), giorno più carico 1.000 PEC, fine invariata 27/6/2031; calendario precedente 11/2/2028 / 26/8/2030. Raccomandazione R96 (AgID e gestori: pubblicare i limiti).
+
 ## 2/12/2026 (notte) — #86 programmazione mensile: prima richiesta singola, poi una al mese (agente)
 - Decisione di Fabio (DECISIONI.md): per ogni ente prima richiesta = 1 documento, poi il resto aggregato ogni 30 giorni (dall'invio). Parametri in `programmazione_mensile` di `config/accesso-civico/campagne-ict.yaml` 0.7; regola del primo documento dichiarata (campagna A,C,B,D,E → sotto-campagna → CIG di importo maggiore → documento più critico).
 - `tools/verifiche/programmazione_mensile_aco.py` 0.1 → `esiti/2026-12-02/accesso-civico/programmazione-mensile/` (+ SVG in `sito/static/img/programmazione-mensile/`, CSV per ente in `/dati/accesso-civico/`): 8.066 enti, 20.978 PEC (8.066 singole), 87.642 documenti; mediana 2 richieste per ente, nessuno con 1 sola; prime richieste tutte entro il mese 6 con 1 casella (5 caselle per il mese 1); fine 27/6/2031 (Trenitalia, 54 richieste).

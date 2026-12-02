@@ -1023,3 +1023,15 @@
   perche_serve: "L'istanza di accesso civico va a un domicilio digitale certo: se IndicePA non lo dà per codice fiscale, il destinatario si deduce (ente padre, successore, unità per denominazione) e resta da controllare a mano"
   metrica: "Enti delle campagne con recapito trovato per codice fiscale in IndicePA (oggi 51 su 231 fra L1 diretto e unità); amministrazioni IndicePA senza indirizzo PEC (oggi 54) e con PEC registrata come «Altro» (oggi 6); enti soppressi ancora attivi senza successore"
   rif: ["#86", "R94", "R93"]
+- id: R96
+  data: "2026-12-02"
+  destinatario: "AgID (vigilanza sui gestori PEC, DM 2/11/2005) e gestori PEC accreditati"
+  tipo: canali-invio
+  stato: "verificato (2/12/2026) su pagine prodotto, manuali operativi e condizioni di contratto dei gestori, con sha256; proposta; nessuna richiesta inviata"
+  titolo: "I limiti di invio delle caselle PEC non sono pubblicati in modo uniforme: nessuna norma li fissa, pochi gestori li dichiarano e nessuno documenta errori SMTP e durata dei blocchi"
+  evidenza: "Analisi dei limiti dei gestori PEC (Accesso Civico Online, docs/analisi/limiti-gestori-pec.md 0.1, issue hermescenter/accessociviconline#6): il DM 2/11/2005 art. 12 fissa solo i minimi (50 destinatari, 30 MB). Tetti giornalieri pubblicati solo da Poste/Postel (200/500/1.000, con divieto di «software automatici», CGS art. 11.3 d) e InfoCert Legalmail Massiva (60 al minuto, 10.000 al giorno); Register li cita solo come esempio (500 al giorno, MO 6.3 § 8); Aruba e Namirial dichiarano traffico «illimitato» ma con policy antispam e approvazione delle applicazioni; Legalmail ordinaria limita a 6 al minuto e vieta i programmi automatizzati. Nessun gestore pubblica i codici SMTP di superamento né la durata delle sospensioni"
+  prova: "https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html (tabella per gestore e piano con URL e sha256 dei documenti)"
+  richiesta: "Chiedere ai gestori di pubblicare nel manuale operativo, in forma confrontabile: invii al minuto/ora/giorno per piano, se le ricevute contano, se l'uso da applicazioni (SMTP/IMAP) è ammesso e a quali condizioni, codici e testi SMTP restituiti oltre soglia e durata dei blocchi"
+  perche_serve: "Chi invia richieste di accesso civico o altre istanze alla PA da programma (art. 65 CAD) deve dimensionare caselle e calendario su limiti contrattuali verificabili, non su testimonianze di forum; senza codici SMTP documentati il riconoscimento dei blocchi è euristico"
+  metrica: "Gestori accreditati (14) che pubblicano tetti di invio per piano; gestori che documentano gli errori SMTP di superamento (oggi 0)"
+  rif: ["#86", "hermescenter/accessociviconline#6"]
