@@ -2,7 +2,14 @@
 
 Per chiunque riprenda il lavoro, umano o Claude. Si aggiorna a ogni avanzamento.
 
-**Ultimo aggiornamento:** 2026-11-19 sera
+**Ultimo aggiornamento:** 2026-12-02
+
+## 2/12/2026 (pomeriggio) — #86 campagne di accesso civico sulla spesa ICT (agente)
+- **Decisione di Fabio:** campagne solo sulla spesa ICT; niente AT/PVL/FOIA (DECISIONI.md). La proposta AT resta solo collaudo dello strumento (`accesso-civico-campagne.md` 0.3).
+- Programma `config/accesso-civico/campagne-ict.yaml` + campagne `config/accesso-civico/campagne/cmp-ict-{a,b,c,d}-*.yaml` (sotto-campagne, blocco di categoria del modello di richiesta). Numeri: `tools/verifiche/campagne_accesso_civico_ict.py` (primo giro ~15 min per estrarre i derivati BDNCP in `lavoro/campagne-ict/bdncp.csv.gz`, poi ~10 s) -> `esiti/2026-12-02/accesso-civico/campagne/`; pagina generata da `tools/pagina_campagne_ict.py` (`/progetto/campagne-accesso-civico-ict/`).
+- Risultato: 8.321 richieste a 4.334 enti (A 17/15, C 444/439, B 869/590, D 6.991/4.248 di cui 4.219 sotto 140 k€ fuori calendario); 4.102 in calendario, fine 23/6/2027 (giri a 7 gg) o 4/9/2028 (37 gg) da un inizio ipotetico l'11/1/2027.
+- `campagna_aco.py` 0.3 `--campagna/--sotto/--giro`: prova a secco ok sull'istanza di prova (`/home/ubuntu/accessociviconline-prove`, porta 18997, spenta), 4 campagne, 7 PDF fac-simile. Nessun invio.
+- **Per Fabio** (#86, decisione-fabio): ordine; giri 7/37 gg; società e gestori (art. 2-bis); D4 a campione; 8.281 CIG PNRR incerti senza L0-L6; modello ACO v2 per «documenti non richiesti» e «ripiego»; casella e richiedente. Invio comunque dopo #78.
 
 ## 2/12/2026 — #86 campagne su Accesso Civico Online (agente)
 - `tools/accesso_civico/campagna_aco.py` (0.1): da `persistenti.json` (o CSV con cf/codice_ipa) costruisce la campagna e la crea su un'istanza di Accesso Civico Online via API (`ACO_URL`, `ACO_TOKEN`, `ACO_CASELLA`), **fermandosi alla prova a secco** + PDF di prova. Pagina `/progetto/accesso-civico-campagne/`. Il vecchio `campagna.py` (#58, entità campagna interna) resta com'è (per questo il nome nuovo). 0.2 dopo le revisioni: date validate, avviso senza `persistenti.csv`, scarti per motivo, test `tests/test_accesso_civico_campagna_aco.py`; i PDF di prova ora sono fac-simile senza firma né documento (ACO spec 0.10). Mappa dell'imbuto 0.12 (M1).
