@@ -74,7 +74,7 @@ selezione:
   sorgente: "BDNCP, dataset cig (archivio content-addressed, file annuali 2020-2025 e aggiornamenti mensili 2026)"
   comando: ".venv/bin/python tools/verifiche/campagne_accesso_civico_ict.py"
 parametri: {tetto_voci: 5, cadenza_giorni: 7, tetto_pec_giorno: 100, intervallo_secondi: 120, sollecito_dopo: 25}
-aco: {tipo: generalizzato, pubblica: false, template: richiesta_generalizzato-v1, codice: "ict-b-{sotto}-g{giro}"}
+aco: {tipo: generalizzato, pubblica: false, template: richiesta_generalizzato-v3, codice: "ict-b-{sotto}-g{giro}"}
 modelli:
   istanza: {path: config/accesso-civico/modelli/istanza.md, sha256: 8e5d53d3d399cf5914c2b129c9596567e00cd27406571a2c91ce172f42e03ddc, versione: "0.1"}
   sollecito: {path: config/accesso-civico/modelli/sollecito.md, sha256: 62fd38bbbc231cf16ecde97c3800325c5d37f3f84ed8d7d23b989b3b4490becf, versione: "0.1"}

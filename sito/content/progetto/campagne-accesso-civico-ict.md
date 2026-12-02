@@ -221,7 +221,7 @@ Nota: Proposta: partire con B dopo la risposta di Consip alla campagna A (ordina
 
 Conteggi: non più incerto in stati-finali 5.314; già chiesto in cmp-ict-c-psn-progetti 924; già chiesto in cmp-ict-b-convenzioni-acquisti 852; CIG sotto la soglia minima di importo 193; pnrr incerti senza L0-L6 (campagna E) 8.282.
 
-Fuori calendario (scarti): 2.248 CIG di 393 enti, gestore di pubblici servizi senza prova di controllo pubblico 890; nessuna prova di controllo pubblico 200; senza PEC in IndicePA 10; società quotata 521; cf non in IndicePA né in indicepa-expand 373; stazione appaltante di IndicePA senza prova di controllo pubblico 172; partecipazione pubblica di minoranza 57; natura giuridica non determinabile 14; ente di diritto privato senza controllo pubblico 2; ente cessato senza successore 8; senza codice fiscale 1 (Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) 890; fuori da IndicePA (indicepa-expand) 214; art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) 467; Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) 172; art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) 57; Hera S.p.A., società quotata (art. 2-bis c. 2 lett. b) 54; art. 2-bis c. 3 (indicepa-expand) 2; (indicepa-expand) 8).
+Fuori calendario (scarti): 2.248 CIG di 393 enti, gestore di pubblici servizi senza prova di controllo pubblico 890; nessuna prova di controllo pubblico 200; senza PEC in IndicePA 10; società quotata 521; cf non in IndicePA né in indicepa-expand 373; stazione appaltante di IndicePA senza prova di controllo pubblico 172; partecipazione pubblica di minoranza 57; natura giuridica non determinabile 14; ente di diritto privato senza controllo pubblico 2; ente cessato senza successore 8; senza codice fiscale 1 (Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) 890; fuori da IndicePA (indicepa-expand) 214; art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) 467; Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) 172; art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) 57; Hera S.p.A., società quotata (art. 2-bis c. 2 lett. b) 54; art. 2-bis c. 3 (indicepa-expand) 2; indicepa-expand 8).
 
 ### Sotto-campagne
 
@@ -270,7 +270,7 @@ Nota: Sostituisce, per la parte di contratti, la «campagna 0» cmp-spesa-ict-20
 
 Conteggi: provvisorio 1; candidati PNRR incerti senza L0-L6 8.301; trovati dalla ricerca in rete (non chiesti) 0; CIG sotto la soglia minima di importo 3.063; già chiesto in cmp-ict-b-convenzioni-acquisti 17; già chiesto in cmp-ict-c-psn-progetti 2.
 
-Fuori calendario (scarti): 15 CIG di 12 enti, cf non in IndicePA né in indicepa-expand 11; ente cessato senza successore 3; natura giuridica non determinabile 1 ((indicepa-expand) 3; fuori da IndicePA (indicepa-expand) 1).
+Fuori calendario (scarti): 15 CIG di 12 enti, cf non in IndicePA né in indicepa-expand 11; ente cessato senza successore 3; natura giuridica non determinabile 1 (indicepa-expand 3; fuori da IndicePA (indicepa-expand) 1).
 
 ### Sotto-campagne
 

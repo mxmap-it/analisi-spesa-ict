@@ -11,13 +11,13 @@ stato: proposta            # diventa «approvata» solo con decisione di Fabio i
 istanza: "Accesso Civico Online sul server (ACO_URL); approvazione e invio solo da persona (API-R22)"
 
 # Limiti della politica di invio di Accesso Civico Online, versione 0.3 dell'1/12/2026
-# (https://hermescenter.github.io/accessociviconline/limiti-di-invio.html). Le campagne possono solo stringerli.
+# (https://hermescenter.github.io/accessociviconline/limiti-di-invio.html; dal 2/12 versione 0.4, commit 3e455ed). Le campagne possono solo stringerli.
 limiti:
   giorni_fra_richieste_per_ente: 7      # su tutte le campagne della piattaforma
   richieste_aperte_per_ente_per_campagna: 1   # CAM-R03: un ente compare una volta per campagna -> più richieste = più giri
   max_documenti_per_richiesta: 5        # CAM-R04, letto per TIPO di documento (decisione di Fabio 2/12/2026)
-  max_tipi_documento_per_richiesta: 5   # ogni tipo si chiede per ciascun CIG della lista
-  max_cig_per_richiesta: 10             # fino a 10 contratti dello stesso ente in una richiesta (decisione di Fabio 2/12/2026)
+  max_tipi_documento_per_richiesta: 5   # ogni tipo si chiede per ciascun CIG della lista  (ACO 0.7 CAM-R04, LIM-04 tipi_documento_per_richiesta)
+  max_cig_per_richiesta: 10             # fino a 10 contratti dello stesso ente in una richiesta (decisione di Fabio 2/12/2026) (ACO CAM-R04b, LIM-04b cig_per_richiesta; modello richiesta_generalizzato-v3)
   invii_giorno_dominio_pec: 3
   rampa_campagna: [50, 200, 500]        # invii al giorno per campagna, settimane 1, 2, dalla 3
   giorni_invio: [0, 1, 2, 3, 4]         # lun-ven, 9-12
@@ -34,7 +34,7 @@ casella:
 richiedente:
   tipo: persona_giuridica
   denominazione: "Associazione Hermes (Hermes Center)"
-  rappresentanza: "legale rappresentante"
+  rappresentanza: "legale rappresentante"   # in ACO: `aco richiedente organizzazione` (RAP-R05, commit 3e455ed)
   istanza_url_pubblico: null   # da decidere (Fabio)
 
 # Tutti i contratti da 5.000 € in su, niente campione sotto 140.000 € (decisione di Fabio del 2/12/2026).

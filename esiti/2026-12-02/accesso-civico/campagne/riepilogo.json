@@ -895,7 +895,7 @@
      "art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand)": 57,
      "Hera S.p.A., società quotata (art. 2-bis c. 2 lett. b)": 54,
      "art. 2-bis c. 3 (indicepa-expand)": 2,
-     "(indicepa-expand)": 8
+     "indicepa-expand": 8
     }
    },
    "sotto_campagne": {
@@ -1256,7 +1256,7 @@
      "natura giuridica non determinabile": 1
     },
     "per_tipologia_esclusa": {
-     "(indicepa-expand)": 3,
+     "indicepa-expand": 3,
      "fuori da IndicePA (indicepa-expand)": 1
     }
    },
@@ -1418,13 +1418,13 @@
   "giorni_lavorativi_prudente": 423
  },
  "ingressi": {
-  "config/accesso-civico/campagne-ict.yaml": "a374ef87dbcd2d546611e83181d1f85cef4c7171a08ba43fbf65bf6f859d9179",
+  "config/accesso-civico/campagne-ict.yaml": "0904046227da476631d9d18c5fda4148b62b21293bf3fa630f2010db471dd016",
   "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/502ff370-1b2c-4310-94c7-f39ceb7500e3/resource/3ed63523-ff9c-41f6-a6fe-980f3d9e501f/download/amministrazioni.txt": "ef7b1a8d10037c35cb94a1dbc8d2d6c595465321370e7a6c55193b8f43cbd912",
   "config/accesso-civico/campagne/cmp-ict-a-convenzioni-documenti.yaml": "0a7fcab8920e3d05be2ba06b6dd143e7b224b115ebcc60e0ee9aa052033242db",
-  "config/accesso-civico/campagne/cmp-ict-c-psn-progetti.yaml": "47290ebd1ffe982937deb65f3b60f9b372e5313e4f658d64d4c9c56584fa1f16",
-  "config/accesso-civico/campagne/cmp-ict-b-convenzioni-acquisti.yaml": "f33bb8750041d303e58434fc66d11476cc57a30fa3d1e76ff4aad0898f336540",
-  "config/accesso-civico/campagne/cmp-ict-d-contratti-incerti.yaml": "f2f871ef92c6a1c1b84143d1d174d7f5bbcc812aff40244fefbba4db5d5f3783",
-  "config/accesso-civico/campagne/cmp-ict-e-pnrr-residuo.yaml": "84bd826d5a33aafa68014d4df30293c652f3cca2bc4fa54277281e06f745177b",
+  "config/accesso-civico/campagne/cmp-ict-c-psn-progetti.yaml": "6eb2fc15a96bf622eef4344d1de33ae522d1bf32a8b3f556dbfc5660ad55bb9f",
+  "config/accesso-civico/campagne/cmp-ict-b-convenzioni-acquisti.yaml": "3a37f2b972c453cb466a5e38ab883f324d5f819f89f3d7fd221af9b758d6c50e",
+  "config/accesso-civico/campagne/cmp-ict-d-contratti-incerti.yaml": "132c5c90eea84165b4c9ef0db34241546b8fde619818ac7dc0c21e64e4a2db8b",
+  "config/accesso-civico/campagne/cmp-ict-e-pnrr-residuo.yaml": "9b8265d55f73d83811d3f3020161708b2988eece556e528a8ec46f905d002154",
   "dati/ingressi/indicepa-expand/2026-12r1/extension.csv.gz": "4c56bf43de780aecd768aace8a04c06115bda045bc0fe8412ab59744fe5b7d99",
   "dati/ingressi/indicepa-expand/2026-12r1/not-included.csv.gz": "f4a82778a82eda0a1bd3e63a3af6acbcb7658fc637d14fad7d2fba70ce2cbf1f",
   "dati/inhouse/societa-ict-pa.csv": "b7b6417f88207b658f575d4136e4c2bd8e09599a001881e354c093490096a2c3",
