@@ -197,6 +197,39 @@
      "url_analisi": {
       "type": "string",
       "format": "uri"
+     },
+     "termine": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "termine della lett. p (2015-12-31, o 2021-12-31 per l'energia)"
+     },
+     "controllo": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "controllo_livello": {
+      "enum": [
+       "V",
+       "R",
+       null
+      ]
+     },
+     "categoria_richiesta": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "conclusione_richiesta": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "frase per il blocco «Ambito di applicazione»; null = nessun blocco"
      }
     }
    }

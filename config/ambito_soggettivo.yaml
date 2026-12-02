@@ -356,6 +356,7 @@ enti:
   "06359501001":
     slug: ferrovie-dello-stato-italiane   # ancora stabile in /progetto/societa-quotate-obbligazioni/#ferrovie-dello-stato-italiane (non cambiare)
     denominazione: "Ferrovie dello Stato Italiane S.p.A."
+    controllo: {testo: "100 % Ministero dell'economia e delle finanze", livello: V}   # per il blocco «Ambito di applicazione» delle richieste
     tipo: societa-controllo-pubblico
     motivazione: "100 % MEF. I soli titoli quotati su mercato regolamentato emessi entro il 31/12/2015 (EMTN serie 1 e 2, Irish Stock Exchange, 2013) sono rimborsati nel 2020 e nel 2021; la serie 3 (sottoscritta dalla BEI il 23/12/2015) è regolata il 12/1/2016 ed è rimborsata; i prestiti Eurofima non sono quotati. Restano solo emissioni dal 25/7/2016 (16 serie al 31/12/2025, 6.740 M€). Per il criterio della circolazione non è più «quotata»: società in controllo pubblico (c. 2 lett. b) [S sul criterio; fatti V]. Fino alla 0.1 era esclusa come quotata (ANAC 3/2020, quando le serie 1 e 2 erano in circolazione)"
     obbligazioni:
@@ -412,6 +413,7 @@ enti:
   "06382641006":
     slug: rai   # ancora stabile in /progetto/societa-quotate-obbligazioni/#rai (non cambiare)
     denominazione: "RAI - Radiotelevisione italiana S.p.A."
+    controllo: {testo: "99,56 % Ministero dell'economia e delle finanze", livello: R}   # per il blocco «Ambito di applicazione» delle richieste
     tipo: societa-controllo-pubblico
     motivazione: "99,56 % MEF. Unico titolo ante-2016: XS1237519571 (28/5/2015, 350 M€, Euronext Dublin MSM, regolamentato), rimborsato a scadenza il 28/5/2020; poi solo emissioni 2019 (rimborsata 12/2024) e 2024 (scad. 2029). Per il criterio della circolazione non è più «quotata»: c. 2 lett. b [S]. ATTENZIONE: TAR Lazio 7333/2021 e Cons. Stato 2655 e 7896/2022 l'hanno trattata come quotata quando il titolo 2015 era già rimborsato: diniego probabile; resta l'accesso documentale come gestore del servizio pubblico"
     obbligazioni:
@@ -459,6 +461,7 @@ enti:
   "05678721001":
     slug: invitalia   # ancora stabile in /progetto/societa-quotate-obbligazioni/#invitalia (non cambiare)
     denominazione: "Invitalia S.p.A. (Agenzia nazionale per l'attrazione degli investimenti e lo sviluppo d'impresa)"
+    controllo: {testo: "100 % Ministero dell'economia e delle finanze", livello: V}   # per il blocco «Ambito di applicazione» delle richieste
     tipo: societa-controllo-pubblico
     motivazione: "100 % MEF. Nessun titolo emesso entro il 31/12/2015 (bilancio 2015: «titoli in circolazione» vuota nel 2014 e 2015); primo prestito quotato XS1649668792 del 20/7/2017 (XLUX), deliberato dall'assemblea il 22/12/2016, dopo il 30/6/2016, quindi l'art. 26 c. 5 non si applica; poi XS2530435473 (2022-2025, estinto) e XS3114394995 (2025-2030). Non è «quotata»: c. 2 lett. b [V sui fatti]. Si dichiara esclusa dal 2017 (pagina di Infratel): diniego possibile"
     obbligazioni:
@@ -577,6 +580,7 @@ enti:
   "97230720159":
     slug: atm   # ancora stabile in /progetto/societa-quotate-obbligazioni/#atm (non cambiare)
     denominazione: "ATM - Azienda Trasporti Milanesi S.p.A."
+    controllo: {testo: "100 % Comune di Milano", livello: R}   # per il blocco «Ambito di applicazione» delle richieste
     tipo: societa-controllo-pubblico
     motivazione: "100 % Comune di Milano [R]. Primo prestito quotato XS1653969953 dell'8/8/2017 (ISE regolamentato, scad. 2024); al 31/12/2016 prestiti obbligazionari a zero: mai «quotata» per la lett. p (resta il tema art. 26 c. 5, transitorio)"
     obbligazioni:
@@ -594,6 +598,7 @@ enti:
   "01742310152":
     slug: mm   # ancora stabile in /progetto/societa-quotate-obbligazioni/#mm (non cambiare)
     denominazione: "MM S.p.A."
+    controllo: {testo: "100 % Comune di Milano", livello: R}   # per il blocco «Ambito di applicazione» delle richieste
     tipo: societa-controllo-pubblico
     motivazione: "100 % Comune di Milano [R]. Project bond idrico 100 M€ (IT0005225898 [R]), dicembre 2016, Euronext Dublin regolamentato, scad. 2035: emesso dopo il 31/12/2015"
     obbligazioni:
@@ -611,6 +616,7 @@ enti:
   "07937540016":
     slug: smat   # ancora stabile in /progetto/societa-quotate-obbligazioni/#smat (non cambiare)
     denominazione: "SMAT - Società Metropolitana Acque Torino S.p.A."
+    controllo: {testo: "Comuni della Città metropolitana di Torino", livello: R}   # per il blocco «Ambito di applicazione» delle richieste
     tipo: societa-controllo-pubblico
     motivazione: "Comuni della Città metropolitana di Torino [R]. Bond 135 M€ 1,95 % del 2017 su ISE regolamentato (ISIN da verificare): emesso dopo il 31/12/2015"
     obbligazioni:
@@ -628,6 +634,7 @@ enti:
   "13187590156":
     slug: cap-holding   # ancora stabile in /progetto/societa-quotate-obbligazioni/#cap-holding (non cambiare)
     denominazione: "CAP Holding S.p.A."
+    controllo: {testo: "Comuni della Città metropolitana di Milano", livello: R}   # per il blocco «Ambito di applicazione» delle richieste
     tipo: societa-controllo-pubblico
     motivazione: "Comuni della Città metropolitana di Milano [R]. Il bond 2005 IT0003853568 è «ordinario e non quotato» (ultima rata 2019); primo quotato XS1656754873 del 2/8/2017 (ISE MSM): mai «quotata» per la lett. p; la società invoca l'art. 26 c. 5 (atti comunicati alla Corte dei conti il 21/11/2016), regime transitorio [S]"
     obbligazioni:
@@ -646,6 +653,7 @@ enti:
   "03341820276":
     slug: veritas   # ancora stabile in /progetto/societa-quotate-obbligazioni/#veritas (non cambiare)
     denominazione: "Veritas S.p.A."
+    controllo: {testo: "Comuni del bacino veneziano", livello: R}   # per il blocco «Ambito di applicazione» delle richieste
     tipo: societa-controllo-pubblico
     motivazione: "Comuni del bacino veneziano [R]. Bond 100 M€ 4,25 % di novembre 2014 sull'ISE Main Securities Market (regolamentato), rimborsato il 14/5/2021; dopo solo il SLB 2020 (scad. 2027). La società si dichiara «quotata» per la lett. p e invoca la continuità delle emissioni (art. 26 c. 5-bis): per il criterio della circolazione non lo è più [S]; diniego probabile"
     obbligazioni:
@@ -664,6 +672,7 @@ enti:
   "03182161202":
     slug: tper   # ancora stabile in /progetto/societa-quotate-obbligazioni/#tper (non cambiare)
     denominazione: "TPER S.p.A."
+    controllo: {testo: "Regione Emilia-Romagna 46 %, Comune di Bologna 30 % e altri enti pubblici: controllo pubblico congiunto", livello: R}   # per il blocco «Ambito di applicazione» delle richieste
     tipo: societa-controllo-pubblico
     motivazione: "Regione Emilia-Romagna 46 %, Comune di Bologna 30 % e altri enti [R]: controllo pubblico congiunto (la società si dice «non di controllo») [S]. Primo bond 15/9/2017 (ISE MSM): mai «quotata» per la lett. p; invoca l'art. 26 c. 5"
     obbligazioni:
@@ -697,6 +706,7 @@ enti:
   "00826040156":
     slug: sea   # ancora stabile in /progetto/societa-quotate-obbligazioni/#sea (non cambiare)
     denominazione: "SEA - Società Esercizi Aeroportuali S.p.A."
+    controllo: {testo: "Comune di Milano 54,8 %", livello: R}   # per il blocco «Ambito di applicazione» delle richieste
     tipo: societa-controllo-pubblico
     motivazione: "Comune di Milano 54,8 % [R]. Bond 300 M€ 3,125 % del 17/4/2014 su ISE regolamentato (XS1059994373 [R]), rimborsato ad aprile 2021; dopo solo emissioni 10/2020 (scad. 10/2025) e 1/2025 (scad. 2032), fatte per mantenere la qualifica di EIP: per il criterio della circolazione non è più «quotata» [S]"
     obbligazioni:
@@ -716,6 +726,7 @@ enti:
   "00215120239":
     slug: agsm-aim   # ancora stabile in /progetto/societa-quotate-obbligazioni/#agsm-aim (non cambiare)
     denominazione: "AGSM AIM S.p.A. (oggi MAGIS S.p.A.)"
+    controllo: {testo: "Comuni di Verona e Vicenza", livello: R}   # per il blocco «Ambito di applicazione» delle richieste
     tipo: societa-controllo-pubblico
     motivazione: "Comuni di Verona e Vicenza [R]. Comparto energetico: termine 31/12/2021. Titoli entro il termine su XMSM: XS1683476268 (2017) e XS1878280749 (2018), entrambi scaduti il 20/9/2024 (rimborso dedotto dalla scadenza); dopo solo il green bond XS2856134858 (8/2024-2031): non più «quotata» [S]"
     obbligazioni:
@@ -751,6 +762,7 @@ enti:
   "01838280202":
     slug: tea   # ancora stabile in /progetto/societa-quotate-obbligazioni/#tea (non cambiare)
     denominazione: "TEA - Territorio Energia Ambiente Mantova S.p.A."
+    controllo: {testo: "Comuni del Mantovano", livello: R}   # per il blocco «Ambito di applicazione» delle richieste
     tipo: societa-controllo-pubblico
     motivazione: "Comuni del Mantovano [R]. Comparto energetico, termine 31/12/2021: XS1608363690 (XMSM dal 7/6/2017, scad. 7/12/2025, rimborso non verificato); dopo XS3248228523 (12/2025-2030): non più «quotata» [S; rimborso R]"
     obbligazioni:
@@ -769,6 +781,7 @@ enti:
   "02149060978":
     slug: estra   # ancora stabile in /progetto/societa-quotate-obbligazioni/#estra (non cambiare)
     denominazione: "ESTRA S.p.A."
+    controllo: {testo: "soci pubblici toscani (Coingas, Intesa, Multiservizi)", livello: R}   # per il blocco «Ambito di applicazione» delle richieste
     tipo: societa-controllo-pubblico
     motivazione: "soci pubblici toscani (Coingas, Intesa, Multiservizi) [R]. Il bond 2015 XS1258827069 era sul Global Exchange Market di Dublino (MTF); comparto energetico, termine 31/12/2021: XS1521807724 (XMSM, 2016-28/11/2023) scaduto; dopo XS2464501886 (XMSM 2022-2027) e un titolo su Vienna MTF: non più «quotata» [S; rimborso R]"
     obbligazioni:

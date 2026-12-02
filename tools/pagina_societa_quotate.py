@@ -84,6 +84,31 @@ def prova_titolo(isin, prove, S):
     return None
 
 
+CATEGORIA_RICHIESTA = {
+    "societa-controllo-pubblico": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+}
+
+
+def _data_it(x):
+    a, m, g = str(x).split("-") if str(x).count("-") == 2 else (None, None, None)
+    return f"{int(g)}/{int(m)}/{a}" if a else str(x)
+
+
+def conclusione(e, titoli, termine):
+    """Frase per il blocco «Ambito di applicazione» delle richieste: solo per le società in controllo pubblico che per il
+    criterio della circolazione non sono «quotate» e hanno titoli da elencare."""
+    if (e.get("esito") != "includere" or e["tipo"] not in CATEGORIA_RICHIESTA or not titoli):
+        return None
+    t = _data_it(termine)
+    ante = [x for x in titoli if x.get("entro_termine") and x.get("regolamentato")]
+    fatto = (f"gli strumenti finanziari diversi dalle azioni emessi entro il {t} e quotati in un mercato regolamentato "
+             "risultano tutti rimborsati o scaduti" if ante else
+             f"non risultano strumenti finanziari diversi dalle azioni emessi entro il {t} e quotati in un mercato regolamentato")
+    return (f"Dalle fonti indicate {fatto}: secondo questa analisi codesta società non è «società quotata» ai sensi "
+            "dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del "
+            "d.lgs. 33/2013.")
+
+
 def record(cf, e, conf, S):
     t = {x["id"]: x for x in conf["tipi"]}[e["tipo"]]
     ob = e.get("obbligazioni") or {}
@@ -101,6 +126,10 @@ def record(cf, e, conf, S):
         x["fonte"] = prova_titolo(x.get("isin"), prove, S)
         titoli.append(x)
     slug = e.get("slug")
+    termine = str(ob.get("termine") or "2015-12-31")[:10]
+    ctrl = e.get("controllo") or {}
+    if not ctrl and e.get("catena"):
+        ctrl = {"testo": " di ".join(f"{c['quota']} {c['socio']}" for c in e["catena"]), "livello": e["livello"]}
     return {
         "cf": cf, "slug": slug, "denominazione": e["denominazione"], "tipo": e["tipo"],
         "categoria_art2bis": t["base"], "esito": e.get("esito") or t["esito"], "livello": e["livello"],
@@ -108,6 +137,10 @@ def record(cf, e, conf, S):
         "obbligazioni": {k: ob[k] for k in ("esito", "termine", "livello") if k in ob} or None,
         "titoli": titoli, "prove": prove, "fonti": e.get("fonti") or [],
         "url_analisi": f"{URL_PAGINA}#{slug}" if slug else URL_AMBITO,
+        "termine": termine if ob else None,
+        "controllo": ctrl.get("testo"), "controllo_livello": ctrl.get("livello"),
+        "categoria_richiesta": CATEGORIA_RICHIESTA.get(e["tipo"]),
+        "conclusione_richiesta": conclusione({**e, "esito": e.get("esito") or t["esito"]}, titoli, termine),
     }
 
 
@@ -140,7 +173,12 @@ def schema():
                              "titoli": {"type": "array", "items": titolo},
                              "prove": {"type": "array", "items": {"$ref": "#/$defs/prova"}},
                              "fonti": {"type": "array", "items": {"type": "string"}},
-                             "url_analisi": {"type": "string", "format": "uri"}}}}},
+                             "url_analisi": {"type": "string", "format": "uri"},
+                             "termine": {"type": ["string", "null"], "description": "termine della lett. p (2015-12-31, o 2021-12-31 per l'energia)"},
+                             "controllo": {"type": ["string", "null"]}, "controllo_livello": {"enum": ["V", "R", None]},
+                             "categoria_richiesta": {"type": ["string", "null"]},
+                             "conclusione_richiesta": {"type": ["string", "null"],
+                                                       "description": "frase per il blocco «Ambito di applicazione»; null = nessun blocco"}}}}},
             "$defs": {"prova": {"type": ["object", "null"], "properties": {
                 "file": {"type": ["string", "null"]}, "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
                 "url": {"type": ["string", "null"]}, "nota": {"type": ["string", "null"]}}}}}

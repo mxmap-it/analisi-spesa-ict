@@ -5,7 +5,7 @@
  "strumento": "tools/pagina_societa_quotate.py 0.1",
  "fonte": {
   "file": "config/ambito_soggettivo.yaml",
-  "sha256": "bc268b02c8265ca917c3ff859966eb8bdfc657e73a30249e283af245c336cbc5",
+  "sha256": "44938be81aa22d6c5352fe60f306c65caf642fe1198d7cf0c6f78f8cbc319701",
   "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/ambito_soggettivo.yaml",
   "versione": "0.3",
   "data": "2026-12-02"
@@ -122,7 +122,12 @@
     "dlgs33-art2bis",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#ferrovie-dello-stato-italiane"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#ferrovie-dello-stato-italiane",
+   "termine": "2015-12-31",
+   "controllo": "100 % Ministero dell'economia e delle finanze",
+   "controllo_livello": "V",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
   },
   {
    "cf": "05403151003",
@@ -147,7 +152,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#trenitalia"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#trenitalia",
+   "termine": "2015-12-31",
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": null
   },
   {
    "cf": "01585570581",
@@ -172,7 +182,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#rete-ferroviaria-italiana"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#rete-ferroviaria-italiana",
+   "termine": "2015-12-31",
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": null
   },
   {
    "cf": "15032391003",
@@ -191,7 +206,12 @@
    "fonti": [
     "dlgs33-art2bis"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": null,
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": null
   },
   {
    "cf": "06705490966",
@@ -210,7 +230,12 @@
    "fonti": [
     "dlgs33-art2bis"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": null,
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "06382641006",
@@ -331,7 +356,12 @@
     "tar-lazio-7333-2021",
     "cds-7896-2022"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#rai"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#rai",
+   "termine": "2015-12-31",
+   "controllo": "99,56 % Ministero dell'economia e delle finanze",
+   "controllo_livello": "R",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
   },
   {
    "cf": "05820021003",
@@ -351,7 +381,12 @@
     "mef-partecipazioni-2023",
     "dlgs33-art2bis"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": null,
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "80199230584",
@@ -472,7 +507,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#cassa-depositi-e-prestiti"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#cassa-depositi-e-prestiti",
+   "termine": "2015-12-31",
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "05678721001",
@@ -593,7 +633,12 @@
     "esma-firds",
     "infratel-societa-trasparente"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#invitalia"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#invitalia",
+   "termine": "2015-12-31",
+   "controllo": "100 % Ministero dell'economia e delle finanze",
+   "controllo_livello": "V",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
   },
   {
    "cf": "07791571008",
@@ -650,7 +695,12 @@
     "tusp-art2",
     "dlgs33-art2bis"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#infratel-italia"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#infratel-italia",
+   "termine": "2015-12-31",
+   "controllo": "100 % Invitalia S.p.A. (05678721001) di 100 % di Invitalia Ministero dell'economia e delle finanze",
+   "controllo_livello": "V",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": null
   },
   {
    "cf": "80118510587",
@@ -687,7 +737,12 @@
     "dlgs33-art2bis",
     "dlgs165-art1c2"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": null,
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "17628991006",
@@ -723,7 +778,12 @@
     "dlgs33-art2bis",
     "tusp-art2"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": null,
+   "controllo": "100 % Ministero dell'economia e delle finanze",
+   "controllo_livello": "V",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": null
   },
   {
    "cf": "80208450587",
@@ -754,7 +814,12 @@
     "anac-segnalazione-3-2020",
     "dlgs33-art2bis"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#anas"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#anas",
+   "termine": "2015-12-31",
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": null
   },
   {
    "cf": "97016000586",
@@ -773,7 +838,12 @@
    "fonti": [
     "mef-partecipazioni-2023"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": null,
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "97103880585",
@@ -792,7 +862,12 @@
    "fonti": [
     "mef-partecipazioni-2023"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": null,
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "04245520376",
@@ -811,7 +886,12 @@
    "fonti": [
     "dlgs33-art2bis"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": null,
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "05779661007",
@@ -830,7 +910,12 @@
    "fonti": [
     "dlgs33-art2bis"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": null,
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "11799181000",
@@ -849,7 +934,12 @@
    "fonti": [
     "dlgs33-art2bis"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": null,
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "05779711000",
@@ -868,7 +958,12 @@
    "fonti": [
     "dlgs33-art2bis"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": null,
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "07516911000",
@@ -895,7 +990,12 @@
     "dlgs33-art2bis",
     "anac-segnalazione-3-2020"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": null,
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "02221101203",
@@ -914,7 +1014,12 @@
    "fonti": [
     "dlgs33-art2bis"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": null,
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "05804521002",
@@ -977,7 +1082,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#sace"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#sace",
+   "termine": "2015-12-31",
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "97230720159",
@@ -1023,7 +1133,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#atm"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#atm",
+   "termine": "2015-12-31",
+   "controllo": "100 % Comune di Milano",
+   "controllo_livello": "R",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
   },
   {
    "cf": "01742310152",
@@ -1069,7 +1184,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#mm"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#mm",
+   "termine": "2015-12-31",
+   "controllo": "100 % Comune di Milano",
+   "controllo_livello": "R",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
   },
   {
    "cf": "07937540016",
@@ -1115,7 +1235,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#smat"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#smat",
+   "termine": "2015-12-31",
+   "controllo": "Comuni della Città metropolitana di Torino",
+   "controllo_livello": "R",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
   },
   {
    "cf": "13187590156",
@@ -1181,7 +1306,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#cap-holding"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#cap-holding",
+   "termine": "2015-12-31",
+   "controllo": "Comuni della Città metropolitana di Milano",
+   "controllo_livello": "R",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
   },
   {
    "cf": "03341820276",
@@ -1247,7 +1377,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#veritas"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#veritas",
+   "termine": "2015-12-31",
+   "controllo": "Comuni del bacino veneziano",
+   "controllo_livello": "R",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
   },
   {
    "cf": "03182161202",
@@ -1307,7 +1442,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#tper"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#tper",
+   "termine": "2015-12-31",
+   "controllo": "Regione Emilia-Romagna 46 %, Comune di Bologna 30 % e altri enti pubblici: controllo pubblico congiunto",
+   "controllo_livello": "R",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
   },
   {
    "cf": "01581060223",
@@ -1370,7 +1510,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#alto-garda-servizi"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#alto-garda-servizi",
+   "termine": "2015-12-31",
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "00826040156",
@@ -1444,7 +1589,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#sea"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#sea",
+   "termine": "2015-12-31",
+   "controllo": "Comune di Milano 54,8 %",
+   "controllo_livello": "R",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
   },
   {
    "cf": "00215120239",
@@ -1533,7 +1683,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#agsm-aim"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#agsm-aim",
+   "termine": "2021-12-31",
+   "controllo": "Comuni di Verona e Vicenza",
+   "controllo_livello": "R",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2021 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
   },
   {
    "cf": "02858310218",
@@ -1609,7 +1764,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#alperia"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#alperia",
+   "termine": "2021-12-31",
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "01838280202",
@@ -1679,7 +1839,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#tea"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#tea",
+   "termine": "2021-12-31",
+   "controllo": "Comuni del Mantovano",
+   "controllo_livello": "R",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2021 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
   },
   {
    "cf": "02149060978",
@@ -1768,7 +1933,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#estra"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#estra",
+   "termine": "2021-12-31",
+   "controllo": "soci pubblici toscani (Coingas, Intesa, Multiservizi)",
+   "controllo_livello": "R",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2021 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
   },
   {
    "cf": "01614640223",
@@ -1838,7 +2008,12 @@
     "tusp-art2",
     "esma-firds"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#dolomiti-energia-holding"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#dolomiti-energia-holding",
+   "termine": "2021-12-31",
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "13032990155",
@@ -1857,7 +2032,12 @@
    "fonti": [
     "dlgs33-art2bis"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": null,
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "08037790584",
@@ -1876,7 +2056,12 @@
    "fonti": [
     "dlgs33-art2bis"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": null,
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   },
   {
    "cf": "13669721006",
@@ -1903,7 +2088,12 @@
     "dlgs33-art2bis",
     "anac-1134-2017"
    ],
-   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": null,
+   "controllo": null,
+   "controllo_livello": null,
+   "categoria_richiesta": null,
+   "conclusione_richiesta": null
   }
  ]
 }
