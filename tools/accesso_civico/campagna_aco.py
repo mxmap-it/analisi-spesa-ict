@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Campagna su Accesso Civico Online da un elenco dell'osservatorio (#86, versione 0.1, 2/12/2026). NESSUN INVIO.
+"""Campagna su Accesso Civico Online da un elenco dell'osservatorio (#86, versione 0.3, 2/12/2026). NESSUN INVIO.
 
 Da un elenco di enti prodotto qui (persistenti.json dell'indisponibilità, o un CSV con `cf` o `codice_ipa`)
 costruisce la campagna (oggetto, testo, righe) e la crea su un'istanza di Accesso Civico Online via API privata,
@@ -18,7 +18,14 @@ Uscite in lavoro/accesso-civico/aco/<codice>/: campagna.json (ciò che si manda)
 pdf/<codice_ipa>.pdf. Codice e IndicePA (amministrazioni.txt nel mirror) sono riusati da elenco_mancanti.py.
 Ripartibile: se la campagna esiste ed è ancora in bozza o prova a secco, ricarica le righe e rifà la prova.
 
-Testo proposto (proposta per Fabio, da rivedere): accesso civico SEMPLICE (art. 5 c. 1 d.lgs. 33/2013) per la
+0.3 (2/12/2026): campagne sulla spesa ICT da config/accesso-civico/campagne/cmp-ict-*.yaml (decisione di Fabio del
+2/12: solo spesa ICT). Con --campagna e --sotto le righe vengono da tools/verifiche/campagne_accesso_civico_ict.py
+(stesse richieste dei numeri pubblicati): un giro alla volta (--giro, default 1), perché in Accesso Civico Online un
+ente compare una volta per campagna; codice ACO dal campo `aco.codice` (es. ict-c-c1-centrali-g1), tipo generalizzato,
+variabili della pratica dal blocco `modello_richiesta` (categoria, documenti_esclusi, ripiego_motivi_ostativi, periodo).
+  campagna_aco.py --campagna cmp-ict-c-psn-progetti --sotto c1-centrali [--giro 1] [--limite 20] [--pdf 5] [--solo-costruisci]
+
+Testo proposto per l'uso precedente, AT non raggiungibile (superato dalla decisione del 2/12: campagne solo ICT): accesso civico SEMPLICE (art. 5 c. 1 d.lgs. 33/2013) per la
 pubblicazione dei dati obbligatori non consultabili perché la sezione «Amministrazione trasparente» non risponde.
 """
 import argparse
@@ -123,6 +130,38 @@ def costruisci(enti: list[dict], origine: dict, *, codice: str, documenti_comuni
     }
 
 
+def costruisci_ict(campagna: str, sotto: str, giro: int, limite: int | None):
+    """Richieste di un giro di una sotto-campagna ICT, dalle stesse funzioni che producono i numeri della pagina."""
+    sys.path.insert(0, str(R / "tools/verifiche"))
+    import campagne_accesso_civico_ict as cai  # noqa: E402
+    prog = cai.programma()
+    camps = cai.campagne(prog)
+    c = next((x for x in camps if x["id"] == campagna), None) or sys.exit(f"campagna {campagna} non trovata")
+    if sotto not in {s_["id"] for s_ in c["sotto_campagne"]}:
+        sys.exit(f"sotto-campagna {sotto} non in {campagna}")
+    richieste, scarti, conti, ingressi, _ = cai.costruisci(prog, camps)
+    rr = [x for x in richieste if x["campagna"] == campagna and x["sotto"] == sotto and x["giro"] == giro]
+    rr.sort(key=lambda x: -x["importo"])
+    if limite:
+        rr = rr[:limite]
+    m = c["modello_richiesta"]
+    var = {"categoria": m["categoria"], "documenti_esclusi": "; ".join(m["documenti_esclusi"]),
+           "ripiego_motivi_ostativi": m["ripiego_motivi_ostativi"], "periodo": m.get("periodo", "")}
+    st = next(s_ for s_ in c["sotto_campagne"] if s_["id"] == sotto)
+    codice = c["aco"]["codice"].format(sotto=sotto, giro=giro)
+    return {
+        "formato": "spesaict.campagna-aco/1", "creata": datetime.date.today().isoformat(),
+        "origine": {"campagna": campagna, "file": c["_file"], "sotto": sotto, "giro": giro, "ingressi": ingressi},
+        "campagna": {"codice": codice, "titolo": f"{c['titolo']} - {st['titolo']} (giro {giro})"[:200],
+                     "tipo": c["aco"].get("tipo", "generalizzato"), "pubblica": bool(c["aco"].get("pubblica")),
+                     "ident_esterno": f"analisi-spesa-ict:{campagna}:{sotto}:g{giro}",
+                     "descrizione": (c["scopo"] + " Proposta per Fabio: testo e perimetro da approvare.")[:2000]},
+        "righe": [{"codice_ipa": x["codice_ipa"], "documenti": x["documenti"], "cf": x["cf"], "denominazione": x["ente"],
+                   "cig": x["cig"], **var} for x in rr],
+        "scartati": [s_ for s_ in scarti if s_["campagna"] == campagna],
+    }
+
+
 class Aco:
     """Client minimo su requests (già nella .venv di questo progetto). Il client ufficiale `aco.client` (httpx) sta
     nel pacchetto accessociviconline, che non è una dipendenza qui: venv diverse; si usano gli stessi indirizzi API."""
@@ -140,7 +179,10 @@ class Aco:
 
 def main():
     a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    a.add_argument("elenco", type=Path)
+    a.add_argument("elenco", type=Path, nargs="?")
+    a.add_argument("--campagna", help="campagna ICT (config/accesso-civico/campagne/<id>.yaml)")
+    a.add_argument("--sotto", help="sotto-campagna (con --campagna)")
+    a.add_argument("--giro", type=int, default=1, help="giro (con --campagna): 1 = primi 5 documenti per ente")
     a.add_argument("--oggetto", help="solo persistenti con questo oggetto (es. «sezione AT»)")
     a.add_argument("--limite", type=int)
     a.add_argument("--codice", default=f"at-irraggiungibili-{datetime.date.today():%Y-%m}")
@@ -149,10 +191,17 @@ def main():
     a.add_argument("--solo-costruisci", action="store_true", help="scrive campagna.json senza chiamare l'API")
     x = a.parse_args()
 
-    p = x.elenco if x.elenco.is_absolute() else (Path.cwd() / x.elenco)
-    enti, origine = enti_da_persistenti(p, x.oggetto) if p.suffix == ".json" else enti_da_csv(p)
-    c = costruisci(enti, origine, codice=x.codice, documenti_comuni=x.documento, limite=x.limite)
-    out = R / "lavoro/accesso-civico/aco" / x.codice
+    if x.campagna:
+        if not x.sotto:
+            sys.exit("--campagna richiede --sotto")
+        c = costruisci_ict(x.campagna, x.sotto, x.giro, x.limite)
+    else:
+        if not x.elenco:
+            sys.exit("serve un elenco oppure --campagna/--sotto")
+        p = x.elenco if x.elenco.is_absolute() else (Path.cwd() / x.elenco)
+        enti, origine = enti_da_persistenti(p, x.oggetto) if p.suffix == ".json" else enti_da_csv(p)
+        c = costruisci(enti, origine, codice=x.codice, documenti_comuni=x.documento, limite=x.limite)
+    out = R / "lavoro/accesso-civico/aco" / c["campagna"]["codice"]
     out.mkdir(parents=True, exist_ok=True)
     (out / "campagna.json").write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"campagna costruita: {len(c['righe'])} enti, {len(c['scartati'])} scartati -> {out / 'campagna.json'}")
@@ -175,7 +224,8 @@ def main():
         aco("POST", "/campagne", json=campi)
     elif r.json()["stato"] not in ("bozza", "prova_a_secco"):
         sys.exit(f"campagna {cod} già in stato {r.json()['stato']}: non si tocca")
-    righe = [{"codice_ipa": e["codice_ipa"], "documenti": e["documenti"]} for e in c["righe"]]
+    # colonne in più = variabili della pratica (API ACO); cf, denominazione e cig restano solo in campagna.json
+    righe = [{k: v for k, v in e.items() if k not in ("cf", "denominazione", "cig")} for e in c["righe"]]
     ris = aco("POST", f"/campagne/{cod}/enti", json={"righe": righe}).json()
     (out / "risposta-enti.json").write_text(json.dumps(ris, ensure_ascii=False, indent=1), encoding="utf-8")
     prova = aco("POST", f"/campagne/{cod}/prova").json()

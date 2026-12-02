@@ -12,7 +12,7 @@
 #   bassa = sotto 0,1 miliardo, oppure qualità del dato già aggirata.
 # Stato: aperta | in-corso | mitigata | risolta | decisione-fabio
 
-versione: "0.12"
+versione: "0.13"
 aggiornato: 2026-12-02
 
 esiti:
@@ -280,7 +280,7 @@ mancanze:
     peso_mld: 15.09
     gravita: alta
     perche: "Senza l'atto non si sa quale prodotto si compra: il contratto resta incerto su entrambi gli assi."
-    come: "Raffinamento a livelli (L2-L4) per togliere ciò che non è cloud; l'accesso civico massivo solo alla fine, dopo il rendiconto del risultato parziale (#78), sulla lista degli atti che restano mancanti. Strumento pronto e provato fino alla prova a secco, nessun invio (2/12/2026, #86): tools/accesso_civico/campagna_aco.py crea la campagna su Accesso Civico Online dagli enti con «Amministrazione trasparente» irraggiungibile (pagina «Accesso civico: campagne»); 20 enti reali, 20 PDF di prova."
+    come: "Raffinamento a livelli (L2-L4) per togliere ciò che non è cloud; l'accesso civico massivo solo alla fine, dopo il rendiconto del risultato parziale (#78), sulla lista degli atti che restano mancanti. Strumento pronto e provato fino alla prova a secco, nessun invio (2/12/2026, #86). Decisione di Fabio del 2/12: campagne solo sulla spesa ICT. Quattro campagne in preparazione (pagina «Campagne di accesso civico sulla spesa ICT»): A documenti delle convenzioni (17 richieste, 15 centrali di committenza), B acquisti con le convenzioni (869 richieste, 590 enti), C progetti PSN (444, 439), D contratti incerti (6.991, 4.248, di cui 4.219 sotto 140.000 € fuori calendario); 4.102 richieste in calendario, fine stimata giugno 2027 (giri a 7 giorni) o settembre 2028 (si aspetta ogni risposta)."
     ticket: ["#57", "#71", "#78", "#58", "#86"]
     stato: in-corso
   - id: M2
@@ -402,6 +402,7 @@ mancanze:
     stato: decisione-fabio
 
 registro:
+  - {data: 2026-12-02, versione: "0.13", modifica: "M1: campagne di accesso civico solo sulla spesa ICT (decisione di Fabio), quattro campagne A-D con richieste, enti e calendario calcolati (#86)."}
   - {data: 2026-12-02, versione: "0.12", modifica: "M1: campagne di accesso civico su Accesso Civico Online pronte fino alla prova a secco (campagna_aco.py, 20 enti reali, nessun invio, #86)."}
   - {data: 2026-11-20, versione: "0.11", modifica: "Dataset nuovo: censimento MEF delle partecipazioni (2012-2023 nel mirror); elenco delle società ICT pubbliche per codice fiscale con siti e analisi open source/riuso (#82). Riproducibilità estesa a tutte le fonti: #81."}
   - {data: 2026-11-20, versione: "0.10", modifica: "Livello DC: cloud in proprio (datacenter dell'ente, sovrano IT, decisione di Fabio 20/11) e servizi delle in-house ICT; 1,94 mld dal 2024, precisione in euro 85,7 % a cieco (#52)."}

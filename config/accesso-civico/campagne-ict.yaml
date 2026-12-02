@@ -1,0 +1,71 @@
+# Programma delle campagne di accesso civico sulla spesa ICT (#86, #58). PROPOSTA, nessun invio.
+# Decisione di Fabio del 2/12/2026 (DECISIONI.md): le campagne dell'osservatorio riguardano SOLO la spesa ICT;
+# niente campagne su Amministrazione trasparente, PVL o monitoraggio FOIA (restano monitoraggio esterno).
+# Le campagne sono in config/accesso-civico/campagne/cmp-ict-*.yaml; questo file tiene ciò che hanno in comune:
+# limiti di invio dell'istanza, casella, data ipotetica di inizio, scenari e ordine di priorità.
+# Lo usa tools/verifiche/campagne_accesso_civico_ict.py (numeri e calendario) e tools/accesso_civico/campagna_aco.py.
+formato: spesaict.accesso-civico-programma/1
+versione: "0.1"
+data: 2026-12-02
+stato: proposta            # diventa «approvata» solo con decisione di Fabio in DECISIONI.md
+istanza: "Accesso Civico Online sul server (ACO_URL); approvazione e invio solo da persona (API-R22)"
+
+# Limiti della politica di invio di Accesso Civico Online, versione 0.3 dell'1/12/2026
+# (https://hermescenter.github.io/accessociviconline/limiti-di-invio.html). Le campagne possono solo stringerli.
+limiti:
+  giorni_fra_richieste_per_ente: 7      # su tutte le campagne della piattaforma
+  richieste_aperte_per_ente_per_campagna: 1   # CAM-R03: un ente compare una volta per campagna -> più richieste = più giri
+  max_documenti_per_richiesta: 5        # CAM-R04
+  invii_giorno_dominio_pec: 3
+  rampa_campagna: [50, 200, 500]        # invii al giorno per campagna, settimane 1, 2, dalla 3
+  giorni_invio: [0, 1, 2, 3, 4]         # lun-ven, 9-12
+  niente_vigilia_festivi: true
+  pausa_agosto: ["08-05", "08-25"]
+
+# Casella PEC del richiedente: limiti da contratto del gestore, da decidere (Fabio). Default prudente di ACO (PEC-R05b).
+casella:
+  caselle: 1
+  max_per_giorno: 100
+
+# Data ipotetica del primo invio, solo per il calendario stimato (nessuna data decisa).
+inizio_ipotetico: 2027-01-11
+
+# Due scenari per i giri successivi verso lo stesso ente (stessa campagna, documenti oltre i primi 5):
+# minimo  = 7 giorni (solo la regola della piattaforma);
+# prudente = 37 giorni (si aspetta la risposta, 30 giorni dall'art. 5 c. 6, più 7) prima del giro successivo.
+scenari:
+  minimo: 7
+  prudente: 37
+
+# Ordine di priorità fra campagne quando due chiedono lo stesso giorno lo stesso ente o la stessa casella.
+# Proposta: A (centrali di committenza: pochi enti, molti contratti coperti) e C (PSN: il valore incerto più grande)
+# prima; B dopo, perché la risposta di Consip ad A (ordinativi e transato per marchio) può ridurla; D per ultima.
+ordine_campagne: [cmp-ict-a-convenzioni-documenti, cmp-ict-c-psn-progetti, cmp-ict-b-convenzioni-acquisti, cmp-ict-d-contratti-incerti]
+
+# Un CIG chiesto da una campagna non si chiede di nuovo nelle successive (nell'ordine qui sopra, ma C prima di B e D).
+precedenza_cig: [cmp-ict-c-psn-progetti, cmp-ict-b-convenzioni-acquisti, cmp-ict-d-contratti-incerti]
+
+# Enti fuori calendario (si contano negli scarti, non si pianificano; PROPOSTA, decide Fabio):
+# - «Gestori di Pubblici Servizi» e «Stazioni Appaltanti» di IndicePA: l'accesso civico vale solo per l'attività di
+#   pubblico interesse (art. 2-bis c. 3 d.lgs. 33/2013), da valutare caso per caso;
+# - società quotate (art. 2-bis c. 2 lett. b le esclude): per codice fiscale.
+# Le «Societa' in Conto Economico Consolidato» (società in controllo pubblico, art. 2-bis c. 2 lett. b, «in quanto
+# compatibile»: Consip, Sogei, in-house) restano dentro, nella categoria «societa-pubbliche».
+tipologie_amm_escluse:
+  - "Gestori di Pubblici Servizi"
+  - "Stazioni Appaltanti"
+cf_esclusi:
+  "04245520376": "Hera S.p.A., società quotata (art. 2-bis c. 2 lett. b)"
+
+# Categorie degli enti per le sotto-campagne (da tipologia_istat di IndicePA; la prima regola che corrisponde vince).
+categorie_enti:
+  - {categoria: centrali, regex: "Presidenza del Consiglio|Agenzie Fiscali|Enti Pubblici Non Economici|Enti di Previdenza|Autorita' Amministrative|Forze di Polizia|Organi Costituzionali|Ordinamento Autonomo|Enti e Istituzioni di Ricerca|Commissari Straordinari"}
+  - {categoria: regioni, regex: "Regioni, Province Autonome|Agenzie Regionali|Agenzie ed Enti Regionali|Agenzie Regionali e Provinciale"}
+  - {categoria: sanita, regex: "Aziende Sanitarie|Aziende Ospedaliere|Istituti Zooprofilattici|Agenzie Regionali Sanitarie"}
+  - {categoria: comuni, regex: "Comuni e loro|Unioni di Comuni|Citta' Metropolitane|Province e loro|Comunita' Montane|Consorzi tra Amministrazioni Locali|Altri Enti Locali"}
+  - {categoria: societa-pubbliche, regex: "Societa' in Conto Economico Consolidato"}
+  - {categoria: istruzione-ricerca, regex: "Universita'|Istituti di Istruzione|Alta Formazione|Consorzi Interuniversitari"}
+  - {categoria: altre, regex: "."}
+
+# Fasce di importo per i riepiloghi (euro, estremo inferiore incluso).
+fasce_importo: [0, 40000, 140000, 1000000, 5000000]

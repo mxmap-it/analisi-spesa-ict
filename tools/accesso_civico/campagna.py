@@ -41,9 +41,18 @@ def sha_file(p):
 
 def percorso(ident):
     p = Path(ident)
-    if p.suffix == ".json" and p.exists():
+    if p.suffix in (".json", ".yaml", ".yml") and p.exists():
         return p
-    return DIR / f"{ident}.json"
+    y = DIR / f"{ident}.yaml"  # dal 2/12/2026 le campagne ICT sono in YAML (stesso formato, campi in più facoltativi)
+    return y if y.exists() else DIR / f"{ident}.json"
+
+
+def _leggi(p):
+    if p.suffix in (".yaml", ".yml"):
+        import yaml
+        c = yaml.safe_load(p.read_text(encoding="utf-8"))
+        return json.loads(json.dumps(c, default=str))  # date YAML -> stringhe, come nel JSON
+    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def valida(c):
@@ -67,7 +76,7 @@ def valida(c):
 
 
 def carica(ident):
-    return valida(json.loads(percorso(ident).read_text(encoding="utf-8")))
+    return valida(_leggi(percorso(ident)))
 
 
 def verifica_modelli(c, radice=R):
@@ -125,6 +134,8 @@ def main():
         sys.exit(1 if err else 0)
     if cmd == "sha":
         c = aggiorna_sha_modelli(c)
+        if percorso(ident).suffix != ".json":
+            sys.exit("sha: per i file YAML aggiornare a mano i campi sha256 (il file ha commenti da conservare)")
         percorso(ident).write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print("sha256 dei modelli aggiornati")
 

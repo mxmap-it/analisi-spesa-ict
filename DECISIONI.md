@@ -4,7 +4,7 @@ Una riga per decisione, con data, chi l'ha presa e perché. Le decisioni non si 
 un fatto nuovo; se una cambia, si aggiunge una riga nuova che la sostituisce, non si cancella la
 vecchia.
 
-**Ultimo aggiornamento:** 2026-11-06
+**Ultimo aggiornamento:** 2026-12-02
 
 ## Obiettivo e perimetro
 
@@ -297,3 +297,8 @@ per toglierlo. L'export continua a oscurarlo nei dati nuovi (scelta prudente di 
 - La misura sistematica di ufficio per l'accesso civico, recapiti, RPCT, potere sostitutivo e registro degli accessi sta nel monitoraggio della trasparenza di questo progetto (#87) e diventa un **open data** specificato in `sito/content/progetto/opendata-accesso-civico.md`.
 - Accesso Civico Online lo usa come arricchimento facoltativo (instradamento e moduli), con ripiego sulla PEC IndicePA: è una dipendenza dichiarata, quindi schema versionato e compatibilità annunciata.
 - Ufficio/recapiti non pubblicati = violazione di un obbligo di pubblicazione; registro degli accessi assente = raccomandazione non seguita, contata a parte.
+
+## 2026-12-02 — Campagne di accesso civico solo sulla spesa ICT (Fabio, #86 #58)
+**Chi:** Fabio. **Decisione:** le campagne di accesso civico dell'osservatorio riguardano **solo la spesa ICT** (convenzioni e accordi quadro, acquisti in adesione, progetti PSN, contratti ICT e cloud incerti). **Niente campagne** su «Amministrazione trasparente», PVL o monitoraggio FOIA: restano monitoraggio esterno (misure e open data, #87). Le campagne girano sull'istanza di Accesso Civico Online sul server. Nella stessa giornata: la pagina delle campagne va pubblicata subito e in dettaglio, con il blocco di categoria del modello di richiesta per ogni campagna (destinatari, riferimento, obiettivo, documenti richiesti e non richiesti, ripiego in caso di motivi ostativi).
+**Come:** la proposta «AT non raggiungibile» non è più la prima campagna (`accesso-civico-campagne.md` 0.3); quattro campagne A-D in `config/accesso-civico/campagne/cmp-ict-*.yaml` con il programma comune `config/accesso-civico/campagne-ict.yaml`; numeri e calendario da `tools/verifiche/campagne_accesso_civico_ict.py`; pagina `/progetto/campagne-accesso-civico-ict/`. Stato «in preparazione»: approvazione e invio restano di Fabio e, per la decisione del 19/11, dopo il rendiconto del risultato parziale (#78).
+**Perché:** l'unico obiettivo di analisi è la spesa ICT (decisione del 26/10); la trasparenza degli enti si misura, non si sollecita con campagne.
