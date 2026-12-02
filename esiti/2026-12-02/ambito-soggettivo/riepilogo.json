@@ -1,0 +1,289 @@
+{
+ "strumento": "tools/verifiche/ambito_soggettivo.py 0.1",
+ "data": "2026-12-02",
+ "regole": "config/ambito_soggettivo.yaml 0.1 (proposta)",
+ "enti": 407,
+ "per_esito": {
+  "escludere": {
+   "enti": 52,
+   "cig": 1072,
+   "importo": 974041791
+  },
+  "incerto": {
+   "enti": 218,
+   "cig": 800,
+   "importo": 263381753
+  },
+  "includere-ente-di-appartenenza": {
+   "enti": 9,
+   "cig": 85,
+   "importo": 180371635
+  },
+  "includere": {
+   "enti": 37,
+   "cig": 129,
+   "importo": 132198298
+  },
+  "includere-pubblico-interesse": {
+   "enti": 91,
+   "cig": 294,
+   "importo": 53704747
+  }
+ },
+ "per_tipo": {
+  "partecipata-da-quotata": {
+   "enti": 29,
+   "cig": 729,
+   "importo": 706757016
+  },
+  "societa-quotata-azioni": {
+   "enti": 13,
+   "cig": 184,
+   "importo": 206240811
+  },
+  "articolazione-pa": {
+   "enti": 9,
+   "cig": 85,
+   "importo": 180371635
+  },
+  "emittente-strumenti-data-ignota": {
+   "enti": 16,
+   "cig": 289,
+   "importo": 132830376
+  },
+  "non-determinato": {
+   "enti": 202,
+   "cig": 511,
+   "importo": 130551377
+  },
+  "pa": {
+   "enti": 4,
+   "cig": 19,
+   "importo": 98065684
+  },
+  "societa-quotata-strumenti": {
+   "enti": 3,
+   "cig": 148,
+   "importo": 60348301
+  },
+  "ente-privato-pubblico-interesse": {
+   "enti": 83,
+   "cig": 264,
+   "importo": 49335847
+  },
+  "societa-controllo-pubblico": {
+   "enti": 2,
+   "cig": 18,
+   "importo": 23266127
+  },
+  "ente-pubblico-economico": {
+   "enti": 31,
+   "cig": 92,
+   "importo": 10866487
+  },
+  "partecipata-non-controllo": {
+   "enti": 8,
+   "cig": 30,
+   "importo": 4368900
+  },
+  "cessato": {
+   "enti": 7,
+   "cig": 11,
+   "importo": 695663
+  }
+ },
+ "per_livello": {
+  "V": 6,
+  "R": 401
+ },
+ "da_riconsiderare": {
+  "includere": [
+   [
+    "80118510587",
+    "Associazione nazionale dei Comuni italiani (ANCI)",
+    9
+   ],
+   [
+    "07791571008",
+    "Infratel Italia S.p.A.",
+    11
+   ],
+   [
+    "17628991006",
+    "Autostrade dello Stato S.p.A.",
+    7
+   ],
+   [
+    "08037790584",
+    "ISMEA - Istituto di servizi per il mercato agricolo alimentare",
+    13
+   ],
+   [
+    "97057290153",
+    "Consorzio di Bonifica Est Ticino Villoresi",
+    9
+   ],
+   [
+    "02829620307",
+    "CONSORZIO DI BONIFICA PIANURA FRIULANA",
+    8
+   ],
+   [
+    "80017830169",
+    "Consorzio di Bonifica della Media Pianura Bergamasca",
+    5
+   ],
+   [
+    "91149320359",
+    "Consorzio di Bonifica dell'Emilia Centrale",
+    5
+   ],
+   [
+    "93060620775",
+    "Consorzio di Bonifica della Basilicata",
+    5
+   ],
+   [
+    "92049990416",
+    "Consorzio di Bonifica Delle Marche",
+    3
+   ],
+   [
+    "80000030900",
+    "Consorzio di Bonifica della Nurra - Sassari",
+    1
+   ],
+   [
+    "04355020266",
+    "Consorzio di bonifica Piave",
+    4
+   ],
+   [
+    "01706580204",
+    "Consorzio di Bonifica Garda Chiese",
+    2
+   ],
+   [
+    "91096830335",
+    "Consorzio di Bonifica di Piacenza",
+    3
+   ],
+   [
+    "93076450381",
+    "Consorzio di Bonifica Pianura di Ferrara",
+    4
+   ],
+   [
+    "06432250485",
+    "Consorzio di Bonifica 3 Medio Valdarno",
+    3
+   ],
+   [
+    "80000710923",
+    "Consorzio di Bonifica della Sardegna Meridionale",
+    2
+   ],
+   [
+    "93030520295",
+    "CONSORZIO DI BONIFICA ADIGE PO",
+    3
+   ],
+   [
+    "90022600952",
+    "Consorzio di Bonifica dell'Oristanese",
+    3
+   ],
+   [
+    "92071350398",
+    "Consorzio di Bonifica della Romagna",
+    2
+   ],
+   [
+    "03959000278",
+    "CONSORZIO DI BONIFICA VENETO ORIENTALE",
+    2
+   ],
+   [
+    "97113430793",
+    "CONSORZIO DI BONIFICA DELLA CALABRIA",
+    1
+   ],
+   [
+    "92025940344",
+    "Consorzio di Bonifica Parmense",
+    2
+   ],
+   [
+    "91017690396",
+    "Consorzio di Bonifica della Romagna Occidentale",
+    1
+   ],
+   [
+    "00971670674",
+    "CONSORZIO DI BONIFICA NORD BACINO DEL TRONTO-TORDINO E VOMANO",
+    1
+   ],
+   [
+    "80003530930",
+    "Consorzio di Bonifica Cellina Meduna",
+    1
+   ],
+   [
+    "91022300288",
+    "CONSORZIO DI BONIFICA ADIGE EUGANEO",
+    2
+   ],
+   [
+    "02199110020",
+    "Consorzio di Bonifica della Baraggia Biellese e Vercellese",
+    1
+   ],
+   [
+    "93216480231",
+    "Consorzio di Bonifica Veronese",
+    1
+   ],
+   [
+    "90013790283",
+    "CONSORZIO DI BONIFICA BRENTA",
+    1
+   ],
+   [
+    "91168270592",
+    "CONSORZIO DI BONIFICA LAZIO SUD OVEST",
+    1
+   ],
+   [
+    "94072730271",
+    "Consorzio di Bonifica Acque Risorgive",
+    1
+   ],
+   [
+    "80000230211",
+    "Consorzio di Bonifica Foce Passirio Foce Dell Isarco",
+    1
+   ],
+   [
+    "93079890872",
+    "Consorzio di Bonifica 9 Catania",
+    1
+   ]
+  ],
+  "includere-pubblico-interesse": {
+   "enti": 91,
+   "cig": 294
+  },
+  "includere-ente-di-appartenenza": {
+   "enti": 9,
+   "cig": 85
+  }
+ },
+ "ingressi": {
+  "esiti/2026-12-02/accesso-civico/campagne/scarti.csv": "30b807287ddd7f8ba5aa886930045b113fa6aebf879d00702efe34178eb3854a",
+  "config/ambito_soggettivo.yaml": "c71ad6b71f50aa0e00bed599edef923176a7aba21c76d18a1acd3a411c2b97ed",
+  "archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv": "c3c29c9d982879248e5f8dfa49b5cf6b63f6703e8839245ed017afe2dd278d2b"
+ },
+ "uscita": {
+  "dati/ambito-soggettivo/enti.csv": "13ef148a7e017c093ac86da60ca494c8e1df35af99c394defea906c8241364cf"
+ }
+}

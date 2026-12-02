@@ -1,0 +1,420 @@
+# Ambito soggettivo dell'accesso civico: regole conoscitive leggibili dalla macchina (#86).
+# Per ogni tipo di soggetto: base giuridica, norme applicabili (trasparenza, accesso civico semplice e generalizzato,
+# accesso documentale, codice dei contratti/CIG), esito per le campagne, fonti e livello.
+# Livello: V = verificato da noi sul testo della fonte primaria (normattiva.it, anticorruzione.it, sentenza);
+#          R = riferito da una fonte secondaria o da un dataset (MEF, IndicePA, indicepa-expand), da verificare.
+# Le interpretazioni nostre sono marcate [S] (proposta per Fabio): nessuna decide il perimetro da sola.
+# Lo usa tools/verifiche/ambito_soggettivo.py, che produce dati/ambito-soggettivo/enti.csv dagli scarti delle campagne.
+# Pagina: sito/content/progetto/ambito-soggettivo-accesso-civico.md
+formato: spesaict.ambito-soggettivo/1
+versione: "0.1"
+data: 2026-12-02
+stato: proposta   # diventa «approvata» solo con decisione di Fabio in DECISIONI.md
+
+# ------------------------------------------------------------------ esiti per le campagne
+esiti:
+  includere: "l'accesso civico (semplice e generalizzato) si applica: la richiesta si fa"
+  includere-pubblico-interesse: "si applica solo a dati e documenti inerenti all'attività di pubblico interesse (art. 2-bis c. 3): la richiesta si fa limitata ai contratti strumentali a quell'attività, motivandolo nel testo [S]"
+  escludere: "l'accesso civico non si applica: niente richiesta; si registra l'esclusione (R93) e si usa la via alternativa indicata"
+  incerto: "non si sa con i dati disponibili: serve una verifica (data di emissione dei titoli, catena di controllo, natura giuridica) prima di includere o escludere"
+  includere-ente-di-appartenenza: "articolazione o ufficio di una pubblica amministrazione: la richiesta va all'ente di appartenenza"
+
+# ------------------------------------------------------------------ fonti
+fonti:
+  dlgs33-art2bis:
+    titolo: "d.lgs. 14 marzo 2013, n. 33, art. 2-bis (testo vigente dal 27/6/2017)"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2013-03-14;33~art2bis!vig="
+    livello: V
+    nota: "c. 2 lett. b: escluse «le società quotate come definite dall'articolo 2, comma 1, lettera p)» del d.lgs. 175/2016, «nonché ... le società da esse partecipate, salvo che queste ultime siano, non per il tramite di società quotate, controllate o partecipate da amministrazioni pubbliche»; c. 3: «limitatamente ai dati e ai documenti inerenti all'attività di pubblico interesse»"
+  dlgs33-art5:
+    titolo: "d.lgs. 33/2013, artt. 5 e 5-bis (accesso civico semplice e generalizzato, eccezioni e limiti)"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2013-03-14;33~art5!vig="
+    livello: V
+  tusp-art2:
+    titolo: "d.lgs. 19 agosto 2016, n. 175 (TUSP), art. 2 c. 1 lett. a, b, m, n, p"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2016-08-19;175~art2!vig="
+    livello: V
+    nota: "lett. p: «società quotate»: le società a partecipazione pubblica che emettono azioni quotate in mercati regolamentati e le società che hanno emesso, al 31 dicembre 2015, strumenti finanziari diversi dalle azioni quotati in mercati regolamentati; lett. a: amministrazioni pubbliche = art. 1 c. 2 d.lgs. 165/2001, enti pubblici economici, autorità di sistema portuale"
+  tusp-art26c5:
+    titolo: "d.lgs. 175/2016, art. 26 c. 5 (regime transitorio di 12 mesi per chi ha adottato entro il 30/6/2016 atti volti all'emissione di strumenti quotati)"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2016-08-19;175~art26!vig="
+    livello: V
+    nota: "esonera dal TUSP per dodici mesi dall'entrata in vigore; non modifica la definizione dell'art. 2 lett. p, a cui rinvia l'art. 2-bis d.lgs. 33/2013 [S]"
+  dlgs165-art1c2:
+    titolo: "d.lgs. 30 marzo 2001, n. 165, art. 1 c. 2 («le Regioni, le Province, i Comuni, le Comunità montane, e loro consorzi e associazioni»)"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2001-03-30;165~art1!vig="
+    livello: V
+  l241-art22-23:
+    titolo: "l. 7 agosto 1990, n. 241, art. 22 c. 1 lett. e (soggetti di diritto privato «limitatamente alla loro attività di pubblico interesse») e art. 23 (gestori di pubblici servizi)"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-08-07;241~art22!vig="
+    livello: V
+  dlgs36-art35:
+    titolo: "d.lgs. 31 marzo 2023, n. 36, art. 35 c. 1: le stazioni appaltanti e gli enti concedenti assicurano l'accesso agli atti «ai sensi degli articoli 3-bis e 22 e seguenti della legge 7 agosto 1990, n. 241 e degli articoli 5 e 5-bis del decreto legislativo 14 marzo 2013, n. 33»"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-03-31;36~art35!vig="
+    livello: V
+    nota: "se il rinvio agli artt. 5 e 5-bis estenda l'accesso generalizzato agli atti di gara di stazioni appaltanti escluse dall'art. 2-bis (quotate, imprese dei settori speciali) non è risolto: [da verificare] su giurisprudenza e su art. 141 (norme applicabili ai settori speciali)"
+  anac-1134-2017:
+    titolo: "ANAC, delibera n. 1134 dell'8/11/2017, Nuove linee guida per società ed enti di diritto privato controllati e partecipati e enti pubblici economici (Relazione AIR)"
+    url: "https://www.anticorruzione.it/documents/91439/d75727a4-03de-0dc7-9b26-9d07078ba604"
+    prova: report/metodo/prove-ambito-soggettivo/anac-lg-1134-2017-relazione-air.pdf
+    sha256: 8d5b8c0d2b6aacccf9092de43c01a88b8338ac083b7919ea3225b676177e0882
+    livello: V
+    nota: "espunta la parte sulle società quotate (rinviata a un approfondimento con MEF e CONSOB); art. 2-bis c. 3 interpretato in modo estensivo: comprende anche società interamente private che svolgono attività di pubblico interesse (§§ 2.3.1 e 2.3.3 delle LG). Il testo delle LG non è stato scaricato: i paragrafi citati sono riferiti dalla Relazione AIR"
+  anac-segnalazione-3-2020:
+    titolo: "ANAC, atto di segnalazione n. 3 del 1/7/2020 (delibera n. 541) sull'applicazione alle società quotate del d.lgs. 33/2013 e della l. 190/2012"
+    url: "https://www.anticorruzione.it/documents/91439/cbe018f2-4847-07ee-6be8-2fc43bd46ab8"
+    prova: report/metodo/prove-ambito-soggettivo/anac-atto-segnalazione-3-2020.pdf
+    sha256: 96fddd4e929c3d4f882e0f5a17506f12a54cf53c53110e470f523a799188c45c
+    livello: V
+    nota: "p. 4: CDP emette strumenti diversi dalle azioni dal 2014 sul mercato regolamentato del Lussemburgo; ANAS, entrata nel Gruppo FS il 18/1/2018, «rimarrebbe esclusa dal d.lgs. 33/2013 sia per quanto riguarda gli obblighi di pubblicazione che per quanto attiene alla disciplina dell'accesso civico cd. generalizzato»; FSI emette strumenti diversi dalle azioni dal 2013 sul mercato di Dublino, prima del 31/12/2015. p. 6: propone di limitare l'esclusione alle società con azioni quotate e di portare le emittenti di obbligazioni nel regime del c. 2 o del c. 3"
+  tar-lazio-7333-2021:
+    titolo: "TAR Lazio, Roma, sez. III, sentenza n. 7333/2021 (ric. n. 198/2021), c. RAI"
+    url: "https://www.questionegiustizia.it/data/doc/2938/202107333_01.pdf"
+    prova: report/metodo/prove-ambito-soggettivo/tar-lazio-iii-2021-rai-ric-198-2021.pdf
+    sha256: 38b2aa0ad18833d75516fed2d4a4fdc405c0ee3d6b169dc69642c2eaaed8a50c
+    livello: V
+    nota: "RAI emette strumenti finanziari quotati dal 28/5/2015: è «società quotata», l'accesso civico (dati e informazioni) è inammissibile; l'accesso documentale l. 241/1990 resta, perché la RAI è gestore di pubblico servizio (art. 23), ed è accolto in parte. Numero di sentenza dal nome del file della fonte"
+  cds-7896-2022:
+    titolo: "Consiglio di Stato, sez. VI, sentenza 12/9/2022 n. 7896 (RAI), che richiama sez. VI, 11/4/2022 n. 2655"
+    url: "https://www.eius.it/giurisprudenza/2022/519"
+    livello: R
+    nota: "letta su eius.it, non su giustizia-amministrativa.it: secondo il Collegio, che richiama la n. 2655/2022, l'art. 2-bis esprime la volontà del legislatore di sottrarre all'accesso civico le società in controllo pubblico quotate come la RAI; la domanda di accesso documentale è respinta nel merito [da verificare sul testo ufficiale]"
+  tar-lazio-2022-quotate:
+    titolo: "TAR Lazio, 2022: l'accesso civico generalizzato non si applica alle società quotate, nemmeno ai sensi dell'art. 2-bis c. 3"
+    url: "https://www.codiceappalti.it/giurisprudenza/sentenza/accesso-civico-generalizzato/accesso-civico-generalizzato-ambito-soggettivo-di-applicazione-non-si-applica-alle-societa-quotate/42134"
+    livello: R
+    nota: "massima di una banca dati: numero, data e parte [da verificare]"
+  infratel-societa-trasparente:
+    titolo: "Infratel Italia, pagina «Società trasparente» (archiviata il 2/12/2026)"
+    url: "https://www.infratelitalia.it/societa-trasparente"
+    prova: report/metodo/prove-ambito-soggettivo/infratel-societa-trasparente-20261202.html
+    sha256: ddde2da14d30d8f5366ee842b1ab773b2d16383f049c31717eac5aa3a4a69739
+    livello: V
+    nota: "Invitalia «in data 20 luglio 2017 ha emesso un prestito obbligazionario quotato su mercato regolamentato»; da luglio 2017 Infratel si dichiara esclusa dal d.lgs. 33/2013 «in virtù di quanto previsto dall'art. 2 bis, c.2, lett. b) del D.Lgs. 33/2013 e dall'art. 26 del D.Lgs. 175/2016»"
+  mef-partecipazioni-2023:
+    titolo: "MEF, censimento delle partecipazioni pubbliche 2023 (campi «Emittente Azioni Quotate», «Emittente Strumenti Quotati», «Società controllata da una quotata»)"
+    url: "https://www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv"
+    file: "archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv"
+    livello: R
+    nota: "il flag «Emittente Strumenti Quotati» non dice né la data di emissione né se il mercato è regolamentato: Invitalia è SI con un'emissione del 2017, quindi il flag da solo non prova la definizione dell'art. 2 lett. p TUSP"
+
+# ------------------------------------------------------------------ tipi di soggetto
+# norme: trasparenza (obblighi di pubblicazione d.lgs. 33/2013), acs (accesso civico semplice, art. 5 c. 1),
+# acg (accesso civico generalizzato, art. 5 c. 2), documentale (l. 241/1990), contratti (d.lgs. 36/2023, CIG in BDNCP).
+tipi:
+  - id: pa
+    descrizione: "pubblica amministrazione (art. 1 c. 2 d.lgs. 165/2001), comprese autorità portuali e indipendenti; anche consorzi e associazioni di Comuni e Comunità montane"
+    base: "art. 2-bis c. 1 d.lgs. 33/2013"
+    trasparenza: integrale
+    acs: si
+    acg: si
+    documentale: si
+    contratti: "amministrazione aggiudicatrice"
+    esito: includere
+    fonti: [dlgs33-art2bis, dlgs165-art1c2]
+    livello: V
+  - id: articolazione-pa
+    descrizione: "ufficio, comando, dipartimento o sede con codice fiscale proprio ma senza autonomia (es. comandi delle Forze armate, dipartimenti ministeriali) che compare in BDNCP come stazione appaltante"
+    base: "art. 2-bis c. 1 (tramite l'ente di appartenenza)"
+    trasparenza: "dell'ente di appartenenza"
+    acs: si
+    acg: si
+    documentale: si
+    contratti: "stazione appaltante (centro di costo)"
+    esito: includere-ente-di-appartenenza
+    fonti: [dlgs33-art2bis]
+    livello: R
+  - id: ente-pubblico-economico
+    descrizione: "ente pubblico economico (es. consorzi di bonifica nella maggior parte delle leggi regionali, ISMEA) e ordini professionali"
+    base: "art. 2-bis c. 2 lett. a"
+    trasparenza: "in quanto compatibile"
+    acs: si
+    acg: si
+    documentale: si
+    contratti: "amministrazione aggiudicatrice / organismo di diritto pubblico"
+    esito: includere
+    fonti: [dlgs33-art2bis, anac-1134-2017]
+    livello: V
+  - id: societa-controllo-pubblico
+    descrizione: "società in cui una o più amministrazioni esercitano il controllo ex art. 2359 c.c. (TUSP art. 2 lett. b, m), anche indiretto, non per il tramite di quotate"
+    base: "art. 2-bis c. 2 lett. b"
+    trasparenza: "in quanto compatibile; per le attività in concorrenza solo quelle di pubblico interesse (LG 1134 § 3.1.3)"
+    acs: si
+    acg: si
+    documentale: si
+    contratti: "organismo di diritto pubblico o impresa pubblica (settori speciali)"
+    esito: includere
+    fonti: [dlgs33-art2bis, tusp-art2, anac-1134-2017]
+    livello: V
+  - id: ente-privato-controllo-pubblico
+    descrizione: "associazione, fondazione o ente di diritto privato con bilancio > 500.000 €, finanziato in modo maggioritario da PA per due esercizi consecutivi nell'ultimo triennio, con la totalità dell'organo di amministrazione o di indirizzo designata da PA"
+    base: "art. 2-bis c. 2 lett. c"
+    trasparenza: "in quanto compatibile"
+    acs: si
+    acg: si
+    documentale: si
+    contratti: "organismo di diritto pubblico se ne ha i requisiti"
+    esito: includere
+    fonti: [dlgs33-art2bis, anac-1134-2017]
+    livello: V
+  - id: societa-quotata-azioni
+    descrizione: "società a partecipazione pubblica con azioni quotate in un mercato regolamentato (es. ENAV, Poste, Hera, Rai Way, Terna)"
+    base: "art. 2-bis c. 2 lett. b, ultimo periodo; TUSP art. 2 lett. p"
+    trasparenza: "esclusa (restano TUF e regole CONSOB)"
+    acs: "no"
+    acg: "no"
+    documentale: "sì, se gestore di pubblico servizio o per attività di pubblico interesse (artt. 22-23 l. 241/1990), con interesse diretto, concreto e attuale"
+    contratti: "impresa pubblica o organismo di diritto pubblico: CIG in BDNCP e pubblicazione ex art. 28 d.lgs. 36/2023"
+    esito: escludere
+    via_alternativa: "accesso documentale solo con un interesse qualificato; dati BDNCP; accesso civico verso l'amministrazione vigilante o affidante per i documenti che detiene; prova pilota sull'art. 35 c. 1 d.lgs. 36/2023 [S]"
+    fonti: [dlgs33-art2bis, tusp-art2, tar-lazio-7333-2021, cds-7896-2022, anac-segnalazione-3-2020]
+    livello: V
+  - id: societa-quotata-strumenti
+    descrizione: "società a partecipazione pubblica che ha emesso entro il 31/12/2015 strumenti finanziari diversi dalle azioni quotati in mercati regolamentati (es. FS Italiane dal 2013, CDP dal 2014, RAI dal 28/5/2015)"
+    base: "art. 2-bis c. 2 lett. b, ultimo periodo; TUSP art. 2 lett. p, secondo periodo"
+    trasparenza: "esclusa"
+    acs: "no"
+    acg: "no (anche ai sensi del c. 3 secondo il TAR Lazio 2022 [R]; ANAC 3/2020 propone di cambiare la norma)"
+    documentale: "sì per i gestori di pubblici servizi (TAR Lazio 7333/2021 su RAI), con interesse qualificato"
+    contratti: "impresa pubblica (settori speciali) o organismo di diritto pubblico: CIG in BDNCP"
+    esito: escludere
+    via_alternativa: "come societa-quotata-azioni"
+    fonti: [dlgs33-art2bis, tusp-art2, anac-segnalazione-3-2020, tar-lazio-7333-2021, cds-7896-2022, tar-lazio-2022-quotate]
+    livello: V
+  - id: partecipata-da-quotata
+    descrizione: "società partecipata o controllata da una quotata e non controllata o partecipata da PA se non per il tramite di quotate (es. Trenitalia, RFI, ANAS, FSTechnology, Busitalia: Gruppo FS; Rai Way è anche quotata in proprio)"
+    base: "art. 2-bis c. 2 lett. b, ultimo periodo («nonché delle società da esse partecipate...»)"
+    trasparenza: "esclusa"
+    acs: "no"
+    acg: "no"
+    documentale: "sì se gestore di pubblico servizio (art. 23 l. 241/1990), con interesse qualificato"
+    contratti: "impresa pubblica nei settori speciali (trasporto ferroviario) o organismo di diritto pubblico (ANAS): CIG in BDNCP"
+    esito: escludere
+    via_alternativa: "come societa-quotata-azioni; per i contratti di servizio e di programma: accesso civico verso le amministrazioni affidanti (MIT, Regioni)"
+    fonti: [dlgs33-art2bis, anac-segnalazione-3-2020]
+    livello: V
+  - id: emittente-strumenti-data-ignota
+    descrizione: "società con il flag MEF «Emittente Strumenti Quotati» ma senza prova che l'emissione sia avvenuta entro il 31/12/2015 su un mercato regolamentato"
+    base: "TUSP art. 2 lett. p (requisito temporale); art. 26 c. 5 è transitorio [S]"
+    trasparenza: "dipende dalla data e dal mercato"
+    acs: "incerto"
+    acg: "incerto"
+    documentale: si
+    contratti: "come società in controllo pubblico"
+    esito: incerto
+    verifica: "prospetto o elenco dei titoli (Borsa Italiana, Euronext Dublin, Luxembourg SE): data della prima emissione e mercato; se dopo il 31/12/2015 o su un MTF, la società è in controllo pubblico (c. 2 lett. b) e va inclusa"
+    fonti: [tusp-art2, tusp-art26c5, mef-partecipazioni-2023, infratel-societa-trasparente]
+    livello: R
+  - id: partecipata-non-controllo
+    descrizione: "società a partecipazione pubblica non in controllo (partecipazione di minoranza), non quotata"
+    base: "art. 2-bis c. 3"
+    trasparenza: "limitata all'attività di pubblico interesse"
+    acs: "si, per l'attività di pubblico interesse"
+    acg: "si, per l'attività di pubblico interesse"
+    documentale: "si, per l'attività di pubblico interesse"
+    contratti: "dipende (organismo di diritto pubblico, impresa pubblica o privato)"
+    esito: includere-pubblico-interesse
+    fonti: [dlgs33-art2bis, anac-1134-2017]
+    livello: V
+  - id: ente-privato-pubblico-interesse
+    descrizione: "associazione, fondazione, ente o (per ANAC) società anche interamente privata, con bilancio > 500.000 €, che esercita funzioni amministrative, produce beni o servizi per PA o gestisce servizi pubblici (es. gestori privati, fondazioni ITS, Croce Rossa Italiana)"
+    base: "art. 2-bis c. 3, secondo periodo; LG ANAC 1134/2017 §§ 2.3.1, 2.3.3 (lettura estensiva)"
+    trasparenza: "limitata all'attività di pubblico interesse"
+    acs: "si, per l'attività di pubblico interesse"
+    acg: "si, per l'attività di pubblico interesse"
+    documentale: "si, per l'attività di pubblico interesse (art. 22 c. 1 lett. e, art. 23 l. 241/1990)"
+    contratti: "stazione appaltante solo se organismo di diritto pubblico o ente aggiudicatore; altrimenti niente CIG"
+    esito: includere-pubblico-interesse
+    fonti: [dlgs33-art2bis, anac-1134-2017, l241-art22-23]
+    livello: V
+  - id: cessato
+    descrizione: "ente cessato senza successore individuato"
+    base: "-"
+    trasparenza: "-"
+    acs: "no"
+    acg: "no"
+    documentale: "verso chi detiene l'archivio"
+    contratti: "CIG storici"
+    esito: escludere
+    via_alternativa: "accesso civico all'ente che ne ha ereditato funzioni o archivio, se si trova"
+    fonti: []
+    livello: R
+  - id: non-determinato
+    descrizione: "natura giuridica o catena di controllo non determinabile con i dati pubblici (IndicePA, MEF, indicepa-expand)"
+    base: "-"
+    trasparenza: "?"
+    acs: "?"
+    acg: "?"
+    documentale: "?"
+    contratti: "stazione appaltante in BDNCP"
+    esito: incerto
+    verifica: "visura o statuto: forma giuridica, soci, controllo; poi uno dei tipi sopra"
+    fonti: []
+    livello: R
+
+# ------------------------------------------------------------------ regole automatiche
+# Applicate in ordine dopo le schede per ente (sotto). La prima che corrisponde vince.
+regole_nome:   # regex sulla denominazione (maiuscole e minuscole indifferenti)
+  - {regex: "consorzio (di|per la) bonifica", tipo: ente-pubblico-economico, livello: R, nota: "ente pubblico economico per la legge regionale [da verificare per regione]"}
+  - {regex: "^(I\\.?T\\.?S\\.?|ITS|fondazione its|fondazione istituto tecnico superiore)\\b|istituto tecnico superiore", tipo: ente-privato-pubblico-interesse, livello: R, nota: "fondazione ITS Academy (l. 99/2022): requisiti del c. 2 lett. c (organo tutto designato da PA) da verificare; almeno c. 3"}
+  - {regex: "trenitalia|rete ferroviaria italiana|\\bRFI\\b|fstechnology|busitalia|italferr|ferservizi|mercitalia|fs sistemi urbani|grandi stazioni|\\banas\\b|fs logistix|fs security|fs international", tipo: partecipata-da-quotata, livello: R, nota: "Gruppo Ferrovie dello Stato Italiane: controllata da FS Italiane S.p.A., società quotata (strumenti diversi dalle azioni sul mercato regolamentato di Dublino dal 2013; ANAC, atto di segnalazione 3/2020, p. 4)"}
+  - {regex: "^(comando|dipartimento|reparto|legione|centro .*(guardia di finanza|carabinieri|esercito|marina|aeronautica)|scuola nazionale dell.amministrazione|istituto centrale per gli archivi|segretariato|direzione (generale|regionale)|provveditorato|prefettura|questura)", tipo: articolazione-pa, livello: R, nota: "articolazione di un ministero o di un'amministrazione centrale: richiesta all'ente di appartenenza"}
+
+regole_mef:    # dai campi del censimento MEF 2023 per il codice fiscale
+  azioni_quotate: {tipo: societa-quotata-azioni, livello: R}
+  controllata_da_quotata: {tipo: partecipata-da-quotata, livello: R}
+  strumenti_quotati: {tipo: emittente-strumenti-data-ignota, livello: R}
+
+regole_motivo: # dal motivo dello scarto delle campagne (testo prima dei due punti)
+  "società quotata": {tipo: societa-quotata-azioni, livello: R}
+  "gestore di pubblici servizi senza prova di controllo pubblico": {tipo: ente-privato-pubblico-interesse, livello: R}
+  "stazione appaltante di IndicePA senza prova di controllo pubblico": {tipo: non-determinato, livello: R}
+  "nessuna prova di controllo pubblico": {tipo: non-determinato, livello: R}
+  "partecipazione pubblica di minoranza": {tipo: partecipata-non-controllo, livello: R}
+  "ente di diritto privato senza controllo pubblico": {tipo: ente-privato-pubblico-interesse, livello: R}
+  "natura giuridica non determinabile": {tipo: non-determinato, livello: R}
+  "ente cessato senza successore": {tipo: cessato, livello: R}
+  "cf non in IndicePA né in indicepa-expand": {tipo: non-determinato, livello: R}
+  "senza PEC in IndicePA": {tipo: pa, livello: R, nota: "problema di recapito, non di perimetro"}
+  "senza codice fiscale": {tipo: non-determinato, livello: R}
+
+# ------------------------------------------------------------------ schede per ente (vincono sulle regole)
+enti:
+  "06359501001":
+    denominazione: "Ferrovie dello Stato Italiane S.p.A."
+    tipo: societa-quotata-strumenti
+    motivazione: "100 % MEF, ma emette dal 2013 strumenti diversi dalle azioni sul mercato regolamentato di Dublino, prima del 31/12/2015: «società quotata» (TUSP art. 2 lett. p), esclusa dall'art. 2-bis c. 2 lett. b con le società da essa partecipate"
+    fonti: [anac-segnalazione-3-2020, dlgs33-art2bis, tusp-art2]
+    livello: V
+  "05403151003":
+    denominazione: "Trenitalia S.p.A."
+    tipo: partecipata-da-quotata
+    motivazione: "controllata al 100 % da FS Italiane (quotata); nessuna PA la controlla se non per il tramite di FS: esclusa (art. 2-bis c. 2 lett. b, ultimo periodo). Gestore di pubblico servizio: resta l'accesso documentale (art. 23 l. 241/1990)"
+    fonti: [dlgs33-art2bis, anac-segnalazione-3-2020, l241-art22-23]
+    livello: V
+  "01585570581":
+    denominazione: "Rete Ferroviaria Italiana S.p.A."
+    tipo: partecipata-da-quotata
+    motivazione: "controllata al 100 % da FS Italiane (quotata): esclusa come Trenitalia; gestore dell'infrastruttura ferroviaria nazionale, accesso documentale possibile; i contratti di programma stanno anche presso il MIT"
+    fonti: [dlgs33-art2bis, anac-segnalazione-3-2020, l241-art22-23]
+    livello: V
+  "15032391003":
+    denominazione: "FSTechnology S.p.A."
+    tipo: partecipata-da-quotata
+    motivazione: "società ICT del Gruppo FS, controllata da FS Italiane (quotata) [controllo da verificare su visura]"
+    fonti: [dlgs33-art2bis]
+    livello: R
+  "06705490966":
+    denominazione: "Trenord S.r.l."
+    tipo: partecipata-da-quotata
+    motivazione: "partecipata in parti uguali da FNM S.p.A. (azioni quotate) e Trenitalia (partecipata da FS, quotata) [quote da verificare]: nessuna PA la controlla se non per il tramite di quotate"
+    fonti: [dlgs33-art2bis]
+    livello: R
+  "06382641006":
+    denominazione: "RAI - Radiotelevisione italiana S.p.A."
+    tipo: societa-quotata-strumenti
+    motivazione: "emette strumenti finanziari quotati dal 28/5/2015: «società quotata»; il giudice amministrativo l'ha esclusa dall'accesso civico (TAR Lazio 7333/2021; Cons. Stato VI 2655/2022 e 7896/2022), resta l'accesso documentale come gestore del servizio pubblico radiotelevisivo"
+    fonti: [tar-lazio-7333-2021, cds-7896-2022, tusp-art2]
+    livello: V
+  "05820021003":
+    denominazione: "Rai Way S.p.A."
+    tipo: societa-quotata-azioni
+    motivazione: "azioni quotate (flag MEF «Emittente Azioni Quotate»), controllata da RAI"
+    fonti: [mef-partecipazioni-2023, dlgs33-art2bis]
+    livello: R
+  "80199230584":
+    denominazione: "Cassa depositi e prestiti S.p.A."
+    tipo: societa-quotata-strumenti
+    motivazione: "82,77 % MEF; emette dal 2014 strumenti diversi dalle azioni sul mercato regolamentato del Lussemburgo: «società quotata» esclusa (ANAC lo cita come anomalia da correggere); escluse anche le sue partecipate non controllate da PA in altro modo (es. CDP Reti, Terna, Autostrade per l'Italia tramite Holding Reti Autostradali)"
+    fonti: [anac-segnalazione-3-2020, dlgs33-art2bis, tusp-art2]
+    livello: V
+  "05678721001":
+    denominazione: "Invitalia S.p.A. (Agenzia nazionale per l'attrazione degli investimenti e lo sviluppo d'impresa)"
+    tipo: emittente-strumenti-data-ignota
+    motivazione: "100 % MEF; si considera esclusa dal 2017 per un prestito obbligazionario quotato su mercato regolamentato emesso il 20/7/2017 (dichiarazione di Infratel, sua controllata). Secondo il testo, la definizione di quotata richiede l'emissione «al 31 dicembre 2015» (TUSP art. 2 lett. p) e l'art. 26 c. 5 dà solo un esonero transitorio di 12 mesi: se l'emissione è del 2017 Invitalia resterebbe società in controllo pubblico (c. 2 lett. b) e andrebbe inclusa [S]. Serve una verifica (atti adottati entro il 30/6/2016? orientamenti ANAC o giurisprudenza su Invitalia) e una decisione di Fabio"
+    fonti: [infratel-societa-trasparente, tusp-art2, tusp-art26c5, mef-partecipazioni-2023]
+    livello: R
+  "07791571008":
+    denominazione: "Infratel Italia S.p.A."
+    tipo: societa-controllo-pubblico
+    motivazione: "100 % Invitalia (100 % MEF), in house del MIMIT. Si dichiara esclusa dal d.lgs. 33/2013 da luglio 2017 come controllata di Invitalia emittente: vale lo stesso dubbio di Invitalia [S]. Inclusa per decisione di Fabio del 2/12/2026; aspettarsi un diniego motivato con art. 2-bis c. 2 lett. b e art. 26 TUSP. Coerenza: Invitalia e Infratel vanno trattate allo stesso modo"
+    fonti: [infratel-societa-trasparente, tusp-art2, tusp-art26c5]
+    livello: R
+  "80118510587":
+    denominazione: "Associazione nazionale dei Comuni italiani (ANCI)"
+    tipo: pa
+    motivazione: "associazione di Comuni: l'art. 1 c. 2 d.lgs. 165/2001 comprende i Comuni «e loro consorzi e associazioni» [V sul testo]; è nel settore S13 del censimento MEF 2023 [R]. Se non fosse c. 1, sarebbe c. 2 lett. c (bilancio, finanziamento e organi designati da Comuni) [da verificare su statuto e bilancio]. Inclusa per decisione di Fabio del 2/12/2026"
+    fonti: [dlgs165-art1c2, dlgs33-art2bis, mef-partecipazioni-2023]
+    livello: R
+  "17628991006":
+    denominazione: "Autostrade dello Stato S.p.A."
+    tipo: societa-controllo-pubblico
+    motivazione: "costituita ai sensi dell'art. 2 c. 2-sexies d.l. 121/2021 (DPCM 9/4/2024 [R]), in house del MIT, interamente del MEF: società in controllo pubblico, c. 2 lett. b. Inclusa per decisione di Fabio del 2/12/2026"
+    fonti: [dlgs33-art2bis, tusp-art2]
+    livello: R
+  "80208450587":
+    denominazione: "ANAS S.p.A."
+    tipo: partecipata-da-quotata
+    motivazione: "nel Gruppo FS dal 18/1/2018 (art. 49 c. 2 d.l. 50/2017): ANAC rileva che resta esclusa sia dagli obblighi di pubblicazione sia dall'accesso civico generalizzato"
+    fonti: [anac-segnalazione-3-2020]
+    livello: V
+  "97016000586":
+    denominazione: "ENAV S.p.A."
+    tipo: societa-quotata-azioni
+    motivazione: "azioni quotate (flag MEF), 53,28 % MEF"
+    fonti: [mef-partecipazioni-2023]
+    livello: R
+  "97103880585":
+    denominazione: "Poste Italiane S.p.A."
+    tipo: societa-quotata-azioni
+    motivazione: "azioni quotate (flag MEF)"
+    fonti: [mef-partecipazioni-2023]
+    livello: R
+  "04245520376":
+    denominazione: "Hera S.p.A."
+    tipo: societa-quotata-azioni
+    motivazione: "azioni quotate (già in campagne-ict.yaml, cf_esclusi)"
+    fonti: [dlgs33-art2bis]
+    livello: R
+  "05779661007":
+    denominazione: "Terna - Rete elettrica nazionale S.p.A."
+    tipo: societa-quotata-azioni
+    motivazione: "azioni quotate; controllata di fatto da CDP Reti (CDP, quotata) [R]"
+    fonti: [dlgs33-art2bis]
+    livello: R
+  "11799181000":
+    denominazione: "Terna Rete Italia S.p.A."
+    tipo: partecipata-da-quotata
+    motivazione: "controllata da Terna (quotata) [R]"
+    fonti: [dlgs33-art2bis]
+    livello: R
+  "05779711000":
+    denominazione: "e-distribuzione S.p.A."
+    tipo: partecipata-da-quotata
+    motivazione: "Gruppo Enel (azioni quotate) [R]"
+    fonti: [dlgs33-art2bis]
+    livello: R
+  "07516911000":
+    denominazione: "Autostrade per l'Italia S.p.A."
+    tipo: partecipata-da-quotata
+    motivazione: "controllata da Holding Reti Autostradali, di cui CDP (quotata ai sensi del TUSP) ha il 51 % [R]: nessuna PA la controlla se non per il tramite di una quotata"
+    fonti: [dlgs33-art2bis, anac-segnalazione-3-2020]
+    livello: R
+  "02221101203":
+    denominazione: "Hera Comm S.p.A."
+    tipo: partecipata-da-quotata
+    motivazione: "Gruppo Hera (azioni quotate) [R]"
+    fonti: [dlgs33-art2bis]
+    livello: R
+  "08037790584":
+    denominazione: "ISMEA - Istituto di servizi per il mercato agricolo alimentare"
+    tipo: ente-pubblico-economico
+    motivazione: "ente pubblico economico vigilato dal MASAF [R]: c. 2 lett. a, va incluso; escluso oggi solo perché è «Stazione Appaltante» in IndicePA senza dati MEF"
+    fonti: [dlgs33-art2bis]
+    livello: R
+  "13669721006":
+    denominazione: "Associazione della Croce Rossa Italiana"
+    tipo: ente-privato-pubblico-interesse
+    motivazione: "persona giuridica di diritto privato di interesse pubblico (d.lgs. 178/2012) [R]; organi eletti dai soci, non designati da PA: c. 3"
+    fonti: [dlgs33-art2bis, anac-1134-2017]
+    livello: R
