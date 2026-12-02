@@ -848,10 +848,12 @@ def giorno_valido(d, lim):
 
 
 def tetto_casella(cas):
-    """Invii al giorno di UNA casella nella finestra 9-12 (3 ore), come SCH-R42 di Accesso Civico Online:
-    min(max_per_giorno, max_per_ora x 3, max_per_minuto x 180); i limiti assenti o nulli non contano."""
-    v = [x for x in (cas.get("max_per_giorno"), cas.get("max_per_ora") and cas["max_per_ora"] * 3,
-                     cas.get("max_per_minuto") and cas["max_per_minuto"] * 180) if x]
+    """Invii al giorno di UNA casella nella finestra di invio, come SCH-R42 di Accesso Civico Online:
+    min(max_per_giorno, max_per_ora x ore, max_per_minuto x minuti); i limiti assenti o nulli non contano.
+    Finestra: `finestra_ore` della casella (24 dal 2/12/2026, decisione di Fabio D-27 di ACO; prima 9-12, cioè 3)."""
+    h = cas.get("finestra_ore", 3)
+    v = [x for x in (cas.get("max_per_giorno"), cas.get("max_per_ora") and cas["max_per_ora"] * h,
+                     cas.get("max_per_minuto") and cas["max_per_minuto"] * h * 60) if x]
     return min(v)
 
 

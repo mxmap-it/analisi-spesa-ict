@@ -29,11 +29,18 @@
    ]
   },
   "casella": {
-   "caselle": 1,
-   "gestore": "InfoCert Legalmail Massiva/Maxi Essential (proposta)",
-   "max_per_minuto": 30,
-   "max_per_ora": 1000,
-   "max_per_giorno": 5000
+   "caselle": 3,
+   "caselle_ricezione": 1,
+   "gestore": "caselle PEC economiche (es. Postecertifica Base), limiti misurati con la taratura di ACO",
+   "finestra_ore": 24,
+   "max_per_minuto": 10,
+   "max_per_ora": 120,
+   "max_per_giorno": 200,
+   "taratura": {
+    "inizio": 50,
+    "passo": 0.25,
+    "soglia_giorno_provato": 0.8
+   }
   },
   "inizio_ipotetico": "2027-01-11",
   "scenari": {
@@ -1252,7 +1259,7 @@
    "primo_prudente": "2027-01-11",
    "ultimo_prudente": "2027-11-10",
    "settimane_prudente": 44,
-   "giorni_invio_prudente": 42,
+   "giorni_invio_prudente": 41,
    "titolo": "PNRR 1.2 residuo dopo la ricerca: determine e contratti dei progetti PNRR cloud non trovati in rete",
    "lettera": "E",
    "priorita": 5,
@@ -1348,7 +1355,7 @@
      "primo_prudente": "2027-01-11",
      "ultimo_prudente": "2027-11-10",
      "settimane_prudente": 44,
-     "giorni_invio_prudente": 42,
+     "giorni_invio_prudente": 41,
      "titolo": "Misura 1.2, importo da 5.000 a 140.000 €",
      "priorita": 2,
      "per_categoria": {
@@ -1437,7 +1444,7 @@
   "giorni_lavorativi_prudente": 842
  },
  "ingressi": {
-  "config/accesso-civico/campagne-ict.yaml": "e4105162f2b02f6a16adb4e4953835b7ce50b286c10696b53f792cb6cfa4eb64",
+  "config/accesso-civico/campagne-ict.yaml": "bfaf01af1eda3e907fb7e8675c750293c24d01a0a720f62ce21397a9658aef6a",
   "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/502ff370-1b2c-4310-94c7-f39ceb7500e3/resource/3ed63523-ff9c-41f6-a6fe-980f3d9e501f/download/amministrazioni.txt": "112159030856758f85f723bd67380c80613bd1b90f85eba9bee8d4082b1268b1",
   "config/accesso-civico/campagne/cmp-ict-a-convenzioni-documenti.yaml": "0a7fcab8920e3d05be2ba06b6dd143e7b224b115ebcc60e0ee9aa052033242db",
   "config/accesso-civico/campagne/cmp-ict-c-psn-progetti.yaml": "6eb2fc15a96bf622eef4344d1de33ae522d1bf32a8b3f556dbfc5660ad55bb9f",

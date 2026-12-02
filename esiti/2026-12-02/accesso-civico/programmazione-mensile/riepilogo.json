@@ -1,6 +1,6 @@
 {
  "formato": "spesaict.accesso-civico-programmazione-mensile/1",
- "versione": "0.2",
+ "versione": "0.3",
  "data": "2026-12-02",
  "parametri": {
   "prima_richiesta_singola": true,
@@ -14,11 +14,18 @@
   "ordine_giornaliero": "piu_richieste_residue",
   "mese_giorni": 30,
   "casella": {
-   "caselle": 1,
-   "gestore": "InfoCert Legalmail Massiva/Maxi Essential (proposta)",
-   "max_per_minuto": 30,
-   "max_per_ora": 1000,
-   "max_per_giorno": 5000
+   "caselle": 3,
+   "caselle_ricezione": 1,
+   "gestore": "caselle PEC economiche (es. Postecertifica Base), limiti misurati con la taratura di ACO",
+   "finestra_ore": 24,
+   "max_per_minuto": 10,
+   "max_per_ora": 120,
+   "max_per_giorno": 200,
+   "taratura": {
+    "inizio": 50,
+    "passo": 0.25,
+    "soglia_giorno_provato": 0.8
+   }
   },
   "inizio_ipotetico": "2027-01-11",
   "limiti": {
@@ -1460,7 +1467,7 @@
    "lettera": "E",
    "singole": 3126,
    "aggregate": 4141,
-   "prima": "2027-01-11",
+   "prima": "2027-01-12",
    "ultima": "2029-05-28",
    "ultima_mese": 29,
    "precedente": {
@@ -2087,85 +2094,187 @@
  "caselle": {
   "giorni_di_invio_mese_1": 22,
   "prime_richieste": 8066,
-  "caselle_senza_rampa": 1,
-  "caselle_con_rampa": 1,
+  "caselle_senza_rampa": 2,
+  "caselle_con_rampa": 3,
   "max_prime_nel_mese_1_con_rampa": 8066,
   "nota": "con la rampa 50/200/500 per campagna di Accesso Civico Online"
  },
- "tetto_giorno_casella": 3000,
+ "tetto_giorno_casella": 200,
  "giorno_piu_carico": {
-  "data": "2027-01-25",
-  "pec": 1000
+  "data": "2027-01-26",
+  "pec": 600
  },
  "scenari_casella": [
   {
-   "nome": "precedente: 1 casella da 100 al giorno",
-   "caselle": 1,
+   "nome": "2 caselle di invio, taratura da 50/giorno",
+   "caselle": 2,
    "giorno_piu_carico": {
-    "data": "2027-01-11",
-    "pec": 100
+    "data": "2027-01-20",
+    "pec": 400
    },
    "limiti_casella": {
-    "max_per_minuto": null,
-    "max_per_ora": null,
-    "max_per_giorno": 100
+    "max_per_minuto": 10,
+    "max_per_ora": 120,
+    "max_per_giorno": 200
    },
-   "tetto_giorno_casella": 100,
-   "tetto_giorno_totale": 100,
-   "pec_mese_1": 2200,
-   "prime_nel_mese_1": 2200,
-   "mese_in_cui_partono_tutte_le_prime": 6,
-   "ultima_prima": "2027-07-08",
+   "tetto_giorno_casella": 200,
+   "tetto_giorno_totale": 400,
+   "finestra_ore": 24,
+   "taratura": {
+    "inizio": 50,
+    "passo": 0.25,
+    "soglia_giorno_provato": 0.8
+   },
+   "capacita_iniziale_totale": 100,
+   "pec_prima_settimana": 782,
+   "pec_mese_1": 7480,
+   "prime_nel_mese_1": 7480,
+   "mese_in_cui_partono_tutte_le_prime": 2,
+   "ultima_prima": "2027-02-12",
    "fine": "2031-06-27",
    "mesi": 55,
-   "nota": "default prudente di Accesso Civico Online fino alla spec 02 0.10, senza fonte"
+   "nota": ""
   },
   {
-   "nome": "1 casella ordinaria, nuovi default di ACO (5/60/150)",
-   "caselle": 1,
-   "giorno_piu_carico": {
-    "data": "2027-01-11",
-    "pec": 150
-   },
-   "limiti_casella": {
-    "max_per_minuto": 5,
-    "max_per_ora": 60,
-    "max_per_giorno": 150
-   },
-   "tetto_giorno_casella": 150,
-   "tetto_giorno_totale": 150,
-   "pec_mese_1": 3300,
-   "prime_nel_mese_1": 3300,
-   "mese_in_cui_partono_tutte_le_prime": 4,
-   "ultima_prima": "2027-05-04",
-   "fine": "2031-06-27",
-   "mesi": 55,
-   "nota": "default di ACO 0.11 per gestore sconosciuto; una casella ordinaria non andrebbe usata da un programma (Poste, Legalmail)"
-  },
-  {
-   "nome": "3 caselle ordinarie (5/60/150)",
-   "caselle": 3,
+   "nome": "2 caselle di invio, a regime (200/giorno)",
+   "caselle": 2,
    "giorno_piu_carico": {
     "data": "2027-01-18",
-    "pec": 450
+    "pec": 400
    },
    "limiti_casella": {
-    "max_per_minuto": 5,
-    "max_per_ora": 60,
-    "max_per_giorno": 150
+    "max_per_minuto": 10,
+    "max_per_ora": 120,
+    "max_per_giorno": 200
    },
-   "tetto_giorno_casella": 150,
-   "tetto_giorno_totale": 450,
+   "tetto_giorno_casella": 200,
+   "tetto_giorno_totale": 400,
+   "finestra_ore": 24,
+   "taratura": null,
+   "capacita_iniziale_totale": 400,
+   "pec_prima_settimana": 1017,
+   "pec_mese_1": 7817,
+   "prime_nel_mese_1": 7817,
+   "mese_in_cui_partono_tutte_le_prime": 2,
+   "ultima_prima": "2027-02-11",
+   "fine": "2031-06-27",
+   "mesi": 55,
+   "nota": ""
+  },
+  {
+   "nome": "3 caselle di invio, taratura da 50/giorno",
+   "caselle": 3,
+   "giorno_piu_carico": {
+    "data": "2027-01-26",
+    "pec": 600
+   },
+   "limiti_casella": {
+    "max_per_minuto": 10,
+    "max_per_ora": 120,
+    "max_per_giorno": 200
+   },
+   "tetto_giorno_casella": 200,
+   "tetto_giorno_totale": 600,
+   "finestra_ore": 24,
+   "taratura": {
+    "inizio": 50,
+    "passo": 0.25,
+    "soglia_giorno_provato": 0.8
+   },
+   "capacita_iniziale_totale": 150,
+   "pec_prima_settimana": 939,
    "pec_mese_1": 8066,
    "prime_nel_mese_1": 8066,
    "mese_in_cui_partono_tutte_le_prime": 1,
-   "ultima_prima": "2027-02-08",
+   "ultima_prima": "2027-02-05",
    "fine": "2031-06-27",
    "mesi": 55,
-   "nota": "più caselle ordinarie: Aruba vieta di aggirare i limiti con più account (policy § 5); sconsigliato"
+   "nota": ""
   },
   {
-   "nome": "1 casella Legalmail Massiva/Maxi Essential (30/1000/5000)",
+   "nome": "3 caselle di invio, a regime (200/giorno)",
+   "caselle": 3,
+   "giorno_piu_carico": {
+    "data": "2027-01-18",
+    "pec": 600
+   },
+   "limiti_casella": {
+    "max_per_minuto": 10,
+    "max_per_ora": 120,
+    "max_per_giorno": 200
+   },
+   "tetto_giorno_casella": 200,
+   "tetto_giorno_totale": 600,
+   "finestra_ore": 24,
+   "taratura": null,
+   "capacita_iniziale_totale": 600,
+   "pec_prima_settimana": 1017,
+   "pec_mese_1": 8066,
+   "prime_nel_mese_1": 8066,
+   "mese_in_cui_partono_tutte_le_prime": 1,
+   "ultima_prima": "2027-02-04",
+   "fine": "2031-06-27",
+   "mesi": 55,
+   "nota": ""
+  },
+  {
+   "nome": "5 caselle di invio, taratura da 50/giorno",
+   "caselle": 5,
+   "giorno_piu_carico": {
+    "data": "2027-01-28",
+    "pec": 1000
+   },
+   "limiti_casella": {
+    "max_per_minuto": 10,
+    "max_per_ora": 120,
+    "max_per_giorno": 200
+   },
+   "tetto_giorno_casella": 200,
+   "tetto_giorno_totale": 1000,
+   "finestra_ore": 24,
+   "taratura": {
+    "inizio": 50,
+    "passo": 0.25,
+    "soglia_giorno_provato": 0.8
+   },
+   "capacita_iniziale_totale": 250,
+   "pec_prima_settimana": 1017,
+   "pec_mese_1": 8066,
+   "prime_nel_mese_1": 8066,
+   "mese_in_cui_partono_tutte_le_prime": 1,
+   "ultima_prima": "2027-02-01",
+   "fine": "2031-06-27",
+   "mesi": 55,
+   "nota": ""
+  },
+  {
+   "nome": "5 caselle di invio, a regime (200/giorno)",
+   "caselle": 5,
+   "giorno_piu_carico": {
+    "data": "2027-01-25",
+    "pec": 1000
+   },
+   "limiti_casella": {
+    "max_per_minuto": 10,
+    "max_per_ora": 120,
+    "max_per_giorno": 200
+   },
+   "tetto_giorno_casella": 200,
+   "tetto_giorno_totale": 1000,
+   "finestra_ore": 24,
+   "taratura": null,
+   "capacita_iniziale_totale": 1000,
+   "pec_prima_settimana": 1017,
+   "pec_mese_1": 8066,
+   "prime_nel_mese_1": 8066,
+   "mese_in_cui_partono_tutte_le_prime": 1,
+   "ultima_prima": "2027-02-01",
+   "fine": "2031-06-27",
+   "mesi": 55,
+   "nota": ""
+  },
+  {
+   "nome": "riferimento 0.8: 1 casella Legalmail Massiva (30/1000/5000), finestra 9-12",
    "caselle": 1,
    "giorno_piu_carico": {
     "data": "2027-01-25",
@@ -2178,13 +2287,17 @@
    },
    "tetto_giorno_casella": 3000,
    "tetto_giorno_totale": 3000,
+   "finestra_ore": 3,
+   "taratura": null,
+   "capacita_iniziale_totale": 3000,
+   "pec_prima_settimana": 1017,
    "pec_mese_1": 8066,
    "prime_nel_mese_1": 8066,
    "mese_in_cui_partono_tutte_le_prime": 1,
    "ultima_prima": "2027-02-01",
    "fine": "2031-06-27",
    "mesi": 55,
-   "nota": "proposta: limiti contrattuali 60 al minuto, 10.000 al giorno, con margine"
+   "nota": "proposta della 0.1 dell'analisi dei gestori, scartata da Fabio il 2/12/2026 per il costo (450 EUR + IVA l'anno)"
   }
  ],
  "coda_lunga": [
@@ -2390,7 +2503,7 @@
   }
  ],
  "ingressi": {
-  "config/accesso-civico/campagne-ict.yaml": "e4105162f2b02f6a16adb4e4953835b7ce50b286c10696b53f792cb6cfa4eb64",
+  "config/accesso-civico/campagne-ict.yaml": "bfaf01af1eda3e907fb7e8675c750293c24d01a0a720f62ce21397a9658aef6a",
   "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/502ff370-1b2c-4310-94c7-f39ceb7500e3/resource/3ed63523-ff9c-41f6-a6fe-980f3d9e501f/download/amministrazioni.txt": "112159030856758f85f723bd67380c80613bd1b90f85eba9bee8d4082b1268b1",
   "config/accesso-civico/campagne/cmp-ict-a-convenzioni-documenti.yaml": "0a7fcab8920e3d05be2ba06b6dd143e7b224b115ebcc60e0ee9aa052033242db",
   "config/accesso-civico/campagne/cmp-ict-c-psn-progetti.yaml": "6eb2fc15a96bf622eef4344d1de33ae522d1bf32a8b3f556dbfc5660ad55bb9f",

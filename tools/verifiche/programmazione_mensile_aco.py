@@ -24,6 +24,10 @@ Ogni giorno passa prima l'ente con più richieste ancora da inviare (la coda lun
 0.2 (2/12/2026): limiti della casella dal gestore consigliato (analisi dei limiti dei gestori PEC di Accesso Civico Online,
 docs/analisi/limiti-gestori-pec.md) al posto del default 100 al giorno; scenari `scenari_casella` (numero di caselle e limiti)
 con mese in cui partono tutte le prime richieste e fine.
+0.3 (2/12/2026): decisione di Fabio D-27 di Accesso Civico Online (niente Legalmail Massiva, più caselle economiche con
+limiti misurati, invii nelle 24 ore): tetto nella finestra della casella (`finestra_ore`, 24) e TARATURA simulata come la spec
+02 PEC-R05d di ACO: ogni casella parte da `taratura.inizio` invii al giorno e cresce del `passo` dopo ogni giorno in cui il pool
+ha usato almeno `soglia_giorno_provato` della sua capacità, fino al tetto a regime; scenari con 2, 3 e 5 caselle di invio.
 Confronto con la programmazione precedente: gli scenari `minimo` e `prudente` di campagne_accesso_civico_ict.simula.
 
 Uscite in esiti/<DATA>/accesso-civico/programmazione-mensile/: riepilogo.json, enti.csv (una riga per ente),
@@ -47,7 +51,7 @@ R = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import campagne_accesso_civico_ict as cai  # noqa: E402
 
-VERSIONE = "0.2"
+VERSIONE = "0.3"
 FASCE_RICH = [("1", 1, 1), ("2", 2, 2), ("3", 3, 3), ("4", 4, 4), ("5", 5, 5), ("6-10", 6, 10), ("11-20", 11, 20), (">20", 21, 10**9)]
 FASCE_DOC = [("1", 1, 1), ("2-5", 2, 5), ("6-10", 6, 10), ("11-20", 11, 20), ("21-50", 21, 50), ("51-100", 51, 100), (">100", 101, 10**9)]
 CATEGORIE = {"comuni": "comuni", "sanita": "sanità", "regioni": "regioni", "centrali": "centrali",
@@ -107,7 +111,10 @@ def simula_mensile(seq, prog, caselle=None, fino_a=None):
     """Assegna la data a ogni richiesta della sequenza. fino_a: ferma la simulazione a quella data (per la ricerca delle caselle)."""
     lim, cas, pm = prog["limiti"], prog["casella"], prog["programmazione_mensile"]
     gap = max(pm["intervallo_giorni_per_ente"], lim["giorni_fra_richieste_per_ente"])
-    cap = (caselle or cas["caselle"]) * cai.tetto_casella(cas)
+    n_cas = caselle or cas["caselle"]
+    regime = cai.tetto_casella(cas)
+    tar = cas.get("taratura")
+    per_casella = min(regime, tar["inizio"]) if tar else regime  # ACO 02 PEC-R05d: si parte bassi
     rampa = lim["rampa_campagna"]
     rango = {c: i for i, c in enumerate(prog["ordine_campagne"])}
     pos = {cf: 0 for cf in seq}
@@ -125,6 +132,7 @@ def simula_mensile(seq, prog, caselle=None, fino_a=None):
         pronti = [cf for cf in attivi if cf not in ultimo or (giorno - ultimo[cf]).days >= gap]
         pronti.sort(key=lambda cf: (-(len(seq[cf]) - pos[cf]), rango.get(seq[cf][pos[cf]]["campagna"], 99),
                                     -seq[cf][pos[cf]]["importo"], cf))
+        cap = n_cas * per_casella
         usati, per_r = 0, collections.Counter()
         for cf in pronti:
             if usati >= cap:
@@ -142,6 +150,8 @@ def simula_mensile(seq, prog, caselle=None, fino_a=None):
             pos[cf] += 1
             if pos[cf] >= len(seq[cf]):
                 attivi.discard(cf)
+        if tar and usati >= tar.get("soglia_giorno_provato", 0.8) * cap:  # giorno provato: +passo, fino al regime
+            per_casella = min(regime, max(per_casella + 1, math.ceil(per_casella * (1 + tar["passo"]))))
         giorno += dt.timedelta(days=1)
         if giorno.year > 2045:
             raise SystemExit("calendario oltre il 2045: parametri incoerenti")
@@ -180,7 +190,9 @@ def scenari_casella(seq, prog):
     mese = lambda d: (d - ini).days // MG + 1  # noqa: E731
     out = []
     for sc in prog.get("scenari_casella") or []:
-        cas = {**prog["casella"], **{k: v for k, v in sc.items() if k in ("caselle", "max_per_minuto", "max_per_ora", "max_per_giorno")}}
+        cas = {**prog["casella"], **{k: v for k, v in sc.items()
+                                     if k in ("caselle", "max_per_minuto", "max_per_ora", "max_per_giorno", "finestra_ore",
+                                              "taratura")}}
         d = simula_mensile(seq, dict(prog, casella=cas))
         prime = max(d[(cf, 0)] for cf in seq)
         fine = max(d.values())
@@ -189,6 +201,11 @@ def scenari_casella(seq, prog):
                     "giorno_piu_carico": {"data": str(pg[0]), "pec": pg[1]},
                     "limiti_casella": {k: cas.get(k) for k in ("max_per_minuto", "max_per_ora", "max_per_giorno")},
                     "tetto_giorno_casella": cai.tetto_casella(cas), "tetto_giorno_totale": cas["caselle"] * cai.tetto_casella(cas),
+                    "finestra_ore": cas.get("finestra_ore", 3),
+                    "taratura": cas.get("taratura"),
+                    "capacita_iniziale_totale": cas["caselle"] * (min(cai.tetto_casella(cas), cas["taratura"]["inizio"])
+                                                                  if cas.get("taratura") else cai.tetto_casella(cas)),
+                    "pec_prima_settimana": sum(1 for x in d.values() if (x - ini).days < 7),
                     "pec_mese_1": sum(1 for x in d.values() if mese(x) == 1),
                     "prime_nel_mese_1": sum(1 for cf in seq if mese(d[(cf, 0)]) == 1),
                     "mese_in_cui_partono_tutte_le_prime": mese(prime), "ultima_prima": str(prime),
