@@ -1,13 +1,13 @@
 {
- "strumento": "tools/verifiche/ambito_soggettivo.py 0.2",
+ "strumento": "tools/verifiche/ambito_soggettivo.py 0.3",
  "data": "2026-12-02",
- "regole": "config/ambito_soggettivo.yaml 0.2 (proposta)",
+ "regole": "config/ambito_soggettivo.yaml 0.3 (proposta)",
  "enti": 407,
  "per_esito": {
   "includere": {
-   "enti": 60,
-   "cig": 1081,
-   "importo": 848104375
+   "enti": 59,
+   "cig": 1072,
+   "importo": 802032517
   },
   "escludere": {
    "enti": 43,
@@ -25,9 +25,9 @@
    "importo": 130551377
   },
   "includere-pubblico-interesse": {
-   "enti": 93,
-   "cig": 350,
-   "importo": 63556777
+   "enti": 94,
+   "cig": 359,
+   "importo": 109628635
   }
  },
  "per_tipo": {
@@ -56,15 +56,15 @@
    "cig": 511,
    "importo": 130551377
   },
-  "pa": {
-   "enti": 4,
-   "cig": 19,
-   "importo": 98065684
-  },
   "ente-privato-pubblico-interesse": {
-   "enti": 83,
-   "cig": 264,
-   "importo": 49335847
+   "enti": 84,
+   "cig": 273,
+   "importo": 95407705
+  },
+  "pa": {
+   "enti": 3,
+   "cig": 10,
+   "importo": 51993826
   },
   "societa-quotata-strumenti": {
    "enti": 5,
@@ -88,8 +88,8 @@
   }
  },
  "per_livello": {
-  "R": 402,
-  "V": 5
+  "R": 399,
+  "V": 8
  },
  "da_riconsiderare": {
   "includere": [
@@ -107,11 +107,6 @@
     "15032391003",
     "FSTechnology S.p.A.",
     8
-   ],
-   [
-    "80118510587",
-    "Associazione nazionale dei Comuni italiani (ANCI)",
-    9
    ],
    [
     "05678721001",
@@ -342,11 +337,16 @@
     "02199110020",
     "Consorzio di Bonifica della Baraggia Biellese e Vercellese",
     1
+   ],
+   [
+    "93216480231",
+    "Consorzio di Bonifica Veronese",
+    1
    ]
   ],
   "includere-pubblico-interesse": {
-   "enti": 93,
-   "cig": 350
+   "enti": 94,
+   "cig": 359
   },
   "includere-ente-di-appartenenza": {
    "enti": 9,
@@ -354,11 +354,11 @@
   }
  },
  "ingressi": {
-  "esiti/2026-12-02/accesso-civico/campagne/scarti.csv": "4ff56ae1df242a45a04bbfff199322aaa4378a47fa47d77ff37123e6c34906f1",
-  "config/ambito_soggettivo.yaml": "28740058115c31b4a7780b46dd07e35cf9dd97260b5cab1694b28887823bb544",
+  "esiti/2026-12-02/accesso-civico/campagne/scarti.csv": "f5d1778d1ddda9059ed363d163885a906e5449c7b05c69bf256b94096d35181c",
+  "config/ambito_soggettivo.yaml": "5a7f020528d511959d533c4393d6cd6ed46d6a3d4b07d3ea1c27662cffbac034",
   "archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv": "c3c29c9d982879248e5f8dfa49b5cf6b63f6703e8839245ed017afe2dd278d2b"
  },
  "uscita": {
-  "dati/ambito-soggettivo/enti.csv": "30ce0534f83cc53092d1c0247e12896bb29b516708ea5838bc2a35006325cb02"
+  "dati/ambito-soggettivo/enti.csv": "c4100a4c2ec78787ea34e4982c10c235049633711c62ccfd5d34002fafbd9686"
  }
 }

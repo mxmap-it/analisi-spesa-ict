@@ -1,12 +1,12 @@
 ---
 title: "A chi si può chiedere: l'ambito soggettivo dell'accesso civico"
 date: 2026-12-02
-description: "Quali stazioni appaltanti sono tenute all'accesso civico generalizzato e quali no (società quotate, Gruppo FS, RAI, CDP, gestori, partecipate), con le norme, la giurisprudenza e la conseguenza per le campagne sulla spesa ICT. Versione 0.2: verifica delle obbligazioni quotate emesse entro il 2015, proposta per Fabio."
+description: "Quali stazioni appaltanti sono tenute all'accesso civico generalizzato e quali no (società quotate, Gruppo FS, RAI, CDP, gestori, partecipate), con le norme, la giurisprudenza e la conseguenza per le campagne sulla spesa ICT. Versione 0.3: nessuna inclusione a mano, ANCI, Infratel e Autostrade dello Stato verificate sulle fonti primarie; proposta per Fabio."
 weight: 48
 gruppo: documenti
 ---
 
-**Stato: versione 0.2 (2/12/2026), #86. Analisi giuridica nostra, proposta per Fabio: non è un parere legale.** Ogni affermazione porta il livello **[V]** (verificata da noi sul testo della fonte primaria, con sha256 quando l'abbiamo archiviata) o **[R]** (riferita da una fonte secondaria o da un dataset, da verificare). Le nostre interpretazioni sono marcate **[S]**.
+**Stato: versione 0.3 (2/12/2026), #86. Analisi giuridica nostra, proposta per Fabio: non è un parere legale.** Ogni affermazione porta il livello **[V]** (verificata da noi sul testo della fonte primaria, con sha256 quando l'abbiamo archiviata) o **[R]** (riferita da una fonte secondaria o da un dataset, da verificare). Le nostre interpretazioni sono marcate **[S]**.
 
 Regole leggibili dalla macchina: [`config/ambito_soggettivo.yaml`](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/ambito_soggettivo.yaml). Tabella per ente: [`dati/ambito-soggettivo/enti.csv`](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/dati/ambito-soggettivo/enti.csv), rigenerata da `python3 tools/verifiche/ambito_soggettivo.py` dagli scarti delle [campagne ICT](/progetto/campagne-accesso-civico-ict/). Prove archiviate: `report/metodo/prove-ambito-soggettivo/` (SHA256SUMS).
 
@@ -18,7 +18,10 @@ Regole leggibili dalla macchina: [`config/ambito_soggettivo.yaml`](https://githu
 - **Invitalia: dentro.** Non ha mai emesso titoli prima del 2016. Il primo prestito quotato è del 20/7/2017, deliberato il 22/12/2016, quindi l'art. 26 c. 5 non si applica [V]. Infratel, sua controllata, resta inclusa.
 - **Cassa depositi e prestiti: fuori.** Ha ancora sul mercato regolamentato del Lussemburgo due titoli EMTN del 2006 e del 2013, in scadenza nel 2029 e nel 2028 [V: ESMA FIRDS]. Restano fuori anche le partecipate controllate tramite CDP. **SACE: fuori** per un subordinato perpetuo del 2015 quotato in Lussemburgo e non richiamato [V].
 - **Società locali con il flag MEF «emittente di strumenti quotati».** Dentro ATM, MM, SMAT, CAP, TPER, Veritas, SEA, AGSM AIM, TEA ed ESTRA: hanno emesso dopo il termine, oppure i titoli ante-termine sono rimborsati. Fuori Alto Garda Servizi (titolo del 2014 a Vienna fino al 2033), Alperia e Dolomiti Energia (comparto energetico, titoli fino al 2027 e al 2029). Aeroporti di Roma non è in controllo pubblico (c. 3).
-- **ANCI, Infratel Italia e Autostrade dello Stato:** incluse a mano con la fonte (decisione di Fabio).
+- **Nessuna inclusione a mano (correzione di Fabio del 2/12/2026).** Un ente entra o esce solo per un criterio dell'art. 2-bis verificato su fonte primaria: c. 2 lett. b con la catena di controllo provata (bilancio, statuto, Registro imprese, censimento MEF, legge istitutiva, prospetto) e nessuna società «quotata» nella catena; c. 2 lett. c con tutte e tre le condizioni; altrimenti c. 3, fuori dalle campagne e registrato in R93. Ciò che non si conferma resta [R] e l'ente resta fuori.
+- **Infratel Italia: dentro [V].** È al 100 % di Invitalia, che è al 100 % del MEF (prospetto Invitalia 2025). Invitalia non è «quotata» e Infratel non ha un LEI, quindi nessun titolo proprio quotato.
+- **Autostrade dello Stato: dentro [V].** È al 100 % del MEF per legge (art. 2 c. 2-sexies d.l. 121/2021), per il DPCM 9/4/2024 e per lo statuto. È nata nel 2024 e non ha titoli.
+- **ANCI: fuori (c. 3) [V sui fatti, S sulla qualificazione].** Ha un bilancio di 53,5 M€ e la maggior parte dei ricavi viene da PA (68-87 % nel 2023-2025, conto prudente). Ma lo statuto fa designare alcuni membri del Comitato direttivo dal Presidente dell'ANCI e copre i posti vacanti del Consiglio nazionale per cooptazione: l'organo non è tutto designato da PA, quindi manca la terza condizione della lett. c. Due domande per gli avvocati (§ 3-bis).
 - **Gestori privati e partecipate di minoranza:** l'accesso civico si applica solo per l'«attività di pubblico interesse» (art. 2-bis c. 3). **Proposta [S]:** includerli con richieste limitate ai contratti strumentali al servizio pubblico.
 
 ## 1. Il quadro normativo
@@ -114,10 +117,10 @@ Finché manca una risposta, le richieste alle società «non più quotate» vann
 | **ANAS S.p.A.** | nel gruppo FS dal 18/1/2018; nessuna evidenza di emissioni proprie [R] | **includere** come il gruppo FS [S] | ANAC 3/2020 p. 4 (allora esclusa) |
 | **RAI S.p.A.** | titolo del 28/5/2015 rimborsato il 28/5/2020; poi titoli 2019 e 2024 | **includere** [V fatti, S criterio]; diniego probabile per la giurisprudenza; resta l'accesso documentale | § 2-bis; TAR Lazio 7333/2021; CdS 2655/2022 e 7896/2022 [R] |
 | **Cassa depositi e prestiti S.p.A.** | 82,77 % MEF; titoli EMTN del 2006 e del 2013 ancora in circolazione su XLUX (scad. 2029 e 2028); sul mercato regolamentato dal 2005, non dal 2014 | **escludere** [V]; escluse anche le partecipate controllate tramite CDP (es. Autostrade per l'Italia, Terna tramite CDP Reti) [R]; da rivedere dopo il 31/10/2029 | § 2-bis; ESMA FIRDS |
-| **Invitalia S.p.A.** | 100 % MEF; nessun titolo prima del 2016; primo prestito quotato il 20/7/2017, deliberato il 22/12/2016 (art. 26 c. 5 non applicabile). Si considera esclusa (secondo Infratel) | **includere** [V] | § 2-bis; bilancio 2015; Corte dei conti; pagina Infratel (sha256 `ddde2da1…`) |
-| **Infratel Italia S.p.A.** | 100 % Invitalia, in house del MIMIT; si dichiara esclusa da luglio 2017 come controllata di Invitalia | **includere** (decisione di Fabio del 2/12, confermata dalla verifica su Invitalia); prevedibile un diniego motivato | come sopra |
-| **ANCI** | associazione dei Comuni: l'art. 1 c. 2 d.lgs. 165/2001 comprende i Comuni «e loro consorzi e associazioni» [V]; S13 nel censimento MEF [R] | **includere** (c. 1; in subordine c. 2 lett. c) [R] | d.lgs. 165/2001 art. 1 c. 2 |
-| **Autostrade dello Stato S.p.A.** | in house del MIT, 100 % MEF (d.l. 121/2021 art. 2 c. 2-sexies; DPCM 9/4/2024 [R]) | **includere** (c. 2 lett. b) [R] | pagina «chi siamo» archiviata dall'altro agente |
+| **Invitalia S.p.A.** | 100 % MEF («sole shareholder», prospetto 2025); nessun titolo prima del 2016; primo prestito quotato il 20/7/2017, deliberato il 22/12/2016 (art. 26 c. 5 non applicabile). Si considera esclusa (secondo Infratel) | **includere** [V] | § 2-bis; bilancio 2015; Corte dei conti; prospetto 2025; pagina Infratel (sha256 `ddde2da1…`) |
+| **Infratel Italia S.p.A.** | 100 % Invitalia («wholly owned by Invitalia», prospetto Invitalia 2025 approvato per la Borsa del Lussemburgo; «Controllata al 100% da Invitalia», pagina «chi siamo», sha256 `6d0a8c3f…`), in house del MIMIT; nessun LEI in GLEIF, quindi nessun titolo proprio su una sede UE; si dichiara esclusa dal luglio 2017 come controllata di Invitalia | **includere** (c. 2 lett. b) [V]; prevedibile un diniego motivato | prospetto Invitalia 2025 (sha256 `54fef4e4…`); GLEIF (`enti/infratel-gleif-lei-20261202.json`) |
+| **ANCI** | associazione di diritto privato dei Comuni; lett. c: 1) bilancio > 500.000 € sì (valore della produzione 44,2 / 51,5 / 53,5 M€ nel 2023 / 2024 / 2025); 2) finanziamento PA maggioritario sì (conto prudente 70,0 % / 68,2 % / 87,4 %: quote di Comuni e Città metropolitane più progetti con ente finanziatore PA); 3) organo tutto designato da PA **no**: «altri membri designati dal Presidente dell'ANCI» nel Comitato direttivo (art. 18.1), cooptazione nel Consiglio nazionale (art. 15.5) | **fuori: c. 3**, solo attività di pubblico interesse [V fatti, S qualificazione]; esclusione in R93 | statuto 2024 (sha256 `80593cb2…`); consuntivi 2023-2025 (sha256 in `enti/LAVORO-SHA256SUMS`); `tools/verifiche/ambito_anci_lett_c.py` |
+| **Autostrade dello Stato S.p.A.** | 100 % MEF e in house del MIT: art. 2 c. 2-sexies d.l. 121/2021 («interamente controllata dal Ministero dell'economia e delle finanze»), DPCM 9/4/2024, statuto («interamente partecipata dal Ministero dell'economia e delle finanze»), bilancio 2024; costituita nel 2024, nessun titolo, nessun LEI | **includere** (c. 2 lett. b) [V] | normattiva (sha256 `e3e4080e…`); DPCM, statuto e bilancio in `enti/` |
 | **Società quotate e emittenti** in genere | vedi tabella § 2 | **escludere** se la data e il mercato sono provati; altrimenti **incerto** | TUSP lett. p |
 | **Gestori di pubblici servizi** | se in controllo pubblico: c. 2 lett. b; se partecipati o privati con bilancio > 500.000 €: c. 3 | **includere** / **solo pubblico interesse** | LG 1134 |
 | **Partecipate di minoranza** | c. 3 | **solo pubblico interesse** | art. 2-bis c. 3 |
@@ -125,28 +128,39 @@ Finché manca una risposta, le richieste alle società «non più quotate» vann
 | **Organismi di diritto pubblico** | qualifica del codice dei contratti, non dell'art. 2-bis: ha CIG, ma l'accesso civico dipende dalla forma (PA, ente pubblico economico, società, ente privato) | secondo la forma | d.lgs. 36/2023; art. 2-bis |
 | **Imprese pubbliche dei settori speciali** | idem: se società quotata o partecipata da quotata, escluse; se in controllo pubblico, incluse | secondo la forma | idem |
 
+### 3-bis. Domande per gli avvocati su ANCI
+
+1. ANCI è una pubblica amministrazione per l'art. 1 c. 2 d.lgs. 165/2001, che elenca «i Comuni ... e loro consorzi e associazioni»? In quel caso varrebbe il c. 1 (accesso integrale).
+2. Per la lett. c, l'elezione degli organi da parte delle assemblee dei Comuni soci, con componenti che devono essere amministratori comunali (statuto art. 5), vale come «designazione da pubbliche amministrazioni» anche per i membri designati dal Presidente o cooptati?
+
+Finché non c'è risposta ANCI resta fuori. Nota: ANCI pubblica una sezione «Amministrazione trasparente» e un regolamento sull'accesso civico (anci.portaletrasparenza.net).
+
 ## 4. Cosa cambia per le campagne (proposta per Fabio)
 
-Dati del 2/12/2026, versione 0.2 (`esiti/2026-12-02/ambito-soggettivo/riepilogo.json`). Le regole si applicano a 407 codici fiscali: quelli scartati dalle campagne, quelli con una scheda e quelli già classificati.
-- **includere** 60 enti, 1.081 CIG, 848 M€. Sono le società non più «quotate» (gruppo FS con Trenitalia 506 CIG e RFI 86, RAI, Invitalia, ATM, MM, SMAT, CAP, Veritas, TPER, SEA, AGSM AIM, TEA, ESTRA), ANCI, Infratel, Autostrade dello Stato, ISMEA, 30 consorzi di bonifica e gli enti scartati solo per la PEC.
+Dati del 2/12/2026, versione 0.3 (`esiti/2026-12-02/ambito-soggettivo/riepilogo.json`). Le regole si applicano a 407 codici fiscali: quelli scartati dalle campagne, quelli con una scheda e quelli già classificati.
+- **includere** 59 enti, 1.072 CIG, 802 M€. Sono le società non più «quotate» (gruppo FS con Trenitalia 506 CIG e RFI 86, RAI, Invitalia, ATM, MM, SMAT, CAP, Veritas, TPER, SEA, AGSM AIM, TEA, ESTRA), Infratel, Autostrade dello Stato, ISMEA, 30 consorzi di bonifica e gli enti scartati solo per la PEC. ANCI non c'è più (c. 3).
 - **escludere** 43 enti, 353 CIG, 381 M€: società con azioni quotate, emittenti con titoli ante-termine in circolazione (CDP, SACE, Alto Garda Servizi, Alperia, Dolomiti Energia), partecipate da quotate e cessati.
 - **incerto** 202 enti, 511 CIG: natura non determinabile.
 - **includere verso l'ente di appartenenza** 9 articolazioni, 85 CIG.
-- **includere solo per l'attività di pubblico interesse** 93 enti, 350 CIG: fondazioni ITS, gestori, partecipate di minoranza, Trenord e Aeroporti di Roma.
+- **includere solo per l'attività di pubblico interesse** 94 enti, 359 CIG: fondazioni ITS, gestori, partecipate di minoranza, Trenord, Aeroporti di Roma e ANCI. Restano fuori dalle campagne.
 
-**Effetto sulle [campagne ICT](/progetto/campagne-accesso-civico-ict/) (0.4).** Le campagne usano solo l'esito «includere». Il totale passa da 12.754 richieste a 8.037 enti (27.422 CIG) a **12.894 richieste a 8.059 enti (28.373 CIG)**. La fine stimata passa dal 9/9/2027 / 28/7/2028 al **10/3/2028 / 11/10/2030**. A spostarla sono le sole 53 richieste a Trenitalia, che devono partire a 7 o a 37 giorni di distanza l'una dall'altra. Senza Trenitalia, l'ultimo ente finirebbe il 2/9/2027 / 2/8/2028.
+**Inclusioni ancora a livello [R] (proposta per Fabio).** Dei 59 enti «includere» solo 3 hanno la scheda verificata da cima a fondo [V] (Invitalia, Infratel, Autostrade dello Stato). Gli altri 56 (996 CIG) entrano per un criterio, ma con una parte ancora riferita: 30 consorzi di bonifica (natura di ente pubblico economico per legge regionale), 6 controllate del gruppo FS riconosciute dal nome, 17 schede con la catena di controllo dal censimento MEF o da notizie pubbliche (FS, Trenitalia, RFI, RAI, ANAS, società locali), 3 enti scartati solo per la PEC. Con la regola «ciò che non è confermato da fonte primaria resta fuori» andrebbero sospesi fino alla verifica: lo decide Fabio.
+
+**Effetto sulle [campagne ICT](/progetto/campagne-accesso-civico-ict/) (0.5).** Le campagne usano solo l'esito «includere». Il totale passa da 12.894 richieste a 8.059 enti (28.373 CIG) a **12.891 richieste a 8.058 enti (28.364 CIG)**: esce ANCI (3 richieste, 9 CIG); Infratel e Autostrade dello Stato restano, ora per criterio verificato. Fine stimata con il limite di 3 invii al giorno per dominio PEC (default prudente, decisione aperta): **13/10/2028 (minimo) / 26/8/2030 (prudente)**; senza limite per dominio: 10/3/2028 / 11/10/2030. Nello scenario prudente la fine dipende dalle 53 richieste a Trenitalia e l'ordine degli invii la sposta di qualche settimana in un senso o nell'altro.
 
 ## Limiti
 
 - Non è un parere legale. Non abbiamo letto il testo integrale delle LG 1134/2017 (solo la Relazione AIR) né le sentenze del Consiglio di Stato su giustizia-amministrativa.it [R].
 - I titoli sono verificati (§ 2-bis) per le 18 emittenti con CIG nelle campagne. Sono [R] i rimborsi di TEA ed ESTRA (dedotti dalla scadenza), gli ISIN di Veritas 2014 e SMAT 2017, i titoli di MM e SMAT (da stampa specializzata), la data di emissione del titolo di Dolomiti Energia, le emissioni proprie di ANAS e il mancato richiamo del perpetuo SACE (dedotto da FIRDS). Il codice fiscale di CDP Reti è 12084871008 (GLEIF).
 - Il criterio della circolazione è una lettura [S] decisa da Fabio, non un orientamento di ANAC o del giudice (domanda per gli avvocati, § 2-bis).
-- La catena di controllo delle società dei gruppi FS, Enel, Hera, Acea e Terna è [R], dal censimento MEF o da notizie pubbliche, non da visure.
+- La catena di controllo delle società dei gruppi FS, Enel, Hera, Acea e Terna è [R], dal censimento MEF o da notizie pubbliche, non da visure. Sono [V] quelle di Invitalia, Infratel e Autostrade dello Stato.
+- ANCI: il conto del finanziamento pubblico usa solo le schede dei progetti «più significativi» della relazione al consuntivo; i progetti senza scheda sono contati come non pubblici (conto prudente).
 - La natura di ente pubblico economico dei consorzi di bonifica dipende dalla legge regionale [R].
 
 ## Registro delle revisioni
 
 | versione | data | modifiche |
 |---|---|---|
+| 0.3 | 2/12/2026 | correzione di Fabio: niente inclusioni a mano, criterio dell'art. 2-bis verificato su fonte primaria (`criterio_ambito`); Infratel e Autostrade dello Stato dentro per c. 2 lett. b con fonti primarie [V], ANCI fuori per c. 3 (terza condizione della lett. c non soddisfatta, `ambito_anci_lett_c.py` 0.1) con domande per gli avvocati; prove in `enti/`; campagne ricalcolate con i due scenari del limite per dominio PEC (#86) |
 | 0.2 | 2/12/2026 | decisione di Fabio: «quotata» solo con titoli ante-termine ancora in circolazione su un mercato regolamentato, nessuna inclusione a priori. Verifica dei titoli di 18 emittenti (ESMA FIRDS, ISO 10383, investor relations, bilanci; prove con sha256 in `obbligazioni/`): FS e gruppo, RAI, Invitalia e 10 società locali dentro; CDP, SACE, Alto Garda Servizi, Alperia e Dolomiti Energia fuori. Aggiunti l'art. 26 c. 5-bis TUSP e il termine del 2021 per l'energia (d.l. 50/2022), la domanda per gli avvocati, l'effetto sulle campagne. `ambito_soggettivo.py` 0.2: esito deciso per ente e conservazione degli enti già classificati (#86) |
 | 0.1 | 2/12/2026 | prima versione: quadro normativo, tabella per tipo, esiti per FS, RAI, CDP, Invitalia, Infratel, ANCI, Autostrade dello Stato; regole `config/ambito_soggettivo.yaml` 0.1 e tabella `dati/ambito-soggettivo/enti.csv` (#86) |

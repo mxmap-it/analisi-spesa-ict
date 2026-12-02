@@ -1,6 +1,6 @@
 {
  "formato": "spesaict.accesso-civico-campagne-ict/1",
- "versione": "0.3",
+ "versione": "0.4",
  "data": "2026-12-02",
  "programma": {
   "limiti": {
@@ -9,7 +9,12 @@
    "max_documenti_per_richiesta": 5,
    "max_tipi_documento_per_richiesta": 5,
    "max_cig_per_richiesta": 10,
-   "invii_giorno_dominio_pec": null,
+   "invii_giorno_dominio_pec": 3,
+   "scenari_dominio_pec": {
+    "con_limite": 3,
+    "senza_limite": null
+   },
+   "scenario_dominio_pec_default": "con_limite",
    "rampa_campagna": [
     50,
     200,
@@ -45,6 +50,14 @@
    "cmp-ict-e-pnrr-residuo"
   ]
  },
+ "scenari_dominio_pec": {
+  "default": "con_limite",
+  "valori": {
+   "con_limite": 3,
+   "senza_limite": null
+  },
+  "nota": "decisione aperta (Fabio): chiavi senza suffisso = default; altre con __<scenario>"
+ },
  "campagne": {
   "cmp-ict-a-convenzioni-documenti": {
    "richieste": 19,
@@ -64,6 +77,14 @@
    "ultimo_prudente": "2027-03-01",
    "settimane_prudente": 8,
    "giorni_invio_prudente": 3,
+   "primo_minimo__senza_limite": "2027-01-11",
+   "ultimo_minimo__senza_limite": "2027-01-25",
+   "settimane_minimo__senza_limite": 3,
+   "giorni_invio_minimo__senza_limite": 3,
+   "primo_prudente__senza_limite": "2027-01-11",
+   "ultimo_prudente__senza_limite": "2027-03-01",
+   "settimane_prudente__senza_limite": 8,
+   "giorni_invio_prudente__senza_limite": 3,
    "titolo": "Convenzioni e accordi quadro ICT: documenti non pubblicati dalle centrali di committenza",
    "lettera": "A",
    "priorita": 1,
@@ -79,7 +100,7 @@
      "società quotata": 8
     },
     "per_tipologia_esclusa": {
-     "Hera S.p.A., società quotata (art. 2-bis c. 2 lett. b) [ambito soggettivo 0.2: escludere]": 8
+     "art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: escludere]": 8
     }
    },
    "sotto_campagne": {
@@ -101,6 +122,14 @@
      "ultimo_prudente": "2027-01-11",
      "settimane_prudente": 1,
      "giorni_invio_prudente": 1,
+     "primo_minimo__senza_limite": "2027-01-11",
+     "ultimo_minimo__senza_limite": "2027-01-11",
+     "settimane_minimo__senza_limite": 1,
+     "giorni_invio_minimo__senza_limite": 1,
+     "primo_prudente__senza_limite": "2027-01-11",
+     "ultimo_prudente__senza_limite": "2027-01-11",
+     "settimane_prudente__senza_limite": 1,
+     "giorni_invio_prudente__senza_limite": 1,
      "titolo": "Consip: iniziative cloud e licenze (IaaS/PaaS, SaaS, SPC Cloud, Cloud enabling, Microsoft EA, multibrand)",
      "priorita": 1,
      "per_categoria": {
@@ -134,6 +163,14 @@
      "ultimo_prudente": "2027-01-11",
      "settimane_prudente": 1,
      "giorni_invio_prudente": 1,
+     "primo_minimo__senza_limite": "2027-01-11",
+     "ultimo_minimo__senza_limite": "2027-01-11",
+     "settimane_minimo__senza_limite": 1,
+     "giorni_invio_minimo__senza_limite": 1,
+     "primo_prudente__senza_limite": "2027-01-11",
+     "ultimo_prudente__senza_limite": "2027-01-11",
+     "settimane_prudente__senza_limite": 1,
+     "giorni_invio_prudente__senza_limite": 1,
      "titolo": "PSN: convenzione, listino, flussi (Presidenza del Consiglio, Dipartimento per la trasformazione digitale)",
      "priorita": 1,
      "per_categoria": {
@@ -167,6 +204,14 @@
      "ultimo_prudente": "2027-01-11",
      "settimane_prudente": 1,
      "giorni_invio_prudente": 1,
+     "primo_minimo__senza_limite": "2027-01-11",
+     "ultimo_minimo__senza_limite": "2027-01-11",
+     "settimane_minimo__senza_limite": 1,
+     "giorni_invio_minimo__senza_limite": 1,
+     "primo_prudente__senza_limite": "2027-01-11",
+     "ultimo_prudente__senza_limite": "2027-01-11",
+     "settimane_prudente__senza_limite": 1,
+     "giorni_invio_prudente__senza_limite": 1,
      "titolo": "Soggetti aggregatori regionali e altre centrali pubbliche",
      "priorita": 2,
      "per_categoria": {
@@ -225,6 +270,14 @@
      "ultimo_prudente": "2027-03-01",
      "settimane_prudente": 7,
      "giorni_invio_prudente": 2,
+     "primo_minimo__senza_limite": "2027-01-18",
+     "ultimo_minimo__senza_limite": "2027-01-25",
+     "settimane_minimo__senza_limite": 2,
+     "giorni_invio_minimo__senza_limite": 2,
+     "primo_prudente__senza_limite": "2027-01-18",
+     "ultimo_prudente__senza_limite": "2027-03-01",
+     "settimane_prudente__senza_limite": 7,
+     "giorni_invio_prudente__senza_limite": 2,
      "titolo": "Consip: altre iniziative ICT (servizi applicativi, sanità digitale, system management, reti, PC, sicurezza)",
      "priorita": 3,
      "per_categoria": {
@@ -253,13 +306,21 @@
    "giri_max": 3,
    "fuori_calendario": 0,
    "primo_minimo": "2027-01-11",
-   "ultimo_minimo": "2027-02-03",
+   "ultimo_minimo": "2027-02-02",
    "settimane_minimo": 4,
-   "giorni_invio_minimo": 15,
+   "giorni_invio_minimo": 17,
    "primo_prudente": "2027-01-11",
-   "ultimo_prudente": "2027-04-08",
+   "ultimo_prudente": "2027-04-05",
    "settimane_prudente": 13,
-   "giorni_invio_prudente": 16,
+   "giorni_invio_prudente": 20,
+   "primo_minimo__senza_limite": "2027-01-11",
+   "ultimo_minimo__senza_limite": "2027-02-03",
+   "settimane_minimo__senza_limite": 4,
+   "giorni_invio_minimo__senza_limite": 15,
+   "primo_prudente__senza_limite": "2027-01-11",
+   "ultimo_prudente__senza_limite": "2027-04-08",
+   "settimane_prudente__senza_limite": 13,
+   "giorni_invio_prudente__senza_limite": 16,
    "titolo": "Polo Strategico Nazionale: piani dei fabbisogni, progetti e contratti di utenza degli enti",
    "lettera": "C",
    "priorita": 1,
@@ -281,12 +342,12 @@
      "senza codice fiscale": 1
     },
     "per_tipologia_esclusa": {
-     "[ambito soggettivo 0.2: includere-ente-di-appartenenza]": 6,
-     "Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo 0.2: incerto]": 5,
-     "[ambito soggettivo 0.2: incerto]": 4,
-     "Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo 0.2: includere-pubblico-interesse]": 1,
-     "fuori da IndicePA (indicepa-expand) [ambito soggettivo 0.2: incerto]": 1,
-     "art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo 0.2: includere-pubblico-interesse]": 1
+     "[ambito soggettivo: includere-ente-di-appartenenza]": 6,
+     "Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: incerto]": 5,
+     "[ambito soggettivo: incerto]": 4,
+     "Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse]": 1,
+     "fuori da IndicePA (indicepa-expand) [ambito soggettivo: incerto]": 1,
+     "art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse]": 1
     }
    },
    "sotto_campagne": {
@@ -303,11 +364,19 @@
      "primo_minimo": "2027-01-11",
      "ultimo_minimo": "2027-02-01",
      "settimane_minimo": 4,
-     "giorni_invio_minimo": 8,
+     "giorni_invio_minimo": 9,
      "primo_prudente": "2027-01-11",
      "ultimo_prudente": "2027-04-02",
      "settimane_prudente": 12,
-     "giorni_invio_prudente": 8,
+     "giorni_invio_prudente": 9,
+     "primo_minimo__senza_limite": "2027-01-11",
+     "ultimo_minimo__senza_limite": "2027-02-01",
+     "settimane_minimo__senza_limite": 4,
+     "giorni_invio_minimo__senza_limite": 8,
+     "primo_prudente__senza_limite": "2027-01-11",
+     "ultimo_prudente__senza_limite": "2027-04-02",
+     "settimane_prudente__senza_limite": 12,
+     "giorni_invio_prudente__senza_limite": 8,
      "titolo": "Amministrazioni centrali (PNRR Misura 1.1 PAC)",
      "priorita": 1,
      "per_categoria": {
@@ -346,11 +415,19 @@
      "primo_minimo": "2027-01-11",
      "ultimo_minimo": "2027-01-20",
      "settimane_minimo": 2,
-     "giorni_invio_minimo": 7,
+     "giorni_invio_minimo": 8,
      "primo_prudente": "2027-01-11",
      "ultimo_prudente": "2027-01-20",
      "settimane_prudente": 2,
-     "giorni_invio_prudente": 7,
+     "giorni_invio_prudente": 8,
+     "primo_minimo__senza_limite": "2027-01-11",
+     "ultimo_minimo__senza_limite": "2027-01-20",
+     "settimane_minimo__senza_limite": 2,
+     "giorni_invio_minimo__senza_limite": 7,
+     "primo_prudente__senza_limite": "2027-01-11",
+     "ultimo_prudente__senza_limite": "2027-01-20",
+     "settimane_prudente__senza_limite": 2,
+     "giorni_invio_prudente__senza_limite": 7,
      "titolo": "Aziende sanitarie e ospedaliere (PNRR Misura 1.1 ASL/AO)",
      "priorita": 1,
      "per_categoria": {
@@ -394,6 +471,14 @@
      "ultimo_prudente": "2027-01-22",
      "settimane_prudente": 2,
      "giorni_invio_prudente": 7,
+     "primo_minimo__senza_limite": "2027-01-14",
+     "ultimo_minimo__senza_limite": "2027-01-22",
+     "settimane_minimo__senza_limite": 2,
+     "giorni_invio_minimo__senza_limite": 7,
+     "primo_prudente__senza_limite": "2027-01-14",
+     "ultimo_prudente__senza_limite": "2027-01-22",
+     "settimane_prudente__senza_limite": 2,
+     "giorni_invio_prudente__senza_limite": 7,
      "titolo": "Regioni, agenzie regionali, comuni e altri enti locali",
      "priorita": 2,
      "per_categoria": {
@@ -435,22 +520,30 @@
      "importo": 2171771005,
      "giri_max": 3,
      "fuori_calendario": 0,
-     "primo_minimo": "2027-01-19",
-     "ultimo_minimo": "2027-02-03",
+     "primo_minimo": "2027-01-18",
+     "ultimo_minimo": "2027-02-02",
      "settimane_minimo": 3,
-     "giorni_invio_minimo": 8,
-     "primo_prudente": "2027-01-19",
-     "ultimo_prudente": "2027-04-08",
+     "giorni_invio_minimo": 12,
+     "primo_prudente": "2027-01-18",
+     "ultimo_prudente": "2027-04-05",
      "settimane_prudente": 12,
-     "giorni_invio_prudente": 8,
+     "giorni_invio_prudente": 13,
+     "primo_minimo__senza_limite": "2027-01-19",
+     "ultimo_minimo__senza_limite": "2027-02-03",
+     "settimane_minimo__senza_limite": 3,
+     "giorni_invio_minimo__senza_limite": 8,
+     "primo_prudente__senza_limite": "2027-01-19",
+     "ultimo_prudente__senza_limite": "2027-04-08",
+     "settimane_prudente__senza_limite": 12,
+     "giorni_invio_prudente__senza_limite": 8,
      "titolo": "Università, scuole e altri enti",
      "priorita": 3,
      "per_categoria": {
       "altre": {
-       "richieste": 36,
-       "enti": 36,
-       "cig": 48,
-       "importo": 984492213
+       "richieste": 38,
+       "enti": 38,
+       "cig": 54,
+       "importo": 995178333
       },
       "istruzione-ricerca": {
        "richieste": 6,
@@ -459,10 +552,10 @@
        "importo": 4217277
       },
       "societa-pubbliche": {
-       "richieste": 81,
-       "enti": 78,
-       "cig": 150,
-       "importo": 1183061515
+       "richieste": 79,
+       "enti": 76,
+       "cig": 144,
+       "importo": 1172375395
       }
      },
      "per_fascia": {
@@ -483,23 +576,31 @@
    }
   },
   "cmp-ict-b-convenzioni-acquisti": {
-   "richieste": 999,
-   "enti": 659,
-   "documenti": 3469,
-   "cig": 2601,
-   "voci_o_cig": 2601,
+   "richieste": 998,
+   "enti": 658,
+   "documenti": 3466,
+   "cig": 2595,
+   "voci_o_cig": 2595,
    "iniziative": 0,
-   "importo": 5695194030,
+   "importo": 5649434980,
    "giri_max": 3,
    "fuori_calendario": 0,
    "primo_minimo": "2027-01-11",
-   "ultimo_minimo": "2027-03-01",
+   "ultimo_minimo": "2027-03-02",
    "settimane_minimo": 8,
-   "giorni_invio_minimo": 26,
+   "giorni_invio_minimo": 36,
    "primo_prudente": "2027-01-11",
-   "ultimo_prudente": "2027-03-26",
-   "settimane_prudente": 11,
-   "giorni_invio_prudente": 36,
+   "ultimo_prudente": "2027-04-01",
+   "settimane_prudente": 12,
+   "giorni_invio_prudente": 45,
+   "primo_minimo__senza_limite": "2027-01-11",
+   "ultimo_minimo__senza_limite": "2027-03-01",
+   "settimane_minimo__senza_limite": 8,
+   "giorni_invio_minimo__senza_limite": 26,
+   "primo_prudente__senza_limite": "2027-01-11",
+   "ultimo_prudente__senza_limite": "2027-03-26",
+   "settimane_prudente__senza_limite": 11,
+   "giorni_invio_prudente__senza_limite": 36,
    "titolo": "Acquisti con le convenzioni cloud e licenze: ordinativi, piani dei fabbisogni, prodotti e quantità",
    "lettera": "B",
    "priorita": 3,
@@ -509,47 +610,56 @@
     "già chiesto in cmp-ict-c-psn-progetti": 1
    },
    "scarti": {
-    "unita": 77,
-    "enti": 26,
-    "importo": 204301672,
+    "unita": 83,
+    "enti": 27,
+    "importo": 250060723,
     "per_motivo": {
      "cf non in IndicePA né in indicepa-expand": 20,
      "gestore di pubblici servizi senza prova di controllo pubblico": 4,
      "nessuna prova di controllo pubblico": 11,
      "società quotata": 30,
-     "stazione appaltante di IndicePA senza prova di controllo pubblico": 10,
+     "stazione appaltante di IndicePA senza prova di controllo pubblico": 16,
      "natura giuridica non determinabile": 1,
      "partecipazione pubblica di minoranza": 1
     },
     "per_tipologia_esclusa": {
-     "[ambito soggettivo 0.2: incerto]": 9,
-     "Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo 0.2: includere-pubblico-interesse]": 4,
-     "fuori da IndicePA (indicepa-expand) [ambito soggettivo 0.2: incerto]": 12,
-     "[ambito soggettivo 0.2: includere-ente-di-appartenenza]": 11,
-     "art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo 0.2: escludere]": 30,
-     "Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo 0.2: incerto]": 10,
-     "art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo 0.2: includere-pubblico-interesse]": 1
+     "[ambito soggettivo: incerto]": 9,
+     "Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse]": 4,
+     "fuori da IndicePA (indicepa-expand) [ambito soggettivo: incerto]": 12,
+     "[ambito soggettivo: includere-ente-di-appartenenza]": 11,
+     "art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: escludere]": 30,
+     "Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse]": 6,
+     "Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: incerto]": 10,
+     "art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse]": 1
     }
    },
    "sotto_campagne": {
     "b1-microsoft-ea": {
-     "richieste": 422,
-     "enti": 412,
-     "documenti": 1266,
-     "cig": 1378,
-     "voci_o_cig": 1378,
+     "richieste": 421,
+     "enti": 411,
+     "documenti": 1263,
+     "cig": 1372,
+     "voci_o_cig": 1372,
      "iniziative": 0,
-     "importo": 4008517754,
+     "importo": 3962758703,
      "giri_max": 3,
      "fuori_calendario": 0,
      "primo_minimo": "2027-01-11",
-     "ultimo_minimo": "2027-02-09",
+     "ultimo_minimo": "2027-02-10",
      "settimane_minimo": 5,
-     "giorni_invio_minimo": 15,
+     "giorni_invio_minimo": 22,
      "primo_prudente": "2027-01-11",
-     "ultimo_prudente": "2027-03-26",
-     "settimane_prudente": 11,
-     "giorni_invio_prudente": 17,
+     "ultimo_prudente": "2027-04-01",
+     "settimane_prudente": 12,
+     "giorni_invio_prudente": 29,
+     "primo_minimo__senza_limite": "2027-01-11",
+     "ultimo_minimo__senza_limite": "2027-02-09",
+     "settimane_minimo__senza_limite": 5,
+     "giorni_invio_minimo__senza_limite": 15,
+     "primo_prudente__senza_limite": "2027-01-11",
+     "ultimo_prudente__senza_limite": "2027-03-26",
+     "settimane_prudente__senza_limite": 11,
+     "giorni_invio_prudente__senza_limite": 17,
      "titolo": "Microsoft Enterprise Agreement 6, 7, 8, 9 e ID 2871",
      "priorita": 1,
      "per_categoria": {
@@ -560,10 +670,10 @@
        "importo": 80151881
       },
       "centrali": {
-       "richieste": 54,
-       "enti": 50,
-       "cig": 220,
-       "importo": 1020424983
+       "richieste": 53,
+       "enti": 49,
+       "cig": 214,
+       "importo": 974665932
       },
       "comuni": {
        "richieste": 67,
@@ -593,16 +703,16 @@
      "per_fascia": {
       "140000-1000000": 179,
       "1000000-5000000": 148,
-      "5000000+": 52,
+      "5000000+": 51,
       "0-40000": 13,
       "40000-140000": 30
      },
      "per_anno_cig": {
       "2020": 19,
-      "2021": 101,
-      "2022": 130,
+      "2021": 100,
+      "2022": 129,
       "2023": 145,
-      "2024": 208,
+      "2024": 207,
       "2025": 223,
       "2026": 145
      }
@@ -617,14 +727,22 @@
      "importo": 805799448,
      "giri_max": 1,
      "fuori_calendario": 0,
-     "primo_minimo": "2027-01-22",
+     "primo_minimo": "2027-01-21",
      "ultimo_minimo": "2027-02-22",
      "settimane_minimo": 5,
-     "giorni_invio_minimo": 12,
-     "primo_prudente": "2027-01-22",
-     "ultimo_prudente": "2027-02-15",
+     "giorni_invio_minimo": 18,
+     "primo_prudente": "2027-01-21",
+     "ultimo_prudente": "2027-02-16",
      "settimane_prudente": 4,
-     "giorni_invio_prudente": 10,
+     "giorni_invio_prudente": 16,
+     "primo_minimo__senza_limite": "2027-01-22",
+     "ultimo_minimo__senza_limite": "2027-02-22",
+     "settimane_minimo__senza_limite": 5,
+     "giorni_invio_minimo__senza_limite": 12,
+     "primo_prudente__senza_limite": "2027-01-22",
+     "ultimo_prudente__senza_limite": "2027-02-15",
+     "settimane_prudente__senza_limite": 4,
+     "giorni_invio_prudente__senza_limite": 10,
      "titolo": "Crediti IaaS/PaaS: AQ Cloud IaaS e PaaS 2 (ID 2746, sei lotti per provider) e AQ ID 2213 lotto 1",
      "priorita": 2,
      "per_categoria": {
@@ -696,14 +814,22 @@
      "importo": 195769008,
      "giri_max": 1,
      "fuori_calendario": 0,
-     "primo_minimo": "2027-01-22",
-     "ultimo_minimo": "2027-02-15",
+     "primo_minimo": "2027-01-21",
+     "ultimo_minimo": "2027-02-17",
      "settimane_minimo": 4,
-     "giorni_invio_minimo": 10,
-     "primo_prudente": "2027-01-22",
-     "ultimo_prudente": "2027-02-08",
-     "settimane_prudente": 3,
-     "giorni_invio_prudente": 10,
+     "giorni_invio_minimo": 14,
+     "primo_prudente": "2027-01-21",
+     "ultimo_prudente": "2027-02-17",
+     "settimane_prudente": 4,
+     "giorni_invio_prudente": 15,
+     "primo_minimo__senza_limite": "2027-01-22",
+     "ultimo_minimo__senza_limite": "2027-02-15",
+     "settimane_minimo__senza_limite": 4,
+     "giorni_invio_minimo__senza_limite": 10,
+     "primo_prudente__senza_limite": "2027-01-22",
+     "ultimo_prudente__senza_limite": "2027-02-08",
+     "settimane_prudente__senza_limite": 3,
+     "giorni_invio_prudente__senza_limite": 10,
      "titolo": "SaaS: PRINCO (ID 2297 e 2928), ITSM (ID 2453), CRM e marketing (ID 2700)",
      "priorita": 2,
      "per_categoria": {
@@ -774,14 +900,22 @@
      "importo": 685107820,
      "giri_max": 2,
      "fuori_calendario": 0,
-     "primo_minimo": "2027-01-25",
-     "ultimo_minimo": "2027-03-01",
+     "primo_minimo": "2027-01-22",
+     "ultimo_minimo": "2027-03-02",
      "settimane_minimo": 6,
-     "giorni_invio_minimo": 17,
-     "primo_prudente": "2027-01-25",
-     "ultimo_prudente": "2027-03-19",
-     "settimane_prudente": 8,
-     "giorni_invio_prudente": 23,
+     "giorni_invio_minimo": 28,
+     "primo_prudente": "2027-01-22",
+     "ultimo_prudente": "2027-03-29",
+     "settimane_prudente": 10,
+     "giorni_invio_prudente": 36,
+     "primo_minimo__senza_limite": "2027-01-25",
+     "ultimo_minimo__senza_limite": "2027-03-01",
+     "settimane_minimo__senza_limite": 6,
+     "giorni_invio_minimo__senza_limite": 17,
+     "primo_prudente__senza_limite": "2027-01-25",
+     "ultimo_prudente__senza_limite": "2027-03-19",
+     "settimane_prudente__senza_limite": 8,
+     "giorni_invio_prudente__senza_limite": 23,
      "titolo": "SPC Cloud lotto 1 (contratto quadro 2016) e Sistema Cloud Toscana",
      "priorita": 3,
      "per_categoria": {
@@ -848,23 +982,31 @@
    }
   },
   "cmp-ict-d-contratti-incerti": {
-   "richieste": 7227,
-   "enti": 4847,
-   "documenti": 21681,
-   "cig": 19613,
-   "voci_o_cig": 19613,
+   "richieste": 7225,
+   "enti": 4846,
+   "documenti": 21675,
+   "cig": 19610,
+   "voci_o_cig": 19610,
    "iniziative": 0,
-   "importo": 8532506454,
+   "importo": 8532193647,
    "giri_max": 34,
    "fuori_calendario": 0,
-   "primo_minimo": "2027-01-28",
-   "ultimo_minimo": "2028-03-10",
-   "settimane_minimo": 59,
-   "giorni_invio_minimo": 125,
-   "primo_prudente": "2027-01-28",
-   "ultimo_prudente": "2030-10-11",
-   "settimane_prudente": 194,
-   "giorni_invio_prudente": 139,
+   "primo_minimo": "2027-01-26",
+   "ultimo_minimo": "2028-03-06",
+   "settimane_minimo": 58,
+   "giorni_invio_minimo": 260,
+   "primo_prudente": "2027-01-26",
+   "ultimo_prudente": "2030-08-26",
+   "settimane_prudente": 187,
+   "giorni_invio_prudente": 288,
+   "primo_minimo__senza_limite": "2027-01-28",
+   "ultimo_minimo__senza_limite": "2028-03-10",
+   "settimane_minimo__senza_limite": 59,
+   "giorni_invio_minimo__senza_limite": 124,
+   "primo_prudente__senza_limite": "2027-01-28",
+   "ultimo_prudente__senza_limite": "2030-10-11",
+   "settimane_prudente__senza_limite": 194,
+   "giorni_invio_prudente__senza_limite": 139,
    "titolo": "Contratti ICT incerti: determine e contratti non trovati dopo i livelli L0-L6",
    "lettera": "D",
    "priorita": 4,
@@ -876,40 +1018,40 @@
     "pnrr incerti senza L0-L6 (campagna E)": 8282
    },
    "scarti": {
-    "unita": 1229,
-    "enti": 334,
-    "importo": 456600002,
+    "unita": 1232,
+    "enti": 335,
+    "importo": 456912809,
     "per_motivo": {
      "nessuna prova di controllo pubblico": 184,
      "società quotata": 241,
      "cf non in IndicePA né in indicepa-expand": 373,
      "partecipazione pubblica di minoranza": 56,
      "gestore di pubblici servizi senza prova di controllo pubblico": 227,
-     "stazione appaltante di IndicePA senza prova di controllo pubblico": 123,
+     "stazione appaltante di IndicePA senza prova di controllo pubblico": 126,
      "natura giuridica non determinabile": 14,
      "ente di diritto privato senza controllo pubblico": 2,
      "ente cessato senza successore": 8,
      "senza codice fiscale": 1
     },
     "per_tipologia_esclusa": {
-     "fuori da IndicePA (indicepa-expand) [ambito soggettivo 0.2: escludere]": 41,
-     "art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo 0.2: escludere]": 151,
-     "[ambito soggettivo 0.2: includere-ente-di-appartenenza]": 69,
-     "[ambito soggettivo 0.2: incerto]": 223,
-     "[ambito soggettivo 0.2: escludere]": 31,
-     "fuori da IndicePA (indicepa-expand) [ambito soggettivo 0.2: incerto]": 129,
-     "art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo 0.2: includere-pubblico-interesse]": 29,
-     "Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo 0.2: includere-pubblico-interesse]": 212,
-     "Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo 0.2: incerto]": 123,
-     "art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo 0.2: escludere]": 27,
-     "Hera S.p.A., società quotata (art. 2-bis c. 2 lett. b) [ambito soggettivo 0.2: escludere]": 54,
-     "Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo 0.2: escludere]": 15,
-     "[ambito soggettivo 0.2: includere-pubblico-interesse]": 50,
-     "art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo 0.2: includere-pubblico-interesse]": 36,
-     "fuori da IndicePA (indicepa-expand) [ambito soggettivo 0.2: includere-pubblico-interesse]": 20,
-     "art. 2-bis c. 3 (indicepa-expand) [ambito soggettivo 0.2: includere-pubblico-interesse]": 2,
-     "indicepa-expand [ambito soggettivo 0.2: escludere]": 8,
-     "fuori da IndicePA (indicepa-expand) [ambito soggettivo 0.2: includere-ente-di-appartenenza]": 8
+     "fuori da IndicePA (indicepa-expand) [ambito soggettivo: escludere]": 41,
+     "art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: escludere]": 205,
+     "[ambito soggettivo: includere-ente-di-appartenenza]": 69,
+     "[ambito soggettivo: incerto]": 223,
+     "[ambito soggettivo: escludere]": 31,
+     "fuori da IndicePA (indicepa-expand) [ambito soggettivo: incerto]": 129,
+     "art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse]": 29,
+     "Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse]": 212,
+     "Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: incerto]": 123,
+     "art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: escludere]": 27,
+     "Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: escludere]": 15,
+     "[ambito soggettivo: includere-pubblico-interesse]": 50,
+     "art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: includere-pubblico-interesse]": 36,
+     "Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse]": 3,
+     "fuori da IndicePA (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse]": 20,
+     "art. 2-bis c. 3 (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse]": 2,
+     "indicepa-expand [ambito soggettivo: escludere]": 8,
+     "fuori da IndicePA (indicepa-expand) [ambito soggettivo: includere-ente-di-appartenenza]": 8
     }
    },
    "sotto_campagne": {
@@ -923,14 +1065,22 @@
      "importo": 213621976,
      "giri_max": 2,
      "fuori_calendario": 0,
-     "primo_minimo": "2027-01-28",
-     "ultimo_minimo": "2027-02-23",
-     "settimane_minimo": 4,
-     "giorni_invio_minimo": 19,
-     "primo_prudente": "2027-01-28",
-     "ultimo_prudente": "2027-03-11",
-     "settimane_prudente": 7,
-     "giorni_invio_prudente": 20,
+     "primo_minimo": "2027-01-26",
+     "ultimo_minimo": "2027-05-20",
+     "settimane_minimo": 17,
+     "giorni_invio_minimo": 81,
+     "primo_prudente": "2027-01-26",
+     "ultimo_prudente": "2027-05-20",
+     "settimane_prudente": 17,
+     "giorni_invio_prudente": 81,
+     "primo_minimo__senza_limite": "2027-01-28",
+     "ultimo_minimo__senza_limite": "2027-02-23",
+     "settimane_minimo__senza_limite": 4,
+     "giorni_invio_minimo__senza_limite": 19,
+     "primo_prudente__senza_limite": "2027-01-28",
+     "ultimo_prudente__senza_limite": "2027-03-11",
+     "settimane_prudente__senza_limite": 7,
+     "giorni_invio_prudente__senza_limite": 20,
      "titolo": "Fondi PNRR cloud (Misure 1.1 e 1.2)",
      "priorita": 1,
      "per_categoria": {
@@ -1002,22 +1152,30 @@
      "importo": 6096560924,
      "giri_max": 3,
      "fuori_calendario": 0,
-     "primo_minimo": "2027-02-23",
-     "ultimo_minimo": "2027-03-09",
-     "settimane_minimo": 3,
-     "giorni_invio_minimo": 7,
-     "primo_prudente": "2027-02-23",
-     "ultimo_prudente": "2027-05-10",
-     "settimane_prudente": 11,
-     "giorni_invio_prudente": 8,
+     "primo_minimo": "2027-02-15",
+     "ultimo_minimo": "2027-05-28",
+     "settimane_minimo": 15,
+     "giorni_invio_minimo": 27,
+     "primo_prudente": "2027-02-15",
+     "ultimo_prudente": "2027-05-28",
+     "settimane_prudente": 15,
+     "giorni_invio_prudente": 28,
+     "primo_minimo__senza_limite": "2027-02-23",
+     "ultimo_minimo__senza_limite": "2027-03-09",
+     "settimane_minimo__senza_limite": 3,
+     "giorni_invio_minimo__senza_limite": 7,
+     "primo_prudente__senza_limite": "2027-02-23",
+     "ultimo_prudente__senza_limite": "2027-05-10",
+     "settimane_prudente__senza_limite": 11,
+     "giorni_invio_prudente__senza_limite": 8,
      "titolo": "Importo da 1 M€",
      "priorita": 2,
      "per_categoria": {
       "altre": {
-       "richieste": 22,
-       "enti": 20,
-       "cig": 63,
-       "importo": 465588352
+       "richieste": 23,
+       "enti": 21,
+       "cig": 64,
+       "importo": 477148352
       },
       "centrali": {
        "richieste": 36,
@@ -1050,10 +1208,10 @@
        "importo": 823413881
       },
       "societa-pubbliche": {
-       "richieste": 56,
-       "enti": 54,
-       "cig": 112,
-       "importo": 3573922723
+       "richieste": 55,
+       "enti": 53,
+       "cig": 111,
+       "importo": 3562362723
       }
      },
      "per_fascia": {
@@ -1071,37 +1229,45 @@
      }
     },
     "d3-140k-1m": {
-     "richieste": 1111,
-     "enti": 977,
-     "documenti": 3333,
-     "cig": 3842,
-     "voci_o_cig": 3842,
+     "richieste": 1110,
+     "enti": 976,
+     "documenti": 3330,
+     "cig": 3841,
+     "voci_o_cig": 3841,
      "iniziative": 0,
-     "importo": 1213400252,
+     "importo": 1213190252,
      "giri_max": 15,
      "fuori_calendario": 0,
-     "primo_minimo": "2027-02-25",
-     "ultimo_minimo": "2027-06-24",
-     "settimane_minimo": 18,
-     "giorni_invio_minimo": 33,
-     "primo_prudente": "2027-02-25",
-     "ultimo_prudente": "2028-08-28",
-     "settimane_prudente": 79,
-     "giorni_invio_prudente": 39,
+     "primo_minimo": "2027-02-17",
+     "ultimo_minimo": "2027-07-13",
+     "settimane_minimo": 21,
+     "giorni_invio_minimo": 88,
+     "primo_prudente": "2027-02-17",
+     "ultimo_prudente": "2028-08-02",
+     "settimane_prudente": 77,
+     "giorni_invio_prudente": 106,
+     "primo_minimo__senza_limite": "2027-02-25",
+     "ultimo_minimo__senza_limite": "2027-06-24",
+     "settimane_minimo__senza_limite": 18,
+     "giorni_invio_minimo__senza_limite": 33,
+     "primo_prudente__senza_limite": "2027-02-25",
+     "ultimo_prudente__senza_limite": "2028-08-28",
+     "settimane_prudente__senza_limite": 79,
+     "giorni_invio_prudente__senza_limite": 39,
      "titolo": "Importo da 140.000 € a 1 M€ (sopra la soglia dell'affidamento diretto di servizi)",
      "priorita": 3,
      "per_categoria": {
       "altre": {
-       "richieste": 123,
-       "enti": 86,
-       "cig": 546,
-       "importo": 174862907
+       "richieste": 124,
+       "enti": 87,
+       "cig": 547,
+       "importo": 175067907
       },
       "centrali": {
-       "richieste": 87,
-       "enti": 75,
-       "cig": 349,
-       "importo": 116213072
+       "richieste": 86,
+       "enti": 74,
+       "cig": 348,
+       "importo": 116003072
       },
       "comuni": {
        "richieste": 325,
@@ -1128,14 +1294,14 @@
        "importo": 369834738
       },
       "societa-pubbliche": {
-       "richieste": 215,
-       "enti": 197,
-       "cig": 662,
-       "importo": 216262844
+       "richieste": 214,
+       "enti": 196,
+       "cig": 661,
+       "importo": 216057844
       }
      },
      "per_fascia": {
-      "140000-1000000": 733,
+      "140000-1000000": 732,
       "1000000-5000000": 362,
       "5000000+": 16
      },
@@ -1143,44 +1309,52 @@
       "2020": 340,
       "2021": 344,
       "2022": 379,
-      "2023": 378,
+      "2023": 377,
       "2024": 359,
       "2025": 368,
       "2026": 258
      }
     },
     "d4-5k-140k": {
-     "richieste": 4349,
-     "enti": 3877,
-     "documenti": 13047,
-     "cig": 13514,
-     "voci_o_cig": 13514,
+     "richieste": 4348,
+     "enti": 3876,
+     "documenti": 13044,
+     "cig": 13512,
+     "voci_o_cig": 13512,
      "iniziative": 0,
-     "importo": 1008923302,
+     "importo": 1008820495,
      "giri_max": 34,
      "fuori_calendario": 0,
-     "primo_minimo": "2027-03-12",
-     "ultimo_minimo": "2028-03-10",
+     "primo_minimo": "2027-03-03",
+     "ultimo_minimo": "2028-03-06",
      "settimane_minimo": 53,
-     "giorni_invio_minimo": 94,
-     "primo_prudente": "2027-03-11",
-     "ultimo_prudente": "2030-10-11",
-     "settimane_prudente": 188,
-     "giorni_invio_prudente": 91,
+     "giorni_invio_minimo": 234,
+     "primo_prudente": "2027-03-02",
+     "ultimo_prudente": "2030-08-26",
+     "settimane_prudente": 182,
+     "giorni_invio_prudente": 258,
+     "primo_minimo__senza_limite": "2027-03-12",
+     "ultimo_minimo__senza_limite": "2028-03-10",
+     "settimane_minimo__senza_limite": 53,
+     "giorni_invio_minimo__senza_limite": 93,
+     "primo_prudente__senza_limite": "2027-03-11",
+     "ultimo_prudente__senza_limite": "2030-10-11",
+     "settimane_prudente__senza_limite": 188,
+     "giorni_invio_prudente__senza_limite": 91,
      "titolo": "Importo da 5.000 a 140.000 € (tutti, niente campione: decisione di Fabio del 2/12/2026)",
      "priorita": 4,
      "per_categoria": {
       "altre": {
-       "richieste": 380,
-       "enti": 313,
-       "cig": 1382,
-       "importo": 95980924
+       "richieste": 382,
+       "enti": 315,
+       "cig": 1392,
+       "importo": 96795931
       },
       "centrali": {
-       "richieste": 191,
-       "enti": 110,
-       "cig": 1260,
-       "importo": 101730521
+       "richieste": 190,
+       "enti": 109,
+       "cig": 1258,
+       "importo": 101627713
       },
       "comuni": {
        "richieste": 2134,
@@ -1207,24 +1381,24 @@
        "importo": 189707781
       },
       "societa-pubbliche": {
-       "richieste": 655,
-       "enti": 606,
-       "cig": 2040,
-       "importo": 159244230
+       "richieste": 653,
+       "enti": 604,
+       "cig": 2030,
+       "importo": 158429223
       }
      },
      "per_fascia": {
-      "40000-140000": 2246,
+      "40000-140000": 2245,
       "140000-1000000": 1605,
       "0-40000": 353,
       "1000000-5000000": 145
      },
      "per_anno_cig": {
       "2020": 526,
-      "2021": 771,
+      "2021": 770,
       "2022": 921,
       "2023": 1295,
-      "2024": 1976,
+      "2024": 1975,
       "2025": 1802,
       "2026": 1488
      }
@@ -1242,13 +1416,21 @@
    "giri_max": 8,
    "fuori_calendario": 0,
    "primo_minimo": "2027-01-29",
-   "ultimo_minimo": "2027-09-09",
-   "settimane_minimo": 32,
-   "giorni_invio_minimo": 53,
+   "ultimo_minimo": "2028-10-13",
+   "settimane_minimo": 90,
+   "giorni_invio_minimo": 335,
    "primo_prudente": "2027-01-29",
-   "ultimo_prudente": "2028-03-01",
-   "settimane_prudente": 57,
-   "giorni_invio_prudente": 53,
+   "ultimo_prudente": "2028-11-13",
+   "settimane_prudente": 94,
+   "giorni_invio_prudente": 337,
+   "primo_minimo__senza_limite": "2027-01-29",
+   "ultimo_minimo__senza_limite": "2027-09-09",
+   "settimane_minimo__senza_limite": 32,
+   "giorni_invio_minimo__senza_limite": 53,
+   "primo_prudente__senza_limite": "2027-01-29",
+   "ultimo_prudente__senza_limite": "2028-03-01",
+   "settimane_prudente__senza_limite": 57,
+   "giorni_invio_prudente__senza_limite": 53,
    "titolo": "PNRR 1.2 residuo dopo la ricerca: determine e contratti dei progetti PNRR cloud non trovati in rete",
    "lettera": "E",
    "priorita": 5,
@@ -1270,9 +1452,9 @@
      "natura giuridica non determinabile": 1
     },
     "per_tipologia_esclusa": {
-     "[ambito soggettivo 0.2: incerto]": 11,
-     "indicepa-expand [ambito soggettivo 0.2: escludere]": 3,
-     "fuori da IndicePA (indicepa-expand) [ambito soggettivo 0.2: incerto]": 1
+     "[ambito soggettivo: incerto]": 11,
+     "indicepa-expand [ambito soggettivo: escludere]": 3,
+     "fuori da IndicePA (indicepa-expand) [ambito soggettivo: incerto]": 1
     }
    },
    "sotto_campagne": {
@@ -1287,13 +1469,21 @@
      "giri_max": 1,
      "fuori_calendario": 0,
      "primo_minimo": "2027-01-29",
-     "ultimo_minimo": "2027-05-24",
-     "settimane_minimo": 17,
-     "giorni_invio_minimo": 5,
+     "ultimo_minimo": "2028-02-24",
+     "settimane_minimo": 56,
+     "giorni_invio_minimo": 7,
      "primo_prudente": "2027-01-29",
-     "ultimo_prudente": "2027-05-17",
-     "settimane_prudente": 16,
-     "giorni_invio_prudente": 5,
+     "ultimo_prudente": "2028-02-24",
+     "settimane_prudente": 56,
+     "giorni_invio_prudente": 8,
+     "primo_minimo__senza_limite": "2027-01-29",
+     "ultimo_minimo__senza_limite": "2027-05-24",
+     "settimane_minimo__senza_limite": 17,
+     "giorni_invio_minimo__senza_limite": 5,
+     "primo_prudente__senza_limite": "2027-01-29",
+     "ultimo_prudente__senza_limite": "2027-05-17",
+     "settimane_prudente__senza_limite": 16,
+     "giorni_invio_prudente__senza_limite": 5,
      "titolo": "Misura 1.2, importo da 140.000 €",
      "priorita": 1,
      "per_categoria": {
@@ -1337,14 +1527,22 @@
      "importo": 90429161,
      "giri_max": 8,
      "fuori_calendario": 0,
-     "primo_minimo": "2027-02-01",
-     "ultimo_minimo": "2027-09-09",
-     "settimane_minimo": 32,
-     "giorni_invio_minimo": 52,
+     "primo_minimo": "2027-01-29",
+     "ultimo_minimo": "2028-10-13",
+     "settimane_minimo": 90,
+     "giorni_invio_minimo": 335,
      "primo_prudente": "2027-01-29",
-     "ultimo_prudente": "2028-03-01",
-     "settimane_prudente": 57,
-     "giorni_invio_prudente": 53,
+     "ultimo_prudente": "2028-11-13",
+     "settimane_prudente": 94,
+     "giorni_invio_prudente": 337,
+     "primo_minimo__senza_limite": "2027-02-01",
+     "ultimo_minimo__senza_limite": "2027-09-09",
+     "settimane_minimo__senza_limite": 32,
+     "giorni_invio_minimo__senza_limite": 52,
+     "primo_prudente__senza_limite": "2027-01-29",
+     "ultimo_prudente__senza_limite": "2028-03-01",
+     "settimane_prudente__senza_limite": 57,
+     "giorni_invio_prudente__senza_limite": 53,
      "titolo": "Misura 1.2, importo da 5.000 a 140.000 €",
      "priorita": 2,
      "per_categoria": {
@@ -1412,28 +1610,38 @@
   }
  },
  "totale": {
-  "richieste": 12894,
-  "enti": 8059,
-  "documenti": 39678,
-  "cig": 28373,
-  "voci_o_cig": 28818,
+  "richieste": 12891,
+  "enti": 8058,
+  "documenti": 39669,
+  "cig": 28364,
+  "voci_o_cig": 28809,
   "iniziative": 85,
-  "importo": 73742899743,
+  "importo": 73696827886,
   "giri_max": 34,
   "fuori_calendario": 0,
   "primo_minimo": "2027-01-11",
-  "ultimo_minimo": "2028-03-10",
-  "settimane_minimo": 61,
-  "giorni_invio_minimo": 166,
+  "ultimo_minimo": "2028-10-13",
+  "settimane_minimo": 92,
+  "giorni_invio_minimo": 409,
   "primo_prudente": "2027-01-11",
-  "ultimo_prudente": "2030-10-11",
-  "settimane_prudente": 196,
-  "giorni_invio_prudente": 184,
-  "giorni_lavorativi_minimo": 279,
-  "giorni_lavorativi_prudente": 876
+  "ultimo_prudente": "2030-08-26",
+  "settimane_prudente": 190,
+  "giorni_invio_prudente": 427,
+  "primo_minimo__senza_limite": "2027-01-11",
+  "ultimo_minimo__senza_limite": "2028-03-10",
+  "settimane_minimo__senza_limite": 61,
+  "giorni_invio_minimo__senza_limite": 166,
+  "primo_prudente__senza_limite": "2027-01-11",
+  "ultimo_prudente__senza_limite": "2030-10-11",
+  "settimane_prudente__senza_limite": 196,
+  "giorni_invio_prudente__senza_limite": 184,
+  "giorni_lavorativi_minimo": 413,
+  "giorni_lavorativi_prudente": 842,
+  "giorni_lavorativi_minimo__senza_limite": 279,
+  "giorni_lavorativi_prudente__senza_limite": 876
  },
  "ingressi": {
-  "config/accesso-civico/campagne-ict.yaml": "cec010315f0a1017bc219a1b5b4488cd04e068306c92d515ef5fad6aefb0fcdc",
+  "config/accesso-civico/campagne-ict.yaml": "5d7c16235d887e9fc4f89f457a51e26c4ed93f7c2bef3bcd8f201ba79b9acd72",
   "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/502ff370-1b2c-4310-94c7-f39ceb7500e3/resource/3ed63523-ff9c-41f6-a6fe-980f3d9e501f/download/amministrazioni.txt": "ef7b1a8d10037c35cb94a1dbc8d2d6c595465321370e7a6c55193b8f43cbd912",
   "config/accesso-civico/campagne/cmp-ict-a-convenzioni-documenti.yaml": "0a7fcab8920e3d05be2ba06b6dd143e7b224b115ebcc60e0ee9aa052033242db",
   "config/accesso-civico/campagne/cmp-ict-c-psn-progetti.yaml": "6eb2fc15a96bf622eef4344d1de33ae522d1bf32a8b3f556dbfc5660ad55bb9f",
@@ -1444,8 +1652,8 @@
   "dati/ingressi/indicepa-expand/2026-12r1/not-included.csv.gz": "f4a82778a82eda0a1bd3e63a3af6acbcb7658fc637d14fad7d2fba70ce2cbf1f",
   "dati/inhouse/societa-ict-pa.csv": "b7b6417f88207b658f575d4136e4c2bd8e09599a001881e354c093490096a2c3",
   "dati/accesso-civico/pec-enti.csv": "f2f39f1de5e065dbfc3aa16f600e9752ffa664e0f340889577df8bb58699c086",
-  "config/ambito_soggettivo.yaml": "28740058115c31b4a7780b46dd07e35cf9dd97260b5cab1694b28887823bb544",
-  "dati/ambito-soggettivo/enti.csv": "30ce0534f83cc53092d1c0247e12896bb29b516708ea5838bc2a35006325cb02",
+  "config/ambito_soggettivo.yaml": "5a7f020528d511959d533c4393d6cd6ed46d6a3d4b07d3ea1c27662cffbac034",
+  "dati/ambito-soggettivo/enti.csv": "8eeadf56e3ab367a7efb2b05cc847722035a0f58ace97c9d11443f65a61aba01",
   "archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv": "c3c29c9d982879248e5f8dfa49b5cf6b63f6703e8839245ed017afe2dd278d2b",
   "esiti/2026-11-20/accesso-civico/elenco-mancanti.csv.gz": "d8065b7cbeec120e458db15f72264ace7b708ae5c93ba240627ea85f8400a754",
   "report/metodo/pnrr-contratti-v3.csv": "fdd44ebc425f53395e671cc67c5a934287e8df502e86f6480361de7dacfc1b20",
@@ -1859,13 +2067,13 @@
   ]
  },
  "code_per_ente": {
-  "enti": 8059,
-  "enti_in_piu_campagne": 1694,
+  "enti": 8058,
+  "enti_in_piu_campagne": 1693,
   "per_combinazione": {
    "AD": 2,
    "BCDE": 22,
    "BCD": 254,
-   "BD": 289,
+   "BD": 288,
    "BDE": 41,
    "CD": 130,
    "ABCD": 10,
@@ -1881,7 +2089,7 @@
   "distribuzione_richieste_per_ente": {
    ">10": 36,
    "4-10": 438,
-   "2-3": 1953,
+   "2-3": 1952,
    "1": 5632
   },
   "primi_15": [
@@ -1894,8 +2102,8 @@
     "richieste_C": 0,
     "richieste_D": 52,
     "richieste_E": 0,
-    "ultimo_minimo": "2028-03-10",
-    "ultimo_prudente": "2030-10-11"
+    "ultimo_minimo": "2028-03-03",
+    "ultimo_prudente": "2030-08-26"
    },
    {
     "ente": "Azienda Sanitaria dell'Alto Adige - Suedtiroler Sanitaetsbetrieb",
@@ -1906,8 +2114,8 @@
     "richieste_C": 1,
     "richieste_D": 24,
     "richieste_E": 2,
-    "ultimo_minimo": "2027-09-02",
-    "ultimo_prudente": "2028-08-02"
+    "ultimo_minimo": "2027-08-26",
+    "ultimo_prudente": "2028-07-12"
    },
    {
     "ente": "Asst Fatebenefratelli Sacco",
@@ -1919,7 +2127,7 @@
     "richieste_D": 22,
     "richieste_E": 1,
     "ultimo_minimo": "2027-07-22",
-    "ultimo_prudente": "2028-05-18"
+    "ultimo_prudente": "2028-04-26"
    },
    {
     "ente": "Azienda Tutela della Salute Liguria",
@@ -1930,8 +2138,8 @@
     "richieste_C": 1,
     "richieste_D": 20,
     "richieste_E": 0,
-    "ultimo_minimo": "2027-07-05",
-    "ultimo_prudente": "2028-03-03"
+    "ultimo_minimo": "2027-06-24",
+    "ultimo_prudente": "2028-02-09"
    },
    {
     "ente": "Consiglio Nazionale delle Ricerche - CNR",
@@ -1942,8 +2150,8 @@
     "richieste_C": 0,
     "richieste_D": 19,
     "richieste_E": 0,
-    "ultimo_minimo": "2027-07-26",
-    "ultimo_prudente": "2028-06-26"
+    "ultimo_minimo": "2027-07-01",
+    "ultimo_prudente": "2028-06-05"
    },
    {
     "ente": "Arma dei Carabinieri",
@@ -1954,8 +2162,8 @@
     "richieste_C": 1,
     "richieste_D": 14,
     "richieste_E": 0,
-    "ultimo_minimo": "2027-07-12",
-    "ultimo_prudente": "2028-04-11"
+    "ultimo_minimo": "2027-06-17",
+    "ultimo_prudente": "2028-03-17"
    },
    {
     "ente": "STATO MAGGIORE ESERCITO UFFICIO GENERALE DEL CENTRO DI RESPONSABILITA' AMMINISTRATIVA \"ESERCITO ITALIANO \"",
@@ -1966,8 +2174,8 @@
     "richieste_C": 0,
     "richieste_D": 15,
     "richieste_E": 0,
-    "ultimo_minimo": "2027-07-05",
-    "ultimo_prudente": "2028-03-03"
+    "ultimo_minimo": "2027-06-10",
+    "ultimo_prudente": "2028-02-09"
    },
    {
     "ente": "Ministero della Difesa",
@@ -1978,8 +2186,8 @@
     "richieste_C": 1,
     "richieste_D": 13,
     "richieste_E": 0,
-    "ultimo_minimo": "2027-06-28",
-    "ultimo_prudente": "2028-01-26"
+    "ultimo_minimo": "2027-06-03",
+    "ultimo_prudente": "2028-01-03"
    },
    {
     "ente": "Lepida Scpa",
@@ -1990,8 +2198,8 @@
     "richieste_C": 0,
     "richieste_D": 8,
     "richieste_E": 8,
-    "ultimo_minimo": "2027-09-09",
-    "ultimo_prudente": "2028-03-01"
+    "ultimo_minimo": "2027-07-15",
+    "ultimo_prudente": "2028-01-24"
    },
    {
     "ente": "Azienda Ospedaliero Universitaria Consorziale Policlinico di Bari",
@@ -2002,8 +2210,8 @@
     "richieste_C": 1,
     "richieste_D": 15,
     "richieste_E": 0,
-    "ultimo_minimo": "2027-06-28",
-    "ultimo_prudente": "2028-01-26"
+    "ultimo_minimo": "2027-06-10",
+    "ultimo_prudente": "2028-01-24"
    },
    {
     "ente": "ROMA CAPITALE",
@@ -2014,8 +2222,8 @@
     "richieste_C": 1,
     "richieste_D": 10,
     "richieste_E": 0,
-    "ultimo_minimo": "2027-05-31",
-    "ultimo_prudente": "2027-08-30"
+    "ultimo_minimo": "2027-05-05",
+    "ultimo_prudente": "2027-08-04"
    },
    {
     "ente": "Comune di Milano",
@@ -2026,8 +2234,8 @@
     "richieste_C": 1,
     "richieste_D": 8,
     "richieste_E": 0,
-    "ultimo_minimo": "2027-05-31",
-    "ultimo_prudente": "2027-08-30"
+    "ultimo_minimo": "2027-05-06",
+    "ultimo_prudente": "2027-08-04"
    },
    {
     "ente": "ACI Informatica",
@@ -2038,8 +2246,8 @@
     "richieste_C": 0,
     "richieste_D": 11,
     "richieste_E": 0,
-    "ultimo_minimo": "2027-06-07",
-    "ultimo_prudente": "2027-10-06"
+    "ultimo_minimo": "2027-05-12",
+    "ultimo_prudente": "2027-09-10"
    },
    {
     "ente": "MINISTERO INTERNO-DIP.VIGILI FUOCO,SOCC.PUBBL.E DIFESA CIVILE",
@@ -2050,8 +2258,8 @@
     "richieste_C": 1,
     "richieste_D": 9,
     "richieste_E": 0,
-    "ultimo_minimo": "2027-05-31",
-    "ultimo_prudente": "2027-08-30"
+    "ultimo_minimo": "2027-05-05",
+    "ultimo_prudente": "2027-08-04"
    },
    {
     "ente": "Consip Spa",
@@ -2110,11 +2318,11 @@
   ]
  ],
  "scarti_totali": {
-  "unita": 1348,
+  "unita": 1357,
   "per_motivo": {
    "società quotata": 279,
    "cf non in IndicePA né in indicepa-expand": 414,
-   "stazione appaltante di IndicePA senza prova di controllo pubblico": 138,
+   "stazione appaltante di IndicePA senza prova di controllo pubblico": 147,
    "gestore di pubblici servizi senza prova di controllo pubblico": 232,
    "nessuna prova di controllo pubblico": 196,
    "partecipazione pubblica di minoranza": 58,
@@ -2142,9 +2350,9 @@
     "importo": 166941549
    },
    "stazione appaltante di IndicePA senza prova di controllo pubblico": {
-    "unita": 138,
-    "enti": 38,
-    "importo": 28978266
+    "unita": 147,
+    "enti": 39,
+    "importo": 75050124
    },
    "partecipazione pubblica di minoranza": {
     "unita": 58,
@@ -2188,23 +2396,21 @@
    "indicepa-expand incluso: public_administration_category": 48,
    "ricondotto all'ente di appartenenza o successore: merged_into_ipa_entity": 47,
    "controllo pubblico MEF, fuori da IndicePA e da indicepa-expand": 39,
-   "ambito soggettivo 0.2: includere (ente-pubblico-economico)": 31,
-   "ambito soggettivo 0.2: includere (societa-controllo-pubblico)": 22,
+   "ambito soggettivo: includere (ente-pubblico-economico)": 31,
+   "ambito soggettivo: includere (societa-controllo-pubblico)": 24,
    "indicepa-expand incluso: public_economic_entity_category": 4,
-   "ambito soggettivo 0.2: includere (pa)": 3,
-   "IndicePA, inclusione manuale motivata": 3,
+   "ambito soggettivo: includere (pa)": 3,
    "ricondotto all'ente di appartenenza o successore: already_in_ipa": 2
   },
   "enti_in_richiesta_per_base": {
    "IndicePA": 7319,
    "IndicePA, gestore o stazione appaltante in controllo pubblico": 432,
    "fuori IndicePA, indicepa-expand public_control_mef": 110,
-   "ambito soggettivo 0.2: includere": 56,
+   "ambito soggettivo: includere": 58,
    "ricondotto all'ente di appartenenza o al successore": 52,
    "fuori IndicePA, indicepa-expand public_administration_category": 44,
    "fuori IndicePA e indicepa-expand, controllo pubblico MEF 2023": 37,
    "fuori IndicePA, indicepa-expand public_economic_entity_category": 4,
-   "IndicePA, inclusione manuale motivata": 3,
    "fuori IndicePA e indicepa-expand, società ICT pubblica": 2
   },
   "enti_con_pec_da_trovare": 117,
@@ -2218,6 +2424,6 @@
    "L4-ricerca-web [V]": 1
   },
   "richieste_con_pec_da_tabella": 190,
-  "enti_societa_o_fuori_indicepa": 743
+  "enti_societa_o_fuori_indicepa": 742
  }
 }

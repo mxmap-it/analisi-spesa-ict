@@ -1,0 +1,433 @@
+{
+ "strumento": "tools/verifiche/ambito_anci_lett_c.py 0.1",
+ "data": "2026-12-02",
+ "ente": "ANCI",
+ "cf": "80118510587",
+ "norma": "art. 2-bis c. 2 lett. c d.lgs. 33/2013",
+ "condizioni": {
+  "1_bilancio_oltre_500k": true,
+  "2_finanziamento_pa_maggioritario_2_esercizi": true,
+  "3_organo_tutto_designato_da_pa": false
+ },
+ "esito": "non c. 2 lett. c (c. 3: solo attività di pubblico interesse)",
+ "esercizi": {
+  "2023": {
+   "documento": "https://anci.portaletrasparenza.net/download/bilanci/19/o_1i2bevajc5if1i2i91a171p1q55g.pdf",
+   "sha256": "0e2b91e1cdaa1e39d366798e33d9088644ecf75bc956f78e020d1a699920a861",
+   "valore_produzione": 44212399.0,
+   "quote_comuni": 11166843.0,
+   "quote_citta_metropolitane": 619614.0,
+   "quote_consorzi_non_contate": 42262.0,
+   "progetti_pa_con_scheda": 19179311.77,
+   "finanziamento_pa_prudente": 30965768.77,
+   "quota_pa": 0.7004,
+   "maggioritario": true,
+   "schede": [
+    {
+     "riga": 297,
+     "ente_finanziatore": "Autorità di Regolazione per Energia Reti e Ambiente (ARERA)",
+     "importo_a_bilancio": 714987.3,
+     "pa": true
+    },
+    {
+     "riga": 340,
+     "ente_finanziatore": "Autorità di Regolazione per Energia Reti e Ambiente (ARERA)",
+     "importo_a_bilancio": 5834299.88,
+     "pa": true
+    },
+    {
+     "riga": 372,
+     "ente_finanziatore": "CONAI",
+     "importo_a_bilancio": 0.0,
+     "pa": false
+    },
+    {
+     "riga": 417,
+     "ente_finanziatore": "Comuni e Presidenza del Consiglio dei Ministri – Dipartimento per le Politiche Giovanili e il Servizio Civile Universale",
+     "importo_a_bilancio": 71677.54,
+     "pa": true
+    },
+    {
+     "riga": 462,
+     "ente_finanziatore": "CORIPET",
+     "importo_a_bilancio": 0.0,
+     "pa": false
+    },
+    {
+     "riga": 505,
+     "ente_finanziatore": "CONAI",
+     "importo_a_bilancio": 250000.0,
+     "pa": false
+    },
+    {
+     "riga": 547,
+     "ente_finanziatore": "CONAI",
+     "importo_a_bilancio": 0.0,
+     "pa": false
+    },
+    {
+     "riga": 582,
+     "ente_finanziatore": "POSTE ITALIANE S.p.A.",
+     "importo_a_bilancio": 0.0,
+     "pa": false
+    },
+    {
+     "riga": 645,
+     "ente_finanziatore": "Presidenza del Consiglio dei ministri – Dipartimento della Funzione pubblica – PON Governance 14-20",
+     "importo_a_bilancio": 638816.44,
+     "pa": true
+    },
+    {
+     "riga": 693,
+     "ente_finanziatore": "Ministero del Lavoro e delle Politiche sociali",
+     "importo_a_bilancio": 63459.52,
+     "pa": true
+    },
+    {
+     "riga": 733,
+     "ente_finanziatore": "Decreto del Presidente del Consiglio dei ministri del 31.10.2017 di ripartizione della quota dell’otto per mille IRPEF a diretta gestione st",
+     "importo_a_bilancio": 649763.51,
+     "pa": true
+    },
+    {
+     "riga": 821,
+     "ente_finanziatore": "Presidenza del Consiglio dei ministri – Dipartimento della Funzione pubblica – POC al PON Governance 14-20",
+     "importo_a_bilancio": 1249945.59,
+     "pa": true
+    },
+    {
+     "riga": 872,
+     "ente_finanziatore": "Segretariato Urban Innovative Action Secretariat",
+     "importo_a_bilancio": 74905.18,
+     "pa": false
+    },
+    {
+     "riga": 918,
+     "ente_finanziatore": "Decreto del Presidente del Consiglio dei Ministri del 25.11.2019 di ripartizione della quota dell’otto per mille IRPEF a diretta gestione st",
+     "importo_a_bilancio": 1090964.42,
+     "pa": true
+    },
+    {
+     "riga": 996,
+     "ente_finanziatore": "Dipartimento della Funzione Pubblica (DFP) della Presidenza del Consiglio dei Ministri",
+     "importo_a_bilancio": 3530787.14,
+     "pa": true
+    },
+    {
+     "riga": 1038,
+     "ente_finanziatore": "Ministero del Lavoro e delle Politiche sociali",
+     "importo_a_bilancio": 770958.13,
+     "pa": true
+    },
+    {
+     "riga": 1221,
+     "ente_finanziatore": "Ministero del Lavoro e delle Politiche sociali AREA DI INTERVENTO Immigrazione",
+     "importo_a_bilancio": 60337.26,
+     "pa": true
+    },
+    {
+     "riga": 1384,
+     "ente_finanziatore": "Presidenza del Consiglio dei ministri – Dipartimento per le politiche giovanili e il servizio civile universale",
+     "importo_a_bilancio": 4296232.34,
+     "pa": true
+    },
+    {
+     "riga": 1559,
+     "ente_finanziatore": "UNIONE EUROPEA_EUROPAID",
+     "importo_a_bilancio": 0.0,
+     "pa": false
+    },
+    {
+     "riga": 1604,
+     "ente_finanziatore": "(codice progetto Anci 691) Ministero della Salute AREA DI INTERVENTO Welfare",
+     "importo_a_bilancio": 93883.75,
+     "pa": true
+    },
+    {
+     "riga": 1696,
+     "ente_finanziatore": "Fondazione con il sud – Fondazione Compagnia di San Paolo – Fondazione del Monte di Bologna e Ravenna",
+     "importo_a_bilancio": 0.0,
+     "pa": false
+    },
+    {
+     "riga": 1747,
+     "ente_finanziatore": "Presidenza del Consiglio dei Ministri – Dipartimento per le politiche giovanili e il servizio civile universale",
+     "importo_a_bilancio": 113198.95,
+     "pa": true
+    }
+   ]
+  },
+  "2024": {
+   "documento": "https://anci.portaletrasparenza.net/download/bilanci/25/6ab631de3e1104.89576929.pdf",
+   "sha256": "dfc9cfe3b7d054d64e1bff8a6185cc0941c66fbe0d1a771f1f95b1b91a406b8e",
+   "valore_produzione": 51535035.0,
+   "quote_comuni": 11219204.0,
+   "quote_citta_metropolitane": 619614.0,
+   "quote_consorzi_non_contate": 42262.0,
+   "progetti_pa_con_scheda": 23287523.0,
+   "finanziamento_pa_prudente": 35126341.0,
+   "quota_pa": 0.6816,
+   "maggioritario": true,
+   "schede": [
+    {
+     "riga": 294,
+     "ente_finanziatore": "(codice progetto Anci 503) CONAI AREA DI INTERVENTO CICLO INTEGRATO DEI RIFIUTI",
+     "importo_a_bilancio": 500000.0,
+     "pa": false
+    },
+    {
+     "riga": 338,
+     "ente_finanziatore": "CONAI AREA DI INTERVENTO CICLO INTEGRATO DEI RIFIUTI",
+     "importo_a_bilancio": 250000.0,
+     "pa": false
+    },
+    {
+     "riga": 374,
+     "ente_finanziatore": "(codice progetto Anci 541) Conai AREA DI INTERVENTO Gestione rifiuti di imballaggio",
+     "importo_a_bilancio": 250376.0,
+     "pa": false
+    },
+    {
+     "riga": 419,
+     "ente_finanziatore": "(codice progetto Anci 543/545) POSTE ITALIANE S.p.A AREA DI INTERVENTO Immigrazione",
+     "importo_a_bilancio": 1752509.0,
+     "pa": false
+    },
+    {
+     "riga": 474,
+     "ente_finanziatore": "Presidenza del Consiglio dei Ministri – Dipartimento della Funzione pubblica – POC al PON Governance 14-20",
+     "importo_a_bilancio": 580775.0,
+     "pa": true
+    },
+    {
+     "riga": 538,
+     "ente_finanziatore": "Presidenza del Consiglio dei Ministri – Dipartimento per il coordinamento amm.vo",
+     "importo_a_bilancio": 697388.0,
+     "pa": true
+    },
+    {
+     "riga": 584,
+     "ente_finanziatore": "Presidenza del Consiglio dei Ministri - Dipartimento della Funzione Pubblica",
+     "importo_a_bilancio": 5132057.0,
+     "pa": true
+    },
+    {
+     "riga": 644,
+     "ente_finanziatore": "Ministero del Lavoro e delle Politiche Sociali AREA DI INTERVENTO Immigrazione, integrazione, accoglienza",
+     "importo_a_bilancio": 825882.0,
+     "pa": true
+    },
+    {
+     "riga": 692,
+     "ente_finanziatore": "Dipartimento per la Trasformazione Digitale - PdCM AREA DI INTERVENTO Digitalizzazione dei Comuni",
+     "importo_a_bilancio": 993545.0,
+     "pa": true
+    },
+    {
+     "riga": 776,
+     "ente_finanziatore": "Dipartimento per le politiche di Coesione e per il sud - PN Cap-Coe 21-27",
+     "importo_a_bilancio": 331359.0,
+     "pa": true
+    },
+    {
+     "riga": 838,
+     "ente_finanziatore": "Ministero dell’Interno – Dipartimento per le libertà civili e l’immigrazione",
+     "importo_a_bilancio": 7500000.0,
+     "pa": true
+    },
+    {
+     "riga": 940,
+     "ente_finanziatore": "Ministero Interno – fondi FAMI AREA DI INTERVENTO Immigrazione, integrazione",
+     "importo_a_bilancio": 129878.0,
+     "pa": true
+    },
+    {
+     "riga": 1066,
+     "ente_finanziatore": "(CODICE PROGETTO ANCI 816) Unpli-Unione Nazionale Pro Loco Italiane AREA DI INTERVENTO Valorizzazione del patrimonio culturale",
+     "importo_a_bilancio": 69833.0,
+     "pa": false
+    },
+    {
+     "riga": 1107,
+     "ente_finanziatore": "Ministero del Lavoro e delle Politiche Sociali",
+     "importo_a_bilancio": 151363.0,
+     "pa": true
+    },
+    {
+     "riga": 1140,
+     "ente_finanziatore": "Presidenza del Consiglio dei Ministri – Dipartimento per le politiche giovanili e il servizio civile universale",
+     "importo_a_bilancio": 4686361.0,
+     "pa": true
+    },
+    {
+     "riga": 1270,
+     "ente_finanziatore": "Presidenza del Consiglio dei Ministri – Dipartimento per le politiche giovanili e il servizio civile universale",
+     "importo_a_bilancio": 290519.0,
+     "pa": true
+    },
+    {
+     "riga": 1406,
+     "ente_finanziatore": "Presidenza del Consiglio dei Ministri – Dipartimento per le politiche giovanili e il servizio civile universale",
+     "importo_a_bilancio": 1968396.0,
+     "pa": true
+    }
+   ]
+  },
+  "2025": {
+   "documento": "https://anci.portaletrasparenza.net/download/bilanci/31/6ab631a84f3062.10891147.pdf",
+   "sha256": "0b282df3cc59bd6ae2be57ab345e955c3a5b2b7613e301eea036e5a6576205e8",
+   "valore_produzione": 53472598.0,
+   "quote_comuni": 11280943.0,
+   "quote_citta_metropolitane": 655860.0,
+   "quote_consorzi_non_contate": 45532.0,
+   "progetti_pa_con_scheda": 34778185.27,
+   "finanziamento_pa_prudente": 46714988.27,
+   "quota_pa": 0.8736,
+   "maggioritario": true,
+   "schede": [
+    {
+     "riga": 345,
+     "ente_finanziatore": "CONAI AREA DI INTERVENTO CICLO INTEGRATO DEI RIFIUTI",
+     "importo_a_bilancio": 300000.0,
+     "pa": false
+    },
+    {
+     "riga": 389,
+     "ente_finanziatore": "CONAI AREA DI INTERVENTO CICLO INTEGRATO DEI RIFIUTI",
+     "importo_a_bilancio": 250000.0,
+     "pa": false
+    },
+    {
+     "riga": 427,
+     "ente_finanziatore": "(codice progetto Anci 541) Conai AREA DI INTERVENTO Gestione rifiuti di imballaggio",
+     "importo_a_bilancio": 115352.8,
+     "pa": false
+    },
+    {
+     "riga": 478,
+     "ente_finanziatore": "Autorità di Regolazione per Energia Reti e Ambiente (ARERA)",
+     "importo_a_bilancio": 619019.07,
+     "pa": true
+    },
+    {
+     "riga": 523,
+     "ente_finanziatore": "(codice progetto Anci 545/547) POSTE ITALIANE S.p.A AREA DI INTERVENTO Immigrazione",
+     "importo_a_bilancio": 1539265.0,
+     "pa": false
+    },
+    {
+     "riga": 615,
+     "ente_finanziatore": "Presidenza del Consiglio dei Ministri – Dipartimento per il coordinamento amministrativo",
+     "importo_a_bilancio": 353951.11,
+     "pa": true
+    },
+    {
+     "riga": 687,
+     "ente_finanziatore": "Presidenza del Consiglio dei Ministri - Dipartimento della Funzione Pubblica",
+     "importo_a_bilancio": 7264185.99,
+     "pa": true
+    },
+    {
+     "riga": 753,
+     "ente_finanziatore": "Ministero del Lavoro e delle Politiche Sociali AREA DI INTERVENTO Immigrazione, integrazione, accoglienza",
+     "importo_a_bilancio": 1064609.61,
+     "pa": true
+    },
+    {
+     "riga": 841,
+     "ente_finanziatore": "Presidenza del Consiglio dei Ministri – Dipartimento per le politiche giovanili e il servizio civile universale",
+     "importo_a_bilancio": 2761307.79,
+     "pa": true
+    },
+    {
+     "riga": 932,
+     "ente_finanziatore": "(codice progetto Anci 802) Ministero dell’Economia e delle Finanze Supporto al processo di trasformazione digitale del",
+     "importo_a_bilancio": 59114.5,
+     "pa": true
+    },
+    {
+     "riga": 982,
+     "ente_finanziatore": "Dipartimento per la Trasformazione Digitale - PdCM AREA DI INTERVENTO Digitalizzazione dei Comuni",
+     "importo_a_bilancio": 1616512.88,
+     "pa": true
+    },
+    {
+     "riga": 1075,
+     "ente_finanziatore": "Dipartimento per le politiche di Coesione e per il sud - PN Cap-Coe 21-27",
+     "importo_a_bilancio": 490207.88,
+     "pa": true
+    },
+    {
+     "riga": 1159,
+     "ente_finanziatore": "Presidenza del Consiglio dei Ministri – Dipartimento per le politiche giovanili e il servizio civile universale",
+     "importo_a_bilancio": 5801927.97,
+     "pa": true
+    },
+    {
+     "riga": 1340,
+     "ente_finanziatore": "Ministero Interno – fondi FAMI AREA DI INTERVENTO Immigrazione, integrazione",
+     "importo_a_bilancio": 275642.26,
+     "pa": true
+    },
+    {
+     "riga": 1476,
+     "ente_finanziatore": "(codice progetto Anci 816) Unpli-Unione Nazionale Pro Loco Italiane AREA DI INTERVENTO Valorizzazione del patrimonio culturale",
+     "importo_a_bilancio": 80166.85,
+     "pa": false
+    },
+    {
+     "riga": 1523,
+     "ente_finanziatore": "Presidenza del Consiglio dei Ministri – Dipartimento per le politiche giovanili e il servizio civile universale",
+     "importo_a_bilancio": 4227451.93,
+     "pa": true
+    },
+    {
+     "riga": 1615,
+     "ente_finanziatore": "Presidenza del Consiglio dei Ministri - Dipartimento per le Politiche Antidroga",
+     "importo_a_bilancio": 411714.44,
+     "pa": true
+    },
+    {
+     "riga": 1698,
+     "ente_finanziatore": "(codice progetto Anci 824) Sport e Salute SpA Mobilità ciclistica come strumento per uno stile di vita sano",
+     "importo_a_bilancio": 89450.95,
+     "pa": false
+    },
+    {
+     "riga": 1753,
+     "ente_finanziatore": "Ministero dell’Interno – Dipartimento per le libertà civili e l’immigrazione",
+     "importo_a_bilancio": 7205192.44,
+     "pa": true
+    },
+    {
+     "riga": 1848,
+     "ente_finanziatore": "Presidenza del Consiglio dei Ministri – Dipartimento per le politiche giovanili e il servizio civile universale",
+     "importo_a_bilancio": 1245829.76,
+     "pa": true
+    },
+    {
+     "riga": 2099,
+     "ente_finanziatore": "(codice progetto Anci 835) Ministero della Giustizia AREA DI INTERVENTO 26 Comuni capoluogo di Circoscrizione Corte d’Appello",
+     "importo_a_bilancio": 75852.32,
+     "pa": true
+    },
+    {
+     "riga": 2201,
+     "ente_finanziatore": "MASAF Promozione delle tipicità e tradizioni culinarie dei territori",
+     "importo_a_bilancio": 1305665.32,
+     "pa": true
+    }
+   ]
+  }
+ },
+ "statuto": {
+  "documento": "https://anci.portaletrasparenza.net/download/attachment/7485/o_1ih88e1a5vb4151uc37m11sphg.pdf",
+  "sha256": "80593cb22a4f55cf1059fa0b2cadfa51c0e6747c28044ad780e8a2637ce5e97c",
+  "componenti_non_designati_da_pa": {
+   "art. 18.1 Comitato direttivo": "altri membri designati dal Presidente dell'ANCI, tra i quali almeno dieci sindaci di Piccoli Comuni aventi popolazione inferiore o pari a 5",
+   "art. 18.1 deleghe": "titolari delle deleghe politiche attribuite dal Presidente dell'ANCI",
+   "art. 15.5 Consiglio nazionale": "sono coperte mediante cooptazione deliberate dal Consiglio Nazionale stesso"
+  },
+  "totalita_designata_da_pa": false
+ }
+}

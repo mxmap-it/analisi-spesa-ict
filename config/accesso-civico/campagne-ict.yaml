@@ -5,23 +5,28 @@
 # limiti di invio dell'istanza, casella, data ipotetica di inizio, scenari e ordine di priorità.
 # Lo usa tools/verifiche/campagne_accesso_civico_ict.py (numeri e calendario) e tools/accesso_civico/campagna_aco.py.
 formato: spesaict.accesso-civico-programma/1
-versione: "0.3"
+versione: "0.5"
 data: 2026-12-02
 stato: proposta            # diventa «approvata» solo con decisione di Fabio in DECISIONI.md
 istanza: "Accesso Civico Online sul server (ACO_URL); approvazione e invio solo da persona (API-R22)"
 
-# Limiti della politica di invio di Accesso Civico Online, versione 0.3 dell'1/12/2026
-# (https://hermescenter.github.io/accessociviconline/limiti-di-invio.html; dal 2/12 versione 0.5, commit cf5a13b: niente limite per dominio PEC). Le campagne possono solo stringerli.
+# Limiti della politica di invio di Accesso Civico Online, versione 0.6 del 2/12/2026
+# (https://hermescenter.github.io/accessociviconline/limiti-di-invio.html; la 0.5, commit cf5a13b, aveva tolto il limite per
+# dominio PEC come «decisione di Fabio», ma era solo una proposta: la 0.6 torna al default prudente di 3). Le campagne possono solo stringerli.
 limiti:
   giorni_fra_richieste_per_ente: 7      # su tutte le campagne della piattaforma
   richieste_aperte_per_ente_per_campagna: 1   # CAM-R03: un ente compare una volta per campagna -> più richieste = più giri
   max_documenti_per_richiesta: 5        # CAM-R04, letto per TIPO di documento (decisione di Fabio 2/12/2026)
   max_tipi_documento_per_richiesta: 5   # ogni tipo si chiede per ciascun CIG della lista  (ACO 0.7 CAM-R04, LIM-04 tipi_documento_per_richiesta)
   max_cig_per_richiesta: 10             # fino a 10 contratti dello stesso ente in una richiesta (decisione di Fabio 2/12/2026) (ACO CAM-R04b, LIM-04b cig_per_richiesta; modello richiesta_generalizzato-v3)
-  # Il limite vale per ENTE destinatario, non per gestore o dominio PEC (decisione di Fabio del 2/12/2026, DECISIONI.md):
-  # nessun limite per dominio PEC (null; in Accesso Civico Online disattivo di default). Restano 1 ogni 7 giorni per ente
-  # e i limiti della casella mittente.
-  invii_giorno_dominio_pec: null
+  # Limite per dominio PEC destinatario: DECISIONE APERTA (proposta del 2/12/2026, in attesa di Fabio; DECISIONI.md).
+  # I calcoli usano lo scenario di default (prudente, con limite); il riepilogo riporta anche lo scenario senza limite
+  # (scenari_dominio_pec qui sotto). Restano in entrambi 1 richiesta ogni 7 giorni per ente e i limiti della casella.
+  invii_giorno_dominio_pec: 3
+  scenari_dominio_pec:      # nome -> invii al giorno per dominio PEC (null = nessun limite)
+    con_limite: 3           # default prudente, come Accesso Civico Online 0.6 (LIM-05)
+    senza_limite: null      # proposta: il limite vale solo per ente
+  scenario_dominio_pec_default: con_limite
   rampa_campagna: [50, 200, 500]        # invii al giorno per campagna, settimane 1, 2, dalla 3
   giorni_invio: [0, 1, 2, 3, 4]         # lun-ven, 9-12
   niente_vigilia_festivi: true
@@ -78,26 +83,10 @@ perimetro_foia:
     - "Gestori di Pubblici Servizi"
     - "Stazioni Appaltanti"
   quota_pubblica_min: 50
-  cf_esclusi:
-    "04245520376": "Hera S.p.A., società quotata (art. 2-bis c. 2 lett. b)"
-  # Inclusioni manuali motivate (decisione di Fabio del 2/12/2026): enti che le regole automatiche escludono
-  # («Stazioni Appaltanti» di IndicePA senza prova di controllo pubblico nel censimento MEF), con la fonte.
-  inclusioni_manuali:
-    "80118510587":
-      ente: "Associazione Nazionale dei Comuni Italiani (ANCI)"
-      categoria: centrali
-      motivo: "amministrazione del settore S13 (Amministrazioni centrali, «Altre Amministrazioni Centrali») nel censimento MEF delle partecipazioni 2023, dove dichiara le sue partecipate: art. 2-bis c. 1 [da verificare con l'analisi dell'ambito soggettivo]"
-      fonte: "archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv (sha256 c3c29c9d982879248e5f8dfa49b5cf6b63f6703e8839245ed017afe2dd278d2b), righe con Amministrazione Codice Fiscale [80118510587]"
-    "07791571008":
-      ente: "Infratel Italia S.p.A."
-      categoria: societa-pubbliche
-      motivo: "società pubblica del Ministero delle Imprese e del Made in Italy, controllata al 100 % da Invitalia (a sua volta partecipata dal MEF nel censimento 2023): controllo pubblico, art. 2-bis c. 2 lett. b"
-      fonte: "https://www.infratelitalia.it/ (archiviata il 2/12/2026, sha256 d25c0e2a7512ed3131800ffc7008884fcf8fb4453606eb5eb03cb6957af4df2e) e https://www.infratelitalia.it/chi-siamo (sha256 6d0a8c3f00f51338b443f39656e337845324ac606fdbea828dc8925aac7116b9): «Controllata al 100% da Invitalia»"
-    "17628991006":
-      ente: "Autostrade dello Stato S.p.A."
-      categoria: societa-pubbliche
-      motivo: "società in house del Ministero delle infrastrutture e dei trasporti, interamente controllata dal MEF: controllo pubblico, art. 2-bis c. 2 lett. b"
-      fonte: "https://www.autostradestato.it/it/chi-siamo.html (archiviata il 2/12/2026, sha256 4d65c61772a9ec3c5ac595329870e956381c18063f50aede63719014254333a3): «società in-house del Ministero delle infrastrutture e dei trasporti, interamente controllata dal Ministero dell'Economia e delle Finanze»"
+  # Niente inclusioni o esclusioni «a mano» (Fabio, 2/12/2026): ogni ente entra o esce solo per un criterio verificato
+  # dell'art. 2-bis d.lgs. 33/2013, con la fonte primaria, in config/ambito_soggettivo.yaml (schede per ente e regole) e
+  # dati/ambito-soggettivo/enti.csv. Tolti cf_esclusi (Hera: esclusa dal flag MEF «azioni quotate» e dalla sua scheda) e
+  # inclusioni_manuali (ANCI, Infratel Italia, Autostrade dello Stato: ora verificate nelle schede, ambito soggettivo 0.3).
   indicepa_expand:
     run: indicepa-expand-extension-2026-12r1
     metodo: indicepa-expand-extension-0.5.1
@@ -113,8 +102,10 @@ perimetro_foia:
 pec_enti:
   tabella: dati/accesso-civico/pec-enti.csv
   attendibilita_ammesse: [V, R]
-# Analisi giuridica dell'ambito soggettivo (altro agente, in corso): se il file esiste lo strumento ne riporta lo sha256
-# fra gli ingressi; la sua integrazione nelle regole si decide quando è pronta.
+# Analisi giuridica dell'ambito soggettivo (tools/verifiche/ambito_soggettivo.py): entrano gli enti scartati che l'analisi
+# classifica «includere»; gli altri esiti restano scarti con l'esito nel motivo. Le inclusioni ancora a livello R
+# (consorzi di bonifica per nome, controllate del gruppo FS per nome, alcune schede) sono elencate nella pagina
+# dell'ambito soggettivo come da verificare: proposta per Fabio se tenerle fuori fino alla verifica.
 ambito_soggettivo: config/ambito_soggettivo.yaml
 
 # Categorie degli enti per le sotto-campagne (da tipologia_istat di IndicePA; la prima regola che corrisponde vince).

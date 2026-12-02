@@ -28,10 +28,19 @@ e le campagne config/accesso-civico/campagne/cmp-ict-*.yaml (formato spesaict.ac
 0.3 (decisioni di Fabio del 2/12/2026, sera):
 - il limite di invio vale per ENTE destinatario: nessun limite per dominio PEC (`limiti.invii_giorno_dominio_pec: null`,
   come la politica di invio di Accesso Civico Online); restano 1 richiesta ogni 7 giorni per ente e la casella;
-- inclusioni manuali motivate (`perimetro_foia.inclusioni_manuali`: ANCI, Infratel Italia, Autostrade dello Stato);
+- (tolte nella 0.4) inclusioni manuali motivate di ANCI, Infratel Italia, Autostrade dello Stato;
 - PEC degli enti che ne sono privi dalla tabella di tools/accesso_civico/pec_enti.py (`pec_enti.tabella`, [V]/[R]);
 - analisi dell'ambito soggettivo (config/ambito_soggettivo.yaml 0.1, dati/ambito-soggettivo/enti.csv): entrano gli enti
   scartati che l'analisi classifica «includere»; gli altri esiti restano scarti con l'esito annotato nel motivo.
+
+0.4 (correzioni di Fabio del 2/12/2026):
+- niente inclusioni o esclusioni «a mano»: tolti `perimetro_foia.inclusioni_manuali` e `cf_esclusi`; ANCI, Infratel
+  Italia e Autostrade dello Stato entrano o escono solo per la loro scheda verificata in config/ambito_soggettivo.yaml 0.3
+  (Infratel e Autostrade dello Stato: c. 2 lett. b con fonti primarie; ANCI: non c. 2 lett. c, quindi c. 3 e scarto);
+- limite per dominio PEC: decisione aperta. Il calendario si calcola per ogni scenario di `limiti.scenari_dominio_pec`
+  (con_limite = 3 al giorno, senza_limite = nessun limite) incrociato con gli scenari dei giri (minimo, prudente); le
+  chiavi senza suffisso (`ultimo_minimo`, `ultimo_prudente`, `data_*`) sono quelle dello scenario di default
+  (`scenario_dominio_pec_default`, prudente: con limite); le altre hanno il suffisso `__<scenario PEC>`.
 
 Più richieste allo stesso ente nella stessa campagna (oltre i 10 CIG) sono «giri» successivi (in Accesso Civico Online
 un ente compare una volta per campagna, CAM-R03). Un CIG chiesto da una campagna non torna nelle successive
@@ -68,7 +77,7 @@ from pathlib import Path
 
 import yaml
 
-VERSIONE = "0.3"
+VERSIONE = "0.4"
 R = Path(__file__).resolve().parents[2]
 csv.field_size_limit(10 ** 9)
 PROG = R / "config/accesso-civico/campagne-ict.yaml"
@@ -203,11 +212,8 @@ def con_pec(P, e):
 
 
 def controllo_pubblico(P, prog, cf):
-    """-> base del controllo pubblico (testo) o None. Prima le società ICT pubbliche verificate a mano (#82), poi MEF."""
+    """-> base del controllo pubblico (testo) o None. Prima le società ICT pubbliche verificate con le fonti (#82), poi MEF."""
     c = _cf11(cf)
-    im = prog["perimetro_foia"].get("inclusioni_manuali") or {}
-    if c in im or cf in im:
-        return f"inclusione manuale: {(im.get(c) or im.get(cf))['motivo']}"
     if c in P["inhouse"]:
         return f"società ICT pubblica ({P['inhouse'][c]}, dati/inhouse #82)"
     m = P["mef"].get(c)
@@ -313,13 +319,13 @@ def _ente(P, prog, cf, nome="", _liv=0):
     if not a:
         return e, mot
     if a["esito"] != "includere":
-        return e, f"{mot} [ambito soggettivo 0.2: {a['esito']}]" if ":" in mot else f"{mot}: [ambito soggettivo 0.2: {a['esito']}]"
+        return e, f"{mot} [ambito soggettivo: {a['esito']}]" if ":" in mot else f"{mot}: [ambito soggettivo: {a['esito']}]"
     if (cf, "ambito") not in P["visti"]:
         P["visti"].add((cf, "ambito"))
-        P["risolti"].update([f"ambito soggettivo 0.2: includere ({a['tipo']})"])
+        P["risolti"].update([f"ambito soggettivo: includere ({a['tipo']})"])
     e = dict(e or {}, cf=cf)
-    base = (f"ambito soggettivo 0.2: inclusione per decisione ({a['decisione']}); qualificazione {a['tipo']}"
-            if a.get("decisione") else f"ambito soggettivo 0.2: {a['tipo']} ({a['base_giuridica']})")
+    base = (f"ambito soggettivo: {a['tipo']} ({a['base_giuridica']}; criterio: {a['decisione']})"
+            if a.get("decisione") else f"ambito soggettivo: {a['tipo']} ({a['base_giuridica']})")
     if e.get("pec"):
         return dict(e, base=base, categoria=categoria(prog, e.get("tipologia_istat", "")), dominio=e["pec"].split("@")[-1]), None
     e = {"cf": cf, "codice_ipa": e.get("codice_ipa", ""), "ente": e.get("ente") or a["denominazione"], "pec": "",
@@ -336,8 +342,6 @@ def _ente_regole(P, prog, cf, nome="", _liv=0):
     pf = prog["perimetro_foia"]
     c = _cf11(cf)
     nota = (lambda k: P["risolti"].update([k]) if (cf, k) not in P["visti"] and not P["visti"].add((cf, k)) else None)
-    if cf in (pf.get("cf_esclusi") or {}) or c in (pf.get("cf_esclusi") or {}):
-        return {"cf": cf, "ente": nome}, f"società quotata: {pf['cf_esclusi'].get(cf) or pf['cf_esclusi'][c]}"
     m = P["mef"].get(c)
     base = controllo_pubblico(P, prog, cf)
     if m and m["quotata"] and not base:
@@ -352,12 +356,10 @@ def _ente_regole(P, prog, cf, nome="", _liv=0):
                 return e, f"{k}: {e['tipologia_amm']} (art. 2-bis c. 3, solo attività di pubblico interesse)"
             e["base"] = f"IndicePA ({e['tipologia_amm']}) + {base}"
             e["tipologia_istat"] = "Societa' in Conto Economico Consolidato"  # categoria societa-pubbliche
-            nota("IndicePA, inclusione manuale motivata" if base.startswith("inclusione manuale")
-                 else "IndicePA, gestore o stazione appaltante in controllo pubblico")
+            nota("IndicePA, gestore o stazione appaltante in controllo pubblico")
         else:
             nota("IndicePA")
-        im = (pf.get("inclusioni_manuali") or {}).get(c) or (pf.get("inclusioni_manuali") or {}).get(cf) or {}
-        cat = im.get("categoria") or categoria(prog, e["tipologia_istat"])
+        cat = categoria(prog, e["tipologia_istat"])
         if not e["pec"]:
             e2 = con_pec(P, dict(e, categoria=cat))
             if e2:
@@ -797,8 +799,9 @@ def giorno_valido(d, lim):
     return True
 
 
-def simula(richieste, prog, attesa_giri):
-    """Assegna una data stimata a ogni richiesta. Ordine: campagna, priorità della sotto-campagna, giro, importo."""
+def simula(richieste, prog, attesa_giri, lim_dominio=None):
+    """Assegna una data stimata a ogni richiesta. Ordine: campagna, priorità della sotto-campagna, giro, importo.
+    lim_dominio: invii al giorno per dominio PEC (None = nessun limite)."""
     lim, cas = prog["limiti"], prog["casella"]
     gap = lim["giorni_fra_richieste_per_ente"]
     cap = cas["caselle"] * cas["max_per_giorno"]
@@ -826,7 +829,7 @@ def simula(richieste, prog, attesa_giri):
             if per_camp[k] >= rampa[min(sett, len(rampa) - 1)]:
                 rimasti.append(i)
                 continue
-            if lim.get("invii_giorno_dominio_pec") and per_dom[x["dominio"]] >= lim["invii_giorno_dominio_pec"]:
+            if lim_dominio and per_dom[x["dominio"]] >= lim_dominio:
                 rimasti.append(i)
                 continue
             le = ultimo_ente.get(x["cf"])
@@ -865,9 +868,7 @@ def _base_breve(b):
     if b == "IndicePA":
         return "IndicePA"
     if b.startswith("ambito soggettivo"):
-        return "ambito soggettivo 0.2: includere"
-    if "inclusione manuale" in b:
-        return "IndicePA, inclusione manuale motivata"
+        return "ambito soggettivo: includere"
     if b.startswith("IndicePA (") and "ricondotto" not in b:
         return "IndicePA, gestore o stazione appaltante in controllo pubblico"
     if "ricondotto" in b:
@@ -884,8 +885,14 @@ def main():
     prog = programma()
     camps = campagne(prog)
     richieste, scarti, conti, ingressi, meta_bd, risolti = costruisci(prog, camps, "--rifai-bdncp" in sys.argv)
-    date = {sc: simula(richieste, prog, g) for sc, g in prog["scenari"].items()}
     lim = prog["limiti"]
+    sdp = lim.get("scenari_dominio_pec") or {"con_limite": lim.get("invii_giorno_dominio_pec")}
+    sdef = lim.get("scenario_dominio_pec_default") or next(iter(sdp))
+    # chiavi senza suffisso = scenario PEC di default (prudente); le altre con «__<scenario PEC>»
+    date = {}
+    for sp, ld in sorted(sdp.items(), key=lambda kv: kv[0] != sdef):
+        for sc, g in prog["scenari"].items():
+            date[sc if sp == sdef else f"{sc}__{sp}"] = simula(richieste, prog, g, ld)
     out = R / f"esiti/{data}/accesso-civico/campagne"
     out.mkdir(parents=True, exist_ok=True)
 
@@ -909,6 +916,8 @@ def main():
 
     rie = {"formato": "spesaict.accesso-civico-campagne-ict/1", "versione": VERSIONE, "data": data,
            "programma": {k: prog[k] for k in ("limiti", "casella", "inizio_ipotetico", "scenari", "ordine_campagne")},
+           "scenari_dominio_pec": {"default": sdef, "valori": sdp,
+                                   "nota": "decisione aperta (Fabio): chiavi senza suffisso = default; altre con __<scenario>"},
            "campagne": {}, "totale": riass(range(len(richieste))), "ingressi": ingressi,
            "bdncp": {k: meta_bd.get(k) for k in ("righe", "zip")} if meta_bd else None}
     rie["programma"]["inizio_ipotetico"] = str(prog["inizio_ipotetico"])
@@ -1022,7 +1031,11 @@ def main():
         w.writeheader()
         w.writerows(sorted(scarti, key=lambda s: (s["campagna"], s["motivo"], -s["importo"])))
     t = rie["totale"]
-    print(f"{t['richieste']} richieste a {t['enti']} enti; fine minimo {t.get('ultimo_minimo')}, prudente {t.get('ultimo_prudente')}")
+    print(f"{t['richieste']} richieste a {t['enti']} enti; fine minimo {t.get('ultimo_minimo')}, prudente {t.get('ultimo_prudente')} "
+          f"(dominio PEC {sdef})")
+    for sp in sdp:
+        if sp != sdef:
+            print(f"  scenario dominio PEC {sp}: fine minimo {t.get(f'ultimo_minimo__{sp}')}, prudente {t.get(f'ultimo_prudente__{sp}')}")
     for cid, c in rie["campagne"].items():
         print(f"  {c['lettera']} {cid}: {c['richieste']} richieste, {c['enti']} enti, {c['cig']} CIG, {c['importo'] / 1e6:.1f} M€, "
               f"fine {c.get('ultimo_minimo')} / {c.get('ultimo_prudente')}; scarti {c['scarti']['unita']}")

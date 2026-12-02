@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Ambito soggettivo dell'accesso civico per gli enti esclusi o incerti delle campagne ICT (#86). Versione 0.2 (2/12/2026).
+"""Ambito soggettivo dell'accesso civico per gli enti esclusi o incerti delle campagne ICT (#86). Versione 0.3 (2/12/2026).
 
+0.3: niente inclusioni «a mano» (Fabio, 2/12/2026): la colonna `verifica` riporta anche la catena di controllo (`catena`)
+e le condizioni del c. 2 lett. c (`lett_c`) delle schede; il campo `decisione` resta solo per i criteri decisi (es.
+criterio_quotate), mai per includere un singolo ente.
 0.2: una scheda per ente può fissare `esito` (con `decisione`, es. «Fabio 2/12/2026»): l'esito deciso vince su quello
 del tipo, che resta come qualificazione giuridica; colonna `decisione` in enti.csv. Schede `obbligazioni` (verifica dei
 titoli quotati emessi entro il 31/12/2015) riportate nella colonna `verifica`.
@@ -31,7 +34,7 @@ from pathlib import Path
 
 import yaml
 
-VERSIONE = "0.2"
+VERSIONE = "0.3"
 R = Path(__file__).resolve().parents[2]
 CONF = R / "config/ambito_soggettivo.yaml"
 MEF = R / ("archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/"
@@ -146,7 +149,11 @@ def main():
             "motivazione": mot, "motivo_campagne": "; ".join(f"{k} ({n})" for k, n in e["motivi"].most_common()),
             "campagne": "".join(sorted(e["campagne"])), "cig": len(e["cig"]),
             "importo": round(e.get("importo_prec") or sum(e["cig"].values())),
-            "verifica": (f"obbligazioni ante-2016: {ob['esito']}" if ob else t.get("verifica", "")),
+            "verifica": "; ".join(x for x in (
+                f"obbligazioni ante-2016: {ob['esito']}" if ob else "",
+                "catena: " + " ← ".join(f"{c['socio']} {c['quota']}" for c in sch["catena"]) if sch.get("catena") else "",
+                "lett. c: " + ", ".join(f"{k}={v}" for k, v in sch["lett_c"].items()) if sch.get("lett_c") else "",
+            ) if x) or t.get("verifica", ""),
             "decisione": sch.get("decisione", "")})
     righe.sort(key=lambda r: (-r["importo"], r["cf"]))
     OUT.parent.mkdir(parents=True, exist_ok=True)

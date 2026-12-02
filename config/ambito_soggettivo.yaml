@@ -7,11 +7,23 @@
 # Lo usa tools/verifiche/ambito_soggettivo.py, che produce dati/ambito-soggettivo/enti.csv dagli scarti delle campagne.
 # Pagina: sito/content/progetto/ambito-soggettivo-accesso-civico.md
 formato: spesaict.ambito-soggettivo/1
-versione: "0.2"
+versione: "0.3"
 data: 2026-12-02
 stato: proposta   # diventa «approvata» solo con decisione di Fabio in DECISIONI.md
 # 0.2 (2/12/2026, decisione di Fabio): una società è «quotata» per strumenti diversi dalle azioni solo se ha ANCORA IN
 # CIRCOLAZIONE uno strumento emesso entro il termine della lett. p e quotato su un mercato regolamentato (criterio_quotate).
+# 0.3 (2/12/2026, correzione di Fabio): niente inclusioni «a mano». Un ente entra o esce solo per un criterio dell'art. 2-bis
+# (criterio_ambito) verificato su fonte primaria; ciò che non si conferma resta [R] e l'ente resta FUORI fino a verifica.
+# ANCI, Infratel Italia e Autostrade dello Stato non sono più «incluse per decisione»: schede verificate (prove in enti/).
+
+# ------------------------------------------------------------------ criterio per includere o escludere un ente
+criterio_ambito:
+  decisione: "Fabio, 2/12/2026: ogni ente entra o esce solo per criterio verificato; niente inclusioni a mano"
+  c2_lett_b: "società in controllo pubblico (art. 2 c. 1 lett. b e m TUSP: controllo ex art. 2359 c.c. di una o più PA, anche indiretto) con catena di controllo provata da fonte primaria (bilancio, statuto, Registro imprese, prospetto approvato, legge o DPCM istitutivo, censimento MEF delle partecipazioni) e non «quotata» (criterio_quotate, anche per le società della catena)"
+  c2_lett_c: "associazione, fondazione o ente di diritto privato con TUTTE le condizioni: bilancio > 500.000 €; attività finanziata in modo maggioritario da PA per almeno 2 esercizi consecutivi nell'ultimo triennio; totalità dei titolari o dei componenti dell'organo di amministrazione o di indirizzo designata da PA (dallo statuto)"
+  c3: "altrimenti, se esercita funzioni amministrative, produce beni o servizi per PA o gestisce servizi pubblici: solo attività di pubblico interesse → esito includere-pubblico-interesse, ESCLUSO dalle campagne, esclusione registrata come problema in R93"
+  non_verificato: "una condizione non confermata da fonte primaria si marca [R]: l'ente resta fuori (esito incerto) fino a verifica"
+  livello: V
 
 # ------------------------------------------------------------------ criterio per le emittenti di strumenti diversi dalle azioni
 criterio_quotate:
@@ -127,6 +139,37 @@ fonti:
     file: "archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv"
     livello: R
     nota: "il flag «Emittente Strumenti Quotati» non dice né la data di emissione né se il mercato è regolamentato: Invitalia è SI con un'emissione del 2017, quindi il flag da solo non prova la definizione dell'art. 2 lett. p TUSP"
+
+  dl121-2021-art2:
+    titolo: "d.l. 10 settembre 2021, n. 121 (conv. l. 156/2021), art. 2 c. 2-sexies: costituzione di una società «interamente controllata dal Ministero dell'economia e delle finanze e soggetta al controllo analogo» del MIT (Autostrade dello Stato)"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2021-09-10;121~art2!vig="
+    prova: report/metodo/prove-ambito-soggettivo/enti/dl121-2021-art2-normattiva-20261202.html
+    livello: V
+  ads-dpcm-statuto-bilancio:
+    titolo: "Autostrade dello Stato S.p.A.: DPCM 9/4/2024 di costituzione («è costituita la società per azioni denominata “Autostrade dello Stato S.p.a.” ... interamente controllata dal Ministero dell'economia e delle finanze»), statuto («La Società è interamente partecipata dal Ministero dell'economia e delle finanze», capitale 50 M€ in 2.500.000 azioni), bilancio 2024 (cf 17628991006, costituita ai sensi dell'art. 2 c. 2-sexies d.l. 121/2021) e pagina «chi siamo»"
+    url: "https://www.autostradestato.it/it/societa-trasparente/disposizioni-generali/atti-generali/atto-costitutivo-e-statuto.html"
+    prova: "report/metodo/prove-ambito-soggettivo/enti/ads-dpcm-2024-04-09.pdf, ads-statuto.pdf, ads-bilancio-2024.pdf, ads-chi-siamo-20261202.html (SHA256SUMS; DPCM e statuto sono scansioni: testo letto con OCR tesseract ita)"
+    livello: V
+  invitalia-prospetto-2025:
+    titolo: "Invitalia, prospetto del prestito obbligazionario 2025 (approvato per l'ammissione alla Borsa del Lussemburgo): «Invitalia is a publicly owned company limited by shares and its sole shareholder is the Ministry of the Economy and Finance»; «Infratel Italia S.p.A. ..., wholly owned by Invitalia, ... is now an in-house company of the MIMIT»; Infratel è una delle «Material Subsidiaries» al 31/12/2024"
+    url: "https://www.invitalia.it/"
+    prova: report/metodo/prove-ambito-soggettivo/obbligazioni/invitalia-prospectus-2025.pdf
+    livello: V
+  gleif-lei:
+    titolo: "GLEIF, ricerca dei LEI (API lei-records, filtro fulltext): nessun LEI per Infratel Italia né per Autostrade dello Stato al 2/12/2026; senza LEI un emittente non può avere strumenti su una sede di negoziazione UE censiti in ESMA FIRDS (dal 3/1/2018)"
+    url: "https://api.gleif.org/api/v1/lei-records?filter[fulltext]=<nome>"
+    prova: "report/metodo/prove-ambito-soggettivo/enti/infratel-gleif-lei-20261202.json, ads-gleif-lei-20261202.json"
+    livello: V
+  anci-statuto-2024:
+    titolo: "ANCI, statuto 2024 (portale «Amministrazione trasparente» di ANCI): artt. 5, 6, 15, 16, 17, 18 (requisiti per gli organi, Consiglio nazionale, Comitato direttivo)"
+    url: "https://anci.portaletrasparenza.net/download/attachment/7485/o_1ih88e1a5vb4151uc37m11sphg.pdf"
+    prova: report/metodo/prove-ambito-soggettivo/enti/anci-statuto-2024.pdf
+    livello: V
+  anci-consuntivi-2023-2025:
+    titolo: "ANCI, bilanci consuntivi 2023, 2024 e 2025 (relazione: valore della produzione, quote associative per tipo di socio, schede dei progetti con ente finanziatore e importo a bilancio)"
+    url: "https://anci.portaletrasparenza.net/it/trasparenza/bilanci/bilancio.html"
+    prova: "archivio content-addressed, sha256 in report/metodo/prove-ambito-soggettivo/enti/LAVORO-SHA256SUMS; calcolo in tools/verifiche/ambito_anci_lett_c.py, esito in esiti/2026-12-02/ambito-soggettivo/anci-lett-c.json"
+    livello: V
 
 # ------------------------------------------------------------------ tipi di soggetto
 # norme: trasparenza (obblighi di pubblicazione d.lgs. 33/2013), acs (accesso civico semplice, art. 5 c. 1),
@@ -413,21 +456,27 @@ enti:
   "07791571008":
     denominazione: "Infratel Italia S.p.A."
     tipo: societa-controllo-pubblico
-    motivazione: "100 % Invitalia (100 % MEF), in house del MIMIT. Si dichiara esclusa dal d.lgs. 33/2013 da luglio 2017 come controllata di Invitalia emittente: vale lo stesso dubbio di Invitalia [S]. Inclusa per decisione di Fabio del 2/12/2026; con la verifica 0.2 Invitalia non è «quotata» (nessun titolo prima del 2016), quindi anche Infratel è in controllo pubblico non per il tramite di quotate; aspettarsi comunque un diniego motivato con art. 2-bis c. 2 lett. b e art. 26 TUSP"
-    fonti: [infratel-societa-trasparente, tusp-art2, tusp-art26c5]
-    livello: R
+    motivazione: "c. 2 lett. b [V]. Catena di controllo: Infratel «wholly owned by Invitalia», Invitalia «sole shareholder ... the Ministry of the Economy and Finance» (prospetto Invitalia 2025, fonte primaria; conferma: pagina «chi siamo» di Infratel, «Controllata al 100% da Invitalia», sha256 6d0a8c3f…). Nessuna società della catena è «quotata»: Invitalia non ha titoli emessi entro il 31/12/2015 (scheda Invitalia, criterio_quotate) e Infratel non ha un LEI (GLEIF, 2/12/2026), quindi nessuno strumento proprio su una sede di negoziazione UE. Si dichiara esclusa dal d.lgs. 33/2013 dal luglio 2017 (art. 2-bis c. 2 lett. b e art. 26 TUSP): diniego prevedibile, argomento in R93"
+    catena: [{socio: "Invitalia S.p.A. (05678721001)", quota: "100 %", fonte: invitalia-prospetto-2025}, {socio: "Ministero dell'economia e delle finanze", quota: "100 % di Invitalia", fonte: invitalia-prospetto-2025}]
+    esito: includere
+    fonti: [invitalia-prospetto-2025, gleif-lei, infratel-societa-trasparente, tusp-art2, dlgs33-art2bis]
+    livello: V
   "80118510587":
     denominazione: "Associazione nazionale dei Comuni italiani (ANCI)"
-    tipo: pa
-    motivazione: "associazione di Comuni: l'art. 1 c. 2 d.lgs. 165/2001 comprende i Comuni «e loro consorzi e associazioni» [V sul testo]; è nel settore S13 del censimento MEF 2023 [R]. Se non fosse c. 1, sarebbe c. 2 lett. c (bilancio, finanziamento e organi designati da Comuni) [da verificare su statuto e bilancio]. Inclusa per decisione di Fabio del 2/12/2026"
-    fonti: [dlgs165-art1c2, dlgs33-art2bis, mef-partecipazioni-2023]
-    livello: R
+    tipo: ente-privato-pubblico-interesse
+    motivazione: "Associazione di diritto privato; verificate le tre condizioni del c. 2 lett. c (tools/verifiche/ambito_anci_lett_c.py 0.1): 1) bilancio > 500.000 € [V: valore della produzione 44,2 M€ nel 2023, 51,5 M€ nel 2024, 53,5 M€ nel 2025]; 2) finanziamento maggioritario da PA [V, conto prudente: quote di Comuni e Città metropolitane più progetti con ente finanziatore PA = 70,0 % nel 2023, 68,2 % nel 2024, 87,4 % nel 2025]; 3) totalità dell'organo di amministrazione o di indirizzo designata da PA: NO [V sul testo dello statuto 2024; qualificazione S]: il Comitato direttivo comprende «altri membri designati dal Presidente dell'ANCI» e i «titolari delle deleghe politiche attribuite dal Presidente dell'ANCI» (art. 18.1), il Consiglio nazionale copre i posti vacanti per «cooptazione deliberate dal Consiglio Nazionale stesso» (art. 15.5): designazioni di ANCI, non di PA, anche se i designati devono essere amministratori comunali (art. 5). Quindi non c. 2 lett. c: c. 3 (attività di pubblico interesse), esclusa dalle campagne ed esclusione registrata in R93. Restano due domande per gli avvocati: se l'art. 1 c. 2 d.lgs. 165/2001 («i Comuni ... e loro consorzi e associazioni») renda ANCI una PA (c. 1), e se l'elezione da parte delle assemblee dei Comuni soci valga come designazione da PA [S]. ANCI pubblica una sezione «Amministrazione trasparente» e un regolamento sull'accesso civico (anci.portaletrasparenza.net)"
+    lett_c: {bilancio_oltre_500k: true, finanziamento_pa_maggioritario: {2023: 0.700, 2024: 0.682, 2025: 0.874}, organo_tutto_designato_da_pa: false}
+    esito: includere-pubblico-interesse
+    fonti: [anci-statuto-2024, anci-consuntivi-2023-2025, dlgs33-art2bis, dlgs165-art1c2]
+    livello: V
   "17628991006":
     denominazione: "Autostrade dello Stato S.p.A."
     tipo: societa-controllo-pubblico
-    motivazione: "costituita ai sensi dell'art. 2 c. 2-sexies d.l. 121/2021 (DPCM 9/4/2024 [R]), in house del MIT, interamente del MEF: società in controllo pubblico, c. 2 lett. b. Inclusa per decisione di Fabio del 2/12/2026"
-    fonti: [dlgs33-art2bis, tusp-art2]
-    livello: R
+    motivazione: "c. 2 lett. b [V]. Interamente controllata dal MEF e in house del MIT: art. 2 c. 2-sexies d.l. 121/2021 (normattiva), DPCM 9/4/2024 di costituzione, statuto («interamente partecipata dal Ministero dell'economia e delle finanze»), bilancio 2024 (cf 17628991006), pagina «chi siamo». Costituita nel 2024: nessuno strumento emesso entro il 31/12/2015, quindi non «quotata»; nessun LEI (GLEIF, 2/12/2026). Pubblica una sezione «Società trasparente» con l'accesso civico semplice e generalizzato"
+    catena: [{socio: "Ministero dell'economia e delle finanze", quota: "100 %", fonte: ads-dpcm-statuto-bilancio}]
+    esito: includere
+    fonti: [dl121-2021-art2, ads-dpcm-statuto-bilancio, gleif-lei, dlgs33-art2bis, tusp-art2]
+    livello: V
   "80208450587":
     denominazione: "ANAS S.p.A."
     tipo: societa-controllo-pubblico
