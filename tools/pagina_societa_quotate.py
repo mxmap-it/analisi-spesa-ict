@@ -24,7 +24,7 @@ from pathlib import Path
 
 import yaml
 
-VERSIONE = "0.2"
+VERSIONE = "0.3"
 R = Path(__file__).resolve().parents[1]
 CONF = R / "config/ambito_soggettivo.yaml"
 PROVE = R / "report/metodo/prove-ambito-soggettivo"
@@ -40,14 +40,26 @@ GH = "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/"
 FORMATO = "spesaict.ambito-soggettivo-dati/1"
 MIC = {"XMSM": "Euronext Dublin, Main Securities Market (regolamentato)", "XLUX": "Borsa del Lussemburgo (regolamentato)",
        "WBAH": "Borsa di Vienna, Amtlicher Handel (regolamentato)", "MOTX": "Borsa Italiana MOT (regolamentato)"}
-REGISTRO = [("0.2", "2/12/2026", "regola della capogruppo con catena provata (controllate del Gruppo FS dal bilancio "
+REGISTRO = [("0.3", "2/12/2026", "analisi giuridica del progetto (rendiconto /rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/): "
+             "per ogni scheda conclusione (inclusa, inclusa con rischio alto, esclusa) e rischio di diniego; nel blocco «Ambito di "
+             "applicazione» delle società a rischio alto le basi in subordine (art. 2-bis c. 3 d.lgs. 33/2013, art. 35 c. 1 "
+             "d.lgs. 36/2023); Cons. Stato 7896/2022 letta per intero, d.l. 50/2022 art. 52 c. 1-bis sul testo (#86)"),
+            ("0.2", "2/12/2026", "regola della capogruppo con catena provata (controllate del Gruppo FS dal bilancio "
              "consolidato FS 2025, identità del cf da GLEIF) e pagina indice dei dati aperti (#86)"),
             ("0.1", "2/12/2026", "prima versione: quadro normativo, criterio della circolazione, una scheda per ognuna delle 22 "
              "società verificate con catena di controllo, tabella dei titoli e prove con sha256; dati aperti ambito.json, "
              "ambito.csv, titoli.csv con schema (#86)")]
 ESITI = {"includere": "dentro: l'accesso civico si applica", "escludere": "fuori: «società quotata» o partecipata da quotata",
          "includere-pubblico-interesse": "solo attività di pubblico interesse (c. 3): fuori dalle campagne",
-         "incerto": "incerto: da verificare", "includere-ente-di-appartenenza": "richiesta all'ente di appartenenza"}
+         "incerto": "incerto: da verificare", "includere-ente-di-appartenenza": "richiesta all'ufficio che detiene gli atti, intestata all'ente di appartenenza"}
+RENDICONTO = "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/"
+CONCLUSIONI = {"inclusa": "inclusa", "inclusa-rischio-alto": "inclusa con rischio alto di diniego", "esclusa": "esclusa"}
+SUBORDINE = ("In subordine, la richiesta è proposta ai sensi dell'art. 2-bis, comma 3, del d.lgs. 33/2013, trattandosi di dati e "
+             "documenti relativi a contratti pubblici affidati con il codice dei contratti (attività di pubblico interesse "
+             "disciplinata dal diritto nazionale e dell'Unione europea), e dell'art. 35, comma 1, del d.lgs. 36/2023, che "
+             "richiama gli artt. 5 e 5-bis del d.lgs. 33/2013 per l'accesso agli atti delle procedure di affidamento e di "
+             "esecuzione (applicabile anche ai settori speciali per l'art. 141, comma 3, lettera c). In caso di diniego per "
+             "motivi di ambito soggettivo si chiede di indicare la norma e, per ciascuno dei titoli elencati, il motivo.")
 
 
 def sha(p):
@@ -112,9 +124,12 @@ def conclusione(e, titoli, termine):
     fatto = (f"gli strumenti finanziari diversi dalle azioni emessi entro il {t} e quotati in un mercato regolamentato "
              "risultano tutti rimborsati o scaduti" if ante else
              f"non risultano strumenti finanziari diversi dalle azioni emessi entro il {t} e quotati in un mercato regolamentato")
-    return (f"Dalle fonti indicate {fatto}: secondo questa analisi codesta società non è «società quotata» ai sensi "
-            "dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del "
-            "d.lgs. 33/2013.")
+    frase = (f"Dalle fonti indicate {fatto}: secondo questa analisi codesta società non è «società quotata» ai sensi "
+             "dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del "
+             "d.lgs. 33/2013.")
+    if (e.get("analisi_giuridica") or {}).get("conclusione") == "inclusa-rischio-alto":   # 0.3: basi in subordine
+        frase += " " + SUBORDINE
+    return frase
 
 
 def record(cf, e, conf, S):
@@ -149,6 +164,7 @@ def record(cf, e, conf, S):
         "controllo": ctrl.get("testo"), "controllo_livello": ctrl.get("livello"),
         "categoria_richiesta": CATEGORIA_RICHIESTA.get(e["tipo"]),
         "conclusione_richiesta": conclusione({**e, "esito": e.get("esito") or t["esito"]}, titoli, termine),
+        "analisi_giuridica": e.get("analisi_giuridica"),
     }
 
 
@@ -186,7 +202,8 @@ def schema():
                              "controllo": {"type": ["string", "null"]}, "controllo_livello": {"enum": ["V", "R", None]},
                              "categoria_richiesta": {"type": ["string", "null"]},
                              "conclusione_richiesta": {"type": ["string", "null"],
-                                                       "description": "frase per il blocco «Ambito di applicazione»; null = nessun blocco"}}}}},
+                                                       "description": "frase per il blocco «Ambito di applicazione»; null = nessun blocco"},
+                             "analisi_giuridica": {"type": ["object", "null"], "description": "esito dell'analisi giuridica del progetto (da revisione legale): conclusione inclusa / inclusa-rischio-alto / esclusa, rischio di diniego, rendiconto, nota"}}}}},
             "$defs": {"prova": {"type": ["object", "null"], "properties": {
                 "file": {"type": ["string", "null"]}, "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
                 "url": {"type": ["string", "null"]}, "nota": {"type": ["string", "null"]}}}}}
@@ -228,21 +245,21 @@ gruppo: documenti
 | [d.lgs. 33/2013, art. 2-bis c. 2 lett. b]({F['dlgs33-art2bis']['url']}) | trasparenza e accesso civico «in quanto compatibile» alle società in controllo pubblico, **escluse** «le società quotate come definite dall'articolo 2, comma 1, lettera p)» del TUSP «nonché ... le società da esse partecipate, salvo che queste ultime siano, non per il tramite di società quotate, controllate o partecipate da amministrazioni pubbliche» | [V] |
 | [d.lgs. 175/2016 (TUSP), art. 2 c. 1 lett. p]({F['tusp-art2']['url']}) | «società quotate»: quelle che emettono azioni quotate in mercati regolamentati e «le società che hanno emesso, alla data del 31 dicembre 2015, strumenti finanziari, diversi dalle azioni, quotati in mercati regolamentati» | [V] |
 | [TUSP, art. 26 c. 5-bis]({F['tusp-art26c5bis']['url']}) | alle emittenti di strumenti diversi dalle azioni le esenzioni «continuano ad applicarsi» anche «in virtù della proroga dello strumento finanziario o di successive emissioni effettuate in sostanziale continuità» | [V] testo ([prova]({GH}{F['tusp-art26c5bis']['prova']})) |
-| d.l. 50/2022, art. 52 c. 1-bis (l. 91/2022) | per le società del comparto energetico il termine della lett. p è il **31/12/2021** | [V] sul testo dell'art. 2 TUSP annotato da normattiva; testo dell'art. 52 [da verificare] |
+| d.l. 50/2022, art. 52 c. 1-bis (l. 91/2022) | per le società del comparto energetico il termine della lett. p è il **31/12/2021** | [V] sul testo dell'art. 52 (normattiva, [prova]({GH}report/metodo/prove-ambito-soggettivo/analisi-giuridica/dl50-2022-art52-normattiva-20261202.html)) |
 | [TAR Lazio, sez. III, n. 7333/2021]({F['tar-lazio-7333-2021']['url']}) (RAI) | la RAI, che emette strumenti quotati dal 28/5/2015, è «società quotata»: accesso civico inammissibile; resta l'accesso documentale (l. 241/1990), perché è gestore di pubblico servizio | [V] ([prova]({GH}{F['tar-lazio-7333-2021']['prova']})); il numero della sentenza è dal nome del file [da verificare] |
-| Consiglio di Stato, sez. VI, n. 7896/2022 e n. 2655/2022 (RAI) | conferma l'esclusione della RAI dall'accesso civico | [R] letto su una banca dati, [da verificare] sul testo ufficiale |
+| Consiglio di Stato, sez. VI, n. 2655/2022 e n. 7896/2022 (RAI) | la 2655 (appello sul caso della 7333/2021) dichiara manifestamente infondata la questione di costituzionalità dell'art. 2-bis c. 2 lett. b per le «società in controllo pubblico che hanno emesso strumenti quotati»; la 7896 (istanza del 2019, quando il titolo 2015 era in circolazione) la richiama | 2655 [R] (massima); 7896 [V] testo integrale su copia non istituzionale ([prova]({GH}report/metodo/prove-ambito-soggettivo/analisi-giuridica/cds-vi-7896-2022-eius-20261202.html)) |
 | [ANAC, atto di segnalazione n. 3/2020]({F['anac-segnalazione-3-2020']['url']}) | l'esclusione delle emittenti di obbligazioni è un difetto di coordinamento: propone di escludere solo le società con azioni quotate | [V] ([prova]({GH}{F['anac-segnalazione-3-2020']['prova']})) |
 
 ## Perché alcune società restano escluse e altre no
 
-**Il criterio della circolazione (decisione di Fabio del 2/12/2026, lettura [S]).** {cq['regola'][0].upper()}{cq['regola'][1:]}.
+**Il criterio della circolazione (criterio generale di Fabio del 2/12/2026, lettura [S]).** L'applicazione a ciascuna società è l'esito dell'[analisi giuridica del progetto]({RENDICONTO}) (da revisione legale), non una decisione puntuale. {cq['regola'][0].upper()}{cq['regola'][1:]}.
 
 - **Restano escluse** le società che hanno **ancora in circolazione** un titolo emesso entro il termine e quotato su un mercato regolamentato: per queste la lett. p si applica senza dubbi, oggi come nel 2015. Oggi sono Cassa depositi e prestiti, SACE, Alto Garda Servizi, Alperia e Dolomiti Energia.
 - **Le riportiamo dentro** quando quei titoli sono **tutti rimborsati** e restano solo emissioni successive: la società non ha più strumenti «emessi al 31 dicembre 2015» sul mercato, e il motivo dell'esclusione (le regole di mercato al posto della trasparenza) non c'è più. Si qualifica allora per il controllo: c. 2 lett. b se è in controllo pubblico, c. 3 se è solo partecipata.
 - **Le controllate** seguono la capogruppo: sono escluse come «partecipate da quotata» solo se la capogruppo resta quotata. Si verificano anche i loro titoli.
 - **Mercato regolamentato.** {cq['mercato_regolamentato'][0].upper()}{cq['mercato_regolamentato'][1:]}.
 
-**Gli argomenti contrari** (domanda per gli avvocati, [R93](/progetto/raccomandazioni/)). {cq['dubbio_giuridico'][0].upper()}{cq['dubbio_giuridico'][1:]}. Per questo le richieste alle società «riportate dentro» vanno preparate sapendo che un diniego è possibile, e il blocco «Ambito di applicazione» chiede di motivarlo titolo per titolo.
+**Gli argomenti contrari** (domanda per gli avvocati, [R93](/progetto/raccomandazioni/)). {cq['dubbio_giuridico'][0].upper()}{cq['dubbio_giuridico'][1:]}. Per questo le richieste alle società «riportate dentro» vanno preparate sapendo che un diniego è possibile, e il blocco «Ambito di applicazione» chiede di motivarlo titolo per titolo. L'[analisi giuridica]({RENDICONTO}) giudica **più probabile, in giudizio, la lettura come fatto storico** (la sola giurisprudenza, sulla RAI, riguarda un'istanza successiva al rimborso): le società che hanno rimborsato titoli ante-termine restano dentro, ma **con rischio alto di diniego**, e il blocco aggiunge le basi in subordine (art. 2-bis c. 3; art. 35 c. 1 d.lgs. 36/2023).
 
 ## Metodo e fonti
 
@@ -253,12 +270,15 @@ gruppo: documenti
 
 ## Le società
 
-| società | esito | titoli entro il termine ancora in circolazione | livello |
-|---|---|---|---|
+| società | esito | analisi giuridica (rischio di diniego) | titoli entro il termine ancora in circolazione | livello |
+|---|---|---|---|---|
 """)
     for r in soc:
         aperti = [x["isin"] or "ISIN ?" for x in r["titoli"] if x.get("entro_termine") and x.get("regolamentato") and x.get("in_circolazione")]
-        w.append(f"| [{r['denominazione']}](#{r['slug']}) | {ESITI.get(r['esito'], r['esito'])} | {', '.join(aperti) or 'nessuno'} | [{r['livello']}] |\n")
+        ag = r.get("analisi_giuridica") or {}
+        agt = (f"[{CONCLUSIONI.get(ag.get('conclusione'), ag.get('conclusione'))}]({RENDICONTO})"
+               + (f" ({ag['rischio_diniego']})" if ag.get("rischio_diniego") not in (None, "-") else "")) if ag else "–"
+        w.append(f"| [{r['denominazione']}](#{r['slug']}) | {ESITI.get(r['esito'], r['esito'])} | {agt} | {', '.join(aperti) or 'nessuno'} | [{r['livello']}] |\n")
     for r in soc:
         w.append(f"""
 ### {r['denominazione']} {{#{r['slug']}}}
@@ -269,6 +289,12 @@ Codice fiscale {r['cf']}. Scheda versione {conf['versione']} del {fonte['data']}
 
 {r['motivazione']}
 """)
+        ag = r.get("analisi_giuridica")
+        if ag:
+            w.append(f"\n**Analisi giuridica del progetto** ([rendiconto]({RENDICONTO}), da revisione legale): "
+                     f"**{CONCLUSIONI.get(ag.get('conclusione'), ag.get('conclusione'))}**"
+                     + (f", rischio di diniego {ag['rischio_diniego']}" if ag.get("rischio_diniego") not in (None, "-") else "")
+                     + f". {ag.get('nota', '')}.\n")
         if r["catena"]:
             w.append("\n**Catena di controllo:** " + " ← ".join(
                 f"{c['socio']} {c['quota']} ([fonte]({(conf['fonti'].get(c.get('fonte')) or {}).get('url', '')}))" for c in r["catena"]) + "\n")

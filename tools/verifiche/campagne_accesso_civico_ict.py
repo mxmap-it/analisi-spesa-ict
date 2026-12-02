@@ -48,6 +48,11 @@ e le campagne config/accesso-civico/campagne/cmp-ict-*.yaml (formato spesaict.ac
 come Accesso Civico Online 0.7 con `invii_giorno_dominio` = 0). Scenario unico: tolti `scenari_dominio_pec` e i suffissi
 `__<scenario PEC>`; restano gli scenari dei giri (minimo, prudente). Se il programma imposta un valore positivo, vale.
 
+0.6 (analisi giuridica del progetto, rendiconto /rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/, 2/12/2026):
+gli uffici con esito «includere-ente-di-appartenenza» (articolazioni di una PA con codice fiscale proprio, art. 2-bis
+c. 1) entrano: la richiesta è intestata all'ente di appartenenza e va all'ufficio che detiene gli atti di gara (art. 5
+c. 3 lett. a d.lgs. 33/2013), al recapito di tools/verifiche/recapiti_pec.py (AOO IndicePA dell'ufficio o successore).
+
 Più richieste allo stesso ente nella stessa campagna (oltre i 10 CIG) sono «giri» successivi (in Accesso Civico Online
 un ente compare una volta per campagna, CAM-R03). Un CIG chiesto da una campagna non torna nelle successive
 (precedenza_cig). Gli enti si risolvono per codice fiscale (IndicePA del mirror, poi indicepa-expand e censimento MEF);
@@ -83,7 +88,7 @@ from pathlib import Path
 
 import yaml
 
-VERSIONE = "0.5"
+VERSIONE = "0.6"
 R = Path(__file__).resolve().parents[2]
 csv.field_size_limit(10 ** 9)
 PROG = R / "config/accesso-civico/campagne-ict.yaml"
@@ -331,16 +336,17 @@ def bdncp(padri, extra, rifai=False):
 def _ente(P, prog, cf, nome="", _liv=0):
     """Come _ente_regole, poi l'analisi dell'ambito soggettivo (config/ambito_soggettivo.yaml 0.1): un ente scartato dalle
     regole automatiche che l'analisi classifica «includere» (art. 2-bis c. 1 o c. 2) entra; gli altri esiti
-    («includere-pubblico-interesse», «incerto», «includere-ente-di-appartenenza») restano scarti, col motivo annotato."""
+    («includere-pubblico-interesse», «incerto») restano scarti, col motivo annotato; dalla 0.6 entra anche
+    «includere-ente-di-appartenenza» (ufficio di una PA: richiesta all'ufficio che detiene gli atti, art. 5 c. 3 lett. a)."""
     e, mot = _ente_regole(P, prog, cf, nome, _liv)
     a = P.get("ambito", {}).get(_cf11(cf)) if mot else None
     if not a:
         return e, mot
-    if a["esito"] != "includere":
+    if a["esito"] not in ("includere", "includere-ente-di-appartenenza"):   # 0.6: uffici verso l'ufficio che detiene
         return e, f"{mot} [ambito soggettivo: {a['esito']}]" if ":" in mot else f"{mot}: [ambito soggettivo: {a['esito']}]"
     if (cf, "ambito") not in P["visti"]:
         P["visti"].add((cf, "ambito"))
-        P["risolti"].update([f"ambito soggettivo: includere ({a['tipo']})"])
+        P["risolti"].update([f"ambito soggettivo: {a['esito']} ({a['tipo']})"])
     e = dict(e or {}, cf=cf)
     base = (f"ambito soggettivo: {a['tipo']} ({a['base_giuridica']}; criterio: {a['decisione']})"
             if a.get("decisione") else f"ambito soggettivo: {a['tipo']} ({a['base_giuridica']})")

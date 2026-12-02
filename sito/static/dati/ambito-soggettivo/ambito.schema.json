@@ -230,6 +230,13 @@
        "null"
       ],
       "description": "frase per il blocco «Ambito di applicazione»; null = nessun blocco"
+     },
+     "analisi_giuridica": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "description": "esito dell'analisi giuridica del progetto (da revisione legale): conclusione inclusa / inclusa-rischio-alto / esclusa, rischio di diniego, rendiconto, nota"
      }
     }
    }

@@ -1,13 +1,13 @@
 {
  "formato": "spesaict.ambito-soggettivo-dati/1",
- "versione": "0.4",
+ "versione": "0.6",
  "data": "2026-12-02",
- "strumento": "tools/pagina_societa_quotate.py 0.2",
+ "strumento": "tools/pagina_societa_quotate.py 0.3",
  "fonte": {
   "file": "config/ambito_soggettivo.yaml",
-  "sha256": "fbce36020ad2bb0014b0c4710da6eb6c07221dc9285109f79b9c0845779cc915",
+  "sha256": "dcf9b8189e982f87020f937d4d5dbfe63eca09ac6a1576e881e2379751086e1d",
   "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/ambito_soggettivo.yaml",
-  "versione": "0.4",
+  "versione": "0.6",
   "data": "2026-12-02"
  },
  "pagina": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/",
@@ -17,7 +17,7 @@
   "escludere": "fuori: «società quotata» o partecipata da quotata",
   "includere-pubblico-interesse": "solo attività di pubblico interesse (c. 3): fuori dalle campagne",
   "incerto": "incerto: da verificare",
-  "includere-ente-di-appartenenza": "richiesta all'ente di appartenenza"
+  "includere-ente-di-appartenenza": "richiesta all'ufficio che detiene gli atti, intestata all'ente di appartenenza"
  },
  "enti": [
   {
@@ -128,7 +128,13 @@
    "controllo": "100 % Ministero dell'economia e delle finanze",
    "controllo_livello": "V",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
+   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013. In subordine, la richiesta è proposta ai sensi dell'art. 2-bis, comma 3, del d.lgs. 33/2013, trattandosi di dati e documenti relativi a contratti pubblici affidati con il codice dei contratti (attività di pubblico interesse disciplinata dal diritto nazionale e dell'Unione europea), e dell'art. 35, comma 1, del d.lgs. 36/2023, che richiama gli artt. 5 e 5-bis del d.lgs. 33/2013 per l'accesso agli atti delle procedure di affidamento e di esecuzione (applicabile anche ai settori speciali per l'art. 141, comma 3, lettera c). In caso di diniego per motivi di ambito soggettivo si chiede di indicare la norma e, per ciascuno dei titoli elencati, il motivo.",
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "titoli ante-2016 rimborsati (2020-2021), emissioni continue sul programma EMTN dal 2016; tesi più probabile in giudizio: «quotata» come fatto storico (TAR Lazio 7333/2021 e Cons. Stato 2655/2022 per la RAI dopo il rimborso; art. 26 c. 5-bis TUSP; FS «emittente strumenti finanziari quotati» per la Corte dei conti 2023)"
+   }
   },
   {
    "cf": "05403151003",
@@ -173,7 +179,13 @@
    "controllo": "100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
    "controllo_livello": "V",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "segue FS: se FS è «quotata», Trenitalia è «partecipata da quotata» non controllata da PA in altro modo"
+   }
   },
   {
    "cf": "01585570581",
@@ -218,7 +230,13 @@
    "controllo": "100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
    "controllo_livello": "V",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "segue FS; anticorruzione «su base volontaria» (Corte dei conti, RFI 2023): RFI si considera fuori dalla l. 190/2012"
+   }
   },
   {
    "cf": "15032391003",
@@ -267,7 +285,13 @@
    "controllo": "100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
    "controllo_livello": "V",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "segue FS"
+   }
   },
   {
    "cf": "06705490966",
@@ -317,7 +341,13 @@
    "controllo": "50 % (controllo congiunto, joint venture) Trenitalia S.p.A. (05403151003) di 50 % (controllo congiunto, joint venture) FNM S.p.A.",
    "controllo_livello": "R",
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "esclusa",
+    "rischio_diniego": "-",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "joint venture 50 % Trenitalia / 50 % FNM (azioni quotate): esclusa se FS è quotata (entrambi i soci passano per quotate), al più c. 3 altrimenti; contro-esempio della regola della capogruppo"
+   }
   },
   {
    "cf": "05129581004",
@@ -378,7 +408,13 @@
    "controllo": "100 % Rete Ferroviaria Italiana S.p.A. (01585570581) di 100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
    "controllo_livello": "V",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "segue FS (tramite RFI)"
+   }
   },
   {
    "cf": "06473721006",
@@ -439,7 +475,13 @@
    "controllo": "100 % Trenitalia S.p.A. (05403151003) di 100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
    "controllo_livello": "V",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "segue FS (tramite Trenitalia)"
+   }
   },
   {
    "cf": "04207001001",
@@ -489,7 +531,13 @@
    "controllo": "100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
    "controllo_livello": "R",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "segue FS; codice fiscale da confermare"
+   }
   },
   {
    "cf": "06667530486",
@@ -555,7 +603,13 @@
    "controllo": "100 % Busitalia-Sita Nord S.r.l. (06473721006) di 100 % Trenitalia S.p.A. (05403151003) di 100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
    "controllo_livello": "V",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "segue FS (tramite Busitalia-Sita Nord)"
+   }
   },
   {
    "cf": "06770620588",
@@ -616,7 +670,13 @@
    "controllo": "100 % Rete Ferroviaria Italiana S.p.A. (01585570581) di 100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
    "controllo_livello": "V",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "segue FS (tramite RFI)"
+   }
   },
   {
    "cf": "04874020284",
@@ -682,7 +742,13 @@
    "controllo": "78,78 % Busitalia-Sita Nord S.r.l. (06473721006) di 100 % Trenitalia S.p.A. (05403151003) di 100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
    "controllo_livello": "V",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "segue FS (78,78 % Busitalia-Sita Nord)"
+   }
   },
   {
    "cf": "06382641006",
@@ -795,6 +861,12 @@
      "sha256": "38b2aa0ad18833d75516fed2d4a4fdc405c0ee3d6b169dc69642c2eaaed8a50c",
      "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/tar-lazio-iii-2021-rai-ric-198-2021.pdf",
      "nota": "TAR Lazio, Roma, sez. III, sentenza n. 7333/2021 (ric. n. 198/2021), c. RAI"
+    },
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/analisi-giuridica/cds-vi-7896-2022-eius-20261202.html",
+     "sha256": "c485ae10a49f2830f3d20e4d4a1719be20e68fd0d125006111b66734ee565cef",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/analisi-giuridica/cds-vi-7896-2022-eius-20261202.html",
+     "nota": "Consiglio di Stato, sez. VI, sentenza 12/9/2022 n. 7896 (RAI), che richiama sez. VI, 11/4/2022 n. 2655"
     }
    ],
    "fonti": [
@@ -808,7 +880,13 @@
    "controllo": "99,56 % Ministero dell'economia e delle finanze",
    "controllo_livello": "R",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
+   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013. In subordine, la richiesta è proposta ai sensi dell'art. 2-bis, comma 3, del d.lgs. 33/2013, trattandosi di dati e documenti relativi a contratti pubblici affidati con il codice dei contratti (attività di pubblico interesse disciplinata dal diritto nazionale e dell'Unione europea), e dell'art. 35, comma 1, del d.lgs. 36/2023, che richiama gli artt. 5 e 5-bis del d.lgs. 33/2013 per l'accesso agli atti delle procedure di affidamento e di esecuzione (applicabile anche ai settori speciali per l'art. 141, comma 3, lettera c). In caso di diniego per motivi di ambito soggettivo si chiede di indicare la norma e, per ciascuno dei titoli elencati, il motivo.",
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "molto alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "unico titolo ante-2016 rimborsato il 28/5/2020, ma TAR Lazio 7333/2021 (istanza del 29/10/2020) e Cons. Stato 2655/2022 l'hanno trattata come quotata dopo il rimborso: precedente specifico contrario"
+   }
   },
   {
    "cf": "05820021003",
@@ -833,7 +911,8 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": null
   },
   {
    "cf": "80199230584",
@@ -959,7 +1038,13 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "esclusa",
+    "rischio_diniego": "-",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "titoli 2006 e 2013 ancora in circolazione su mercato regolamentato (XLUX): «quotata» per entrambe le letture"
+   }
   },
   {
    "cf": "05678721001",
@@ -1085,7 +1170,13 @@
    "controllo": "100 % Ministero dell'economia e delle finanze",
    "controllo_livello": "V",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
+   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013.",
+   "analisi_giuridica": {
+    "conclusione": "inclusa",
+    "rischio_diniego": "medio",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "nessun titolo prima del 2017 e atti di emissione dopo il 30/6/2016: non «quotata» per entrambe le letture; rischio medio perché il gruppo (Infratel) si dichiara escluso"
+   }
   },
   {
    "cf": "07791571008",
@@ -1147,7 +1238,13 @@
    "controllo": "100 % Invitalia S.p.A. (05678721001) di 100 % di Invitalia Ministero dell'economia e delle finanze",
    "controllo_livello": "V",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "inclusa",
+    "rischio_diniego": "medio",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "100 % Invitalia, non quotata per entrambe le letture; si dichiara esclusa dal 2017: diniego prevedibile, ma infondato"
+   }
   },
   {
    "cf": "80118510587",
@@ -1189,7 +1286,13 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "esclusa",
+    "rischio_diniego": "-",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "c. 3: manca la terza condizione della lett. c (organo non tutto designato da PA)"
+   }
   },
   {
    "cf": "17628991006",
@@ -1230,7 +1333,13 @@
    "controllo": "100 % Ministero dell'economia e delle finanze",
    "controllo_livello": "V",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "inclusa",
+    "rischio_diniego": "basso",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "100 % MEF per legge, nessun titolo"
+   }
   },
   {
    "cf": "80208450587",
@@ -1279,7 +1388,13 @@
    "controllo": "100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
    "controllo_livello": "R",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "segue FS; ANAC 3/2020 la dice esclusa dal d.lgs. 33/2013; nessuna emissione propria quotata ante-2016 trovata [R]"
+   }
   },
   {
    "cf": "97016000586",
@@ -1303,7 +1418,8 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": null
   },
   {
    "cf": "97103880585",
@@ -1327,7 +1443,8 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": null
   },
   {
    "cf": "04245520376",
@@ -1351,7 +1468,8 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": null
   },
   {
    "cf": "05779661007",
@@ -1375,7 +1493,8 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": null
   },
   {
    "cf": "11799181000",
@@ -1399,7 +1518,8 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": null
   },
   {
    "cf": "05779711000",
@@ -1423,7 +1543,8 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": null
   },
   {
    "cf": "07516911000",
@@ -1455,7 +1576,8 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": null
   },
   {
    "cf": "02221101203",
@@ -1479,7 +1601,8 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": null
   },
   {
    "cf": "05804521002",
@@ -1547,7 +1670,13 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "esclusa",
+    "rischio_diniego": "-",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "perpetuo 2015 in circolazione su XLUX: «quotata» per entrambe le letture"
+   }
   },
   {
    "cf": "97230720159",
@@ -1598,7 +1727,13 @@
    "controllo": "100 % Comune di Milano",
    "controllo_livello": "R",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
+   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013.",
+   "analisi_giuridica": {
+    "conclusione": "inclusa",
+    "rischio_diniego": "basso",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "primo titolo nel 2017"
+   }
   },
   {
    "cf": "01742310152",
@@ -1649,7 +1784,13 @@
    "controllo": "100 % Comune di Milano",
    "controllo_livello": "R",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
+   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013.",
+   "analisi_giuridica": {
+    "conclusione": "inclusa",
+    "rischio_diniego": "basso",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "primo titolo a fine 2016 [R]"
+   }
   },
   {
    "cf": "07937540016",
@@ -1700,7 +1841,13 @@
    "controllo": "Comuni della Città metropolitana di Torino",
    "controllo_livello": "R",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
+   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013.",
+   "analisi_giuridica": {
+    "conclusione": "inclusa",
+    "rischio_diniego": "basso",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "primo titolo nel 2017 [R]"
+   }
   },
   {
    "cf": "13187590156",
@@ -1771,7 +1918,13 @@
    "controllo": "Comuni della Città metropolitana di Milano",
    "controllo_livello": "R",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
+   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013.",
+   "analisi_giuridica": {
+    "conclusione": "inclusa",
+    "rischio_diniego": "basso",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "bond 2005 non quotato; primo quotato nel 2017"
+   }
   },
   {
    "cf": "03341820276",
@@ -1842,7 +1995,13 @@
    "controllo": "Comuni del bacino veneziano",
    "controllo_livello": "R",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
+   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013. In subordine, la richiesta è proposta ai sensi dell'art. 2-bis, comma 3, del d.lgs. 33/2013, trattandosi di dati e documenti relativi a contratti pubblici affidati con il codice dei contratti (attività di pubblico interesse disciplinata dal diritto nazionale e dell'Unione europea), e dell'art. 35, comma 1, del d.lgs. 36/2023, che richiama gli artt. 5 e 5-bis del d.lgs. 33/2013 per l'accesso agli atti delle procedure di affidamento e di esecuzione (applicabile anche ai settori speciali per l'art. 141, comma 3, lettera c). In caso di diniego per motivi di ambito soggettivo si chiede di indicare la norma e, per ciascuno dei titoli elencati, il motivo.",
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "bond 2014 su mercato regolamentato rimborsato nel 2021; si dichiara quotata per continuità (art. 26 c. 5-bis)"
+   }
   },
   {
    "cf": "03182161202",
@@ -1907,7 +2066,13 @@
    "controllo": "Regione Emilia-Romagna 46 %, Comune di Bologna 30 % e altri enti pubblici: controllo pubblico congiunto",
    "controllo_livello": "R",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
+   "conclusione_richiesta": "Dalle fonti indicate non risultano strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013.",
+   "analisi_giuridica": {
+    "conclusione": "inclusa",
+    "rischio_diniego": "basso",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "primo titolo nel 2017"
+   }
   },
   {
    "cf": "01581060223",
@@ -1975,7 +2140,13 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "esclusa",
+    "rischio_diniego": "-",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "titolo 2014 su mercato regolamentato (Vienna) in circolazione fino al 2033"
+   }
   },
   {
    "cf": "00826040156",
@@ -2054,7 +2225,13 @@
    "controllo": "Comune di Milano 54,8 %",
    "controllo_livello": "R",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
+   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2015 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013. In subordine, la richiesta è proposta ai sensi dell'art. 2-bis, comma 3, del d.lgs. 33/2013, trattandosi di dati e documenti relativi a contratti pubblici affidati con il codice dei contratti (attività di pubblico interesse disciplinata dal diritto nazionale e dell'Unione europea), e dell'art. 35, comma 1, del d.lgs. 36/2023, che richiama gli artt. 5 e 5-bis del d.lgs. 33/2013 per l'accesso agli atti delle procedure di affidamento e di esecuzione (applicabile anche ai settori speciali per l'art. 141, comma 3, lettera c). In caso di diniego per motivi di ambito soggettivo si chiede di indicare la norma e, per ciascuno dei titoli elencati, il motivo.",
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "bond 2014 su mercato regolamentato rimborsato nel 2021; emissioni successive"
+   }
   },
   {
    "cf": "00215120239",
@@ -2148,7 +2325,13 @@
    "controllo": "Comuni di Verona e Vicenza",
    "controllo_livello": "R",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2021 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
+   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2021 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013. In subordine, la richiesta è proposta ai sensi dell'art. 2-bis, comma 3, del d.lgs. 33/2013, trattandosi di dati e documenti relativi a contratti pubblici affidati con il codice dei contratti (attività di pubblico interesse disciplinata dal diritto nazionale e dell'Unione europea), e dell'art. 35, comma 1, del d.lgs. 36/2023, che richiama gli artt. 5 e 5-bis del d.lgs. 33/2013 per l'accesso agli atti delle procedure di affidamento e di esecuzione (applicabile anche ai settori speciali per l'art. 141, comma 3, lettera c). In caso di diniego per motivi di ambito soggettivo si chiede di indicare la norma e, per ciascuno dei titoli elencati, il motivo.",
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "energia (termine 31/12/2021): titoli 2017-2018 su XMSM scaduti nel 2024"
+   }
   },
   {
    "cf": "02858310218",
@@ -2229,7 +2412,13 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "esclusa",
+    "rischio_diniego": "-",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "energia: titoli 2016 e 2017 su XMSM in circolazione fino al 2026 e al 2027"
+   }
   },
   {
    "cf": "01838280202",
@@ -2304,7 +2493,13 @@
    "controllo": "Comuni del Mantovano",
    "controllo_livello": "R",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2021 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
+   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2021 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013. In subordine, la richiesta è proposta ai sensi dell'art. 2-bis, comma 3, del d.lgs. 33/2013, trattandosi di dati e documenti relativi a contratti pubblici affidati con il codice dei contratti (attività di pubblico interesse disciplinata dal diritto nazionale e dell'Unione europea), e dell'art. 35, comma 1, del d.lgs. 36/2023, che richiama gli artt. 5 e 5-bis del d.lgs. 33/2013 per l'accesso agli atti delle procedure di affidamento e di esecuzione (applicabile anche ai settori speciali per l'art. 141, comma 3, lettera c). In caso di diniego per motivi di ambito soggettivo si chiede di indicare la norma e, per ciascuno dei titoli elencati, il motivo.",
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "energia: titolo 2017 su XMSM scaduto nel 2025 [rimborso R]"
+   }
   },
   {
    "cf": "02149060978",
@@ -2398,7 +2593,13 @@
    "controllo": "soci pubblici toscani (Coingas, Intesa, Multiservizi)",
    "controllo_livello": "R",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
-   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2021 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013."
+   "conclusione_richiesta": "Dalle fonti indicate gli strumenti finanziari diversi dalle azioni emessi entro il 31/12/2021 e quotati in un mercato regolamentato risultano tutti rimborsati o scaduti: secondo questa analisi codesta società non è «società quotata» ai sensi dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013. In subordine, la richiesta è proposta ai sensi dell'art. 2-bis, comma 3, del d.lgs. 33/2013, trattandosi di dati e documenti relativi a contratti pubblici affidati con il codice dei contratti (attività di pubblico interesse disciplinata dal diritto nazionale e dell'Unione europea), e dell'art. 35, comma 1, del d.lgs. 36/2023, che richiama gli artt. 5 e 5-bis del d.lgs. 33/2013 per l'accesso agli atti delle procedure di affidamento e di esecuzione (applicabile anche ai settori speciali per l'art. 141, comma 3, lettera c). In caso di diniego per motivi di ambito soggettivo si chiede di indicare la norma e, per ciascuno dei titoli elencati, il motivo.",
+   "analisi_giuridica": {
+    "conclusione": "inclusa-rischio-alto",
+    "rischio_diniego": "alto",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "energia: titolo 2016 su XMSM scaduto nel 2023 [rimborso R]"
+   }
   },
   {
    "cf": "01614640223",
@@ -2473,7 +2674,13 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "esclusa",
+    "rischio_diniego": "-",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "energia: titolo su XMSM in circolazione fino al 2029"
+   }
   },
   {
    "cf": "13032990155",
@@ -2497,7 +2704,13 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": {
+    "conclusione": "esclusa",
+    "rischio_diniego": "-",
+    "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+    "nota": "non in controllo pubblico (Mundys 99,4 %): c. 3"
+   }
   },
   {
    "cf": "08037790584",
@@ -2521,7 +2734,8 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": null
   },
   {
    "cf": "13669721006",
@@ -2553,7 +2767,8 @@
    "controllo": null,
    "controllo_livello": null,
    "categoria_richiesta": null,
-   "conclusione_richiesta": null
+   "conclusione_richiesta": null,
+   "analisi_giuridica": null
   }
  ]
 }

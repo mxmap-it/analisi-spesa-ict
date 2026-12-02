@@ -172,6 +172,14 @@ def bersagli():
                 if b["origine"].startswith("scarto"):
                     b["richieste"] += 1
                     b["importo"] += float(r["importo"] or 0)
+    # dalla 0.6 delle campagne gli uffici «includere-ente-di-appartenenza» non sono più scarti: si leggono dall'analisi
+    # dell'ambito soggettivo, così il loro recapito (AOO dell'ufficio che detiene gli atti) resta nella tabella (#86)
+    amb = R / "dati/ambito-soggettivo/enti.csv"
+    if amb.exists():
+        for r in csv.DictReader(open(amb, encoding="utf-8")):
+            if r.get("esito") == "includere-ente-di-appartenenza":
+                out.setdefault(r["cf"], {"cf": r["cf"], "ente": r["denominazione"].strip(), "origine": "scarto: ente di appartenenza",
+                                         "richieste": 0, "importo": 0.0})
     return out
 
 

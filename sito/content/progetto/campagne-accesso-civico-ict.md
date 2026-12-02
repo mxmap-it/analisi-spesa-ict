@@ -1,12 +1,12 @@
 ---
 title: "Campagne di accesso civico sulla spesa ICT"
 date: 2026-12-02
-description: "Cinque campagne di accesso civico generalizzato, solo sulla spesa ICT: documenti mancanti delle convenzioni, acquisti fatti con le convenzioni, progetti PSN, contratti ICT incerti, residuo dei contratti PNRR cloud dopo la ricerca in rete. Obiettivi, documenti chiesti e non chiesti, richieste ed enti calcolati dai dati, calendario stimato. In preparazione: nessuna richiesta inviata. Versione 0.7."
+description: "Cinque campagne di accesso civico generalizzato, solo sulla spesa ICT: documenti mancanti delle convenzioni, acquisti fatti con le convenzioni, progetti PSN, contratti ICT incerti, residuo dei contratti PNRR cloud dopo la ricerca in rete. Obiettivi, documenti chiesti e non chiesti, richieste ed enti calcolati dai dati, calendario stimato. In preparazione: nessuna richiesta inviata. Versione 0.8."
 weight: 47
 gruppo: documenti
 ---
 
-**Stato: in preparazione, versione 0.7 (2/12/2026), #86 e #58.** Nessuna richiesta è stata inviata. Perimetro, testi, calendario e approvazione spettano a Fabio; per la sua decisione del 19/11/2026 le richieste partono solo dopo il rendiconto del risultato parziale (#78). Ciò che segue è una **proposta per Fabio**, con numeri calcolati dai dati.
+**Stato: in preparazione, versione 0.8 (2/12/2026), #86 e #58.** Nessuna richiesta è stata inviata. Perimetro, testi, calendario e approvazione spettano a Fabio; per la sua decisione del 19/11/2026 le richieste partono solo dopo il rendiconto del risultato parziale (#78). Ciò che segue è una **proposta per Fabio**, con numeri calcolati dai dati.
 
 **Decisioni di Fabio del 2/12/2026** ([DECISIONI.md](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/DECISIONI.md)):
 
@@ -21,7 +21,8 @@ gruppo: documenti
 **Decisioni e correzioni di Fabio del 2/12/2026:**
 
 - **nessun limite per gestore o dominio PEC** (decisione di Fabio del 2/12/2026, che chiude la proposta registrata prima per errore come decisione): il limite vale per ente e per casella; un solo scenario di calendario ([calendario](#calendario-stimato-e-limiti));
-- **niente inclusioni a mano:** ogni ente entra o esce per un criterio dell'art. 2-bis verificato su fonte primaria ([ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/) 0.4): Infratel Italia e Autostrade dello Stato entrano (c. 2 lett. b), ANCI esce (c. 3);
+- **niente inclusioni a mano:** ogni ente entra o esce per un criterio dell'art. 2-bis verificato su fonte primaria ([ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/)): Infratel Italia e Autostrade dello Stato entrano (c. 2 lett. b), ANCI esce (c. 3);
+- **l'ambito di ogni ente si decide con analisi documentata pubblicata, non con decisioni puntuali di Fabio** (indicazione di Fabio del 2/12/2026): esiti per società nel [rendiconto sull'ambito soggettivo del Gruppo FS e delle emittenti](/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/) (analisi del progetto, da revisione legale); a Fabio resta il criterio generale;
 - **regola della capogruppo con catena provata:** le controllate del Gruppo FS entrano solo se l'elenco delle partecipazioni del bilancio consolidato FS 2025 le riporta come controllate e il codice fiscale è confermato; Trenord (joint venture al 50 %) no;
 - **consorzi di bonifica dentro** come enti pubblici economici (art. 2-bis c. 2 lett. a), natura pubblica stabilita dalla legge ([perché prima erano in dubbio](/progetto/ambito-soggettivo-accesso-civico/#consorzi-di-bonifica));
 - la **PEC degli enti che ne sono privi** si cerca con una procedura riproducibile, con prova di ogni indirizzo ([PEC da trovare](#pec-degli-enti-che-ne-sono-privi)).
@@ -33,13 +34,13 @@ Le campagne gireranno sull'istanza di [Accesso Civico Online](https://hermescent
 | | campagna | a quale domanda risponde | destinatari | richieste | enti | documenti chiesti | fine stimata (minimo / prudente) | priorità |
 |---|---|---|---|---|---|---|---|---|
 | **A** | [Convenzioni e accordi quadro ICT: documenti non pubblicati dalle centrali di committenza](#campagna-a) | Che cosa compra la PA con ciascun lotto | centrali di committenza (Consip, soggetti aggregatori regionali, Presidenza del Consiglio per il PSN) e stazioni appaltanti delle iniziative | 19 | 17 | 73 | 25/1/2027 / 1/3/2027 | 1 |
-| **C** | [Polo Strategico Nazionale: piani dei fabbisogni, progetti e contratti di utenza degli enti](#campagna-c) | Quale parte della spesa PSN è infrastruttura in Italia e quale è cloud degli hyperscaler | enti aderenti al PSN (anche con fondi PNRR Misura 1.1) | 508 | 503 | 2.032 | 3/2/2027 / 8/4/2027 | 1 |
-| **B** | [Acquisti con le convenzioni cloud e licenze: ordinativi, piani dei fabbisogni, prodotti e quantità](#campagna-b) | Quanta parte di ciascun contratto derivato è cloud e di quale giurisdizione | enti aderenti (stazione appaltante dei CIG derivati in BDNCP) | 998 | 658 | 3.466 | 1/3/2027 / 26/3/2027 | 3 |
-| **D** | [Contratti ICT incerti: determine e contratti non trovati dopo i livelli L0-L6](#campagna-d) | Spostare contratti dal residuo incerto | stazioni appaltanti dei contratti incerti (priorità ai fondi PNRR Misure 1.1 e 1.2) | 7.225 | 4.846 | 21.675 | 10/3/2028 / 11/10/2030 | 4 |
+| **C** | [Polo Strategico Nazionale: piani dei fabbisogni, progetti e contratti di utenza degli enti](#campagna-c) | Quale parte della spesa PSN è infrastruttura in Italia e quale è cloud degli hyperscaler | enti aderenti al PSN (anche con fondi PNRR Misura 1.1) | 511 | 506 | 2.044 | 3/2/2027 / 8/4/2027 | 1 |
+| **B** | [Acquisti con le convenzioni cloud e licenze: ordinativi, piani dei fabbisogni, prodotti e quantità](#campagna-b) | Quanta parte di ciascun contratto derivato è cloud e di quale giurisdizione | enti aderenti (stazione appaltante dei CIG derivati in BDNCP) | 1.002 | 660 | 3.480 | 1/3/2027 / 26/3/2027 | 3 |
+| **D** | [Contratti ICT incerti: determine e contratti non trovati dopo i livelli L0-L6](#campagna-d) | Spostare contratti dal residuo incerto | stazioni appaltanti dei contratti incerti (priorità ai fondi PNRR Misure 1.1 e 1.2) | 7.239 | 4.854 | 21.717 | 10/3/2028 / 11/10/2030 | 4 |
 | **E** | [PNRR 1.2 residuo dopo la ricerca: determine e contratti dei progetti PNRR cloud non trovati in rete](#campagna-e) | Quale servizio cloud e di quale giurisdizione è stato comprato con i fondi PNRR cloud, per spostare i contratti dal residuo incerto a escluso certo o incluso certo. | stazioni appaltanti dei contratti PNRR cloud incerti (Comuni, soprattutto) | 4.141 (provvisorie: prima della ricerca in rete) | 4.124 | 12.423 | 9/9/2027 / 1/3/2028 | 5 |
-| | **totale** | | | **12.891** | **8.058** | **39.669** | **10/3/2028 / 11/10/2030** | |
+| | **totale** | | | **12.912** | **8.066** | **39.737** | **10/3/2028 / 11/10/2030** | |
 
-Enti contati una volta sola nel totale: 8.058; 1.693 ricevono richieste da più di una campagna ([code per ente](#code-per-ente)). Un CIG chiesto da una campagna non torna nelle successive (C prima di B, B prima di D, D prima di E).
+Enti contati una volta sola nel totale: 8.066; 1.696 ricevono richieste da più di una campagna ([code per ente](#code-per-ente)). Un CIG chiesto da una campagna non torna nelle successive (C prima di B, B prima di D, D prima di E).
 
 ## Calendario stimato e limiti
 
@@ -54,12 +55,12 @@ Due scenari per i giri successivi allo stesso ente: **minimo** (7 giorni, la sol
 
 | scenario | richieste in calendario | primo invio | ultimo invio | settimane | giorni di invio |
 |---|---|---|---|---|---|
-| minimo | 12.891 | 11/1/2027 | 10/3/2028 | 61 | 166 |
-| prudente | 12.891 | 11/1/2027 | 11/10/2030 | 196 | 184 |
+| minimo | 12.912 | 11/1/2027 | 10/3/2028 | 61 | 166 |
+| prudente | 12.912 | 11/1/2027 | 11/10/2030 | 196 | 185 |
 
 Nello scenario prudente la fine dipende dai giri verso pochi enti (Trenitalia): l'ordine degli invii può spostarla di qualche settimana anche nella direzione opposta a quella attesa.
 
-Il collo di bottiglia non è la casella ma la **coda dei singoli enti** con molti contratti: un'azienda sanitaria con decine di CIG incerti riceve una richiesta a settimana per mesi. I domini PEC più carichi (solo informazione: nessun limite per dominio): pec.it (1.236), legalmail.it (1.104), pec.istruzione.it (628), pec.regione.lombardia.it (455), asmepec.it (423), postacert.toscana.it (392).
+Il collo di bottiglia non è la casella ma la **coda dei singoli enti** con molti contratti: un'azienda sanitaria con decine di CIG incerti riceve una richiesta a settimana per mesi. I domini PEC più carichi (solo informazione: nessun limite per dominio): pec.it (1.236), legalmail.it (1.106), pec.istruzione.it (627), pec.regione.lombardia.it (455), asmepec.it (422), postacert.toscana.it (392).
 
 ## Campagna A
 
@@ -136,7 +137,7 @@ Nota: Le bozze per ente già preparate il 6/11 (report/convenzioni/accesso-civic
 
 Conteggi: fuori anni o importo 0 17; documenti già acquisiti 21; CIG sotto la soglia minima di importo 5.
 
-Fuori calendario (scarti): 19 CIG di 13 enti, cf non in IndicePA né in indicepa-expand 10; stazione appaltante di IndicePA senza prova di controllo pubblico 5; gestore di pubblici servizi senza prova di controllo pubblico 1; nessuna prova di controllo pubblico 1; partecipazione pubblica di minoranza 1; senza codice fiscale 1 ([ambito soggettivo: includere-ente-di-appartenenza] 6; Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: incerto] 5; [ambito soggettivo: incerto] 4; Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse] 1; fuori da IndicePA (indicepa-expand) [ambito soggettivo: incerto] 1; art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse] 1).
+Fuori calendario (scarti): 13 CIG di 10 enti, stazione appaltante di IndicePA senza prova di controllo pubblico 5; cf non in IndicePA né in indicepa-expand 4; gestore di pubblici servizi senza prova di controllo pubblico 1; nessuna prova di controllo pubblico 1; partecipazione pubblica di minoranza 1; senza codice fiscale 1 (Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: incerto] 5; [ambito soggettivo: incerto] 4; Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse] 1; fuori da IndicePA (indicepa-expand) [ambito soggettivo: incerto] 1; art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse] 1).
 
 ### Sotto-campagne
 
@@ -145,10 +146,10 @@ Fuori calendario (scarti): 19 CIG di 13 enti, cf non in IndicePA né in indicepa
 | `c1-centrali` Amministrazioni centrali (PNRR Misura 1.1 PAC) | 1 | 65 | 63 | 135 | 1.245,3 | 3 | centrali 65 |
 | `c2-sanita` Aziende sanitarie e ospedaliere (PNRR Misura 1.1 ASL/AO) | 1 | 141 | 141 | 344 | 840,5 | 1 | sanita 141 |
 | `c3-regioni-enti-locali` Regioni, agenzie regionali, comuni e altri enti locali | 2 | 180 | 180 | 273 | 481,2 | 1 | comuni 152, regioni 28 |
-| `c4-altri` Università, scuole e altri enti | 3 | 122 | 119 | 203 | 2.130,6 | 3 | societa-pubbliche 79, altre 37, istruzione-ricerca 6 |
-| **totale** | | **508** | **503** | | **4.697,6** | | |
+| `c4-altri` Università, scuole e altri enti | 3 | 125 | 122 | 209 | 2.154,9 | 3 | societa-pubbliche 79, altre 40, istruzione-ricerca 6 |
+| **totale** | | **511** | **506** | | **4.721,9** | | |
 
-Richieste per anno dei CIG (una richiesta può coprire più anni): 2022 14, 2023 143, 2024 220, 2025 242, 2026 107.
+Richieste per anno dei CIG (una richiesta può coprire più anni): 2022 15, 2023 145, 2024 221, 2025 243, 2026 108.
 
 Nota: La richiesta parallela a DTD della ripartizione aggregata per servizio (raccomandazione R26) e il listino del PSN stanno nella campagna A (sotto-campagna a2-psn-dtd). Alcuni progetti hanno una clausola di confidenzialità (documenti-psn.csv): il ripiego chiede almeno l'allegato economico.
 
@@ -183,19 +184,19 @@ Nota: La richiesta parallela a DTD della ripartizione aggregata per servizio (ra
 
 Conteggi: fuori anni o importo 0 12; CIG sotto la soglia minima di importo 240; già chiesto in cmp-ict-c-psn-progetti 1.
 
-Fuori calendario (scarti): 83 CIG di 27 enti, cf non in IndicePA né in indicepa-expand 20; gestore di pubblici servizi senza prova di controllo pubblico 4; nessuna prova di controllo pubblico 11; società quotata 30; stazione appaltante di IndicePA senza prova di controllo pubblico 16; natura giuridica non determinabile 1; partecipazione pubblica di minoranza 1 ([ambito soggettivo: incerto] 9; Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse] 4; fuori da IndicePA (indicepa-expand) [ambito soggettivo: incerto] 12; [ambito soggettivo: includere-ente-di-appartenenza] 11; art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: escludere] 30; Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse] 6; Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: incerto] 10; art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse] 1).
+Fuori calendario (scarti): 72 CIG di 25 enti, cf non in IndicePA né in indicepa-expand 9; gestore di pubblici servizi senza prova di controllo pubblico 4; nessuna prova di controllo pubblico 11; società quotata 30; stazione appaltante di IndicePA senza prova di controllo pubblico 16; natura giuridica non determinabile 1; partecipazione pubblica di minoranza 1 ([ambito soggettivo: incerto] 9; Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse] 4; fuori da IndicePA (indicepa-expand) [ambito soggettivo: incerto] 12; art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: escludere] 30; Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse] 6; Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: incerto] 10; art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse] 1).
 
 ### Sotto-campagne
 
 | sotto-campagna | priorità | richieste | enti | CIG | importo dei CIG, M€ | giri al massimo | per categoria di ente (richieste) |
 |---|---|---|---|---|---|---|---|
-| `b1-microsoft-ea` Microsoft Enterprise Agreement 6, 7, 8, 9 e ID 2871 | 1 | 421 | 411 | 1.372 | 3.962,8 | 3 | sanita 146, societa-pubbliche 95, comuni 67, centrali 53, regioni 35, altre 25 |
-| `b2-iaas-paas` Crediti IaaS/PaaS: AQ Cloud IaaS e PaaS 2 (ID 2746, sei lotti per provider) e AQ ID 2213 lotto 1 | 2 | 128 | 128 | 188 | 805,8 | 1 | centrali 34, societa-pubbliche 33, sanita 26, comuni 14, regioni 10, altre 8, istruzione-ricerca 3 |
-| `b3-saas` SaaS: PRINCO (ID 2297 e 2928), ITSM (ID 2453), CRM e marketing (ID 2700) | 2 | 105 | 105 | 147 | 195,8 | 1 | comuni 41, societa-pubbliche 24, centrali 15, sanita 12, altre 7, regioni 5, istruzione-ricerca 1 |
-| `b4-spc-cloud-toscana` SPC Cloud lotto 1 (contratto quadro 2016) e Sistema Cloud Toscana | 3 | 344 | 331 | 888 | 685,1 | 2 | sanita 96, comuni 88, societa-pubbliche 58, centrali 40, regioni 31, altre 21, istruzione-ricerca 10 |
-| **totale** | | **998** | **658** | | **5.649,4** | | |
+| `b1-microsoft-ea` Microsoft Enterprise Agreement 6, 7, 8, 9 e ID 2871 | 1 | 422 | 412 | 1.375 | 4.086,2 | 3 | sanita 146, societa-pubbliche 95, comuni 67, centrali 53, regioni 35, altre 26 |
+| `b2-iaas-paas` Crediti IaaS/PaaS: AQ Cloud IaaS e PaaS 2 (ID 2746, sei lotti per provider) e AQ ID 2213 lotto 1 | 2 | 129 | 129 | 191 | 823,5 | 1 | centrali 34, societa-pubbliche 33, sanita 26, comuni 14, regioni 10, altre 9, istruzione-ricerca 3 |
+| `b3-saas` SaaS: PRINCO (ID 2297 e 2928), ITSM (ID 2453), CRM e marketing (ID 2700) | 2 | 106 | 106 | 149 | 199,6 | 1 | comuni 41, societa-pubbliche 24, centrali 15, sanita 12, altre 8, regioni 5, istruzione-ricerca 1 |
+| `b4-spc-cloud-toscana` SPC Cloud lotto 1 (contratto quadro 2016) e Sistema Cloud Toscana | 3 | 345 | 332 | 891 | 685,7 | 2 | sanita 96, comuni 88, societa-pubbliche 58, centrali 40, regioni 31, altre 22, istruzione-ricerca 10 |
+| **totale** | | **1.002** | **660** | | **5.795,0** | | |
 
-Richieste per anno dei CIG (una richiesta può coprire più anni): 2020 192, 2021 307, 2022 270, 2023 208, 2024 284, 2025 269, 2026 280.
+Richieste per anno dei CIG (una richiesta può coprire più anni): 2020 193, 2021 308, 2022 270, 2023 209, 2024 286, 2025 270, 2026 281.
 
 Nota: Proposta: partire con B dopo la risposta di Consip alla campagna A (ordinativi e transato per marchio), che può rendere superflua una parte delle richieste agli enti aderenti. L'EA7 (ID 2441, CIG 9013132FCE) non è ancora nella base dati delle convenzioni (#62): i derivati si prendono da BDNCP.
 
@@ -229,21 +230,21 @@ Nota: Proposta: partire con B dopo la risposta di Consip alla campagna A (ordina
 - perimetro dell'accesso civico del programma (perimetro_foia): restano tutte le PA e tutte le società in controllo pubblico, anche fuori da IndicePA (indicepa-expand, MEF 2023); escono con motivo quotate, partecipate di minoranza, gestori e stazioni appaltanti senza prova di controllo pubblico
 - solo CIG da 5.000 € (importo_min_cig del programma, decisione di Fabio del 2/12/2026)
 
-Conteggi: non più incerto in stati-finali 5.314; già chiesto in cmp-ict-c-psn-progetti 934; già chiesto in cmp-ict-b-convenzioni-acquisti 858; CIG sotto la soglia minima di importo 193; pnrr incerti senza L0-L6 (campagna E) 8.282.
+Conteggi: non più incerto in stati-finali 5.314; già chiesto in cmp-ict-c-psn-progetti 940; già chiesto in cmp-ict-b-convenzioni-acquisti 861; CIG sotto la soglia minima di importo 193; pnrr incerti senza L0-L6 (campagna E) 8.282.
 
-Fuori calendario (scarti): 1.232 CIG di 335 enti, nessuna prova di controllo pubblico 184; società quotata 241; cf non in IndicePA né in indicepa-expand 373; partecipazione pubblica di minoranza 56; gestore di pubblici servizi senza prova di controllo pubblico 227; stazione appaltante di IndicePA senza prova di controllo pubblico 126; natura giuridica non determinabile 14; ente di diritto privato senza controllo pubblico 2; ente cessato senza successore 8; senza codice fiscale 1 (fuori da IndicePA (indicepa-expand) [ambito soggettivo: escludere] 41; art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: escludere] 205; [ambito soggettivo: includere-ente-di-appartenenza] 69; [ambito soggettivo: incerto] 223; [ambito soggettivo: escludere] 31; fuori da IndicePA (indicepa-expand) [ambito soggettivo: incerto] 129; art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse] 29; Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse] 212; Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: incerto] 123; art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: escludere] 27; Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: escludere] 15; [ambito soggettivo: includere-pubblico-interesse] 50; art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: includere-pubblico-interesse] 36; Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse] 3; fuori da IndicePA (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse] 20; art. 2-bis c. 3 (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse] 2; indicepa-expand [ambito soggettivo: escludere] 8; fuori da IndicePA (indicepa-expand) [ambito soggettivo: includere-ente-di-appartenenza] 8).
+Fuori calendario (scarti): 1.156 CIG di 327 enti, nessuna prova di controllo pubblico 177; società quotata 241; cf non in IndicePA né in indicepa-expand 309; partecipazione pubblica di minoranza 56; gestore di pubblici servizi senza prova di controllo pubblico 227; stazione appaltante di IndicePA senza prova di controllo pubblico 122; natura giuridica non determinabile 13; ente di diritto privato senza controllo pubblico 2; ente cessato senza successore 8; senza codice fiscale 1 (fuori da IndicePA (indicepa-expand) [ambito soggettivo: escludere] 41; art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: escludere] 205; [ambito soggettivo: incerto] 228; [ambito soggettivo: escludere] 31; fuori da IndicePA (indicepa-expand) [ambito soggettivo: incerto] 129; art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse] 29; Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse] 212; Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: incerto] 119; art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: escludere] 27; Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: escludere] 15; [ambito soggettivo: includere-pubblico-interesse] 50; art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: includere-pubblico-interesse] 36; Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse] 3; fuori da IndicePA (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse] 20; art. 2-bis c. 3 (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse] 2; indicepa-expand [ambito soggettivo: escludere] 8).
 
 ### Sotto-campagne
 
 | sotto-campagna | priorità | richieste | enti | CIG | importo dei CIG, M€ | giri al massimo | per categoria di ente (richieste) |
 |---|---|---|---|---|---|---|---|
 | `d1-pnrr-cloud` Fondi PNRR cloud (Misure 1.1 e 1.2) | 1 | 1.507 | 1.506 | 1.723 | 213,6 | 2 | comuni 1463, sanita 29, societa-pubbliche 7, istruzione-ricerca 5, altre 1, centrali 1, regioni 1 |
-| `d2-oltre-1m` Importo da 1 M€ | 2 | 260 | 252 | 534 | 6.096,6 | 3 | sanita 77, societa-pubbliche 55, centrali 36, comuni 36, altre 23, regioni 19, istruzione-ricerca 14 |
-| `d3-140k-1m` Importo da 140.000 € a 1 M€ (sopra la soglia dell'affidamento diretto di servizi) | 3 | 1.110 | 976 | 3.841 | 1.213,2 | 15 | comuni 325, sanita 232, societa-pubbliche 214, altre 123, centrali 87, istruzione-ricerca 71, regioni 58 |
-| `d4-5k-140k` Importo da 5.000 a 140.000 € (tutti, niente campione: decisione di Fabio del 2/12/2026) | 4 | 4.348 | 3.876 | 13.512 | 1.008,8 | 34 | comuni 2134, societa-pubbliche 653, istruzione-ricerca 537, altre 382, sanita 348, centrali 190, regioni 104 |
-| **totale** | | **7.225** | **4.846** | | **8.532,2** | | |
+| `d2-oltre-1m` Importo da 1 M€ | 2 | 261 | 253 | 537 | 6.100,5 | 3 | sanita 77, societa-pubbliche 55, centrali 36, comuni 36, altre 24, regioni 19, istruzione-ricerca 14 |
+| `d3-140k-1m` Importo da 140.000 € a 1 M€ (sopra la soglia dell'affidamento diretto di servizi) | 3 | 1.114 | 980 | 3.846 | 1.214,2 | 15 | comuni 325, sanita 232, societa-pubbliche 214, altre 127, centrali 87, istruzione-ricerca 71, regioni 58 |
+| `d4-5k-140k` Importo da 5.000 a 140.000 € (tutti, niente campione: decisione di Fabio del 2/12/2026) | 4 | 4.357 | 3.883 | 13.571 | 1.014,4 | 34 | comuni 2134, societa-pubbliche 653, istruzione-ricerca 536, altre 392, sanita 348, centrali 190, regioni 104 |
+| **totale** | | **7.239** | **4.854** | | **8.542,6** | | |
 
-Richieste per anno dei CIG (una richiesta può coprire più anni): 2020 921, 2021 1.192, 2022 1.542, 2023 2.872, 2024 2.505, 2025 2.367, 2026 1.775.
+Richieste per anno dei CIG (una richiesta può coprire più anni): 2020 923, 2021 1.195, 2022 1.546, 2023 2.875, 2024 2.516, 2025 2.371, 2026 1.781.
 
 Gli importi sono quelli lordi dei CIG in BDNCP: alcuni sono massimali o importi da verificare (per esempio un CIG da 2,2 miliardi di «servizi di demand e PMO»), quindi la colonna in euro serve a ordinare, non a misurare.
 
@@ -304,9 +305,9 @@ L'accesso civico generalizzato vale per le pubbliche amministrazioni e, «in qua
 3. **censimento MEF delle partecipazioni 2023**: quota pubblica a catena ≥ 50 % o controllo dichiarato (stessa regola delle [società ICT pubbliche](/rendiconti/societa-ict-pubbliche/));
 4. **nessuna inclusione o esclusione a mano** (correzione di Fabio del 2/12/2026): ANCI, Infratel Italia e Autostrade dello Stato, prima incluse a mano, ora passano per il punto 5 come ogni altro ente;
 
-5. **[analisi dell'ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/)** (0.4, proposta; criterio dell'art. 2-bis verificato su fonte primaria; emittenti di obbligazioni secondo la verifica dei titoli): degli enti scartati dalle regole automatiche entrano quelli che l'analisi classifica «includere» (ente-pubblico-economico 31, societa-controllo-pubblico 24, pa 1 enti: soprattutto consorzi di bonifica, enti pubblici economici dell'art. 2-bis c. 2 lett. a per legge, e le società non più «quotate»: gruppo FS (controllate con catena provata nel bilancio consolidato FS), RAI, Invitalia, società locali; gli altri esiti («solo attività di pubblico interesse», «incerto», «all'ente di appartenenza») restano scarti, con l'esito annotato nel motivo in `scarti.csv`.
+5. **[analisi dell'ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/)** (0.6; criterio dell'art. 2-bis verificato su fonte primaria; emittenti di obbligazioni secondo la verifica dei titoli; esiti per società dal [rendiconto](/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/), da revisione legale): degli enti scartati dalle regole automatiche entrano quelli che l'analisi classifica «includere» o «includere-ente-di-appartenenza» (ente-pubblico-economico 31, societa-controllo-pubblico 24, articolazione-pa 9, pa 1 enti: soprattutto consorzi di bonifica, enti pubblici economici dell'art. 2-bis c. 2 lett. a per legge, e le società non più «quotate»: gruppo FS (controllate con catena provata nel bilancio consolidato FS), RAI, Invitalia, società locali (Gruppo FS, RAI, Veritas, SEA, AGSM AIM, TEA ed ESTRA con rischio alto di diniego), e gli uffici con codice fiscale proprio verso l'ufficio che detiene gli atti; gli altri esiti («solo attività di pubblico interesse», «incerto») restano scarti, con l'esito annotato nel motivo in `scarti.csv`.
 
-Enti con almeno una richiesta, per base: IndicePA 7.321, IndicePA, gestore o stazione appaltante in controllo pubblico 432, fuori IndicePA, indicepa-expand public_control_mef 110, ambito soggettivo: includere 56, ricondotto all'ente di appartenenza o al successore 52, fuori IndicePA, indicepa-expand public_administration_category 44, fuori IndicePA e indicepa-expand, controllo pubblico MEF 2023 37, fuori IndicePA, indicepa-expand public_economic_entity_category 4, fuori IndicePA e indicepa-expand, società ICT pubblica 2. Enti che non sono semplici voci di IndicePA (società in controllo pubblico, enti ricondotti, enti fuori da IndicePA): **740** (elenco in `enti-fuori-indicepa-o-societa.csv`); la PEC di 188 enti viene dalla [ricerca delle PEC](#pec-degli-enti-che-ne-sono-privi) (L3-sito [V] 74, L1-indicepa [V] 51, L4-ricerca-web [V] 23, L3-sito [R] 17, L4-ricerca-web [R] 8, recapito successore [R] 4, L1-indicepa [R] 4, recapito ente [R] 3, recapito ente_padre [R] 2, recapito ente [V] 1, recapito aoo [V] 1); per **34** la **PEC manca ancora** (43 richieste).
+Enti con almeno una richiesta, per base: IndicePA 7.320, IndicePA, gestore o stazione appaltante in controllo pubblico 434, fuori IndicePA, indicepa-expand public_control_mef 110, ambito soggettivo: includere 65, ricondotto all'ente di appartenenza o al successore 52, fuori IndicePA, indicepa-expand public_administration_category 44, fuori IndicePA e indicepa-expand, controllo pubblico MEF 2023 35, fuori IndicePA, indicepa-expand public_economic_entity_category 4, fuori IndicePA e indicepa-expand, società ICT pubblica 2. Enti che non sono semplici voci di IndicePA (società in controllo pubblico, enti ricondotti, enti fuori da IndicePA): **749** (elenco in `enti-fuori-indicepa-o-societa.csv`); la PEC di 195 enti viene dalla [ricerca delle PEC](#pec-degli-enti-che-ne-sono-privi) (L3-sito [V] 73, L1-indicepa [V] 51, L4-ricerca-web [V] 22, L3-sito [R] 17, L4-ricerca-web [R] 8, recapito successore [R] 6, recapito aoo [V] 5, L1-indicepa [R] 4, recapito aoo [R] 3, recapito ente [R] 3, recapito ente_padre [R] 2, recapito ente [V] 1); per **34** la **PEC manca ancora** (43 richieste).
 
 **Esclusioni (accesso civico non applicabile)**, ciascuna registrata come problema (R93 in [raccomandazioni](/progetto/raccomandazioni/)):
 
@@ -314,10 +315,10 @@ Enti con almeno una richiesta, per base: IndicePA 7.321, IndicePA, gestore o sta
 |---|---|---|---|
 | società quotata | 279 | 19 | 939,8 |
 | gestore di pubblici servizi senza prova di controllo pubblico | 232 | 75 | 47,8 |
-| nessuna prova di controllo pubblico | 196 | 38 | 166,9 |
-| stazione appaltante di IndicePA senza prova di controllo pubblico | 147 | 39 | 75,1 |
+| nessuna prova di controllo pubblico | 189 | 37 | 166,5 |
+| stazione appaltante di IndicePA senza prova di controllo pubblico | 143 | 38 | 74,1 |
 | partecipazione pubblica di minoranza | 58 | 13 | 10,9 |
-| natura giuridica non determinabile | 16 | 11 | 1,7 |
+| natura giuridica non determinabile | 15 | 10 | 1,7 |
 | ente cessato senza successore | 11 | 7 | 0,7 |
 | ente di diritto privato senza controllo pubblico | 2 | 2 | 0,3 |
 
@@ -325,7 +326,7 @@ Enti con almeno una richiesta, per base: IndicePA 7.321, IndicePA, gestore o sta
 
 | motivo | CIG o voci | enti | importo, M€ |
 |---|---|---|---|
-| cf non in IndicePA né in indicepa-expand | 414 | 143 | 307,6 |
+| cf non in IndicePA né in indicepa-expand | 333 | 138 | 103,9 |
 | senza codice fiscale | 2 | 1 | 0,0 |
 
 ## PEC degli enti che ne sono privi
@@ -376,26 +377,26 @@ Controlli su ogni indirizzo: sintassi, record MX del dominio, **gestore PEC noto
 | di cui pec_enti L1-indicepa, ente [V] | 8 |
 | di cui voce ipa, aoo [V] | 5 |
 | di cui pec_enti L1-indicepa, uo [R] | 4 |
-| di cui voce ipa, aoo [R] | 3 |
 | di cui voce ipa, successore [R] | 3 |
 | di cui voce url, successore [R] | 3 |
+| di cui voce ipa, aoo [R] | 3 |
 | di cui voce url, ente [V] | 2 |
 | di cui voce ipa, ente_padre [R] | 1 |
 | di cui voce url, ente_padre [R] | 1 |
 | di cui ipa-altro, ente [R] | 1 |
 | **senza recapito** | **34** (43 richieste) |
 
-Gli scarti «includere-ente-di-appartenenza» dell'ambito soggettivo hanno ora un recapito (AOO dell'ente o ente padre) ma restano scarti finché Fabio non decide di includerli. Senza recapito, con il motivo: `esiti/2026-12-02/accesso-civico/recapiti/mancanti.csv`; tutti i candidati con i controlli: `candidati.csv`. In IndicePA 54 amministrazioni su 23.775 non hanno un indirizzo di tipo PEC; 6 di queste hanno una PEC registrata come «Altro» (raccomandazione ad AgID R95).
+Gli uffici «includere-ente-di-appartenenza» dell'ambito soggettivo (articolazioni di una PA con codice fiscale proprio) **entrano dalla 0.8**: la richiesta è intestata all'ente di appartenenza e va all'ufficio che detiene gli atti di gara, alla PEC della sua AOO in IndicePA (art. 5 c. 3 lett. a d.lgs. 33/2013; [analisi](/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/#uffici)); i recapiti [R] si controllano a mano prima dell'invio. Senza recapito, con il motivo: `esiti/2026-12-02/accesso-civico/recapiti/mancanti.csv`; tutti i candidati con i controlli: `candidati.csv`. In IndicePA 54 amministrazioni su 23.779 non hanno un indirizzo di tipo PEC; 6 di queste hanno una PEC registrata come «Altro» (raccomandazione ad AgID R95).
 
 ## Code per ente
 
-8.058 enti; richieste per ente: >10: 36, 4-10: 438, 2-3: 1.952, 1: 5.632. Enti in più campagne per combinazione: DE 892, BD 288, BCD 254, CD 130, BDE 41, CDE 32, BCDE 22, ABCD 10, BC 8, CE 7, BE 3, AD 2, ABD 2, ABCDE 1, ACD 1.
+8.066 enti; richieste per ente: >10: 36, 4-10: 440, 2-3: 1.955, 1: 5.635. Enti in più campagne per combinazione: DE 892, BD 288, BCD 256, CD 131, BDE 41, CDE 32, BCDE 22, ABCD 10, BC 8, CE 7, BE 3, AD 2, ABD 2, ABCDE 1, ACD 1.
 
 | ente | campagne | richieste | A | B | C | D | E | ultimo invio (minimo) | ultimo invio (prudente) |
 |---|---|---|---|---|---|---|---|---|---|
 | Trenitalia S.p.A. | AD | 53 | 1 | 0 | 0 | 52 | 0 | 10/3/2028 | 11/10/2030 |
 | Azienda Sanitaria dell'Alto Adige - Suedtiroler Sanitaetsbetrieb | BCDE | 28 | 0 | 1 | 1 | 24 | 2 | 2/9/2027 | 2/8/2028 |
-| Asst Fatebenefratelli Sacco | BCDE | 26 | 0 | 2 | 1 | 22 | 1 | 22/7/2027 | 18/5/2028 |
+| Asst Fatebenefratelli Sacco | BCDE | 26 | 0 | 2 | 1 | 22 | 1 | 29/7/2027 | 18/5/2028 |
 | Azienda Tutela della Salute Liguria | BCD | 23 | 0 | 2 | 1 | 20 | 0 | 5/7/2027 | 3/3/2028 |
 | Consiglio Nazionale delle Ricerche - CNR | BD | 20 | 0 | 1 | 0 | 19 | 0 | 26/7/2027 | 26/6/2028 |
 | Arma dei Carabinieri | BCD | 19 | 0 | 4 | 1 | 14 | 0 | 12/7/2027 | 11/4/2028 |
@@ -404,7 +405,7 @@ Gli scarti «includere-ente-di-appartenenza» dell'ambito soggettivo hanno ora u
 | Lepida Scpa | BDE | 17 | 0 | 1 | 0 | 8 | 8 | 9/9/2027 | 1/3/2028 |
 | Azienda Ospedaliero Universitaria Consorziale Policlinico di Bari | CD | 16 | 0 | 0 | 1 | 15 | 0 | 28/6/2027 | 26/1/2028 |
 | ROMA CAPITALE | BCD | 15 | 0 | 4 | 1 | 10 | 0 | 31/5/2027 | 30/8/2027 |
-| Comune di Milano | BCD | 14 | 0 | 5 | 1 | 8 | 0 | 31/5/2027 | 30/8/2027 |
+| Comune di Milano | BCD | 14 | 0 | 5 | 1 | 8 | 0 | 3/6/2027 | 30/8/2027 |
 | ACI Informatica | BD | 14 | 0 | 3 | 0 | 11 | 0 | 7/6/2027 | 6/10/2027 |
 | MINISTERO INTERNO-DIP.VIGILI FUOCO,SOCC.PUBBL.E DIFESA CIVILE | BCD | 13 | 0 | 3 | 1 | 9 | 0 | 31/5/2027 | 30/8/2027 |
 | Consip Spa | ABCD | 12 | 3 | 4 | 1 | 4 | 0 | 29/3/2027 | 21/4/2027 |
@@ -438,6 +439,7 @@ Ingressi con sha256 in `riepilogo.json`: elenco unico dei mancanti del 20/11/202
 
 | versione | data | modifica |
 |---|---|---|
+| 0.8 | 2/12/2026 | analisi giuridica del progetto ([rendiconto](/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/)): i 9 uffici «includere-ente-di-appartenenza» entrano, con la richiesta all'ufficio che detiene gli atti e intestata all'ente di appartenenza (art. 5 c. 3 lett. a d.lgs. 33/2013); Gruppo FS, RAI, Veritas, SEA, AGSM AIM, TEA ed ESTRA restano dentro con rischio alto di diniego e basi in subordine nel blocco «Ambito di applicazione»; IndicePA aggiornato al 2/12/2026 (10 enti nuovi, 6 tolti, 42 con indirizzi cambiati); `campagne_accesso_civico_ict.py` 0.6 (#86) |
 | 0.7 | 2/12/2026 | recapiti PEC (Fabio: «trovale tu queste pec»): ricerca web di 105 enti registrata in `pec-ricerca-web.yaml` e riletta da `pec_enti.py` (179 PEC su 222), nuovo `tools/verifiche/recapiti_pec.py` 0.1 con unità IndicePA, successori ed enti di appartenenza (`recapiti-pec-voci.yaml`) e controllo MX e gestore PEC: 197 recapiti su 231 (154 [V], 43 [R]), enti senza PEC in calendario da 117 a 34; le campagne usano `config/accesso-civico/recapiti-pec.csv` («recapito <tipo>» in `pec_fonte`); raccomandazione ad AgID R95 (#86) |
 | 0.6 | 2/12/2026 | decisioni di Fabio: nessun limite per gestore o dominio PEC (scenario unico, calendario ricalcolato; Accesso Civico Online 0.7 con `invii_giorno_dominio` = 0); regola della capogruppo con catena provata (controllate del Gruppo FS dal bilancio consolidato FS 2025) e consorzi di bonifica dentro come enti pubblici economici per legge (ambito soggettivo 0.4); strumento 0.5 (#86) |
 | 0.5 | 2/12/2026 | correzioni di Fabio: niente inclusioni a mano (tolte `inclusioni_manuali` e `cf_esclusi`); Infratel Italia e Autostrade dello Stato entrano per c. 2 lett. b verificato su fonti primarie, ANCI esce (c. 3: organo non tutto designato da PA), ambito soggettivo 0.3; il limite di 3 invii al giorno per dominio PEC non è stato deciso (era registrato per errore come decisione): calendario con due scenari, default prudente con limite; strumento 0.4 (#86) |

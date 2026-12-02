@@ -4,6 +4,11 @@ Per chiunque riprenda il lavoro, umano o Claude. Si aggiorna a ogni avanzamento.
 
 **Ultimo aggiornamento:** 2026-12-02
 
+## 2/12/2026 (sera, tardi) — #86 analisi giuridica dell'ambito soggettivo: Gruppo FS ed emittenti (agente)
+- Rendiconto 1.0 `/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/` (analisi del progetto, da revisione legale): lettura «fatto storico» della lett. p più probabile in giudizio (RAI: TAR 7333/2021 su istanza del 29/10/2020, dopo il rimborso; CdS 2655/2022 [R, massima]). FS e controllate, RAI, Veritas, SEA, AGSM AIM, TEA, ESTRA: incluse con rischio alto + basi in subordine nel blocco «Ambito di applicazione» (art. 2-bis c. 3; art. 35 c. 1 e 141 c. 3 lett. c d.lgs. 36/2023). Prove in `report/metodo/prove-ambito-soggettivo/analisi-giuridica/`.
+- `config/ambito_soggettivo.yaml` 0.6 (`analisi_giuridica` per scheda), `pagina_societa_quotate.py` 0.3, campagne 0.6 (9 uffici «ente di appartenenza» dentro verso l'ufficio che detiene gli atti), `recapiti_pec.py` legge gli uffici da `dati/ambito-soggettivo/enti.csv`. IndicePA aggiornato (archivia.py, 23 risorse nuove): 12.912 richieste a 8.066 enti (28.448 CIG), fine invariata.
+- Da fare: testo integrale CdS 2655/2022 (serve il numero di ricorso); PEC dei 34 enti senza recapito a mano su INI-PEC; DECISIONI.md: esiti per società non sono più «di Fabio».
+
 ## 2/12/2026 (sera) — #86 decisioni di Fabio: capogruppo, consorzi, nessun limite per dominio PEC (agente)
 - Ambito soggettivo 0.4: controllate FS dentro solo con catena dal bilancio consolidato FS 2025 + cf da GLEIF (Ferservizi e ANAS [R]); Trenord joint venture (c. 3); nome FS senza scheda → «incerto». Consorzi di bonifica [V] per legge (r.d. 215/1933 art. 59, c.c. 862, leggi regionali; Cassazione [R]), identità da IndicePA (1 non confermato: 00971670674, segnalato). Da fare: Basilicata, testo integrale Cass. 17489/2025, cf Ferservizi, emissioni ANAS 2015.
 - Nessun limite per dominio PEC (ACO 2320de9, `INVII_GIORNO_DOMINIO` = 0); campagne 0.6: 12.891 richieste a 8.058 enti, fine 10/3/2028 / 11/10/2030. Pagine indice `/dati/`, `/dati/ambito-soggettivo/`, `/dati/accesso-civico/`.

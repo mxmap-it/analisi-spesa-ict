@@ -15,10 +15,15 @@ from pathlib import Path
 import yaml
 
 R = Path(__file__).resolve().parents[1]
-VERSIONE = "0.7"
+VERSIONE = "0.8"
 ACO = "https://hermescenter.github.io/accessociviconline/"
 MODELLO = ACO + "legale/modello-richiesta.html"
-REGISTRO = [("0.7", "2/12/2026", "recapiti PEC (Fabio: «trovale tu queste pec»): ricerca web di 105 enti registrata in "
+REGISTRO = [("0.8", "2/12/2026", "analisi giuridica del progetto ([rendiconto](/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/)): "
+             "i 9 uffici «includere-ente-di-appartenenza» entrano, con la richiesta all'ufficio che detiene gli atti e intestata all'ente "
+             "di appartenenza (art. 5 c. 3 lett. a d.lgs. 33/2013); Gruppo FS, RAI, Veritas, SEA, AGSM AIM, TEA ed ESTRA restano dentro "
+             "con rischio alto di diniego e basi in subordine nel blocco «Ambito di applicazione»; IndicePA aggiornato al 2/12/2026 "
+             "(10 enti nuovi, 6 tolti, 42 con indirizzi cambiati); `campagne_accesso_civico_ict.py` 0.6 (#86)"),
+            ("0.7", "2/12/2026", "recapiti PEC (Fabio: «trovale tu queste pec»): ricerca web di 105 enti registrata in "
              "`pec-ricerca-web.yaml` e riletta da `pec_enti.py` (179 PEC su 222), nuovo `tools/verifiche/recapiti_pec.py` 0.1 con "
              "unità IndicePA, successori ed enti di appartenenza (`recapiti-pec-voci.yaml`) e controllo MX e gestore PEC: 197 recapiti su "
              "231 (154 [V], 43 [R]), enti senza PEC in calendario da 117 a 34; le campagne usano `config/accesso-civico/recapiti-pec.csv` "
@@ -97,7 +102,8 @@ gruppo: documenti
 **Decisioni e correzioni di Fabio del 2/12/2026:**
 
 - **nessun limite per gestore o dominio PEC** (decisione di Fabio del 2/12/2026, che chiude la proposta registrata prima per errore come decisione): il limite vale per ente e per casella; un solo scenario di calendario ([calendario](#calendario-stimato-e-limiti));
-- **niente inclusioni a mano:** ogni ente entra o esce per un criterio dell'art. 2-bis verificato su fonte primaria ([ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/) 0.4): Infratel Italia e Autostrade dello Stato entrano (c. 2 lett. b), ANCI esce (c. 3);
+- **niente inclusioni a mano:** ogni ente entra o esce per un criterio dell'art. 2-bis verificato su fonte primaria ([ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/)): Infratel Italia e Autostrade dello Stato entrano (c. 2 lett. b), ANCI esce (c. 3);
+- **l'ambito di ogni ente si decide con analisi documentata pubblicata, non con decisioni puntuali di Fabio** (indicazione di Fabio del 2/12/2026): esiti per società nel [rendiconto sull'ambito soggettivo del Gruppo FS e delle emittenti](/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/) (analisi del progetto, da revisione legale); a Fabio resta il criterio generale;
 - **regola della capogruppo con catena provata:** le controllate del Gruppo FS entrano solo se l'elenco delle partecipazioni del bilancio consolidato FS 2025 le riporta come controllate e il codice fiscale è confermato; Trenord (joint venture al 50 %) no;
 - **consorzi di bonifica dentro** come enti pubblici economici (art. 2-bis c. 2 lett. a), natura pubblica stabilita dalla legge ([perché prima erano in dubbio](/progetto/ambito-soggettivo-accesso-civico/#consorzi-di-bonifica));
 - la **PEC degli enti che ne sono privi** si cerca con una procedura riproducibile, con prova di ogni indirizzo ([PEC da trovare](#pec-degli-enti-che-ne-sono-privi)).
@@ -200,7 +206,7 @@ L'accesso civico generalizzato vale per le pubbliche amministrazioni e, «in qua
 3. **censimento MEF delle partecipazioni 2023**: quota pubblica a catena ≥ {prog['perimetro_foia']['quota_pubblica_min']} % o controllo dichiarato (stessa regola delle [società ICT pubbliche](/rendiconti/societa-ict-pubbliche/));
 4. **nessuna inclusione o esclusione a mano** (correzione di Fabio del 2/12/2026): ANCI, Infratel Italia e Autostrade dello Stato, prima incluse a mano, ora passano per il punto 5 come ogni altro ente;
 
-5. **[analisi dell'ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/)** (0.4, proposta; criterio dell'art. 2-bis verificato su fonte primaria; emittenti di obbligazioni secondo la verifica dei titoli): degli enti scartati dalle regole automatiche entrano quelli che l'analisi classifica «includere» ({', '.join(f"{k.split('(')[-1].rstrip(')')} {n(v)}" for k, v in pe['enti_per_via'].items() if k.startswith('ambito'))} enti: soprattutto consorzi di bonifica, enti pubblici economici dell'art. 2-bis c. 2 lett. a per legge, e le società non più «quotate»: gruppo FS (controllate con catena provata nel bilancio consolidato FS), RAI, Invitalia, società locali; gli altri esiti («solo attività di pubblico interesse», «incerto», «all'ente di appartenenza») restano scarti, con l'esito annotato nel motivo in `scarti.csv`.
+5. **[analisi dell'ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/)** (0.6; criterio dell'art. 2-bis verificato su fonte primaria; emittenti di obbligazioni secondo la verifica dei titoli; esiti per società dal [rendiconto](/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/), da revisione legale): degli enti scartati dalle regole automatiche entrano quelli che l'analisi classifica «includere» o «includere-ente-di-appartenenza» ({', '.join(f"{k.split('(')[-1].rstrip(')')} {n(v)}" for k, v in pe['enti_per_via'].items() if k.startswith('ambito'))} enti: soprattutto consorzi di bonifica, enti pubblici economici dell'art. 2-bis c. 2 lett. a per legge, e le società non più «quotate»: gruppo FS (controllate con catena provata nel bilancio consolidato FS), RAI, Invitalia, società locali (Gruppo FS, RAI, Veritas, SEA, AGSM AIM, TEA ed ESTRA con rischio alto di diniego), e gli uffici con codice fiscale proprio verso l'ufficio che detiene gli atti; gli altri esiti («solo attività di pubblico interesse», «incerto») restano scarti, con l'esito annotato nel motivo in `scarti.csv`.
 
 Enti con almeno una richiesta, per base: {', '.join(f'{k} {n(v)}' for k, v in pe['enti_in_richiesta_per_base'].items())}. Enti che non sono semplici voci di IndicePA (società in controllo pubblico, enti ricondotti, enti fuori da IndicePA): **{n(pe['enti_societa_o_fuori_indicepa'])}** (elenco in `enti-fuori-indicepa-o-societa.csv`); la PEC di {n(sum(pe.get('enti_con_pec_da_tabella', {}).values()))} enti viene dalla [ricerca delle PEC](#pec-degli-enti-che-ne-sono-privi) ({', '.join(f'{k} {n(v)}' for k, v in pe.get('enti_con_pec_da_tabella', {}).items())}); per **{n(pe['enti_con_pec_da_trovare'])}** la **PEC manca ancora** ({n(pe['richieste_con_pec_da_trovare'])} richieste).
 
@@ -263,7 +269,7 @@ Controlli su ogni indirizzo: sintassi, record MX del dominio, **gestore PEC noto
 """ + "\n".join(f"| di cui {k} | {n(v)} |" for k, v in rc['per_strada_tipo_livello'].items()) + f"""
 | **senza recapito** | **{n(rc['senza_recapito'])}** ({n(rc['senza_recapito_richieste'])} richieste) |
 
-Gli scarti «includere-ente-di-appartenenza» dell'ambito soggettivo hanno ora un recapito (AOO dell'ente o ente padre) ma restano scarti finché Fabio non decide di includerli. Senza recapito, con il motivo: `esiti/{data}/accesso-civico/recapiti/mancanti.csv`; tutti i candidati con i controlli: `candidati.csv`. In IndicePA {n(ip['senza_pec'])} amministrazioni su {n(ip['amministrazioni'])} non hanno un indirizzo di tipo PEC; {n(ip['con_indirizzo_altro_su_gestore_pec'])} di queste hanno una PEC registrata come «Altro» (raccomandazione ad AgID R95).
+Gli uffici «includere-ente-di-appartenenza» dell'ambito soggettivo (articolazioni di una PA con codice fiscale proprio) **entrano dalla 0.8**: la richiesta è intestata all'ente di appartenenza e va all'ufficio che detiene gli atti di gara, alla PEC della sua AOO in IndicePA (art. 5 c. 3 lett. a d.lgs. 33/2013; [analisi](/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/#uffici)); i recapiti [R] si controllano a mano prima dell'invio. Senza recapito, con il motivo: `esiti/{data}/accesso-civico/recapiti/mancanti.csv`; tutti i candidati con i controlli: `candidati.csv`. In IndicePA {n(ip['senza_pec'])} amministrazioni su {n(ip['amministrazioni'])} non hanno un indirizzo di tipo PEC; {n(ip['con_indirizzo_altro_su_gestore_pec'])} di queste hanno una PEC registrata come «Altro» (raccomandazione ad AgID R95).
 """)
     q = rie["code_per_ente"]
     w(f"""## Code per ente

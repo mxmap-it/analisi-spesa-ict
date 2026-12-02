@@ -25,9 +25,9 @@
   "pec_enti L1-indicepa, ente [V]": 8,
   "voce ipa, aoo [V]": 5,
   "pec_enti L1-indicepa, uo [R]": 4,
-  "voce ipa, aoo [R]": 3,
   "voce ipa, successore [R]": 3,
   "voce url, successore [R]": 3,
+  "voce ipa, aoo [R]": 3,
   "voce url, ente [V]": 2,
   "voce ipa, ente_padre [R]": 1,
   "voce url, ente_padre [R]": 1,
@@ -64,7 +64,7 @@
   ]
  },
  "indicepa_senza_pec": {
-  "amministrazioni": 23775,
+  "amministrazioni": 23779,
   "senza_pec": 54,
   "per_tipologia": {
    "Pubbliche Amministrazioni": 35,
@@ -72,7 +72,7 @@
   },
   "con_indirizzo_altro_su_gestore_pec": 6,
   "esempi": [
-   "aatm",
+   "DJCSM2AQ",
    "cisarivo",
    "clsif",
    "clsip",
@@ -83,11 +83,11 @@
  "errori_voci": [],
  "ingressi": {
   "esiti/2026-12-02/accesso-civico/pec/esiti.csv": "8e0362f9814170c3da1d68509e3d57d791325b6a52ce22cfaeac5cf1f9ff6358",
-  "esiti/2026-12-02/accesso-civico/campagne/scarti.csv": "f5d1778d1ddda9059ed363d163885a906e5449c7b05c69bf256b94096d35181c",
+  "esiti/2026-12-02/accesso-civico/campagne/scarti.csv": "67fc9c09c18a5d727401ced7fabb83f51f2100b2fb63dd8ff04d21739f921408",
   "dati/accesso-civico/pec-enti.csv": "dde2eb27b2cfa5dc43d56b185bc07da8ede023c858e628aa0b351cecc7e0c899",
-  "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/502ff370-1b2c-4310-94c7-f39ceb7500e3/resource/3ed63523-ff9c-41f6-a6fe-980f3d9e501f/download/amministrazioni.txt": "ef7b1a8d10037c35cb94a1dbc8d2d6c595465321370e7a6c55193b8f43cbd912",
-  "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/d813fced-2e40-43d2-bb51-b393ccb0c714/resource/2566e791-80cd-45c7-b3c9-df914b91649a/download/aoo.txt": "d2e5e33004bb9e90467b3708279fb4e065425c8670b80279bb1fc951efcef912",
-  "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/7a2db7d8-4123-41b4-a1d6-d7b712a193f1/resource/4740588c-eb09-4ce8-92b0-86626508ad49/download/ou.txt": "a06b371617e159beb6271a8b15bda67101830aa661c86d4b1645c1f7a2352833",
+  "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/502ff370-1b2c-4310-94c7-f39ceb7500e3/resource/3ed63523-ff9c-41f6-a6fe-980f3d9e501f/download/amministrazioni.txt": "112159030856758f85f723bd67380c80613bd1b90f85eba9bee8d4082b1268b1",
+  "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/d813fced-2e40-43d2-bb51-b393ccb0c714/resource/2566e791-80cd-45c7-b3c9-df914b91649a/download/aoo.txt": "489fd151888fbfc581de9b5d87c97393cefd9d239c229b25011512fbe9f660e0",
+  "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/7a2db7d8-4123-41b4-a1d6-d7b712a193f1/resource/4740588c-eb09-4ce8-92b0-86626508ad49/download/ou.txt": "f4856ba679d791f4216c78bf69f766d71625ce90767f83578d490e33eea8f73d",
   "config/accesso-civico/recapiti-pec-voci.yaml": "845b2ee72c76fbc38c6c88b7d628729ad1e55a5bd3bd81ed6173661d9743e827"
  }
 }
