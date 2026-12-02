@@ -11,7 +11,7 @@ stato: proposta            # diventa «approvata» solo con decisione di Fabio i
 istanza: "Accesso Civico Online sul server (ACO_URL); approvazione e invio solo da persona (API-R22)"
 
 # Limiti della politica di invio di Accesso Civico Online, versione 0.3 dell'1/12/2026
-# (https://hermescenter.github.io/accessociviconline/limiti-di-invio.html; dal 2/12 versione 0.4, commit 3e455ed). Le campagne possono solo stringerli.
+# (https://hermescenter.github.io/accessociviconline/limiti-di-invio.html; dal 2/12 versione 0.5, commit cf5a13b: niente limite per dominio PEC). Le campagne possono solo stringerli.
 limiti:
   giorni_fra_richieste_per_ente: 7      # su tutte le campagne della piattaforma
   richieste_aperte_per_ente_per_campagna: 1   # CAM-R03: un ente compare una volta per campagna -> più richieste = più giri
