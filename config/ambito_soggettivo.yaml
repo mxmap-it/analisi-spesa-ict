@@ -7,7 +7,7 @@
 # Lo usa tools/verifiche/ambito_soggettivo.py, che produce dati/ambito-soggettivo/enti.csv dagli scarti delle campagne.
 # Pagina: sito/content/progetto/ambito-soggettivo-accesso-civico.md
 formato: spesaict.ambito-soggettivo/1
-versione: "0.4"
+versione: "0.5"
 data: 2026-12-02
 stato: proposta   # diventa «approvata» solo con decisione di Fabio in DECISIONI.md
 # 0.2 (2/12/2026, decisione di Fabio): una società è «quotata» per strumenti diversi dalle azioni solo se ha ANCORA IN
@@ -20,6 +20,8 @@ stato: proposta   # diventa «approvata» solo con decisione di Fabio in DECISIO
 # l'identità del cf (GLEIF, IndicePA o MEF); il riconoscimento dal solo nome lascia l'ente «incerto». Consorzi di bonifica:
 # enti pubblici economici (c. 2 lett. a) per categoria giuridica, con le fonti di legge (regole_nome); l'identità del
 # singolo consorzio si controlla su IndicePA e, se manca, si segnala senza escludere.
+# 0.5 (2/12/2026): consorzi di bonifica, una fonte per atto con url, prova, sha256, livello e nota (da FONTI.tsv;
+# fascicoli GU/GURS > 3 MB in lavoro/, LAVORO-SHA256SUMS); criterio in criterio_consorzi_bonifica; Corte cost. 326/1998.
 
 # ------------------------------------------------------------------ criterio per includere o escludere un ente
 criterio_ambito:
@@ -40,6 +42,16 @@ criterio_quotate:
   fonti_dei_fatti: "ESMA FIRDS per LEI e ISIN (sedi, date di ammissione e di fine negoziazione), GLEIF (LEI), siti investor relations, final terms, bilanci, Corte dei conti"
   livello: S
   dubbio_giuridico: "la lettera p usa il passato («hanno emesso, alla data del 31 dicembre 2015»): letta come fatto storico, chi ha emesso resta quotata per sempre; l'art. 26 c. 5-bis TUSP fa salve per le emittenti le esenzioni anche «in virtù della proroga dello strumento finanziario o di successive emissioni effettuate in sostanziale continuità»; il TAR Lazio 7333/2021 ha trattato la RAI come quotata quando il bond del 2015 era già rimborsato (5/2020). Domanda per gli avvocati in R93 [da verificare]"
+
+# ------------------------------------------------------------------ criterio per i consorzi di bonifica
+criterio_consorzi_bonifica:
+  decisione: "Fabio, 2/12/2026: dentro per categoria giuridica"
+  regola: "art. 2-bis c. 2 lett. a d.lgs. 33/2013 (enti pubblici economici) secondo la Cassazione a Sezioni Unite (ord. 17489/2025, 1548/2017 e conformi [R]) e le leggi regionali che lo dicono (Lombardia, Friuli Venezia Giulia, Veneto, Toscana, Marche, Piemonte, Calabria, Sardegna dal 22/9/2026 [V]; Abruzzo [R])"
+  persone_giuridiche_pubbliche: "Emilia-Romagna, Provincia di Bolzano, Lazio (rinvio all'art. 59 r.d. 215/1933), Sicilia (l.r. 45/1995 [R]) e Sardegna prima del 22/9/2026 dicono «persone giuridiche pubbliche» senza «economico»: lì la qualifica di ente pubblico economico poggia sulla giurisprudenza; in alternativa, se enti pubblici non economici, rientrerebbero comunque nel c. 1 (amministrazioni dell'art. 1 c. 2 d.lgs. 165/2001: Corte conti Sez. giur. Campania 1061/2018 [R]). In entrambi i casi dentro [S]; domanda per gli avvocati in R93 (domanda_avvocati_consorzi)"
+  natura_pubblica: "persone giuridiche pubbliche per legge statale (art. 59 r.d. 215/1933, art. 862 c. 4 c.c.) [V]; Corte cost. 326/1998 [V]: «doppio volto», «soggetti pubblici titolari o partecipi di funzioni amministrative» (la Corte non li qualifica enti pubblici economici: l'espressione è solo nelle tesi delle parti); Corte cost. 160/2018 § 3.3 «enti pubblici, quali i consorzi di bonifica» [V]"
+  identita: "il singolo consorzio si riconosce dal nome e si conferma col codice fiscale in IndicePA; se manca si segnala, non si esclude"
+  da_verificare: "Basilicata (legge non trovata) e Abruzzo (copia ANBI): siti ufficiali in timeout il 2/12/2026, #88"
+  livello: S
 
 
 # ------------------------------------------------------------------ esiti per le campagne
@@ -167,31 +179,181 @@ fonti:
     prova: "report/metodo/prove-ambito-soggettivo/enti/infratel-gleif-lei-20261202.json, ads-gleif-lei-20261202.json"
     livello: V
   rd215-1933-art59:
-    titolo: "r.d. 13 febbraio 1933, n. 215, art. 59: «I consorzi di bonifica sono persone giuridiche pubbliche e svolgono la loro attività entro i limiti consentiti dalle leggi e dagli statuti»"
-    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1933-02-13;215~art59!vig="
+    titolo: "r.d. 13 febbraio 1933, n. 215, art. 59: «I consorzi di bonifica sono persone giuridiche pubbliche e svolgono la propria attività entro i limiti consentiti dalla legge e dagli statuti»"
+    url: "https://www.normattiva.it/atto/caricaArticolo?art.versione=1&art.idGruppo=10&art.flagTipoArticolo=1&art.codiceRedazionale=033U0215&art.idArticolo=59&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1933-04-04&art.progressivo=0&"
     prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/rd215-1933-art59-normattiva-caricaArticolo-20261202.html
+    sha256: 340b3ef6b376b1df7f53672da2ff4d40bf7737b4fe9850874b1849be0e2a2813
     livello: V
+    nota: "pagina dell'atto in rd215-1933-art59-normattiva-20261202.html (testo caricato via AJAX)"
   cc-art862:
-    titolo: "codice civile, art. 862 c. 3: i consorzi di bonifica «sono persone giuridiche pubbliche e svolgono la loro attività entro i limiti consentiti dalle leggi e dagli statuti»"
-    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art862!vig="
+    titolo: "codice civile, art. 862 c. 4: i consorzi di bonifica «sono persone giuridiche pubbliche e svolgono la loro attività secondo le norme dettate dalla legge speciale»"
+    url: "https://www.normattiva.it/atto/caricaArticolo?art.versione=1&art.idGruppo=107&art.flagTipoArticolo=2&art.codiceRedazionale=042U0262&art.idArticolo=862&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1942-04-04&art.progressivo=0&"
     prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/cc-art862-normattiva-caricaArticolo-20261202.html
+    sha256: eb0446e53b801b3c68bf1e729bd5a8fff00e171bb0ec952ee546505ce8defbc0
     livello: V
+    nota: "pagina dell'atto in cc-art862-normattiva-20261202.html"
   cass-ssuu-17489-2025:
-    titolo: "Cass., Sezioni Unite, ord. n. 17489/2025 (dep. 29/6/2025): «consorzi di bonifica, i quali hanno natura di enti pubblici economici, perché svolgono attività di tipo imprenditoriale»; in linea con Cass. SS.UU. ord. n. 1548/2017 («consorzio di bonifica – natura di ente pubblico economico»)"
+    titolo: "Cass., Sezioni Unite, ord. n. 17489/2025 (dep. 29/6/2025): «consorzi di bonifica, i quali hanno natura di enti pubblici economici, perché svolgono attività di tipo imprenditoriale»; conformi SS.UU. 6443/2025, 22810/2022, 21546/2017, 1548/2017, 456/1991"
     url: "https://www.corteconti.it/Download?id=752e199c-c97d-42c2-bd54-b0411f9938cd"
     prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/corteconti-pg-rassegna-ssuu-cass-17489-2025-20261202.pdf
+    sha256: 2581e5c5503d9ca3b4eafa98dab51a3d771ca0f63043b7fcc5f69ef968b0cbc5
     livello: R
-    nota: "letta nella rassegna delle Sezioni Unite della Procura generale della Corte dei conti (fonte istituzionale), non sul testo integrale della Cassazione [da verificare su italgiure]; la 1548/2017 solo come oggetto (report/metodo/prove-ambito-soggettivo/consorzi-bonifica/corteconti-pg-rassegna-ssuu-cass-1548-2017-20261202.pdf)"
+    nota: "letta nella rassegna delle Sezioni Unite della Procura generale della Corte dei conti (fonte istituzionale), non sul testo integrale della Cassazione [da verificare su italgiure]"
+  cass-ssuu-1548-2017:
+    titolo: "Cass., Sezioni Unite, ord. n. 1548/2017 (dep. 20/1/2017): «consorzio di bonifica – natura di ente pubblico economico – attività imprenditoriale – inapplicabilità del TUEL»"
+    url: "https://www.corteconti.it/Download?id=72535748-a55c-42ed-aeca-02388b459a8a"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/corteconti-pg-rassegna-ssuu-cass-1548-2017-20261202.pdf
+    sha256: 6562e4637f5aff47f8ddcdfad39848ce58922699dc3c3ecaeaf2930b86c3050e
+    livello: R
+    nota: "solo l'oggetto, nella rassegna 2017 della Procura generale della Corte dei conti [da verificare su italgiure]"
+  corteconti-campania-1061-2018:
+    titolo: "Corte dei conti, Sez. giur. Campania, sent. 1061/2018: «I consorzi di bonifica, ancorché siano qualificati enti pubblici economici, rientrano nell'elenco delle amministrazioni pubbliche di cui all'art. 1, c. 2, d.lgs. n. 165/2001»"
+    url: "https://www.corteconti.it/Download?id=1195b86e-115d-4a63-85d6-a6e2211b9842"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/corteconti-rivista-4-2021-campania-1061-2018-20261202.pdf
+    sha256: 0d10a46e358281f84ffe7c27e5b99ca9cbc6445477835560d00f047d3d1d586a
+    livello: R
+    nota: "massima nella Rivista della Corte dei conti 4/2021, non il testo della sentenza. Sostiene l'alternativa del c. 1 art. 2-bis"
+  cortecost-326-1998:
+    titolo: "Corte costituzionale, sent. 326/1998: «Ancorché qualificati come «persone giuridiche pubbliche» (art. 59 r.d. n. 215 del 1933; art. 862, quarto comma, cod. civ.) [...] i consorzi hanno un doppio volto e una duplice funzione»; «soggetti pubblici titolari o partecipi di funzioni amministrative»"
+    url: "https://www.gazzettaufficiale.it/eli/gu/1998/07/29/30/s1/pdf"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/cortecost-326-1998-gu-1998-07-29-s1-n30-20261202.pdf
+    sha256: 8a92b06b563ad25b0b5b4dc31a7b8c92aea2e61b04c7d824bc3516302578812e
+    livello: V
+    nota: "PDF scansione della GU 1a s.s. n. 30 del 29/7/1998, letto con OCR (p. 39: cortecost-326-1998-gu-1998-07-29-s1-n30-p39-ocr.txt, sha256 3e68f32a…, derivato). La Corte NON li qualifica «enti pubblici economici»: l'espressione compare solo nella parte «in fatto» come tesi delle parti (pp. 33 e 37). Prova la natura pubblica, non quella economica"
   cortecost-160-2018:
-    titolo: "Corte costituzionale, sentenza n. 160/2018, § 3.3: «principio della compresenza di enti pubblici, quali i consorzi di bonifica, e di enti associativi privati»"
+    titolo: "Corte costituzionale, sent. 160/2018, § 3.3: «principio della compresenza di enti pubblici, quali i consorzi di bonifica, e di enti associativi privati»"
     url: "https://www.gazzettaufficiale.it/eli/gu/2018/07/25/30/s1/pdf"
-    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/cortecost-160-2018-gu-2018-07-25-s1-n30-20261202.pdf
+    prova: lavoro/consorzi-bonifica/cortecost-160-2018-gu-2018-07-25-s1-n30-20261202.pdf
+    sha256: a6409cdf9e4b56c8b58321893143091e87f284cb1363a0da048a9a9be31bd513
     livello: V
+    nota: "fascicolo intero della GU 1a s.s. n. 30 del 25/7/2018 (3,4 MB): non in git, copia in lavoro/consorzi-bonifica/, sha256 in LAVORO-SHA256SUMS"
+  cortecost-139-2009:
+    titolo: "Corte costituzionale, sent. 139/2009: riordino dei consorzi (art. 27 d.l. 248/2007) «in base a criteri generali individuati d'intesa con lo Stato in sede di Conferenza permanente»"
+    url: "https://www.cortecostituzionale.it/stampa-pdf-pronuncia/2009/139"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/cortecost-139-2009-20261202.pdf
+    sha256: 7b9e791bb3f9a03b1c6709d40fe6244f23dfa7dcbfd7c35822e01d008c359788
+    livello: V
+    nota: "contesto (intesa Stato-Regioni); non qualifica la natura. Dopo lo scaricamento cortecostituzionale.it ha risposto con CAPTCHA: non aggirato"
+  lr-lombardia-31-2008-art79:
+    titolo: "l.r. Lombardia 31/2008, art. 79 c. 1: «consorzio di bonifica di primo grado, avente natura di ente pubblico economico a carattere associativo»"
+    url: "https://www.regione.lombardia.it/amministrazione_aperta/97292200"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-lombardia-31-2008-art79-20261202.pdf
+    sha256: 78184d178d8b81dc3ea99350762662be7305efa595f063fb0f543ea62024b1cd
+    livello: V
+    nota: "testo coordinato al 29/9/2017, senza valore legale"
+  lr-fvg-28-2002-art3:
+    titolo: "l.r. Friuli Venezia Giulia 28/2002, art. 3 c. 1: «I Consorzi di bonifica sono enti pubblici economici non commerciali»"
+    url: "https://lexview-int.regione.fvg.it/fontinormative/xml/xmlLex.aspx?anno=2002&legge=28&ART=003&AG1=00&AG2=00&fx=art"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-fvg-28-2002-art3-20261202.html
+    sha256: 865a427c5a704c190cce09b799c45943431f9e39bc7aef80db6021ca0502ddc1
+    livello: V
+  lr-veneto-12-2009-art3:
+    titolo: "l.r. Veneto 12/2009, art. 3 c. 1: «consorzio di bonifica avente natura di ente pubblico economico»"
+    url: "https://bur.regione.veneto.it/BurvServices/Pubblica/DettaglioLegge.aspx?id=215356"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-veneto-12-2009-art3-20261202.html
+    sha256: 32bada05a31612ac7b11ba318d6b8b5cf431faa561d144eee9c4e0f2cd7feaf6
+    livello: V
+    nota: "testo originale, BUR 39/2009"
+  lr-toscana-79-2012-art7:
+    titolo: "l.r. Toscana 79/2012, art. 7 c. 1: «I consorzi di bonifica sono enti pubblici economici a base associativa»"
+    url: "https://raccoltanormativa.consiglio.regione.toscana.it/articolo?urndoc=urn:nir:regione.toscana:legge:2012-12-27;79&pr=idx,0;artic,1;articparziale,0"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-toscana-79-2012-art7-20261202.html
+    sha256: 42e2b7d7968d6c68e0ed2b7c2c2ccede40a5b920c700302fa1a28b9d006c1eb4
+    livello: V
+  lr-marche-13-2013-art5:
+    titolo: "l.r. Marche 13/2013, art. 5 c. 1: il consorzio di bonifica delle Marche «è ente pubblico economico di natura associativa»"
+    url: "https://www.consiglio.marche.it/banche_dati_e_documentazione/leggi/dettaglio.php?arc=vig&idl=1779"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-marche-13-2013-art5-20261202.html
+    sha256: 2afdf0bf20c7a4799f9498329570ada3b3d2be7493b4d807b1ef1ed64eab3dde
+    livello: V
+  lr-piemonte-1-2019-art62:
+    titolo: "l.r. Piemonte 1/2019, art. 62 c. 1: «I consorzi di bonifica sono enti pubblici economici»"
+    url: "https://arianna.cr.piemonte.it/iterlegcoordweb/dettaglioLegge.do?urnLegge=urn%3Anir%3Aregione.piemonte%3Alegge%3A2019%3B1%402026-04-22"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-piemonte-1-2019-art62-20261202.html
+    sha256: 88c5622c4ddf7c898a5917f48a52554f8ddd1c0ec840e921ded19a0a2074506e
+    livello: V
+  lr-calabria-39-2023-art5:
+    titolo: "l.r. Calabria 39/2023, art. 5 c. 1: Consorzio di bonifica della Calabria «quale ente pubblico economico a struttura associativa, ai sensi dell'articolo 862 del Codice civile»"
+    url: "https://www.consiglioregionale.calabria.it/upload/testicoordinati/2023-39_2024-03-18.pdf"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-calabria-39-2023-art5-20261202.pdf
+    sha256: e4bd15f592a2286309f8412f56e42d1236b905cbcc53db91e96e9f2a2aaec055
+    livello: V
+    nota: "testo coordinato al 18/3/2024"
+  lr-calabria-18-2026:
+    titolo: "l.r. Calabria 18/2026: aggiunge il c. 2-bis all'art. 5 l.r. 39/2023; c. 1 invariato"
+    url: "https://www.consiglioregionale.calabria.it/upload/testicoordinati/2026-18_2026-06-12.pdf"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-calabria-18-2026-modifiche-art5-20261202.pdf
+    sha256: a859650714ced13f3e06785bccffb1199afe1610dd4d753ad3dc30e11ae6565b
+    livello: V
+    nota: "conferma che la qualifica del c. 1 è vigente"
+  lr-sardegna-6-2008-art14:
+    titolo: "l.r. Sardegna 6/2008, art. 14 c. 1 (testo coordinato): «I consorzi di bonifica sono enti pubblici economici»"
+    url: "https://leggiregionali.regione.sardegna.it/regional-laws/front-office/ce2f7138-1fcd-49be-b956-e9832a835368/files/pdf"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-sardegna-6-2008-art14-20261202.pdf
+    sha256: cb1971c9e6ecbd97b8820847d84c57de1f955ae930a041491f3c7279457f2166
+    livello: V
+    nota: "«economici» aggiunto dalla l.r. 20/2026 art. 10 c. 17, in vigore dal 22/9/2026. Prima del 22/9/2026 la legge dice «persone giuridiche pubbliche» senza «economico»: la qualifica di ente pubblico economico (c. 2 lett. a) poggia sulla giurisprudenza (Cass. SS.UU. 17489/2025 e 1548/2017 [R]); in alternativa, se ente pubblico non economico, rientrerebbe comunque nel c. 1 (amministrazioni dell'art. 1 c. 2 d.lgs. 165/2001: Corte conti Campania 1061/2018 [R]). In entrambi i casi dentro [S]; domanda per gli avvocati in R93"
+  lr-sardegna-20-2026-art10:
+    titolo: "l.r. Sardegna 20/2026, art. 10 c. 17: aggiunge «economici» all'art. 14 c. 1 l.r. 6/2008"
+    url: "https://leggiregionali.regione.sardegna.it/regional-laws/front-office/cce69541-e903-491e-a3e3-49b4faef8a61/files/pdf"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-sardegna-20-2026-art10-20261202.pdf
+    sha256: 494a3fa1afb99bbd58521417453e99774765667a3cdacbfb8522c2a308d8d7d4
+    livello: V
+  lr-abruzzo-45-2019-art1:
+    titolo: "l.r. Abruzzo 45/2019, art. 1 c. 2: «i Consorzi di bonifica, quali enti pubblici economici a struttura associativa»"
+    url: "https://www.anbi.it/public/sezioni/2023-abruzzo-l-r-36-1996-l-r--45-2019-sito-pdf-20230405165212.pdf"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-abruzzo-45-2019-art1-copia-anbi-20261202.pdf
+    sha256: 86c466207cbef823213ec601bfed3133d4cdeda517fcb2582448cc1645318526
+    livello: R
+    nota: "copia ANBI, non istituzionale (consiglio.regione.abruzzo.it in timeout il 2/12/2026): da verificare a mano sul sito ufficiale, #88"
+  lr-emilia-romagna-42-1984-art12:
+    titolo: "l.r. Emilia-Romagna 42/1984, art. 12 c. 1: «I Consorzi di bonifica sono persone giuridiche pubbliche»"
+    url: "https://demetra.regione.emilia-romagna.it/al/articolo?urn=er:assemblealegislativa:legge:1984;42"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-emilia-romagna-42-1984-art12-20261202.html
+    sha256: c562ee2e8d1f88886584e826af885b8d78d732c07f3a2fe0301a8f247a1f15ae
+    livello: V
+    nota: "la legge dice «persone giuridiche pubbliche» senza «economico»: la qualifica di ente pubblico economico (c. 2 lett. a) poggia sulla giurisprudenza (Cass. SS.UU. 17489/2025 e 1548/2017 [R]); in alternativa, se ente pubblico non economico, rientrerebbe comunque nel c. 1 (amministrazioni dell'art. 1 c. 2 d.lgs. 165/2001: Corte conti Campania 1061/2018 [R]). In entrambi i casi dentro [S]; domanda per gli avvocati in R93"
+  lr-lazio-4-1984-art18:
+    titolo: "l.r. Lazio 4/1984, art. 18: «I consorzi di bonifica conservano la natura giuridica stabilita dall'Art. 59 del regio decreto 13 febbraio 1933 n. 215»"
+    url: "https://www.consiglio.regione.lazio.it/consiglio-regionale/?vw=leggiregionalidettaglio&id=8558&sv=vigente"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-lazio-4-1984-art18-20261202.html
+    sha256: 1ee1585cd8d1a9af616c4dcba64a12e4913e65db35c42cb6020586cf0d59801b
+    livello: V
+    nota: "rinvio all'art. 59 r.d. 215/1933; la legge dice «persone giuridiche pubbliche» senza «economico»: la qualifica di ente pubblico economico (c. 2 lett. a) poggia sulla giurisprudenza (Cass. SS.UU. 17489/2025 e 1548/2017 [R]); in alternativa, se ente pubblico non economico, rientrerebbe comunque nel c. 1 (amministrazioni dell'art. 1 c. 2 d.lgs. 165/2001: Corte conti Campania 1061/2018 [R]). In entrambi i casi dentro [S]; domanda per gli avvocati in R93"
+  lp-bolzano-5-2009-art4:
+    titolo: "l.p. Bolzano 5/2009, art. 4 c. 4: «I consorzi di bonifica sono persone giuridiche pubbliche a carattere associativo»"
+    url: "https://www.gazzettaufficiale.it/eli/gu/2010/09/25/38/s3/pdf"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lp-bolzano-5-2009-art4-gu3s-2010-38-20261202.pdf
+    sha256: 51080584be379406fe2cab7e12c878b57a42d9b7a856c1d0aaf1cba619a97aed
+    livello: V
+    nota: "testo originale, GU 3a s.s. 38/2010; il c. 4 non è modificato dalla l.p. 19/2025 art. 5 (lp-bolzano-19-2025-art5-modifica-lp5-2009-gu3s-2026-33-20261202.pdf, sha256 171e6623…). la legge dice «persone giuridiche pubbliche» senza «economico»: la qualifica di ente pubblico economico (c. 2 lett. a) poggia sulla giurisprudenza (Cass. SS.UU. 17489/2025 e 1548/2017 [R]); in alternativa, se ente pubblico non economico, rientrerebbe comunque nel c. 1 (amministrazioni dell'art. 1 c. 2 d.lgs. 165/2001: Corte conti Campania 1061/2018 [R]). In entrambi i casi dentro [S]; domanda per gli avvocati in R93"
+  lr-sicilia-45-1995-art5:
+    titolo: "l.r. Sicilia 45/1995, art. 5 c. 4: «I consorzi sono persone giuridiche di diritto pubblico, che svolgono attività economica»"
+    url: "http://www.consorziobonifica5gela.it/files/legge-45-95.pdf"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-sicilia-45-1995-art5-copia-consorzio-gela-20261202.pdf
+    sha256: 16ac87419d297b2f4e49d5a585ba65325d7945b60c7373518a3009f27d3c3df9
+    livello: R
+    nota: "copia pubblicata da un consorzio (GURS 1995 non online). la legge dice «persone giuridiche pubbliche» senza «economico»: la qualifica di ente pubblico economico (c. 2 lett. a) poggia sulla giurisprudenza (Cass. SS.UU. 17489/2025 e 1548/2017 [R]); in alternativa, se ente pubblico non economico, rientrerebbe comunque nel c. 1 (amministrazioni dell'art. 1 c. 2 d.lgs. 165/2001: Corte conti Campania 1061/2018 [R]). In entrambi i casi dentro [S]; domanda per gli avvocati in R93"
+  lr-sicilia-5-2014-art13:
+    titolo: "l.r. Sicilia 5/2014, art. 13: accorpa gli 11 consorzi in Consorzio di bonifica della Sicilia occidentale e orientale, senza qualificarne la natura"
+    url: "http://www.gurs.regione.sicilia.it/Gazzette/g14-05o1/g14-05o1.pdf"
+    prova: lavoro/consorzi-bonifica/lr-sicilia-5-2014-art13-gurs-2014-05o1-20261202.pdf
+    sha256: 4f322cc1416b94727093cc15580db0ec39dae02e88d248d8ff4fc35cd517dbcf
+    livello: V
+    nota: "fascicolo intero della GURS (8,2 MB): non in git, copia in lavoro/consorzi-bonifica/, sha256 in LAVORO-SHA256SUMS"
+  ddl-sicilia-riordino-consorzi-2026:
+    titolo: "Sicilia, ddl di riordino dei consorzi di bonifica (DGR 43/2026, ARS 1071), art. 4 c. 3: «ente pubblico economico a carattere associativo»"
+    url: "https://www2.regione.sicilia.it/deliberegiunta/file/giunta/allegati/N.043_29.01.2026.pdf"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/ddl-sicilia-riordino-consorzi-dgr43-2026-art4-20261202.pdf
+    sha256: 4049471e7008e0af555506a142a8a32e0cb6b8387ee5265be87f1d99b1aa03c4
+    livello: R
+    nota: "proposta, non legge: approvazione da verificare"
   leggi-regionali-bonifica:
-    titolo: "leggi regionali sui consorzi di bonifica: «enti pubblici economici» in Lombardia (l.r. 31/2008 art. 79), Friuli Venezia Giulia (l.r. 28/2002 art. 3), Marche (l.r. 13/2013 art. 5), Sardegna (l.r. 6/2008 art. 14, «economici» dal 2026), Veneto (l.r. 12/2009 art. 3), Toscana (l.r. 79/2012 art. 7), Calabria (l.r. 39/2023 art. 5), Piemonte (l.r. 1/2019 art. 62), Abruzzo (l.r. 45/2019 art. 1 [R, copia ANBI]); «persone giuridiche pubbliche» senza «economico» in Emilia-Romagna (l.r. 42/1984 art. 12), Lazio (l.r. 4/1984 art. 18, rinvio all'art. 59 r.d. 215/1933), Provincia di Bolzano (l.p. 5/2009 art. 4); Sicilia: «persone giuridiche di diritto pubblico, che svolgono attività economica» (l.r. 45/1995 art. 5 [R, copia di un consorzio]); Basilicata non trovata [da verificare]"
+    titolo: "leggi regionali sui consorzi di bonifica (una fonte per legge, sopra): «enti pubblici economici» in Lombardia, Friuli Venezia Giulia, Veneto, Toscana, Marche, Piemonte, Calabria, Sardegna (dal 22/9/2026) e Abruzzo [R]; «persone giuridiche pubbliche» senza «economico» in Emilia-Romagna, Lazio (rinvio all'art. 59 r.d. 215/1933), Provincia di Bolzano e Sardegna prima del 22/9/2026; Sicilia «persone giuridiche di diritto pubblico, che svolgono attività economica» [R]; Basilicata non trovata"
     url: "report/metodo/prove-ambito-soggettivo/consorzi-bonifica/FONTI.tsv"
-    prova: "report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-*.pdf, lr-*.html, lp-bolzano-*.pdf (URL e data in FONTI.tsv; SHA256SUMS)"
+    prova: "report/metodo/prove-ambito-soggettivo/consorzi-bonifica/ (SHA256SUMS; fascicoli > 3 MB in lavoro/consorzi-bonifica/, LAVORO-SHA256SUMS)"
     livello: V
+    nota: "V salvo Abruzzo e Sicilia (copie non istituzionali) [R]; Basilicata e Abruzzo da verificare a mano sui siti ufficiali (in timeout il 2/12/2026): #88"
   fs-rfa-2025:
     titolo: "Gruppo FS Italiane, Report Integrato 2025 (bilancio consolidato al 31/12/2025), allegati «Area di consolidamento e partecipazioni del Gruppo»: elenco delle imprese controllate (consolidate con il metodo integrale, p. 319 del PDF) e delle joint venture, con sede, capitale, socio diretto e quota"
     url: "https://www.fsitaliane.it/content/dam/fsitaliane/Documents/investor-relations/relazioni-finanziarie/2026/22.05.2026_REPORT_INTEGRATO_FS2025.pdf"
@@ -391,7 +553,7 @@ tipi:
 # ------------------------------------------------------------------ regole automatiche
 # Applicate in ordine dopo le schede per ente (sotto). La prima che corrisponde vince.
 regole_nome:   # regex sulla denominazione (maiuscole e minuscole indifferenti)
-  - {regex: "consorzio (di|per la) bonifica", tipo: ente-pubblico-economico, livello: V, identita: indicepa, identita_parola: "bonifica", fonti: [rd215-1933-art59, cc-art862, cass-ssuu-17489-2025, cortecost-160-2018, leggi-regionali-bonifica, dlgs33-art2bis], nota: "decisione di Fabio del 2/12/2026: dentro per categoria giuridica. Persone giuridiche pubbliche per legge statale (art. 59 r.d. 215/1933, art. 862 c.c.) [V]; enti pubblici economici per la Cassazione a Sezioni Unite (ord. 17489/2025 e 1548/2017 [R]) e per la maggior parte delle leggi regionali [V]; dove la legge regionale dice solo «persone giuridiche pubbliche» (Emilia-Romagna, Lazio, Bolzano, Sicilia) l'ente è pubblico comunque: c. 2 lett. a o, se amministrazione pubblica, c. 1 [S]. Il dubbio residuo è solo l'identità del singolo consorzio (cf in IndicePA, colonna verifica): se manca si segnala, non si esclude"}
+  - {regex: "consorzio (di|per la) bonifica", tipo: ente-pubblico-economico, livello: V, identita: indicepa, identita_parola: "bonifica", fonti: [rd215-1933-art59, cc-art862, cass-ssuu-17489-2025, cass-ssuu-1548-2017, cortecost-326-1998, cortecost-160-2018, corteconti-campania-1061-2018, leggi-regionali-bonifica, dlgs33-art2bis], nota: "decisione di Fabio del 2/12/2026: dentro per categoria giuridica. Persone giuridiche pubbliche per legge statale (art. 59 r.d. 215/1933, art. 862 c.c.) [V]; enti pubblici economici per la Cassazione a Sezioni Unite (ord. 17489/2025 e 1548/2017 [R]) e per la maggior parte delle leggi regionali [V]; dove la legge regionale dice solo «persone giuridiche pubbliche» (Emilia-Romagna, Lazio, Bolzano, Sicilia, Sardegna prima del 22/9/2026) la qualifica economica poggia sulla giurisprudenza; in alternativa c. 1 (Corte conti Campania 1061/2018 [R]): dentro in entrambi i casi [S] (criterio_consorzi_bonifica; domanda per gli avvocati in R93). Il dubbio residuo è solo l'identità del singolo consorzio (cf in IndicePA, colonna verifica): se manca si segnala, non si esclude"}
   - {regex: "^(I\\.?T\\.?S\\.?|ITS|fondazione its|fondazione istituto tecnico superiore)\\b|istituto tecnico superiore", tipo: ente-privato-pubblico-interesse, livello: R, nota: "fondazione ITS Academy (l. 99/2022): requisiti del c. 2 lett. c (organo tutto designato da PA) da verificare; almeno c. 3"}
   - {regex: "trenitalia|rete ferroviaria italiana|\\bRFI\\b|fstechnology|busitalia|italferr|ferservizi|mercitalia|fs sistemi urbani|grandi stazioni|\\banas\\b|fs logistix|fs security|fs international", tipo: controllata-catena-da-provare, livello: R, nota: "nome del Gruppo FS senza scheda: la regola della capogruppo vale solo con la catena provata nel bilancio consolidato FS e il cf confermato (criterio_ambito.controllate, 0.4): fino ad allora incerto"}
   - {regex: "^(comando|dipartimento|reparto|legione|centro .*(guardia di finanza|carabinieri|esercito|marina|aeronautica)|scuola nazionale dell.amministrazione|istituto centrale per gli archivi|segretariato|direzione (generale|regionale)|provveditorato|prefettura|questura)", tipo: articolazione-pa, livello: R, nota: "articolazione di un ministero o di un'amministrazione centrale: richiesta all'ente di appartenenza"}

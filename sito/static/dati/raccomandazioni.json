@@ -1653,7 +1653,7 @@
   "evidenza": "Campagne di accesso civico sulla spesa ICT 0.2 (#86): fra le stazioni appaltanti dei CIG ICT da chiedere escono 2.020 CIG di 259 enti per perimetro dell'art. 2-bis d.lgs. 33/2013: gestori di pubblici servizi senza prova di controllo pubblico 904 CIG / 103 enti / 644,8 M€ (Trenitalia 513, RFI 87); società quotate 616 / 32 / 1.093,8 M€ (Hera, ENAV, RAI, CDP, Invitalia per il flag MEF «emittente di strumenti quotati»); nessuna prova di controllo pubblico 212 / 42; «Stazioni Appaltanti» di IndicePA senza prova di controllo pubblico 200 / 48 (ANCI, Infratel Italia, Autostrade dello Stato); partecipate di minoranza 59 / 14; natura non determinabile 16 / 11; cessati senza successore 11 / 7; diritto privato 2 / 2. Lacune: 414 CIG di 143 codici fiscali non sono né in IndicePA né in indicepa-expand (es. Dipartimento per la transizione digitale della Giustizia, 41 CIG); 201 enti tenuti all'accesso civico (società in controllo pubblico, enti fuori da IndicePA) non hanno una PEC pubblicata in IndicePA. IndicePA classifica 1.334 enti come «Gestori di Pubblici Servizi» e 569 come «Stazioni Appaltanti» senza indicare se siano in controllo pubblico; il censimento MEF non dichiara le partecipazioni indirette di gruppi come FS",
   "prova": "tools/verifiche/campagne_accesso_civico_ict.py 0.2 -> esiti/2026-12-02/accesso-civico/campagne/riepilogo.json (perimetro.esclusioni_foia, perimetro.lacune_dei_dati) e scarti.csv; ingressi con sha256: IndicePA del mirror, censimento MEF 2023, indicepa-expand 0.5.1 (dati/ingressi/indicepa-expand/2026-12r1/)",
   "file_prova": "tools/verifiche/campagne_accesso_civico_ict.py; esiti/2026-12-02/accesso-civico/campagne/riepilogo.json",
-  "rif": "#86, #58, R82"
+  "rif": "#86, #58, R82, #88"
  },
  {
   "id": "R94",
