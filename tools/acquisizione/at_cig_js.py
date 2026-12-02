@@ -20,8 +20,10 @@ import at_cig as A  # noqa: E402
 P, LOC, CHK = A.P, A.LOC, A.CHK
 
 BASE = A.BASE
-L4 = BASE / "lavoro/residuo-s6/l4"
-OUT = BASE / "lavoro/residuo-s6/l4-js"
+# Percorsi sovrascrivibili per altri insiemi (es. tools/acquisizione/pnrr12.sh): L4_DIR, L4JS_DIR, L4JS_INGRESSO
+L4 = Path(os.environ.get("L4_DIR", BASE / "lavoro/residuo-s6/l4"))
+OUT = Path(os.environ.get("L4JS_DIR", BASE / "lavoro/residuo-s6/l4-js"))
+INGRESSO = Path(os.environ.get("L4JS_INGRESSO", BASE / "lavoro/residuo-s6/ingresso.csv"))
 RX_DIFESA = "difesa.it"
 ORE_DIFESA = os.environ.get("ORE_DIFESA", "1-5")
 A.JS_LOCK = threading.BoundedSemaphore(int(os.environ.get("BROWSER", "2")))   # max 2 browser insieme
@@ -108,13 +110,13 @@ def stato(fase, tot):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     vuoti, difesa = {}, {}
-    for f in [L4 / "enti.jsonl", *sorted(L4.glob("enti-errori-ripasso-*.jsonl"))]:
+    for f in [p for p in [L4 / "enti.jsonl"] if p.exists()] + [*sorted(L4.glob("enti-errori-ripasso-*.jsonl"))]:
         for l in open(f, encoding="utf-8"):
             d = json.loads(l)
             if d["esito"] == "pagina-quasi-vuota-js": vuoti[d["cf"]] = d
             elif d["esito"] == "errore" and RX_DIFESA in (d.get("at_url") or "") + (d.get("sito_ipa") or ""): difesa[d["cf"]] = d
     for d in [*vuoti.values(), *difesa.values()]: INFO[d["cf"]] = (d.get("at_url", ""), d.get("sito_ipa", ""))
-    ing = list(csv.DictReader(open(BASE / "lavoro/residuo-s6/ingresso.csv", encoding="utf-8")))
+    ing = list(csv.DictReader(open(INGRESSO, encoding="utf-8")))
     cf = cf_cache([r["cig"] for r in ing if not r["link"]])
     tot = len(vuoti) + len(difesa)
     for fase, insieme in (("1-js", vuoti), ("2-difesa", difesa)):
@@ -122,6 +124,8 @@ def main():
         with open(sub, "w", encoding="utf-8", newline="") as f:
             w = csv.DictWriter(f, fieldnames=ing[0].keys()); w.writeheader()
             w.writerows(r for r in ing if not r["link"] and cf.get(r["cig"]) in insieme)
+        if not insieme:   # niente da fare in questa fase: niente attesa delle ore notturne
+            (OUT / f"FINITO-{fase}.txt").write_text(time.strftime("%FT%T\n")); continue
         if fase == "2-difesa":
             a, b = (int(x) for x in ORE_DIFESA.split("-"))
             while not (a <= time.localtime().tm_hour < b):

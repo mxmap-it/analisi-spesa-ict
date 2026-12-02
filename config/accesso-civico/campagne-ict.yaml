@@ -5,7 +5,7 @@
 # limiti di invio dell'istanza, casella, data ipotetica di inizio, scenari e ordine di priorità.
 # Lo usa tools/verifiche/campagne_accesso_civico_ict.py (numeri e calendario) e tools/accesso_civico/campagna_aco.py.
 formato: spesaict.accesso-civico-programma/1
-versione: "0.1"
+versione: "0.2"
 data: 2026-12-02
 stato: proposta            # diventa «approvata» solo con decisione di Fabio in DECISIONI.md
 istanza: "Accesso Civico Online sul server (ACO_URL); approvazione e invio solo da persona (API-R22)"
@@ -15,7 +15,9 @@ istanza: "Accesso Civico Online sul server (ACO_URL); approvazione e invio solo 
 limiti:
   giorni_fra_richieste_per_ente: 7      # su tutte le campagne della piattaforma
   richieste_aperte_per_ente_per_campagna: 1   # CAM-R03: un ente compare una volta per campagna -> più richieste = più giri
-  max_documenti_per_richiesta: 5        # CAM-R04
+  max_documenti_per_richiesta: 5        # CAM-R04, letto per TIPO di documento (decisione di Fabio 2/12/2026)
+  max_tipi_documento_per_richiesta: 5   # ogni tipo si chiede per ciascun CIG della lista
+  max_cig_per_richiesta: 10             # fino a 10 contratti dello stesso ente in una richiesta (decisione di Fabio 2/12/2026)
   invii_giorno_dominio_pec: 3
   rampa_campagna: [50, 200, 500]        # invii al giorno per campagna, settimane 1, 2, dalla 3
   giorni_invio: [0, 1, 2, 3, 4]         # lun-ven, 9-12
@@ -26,6 +28,17 @@ limiti:
 casella:
   caselle: 1
   max_per_giorno: 100
+
+# Richiedente (decisione di Fabio del 2/12/2026): persona giuridica, nella persona del legale rappresentante.
+# L'indirizzo pubblico dell'istanza (forse sotto hermescenter.org) è ANCORA DA DECIDERE.
+richiedente:
+  tipo: persona_giuridica
+  denominazione: "Associazione Hermes (Hermes Center)"
+  rappresentanza: "legale rappresentante"
+  istanza_url_pubblico: null   # da decidere (Fabio)
+
+# Tutti i contratti da 5.000 € in su, niente campione sotto 140.000 € (decisione di Fabio del 2/12/2026).
+importo_min_cig: 5000
 
 # Data ipotetica del primo invio, solo per il calendario stimato (nessuna data decisa).
 inizio_ipotetico: 2027-01-11
@@ -38,24 +51,40 @@ scenari:
   prudente: 37
 
 # Ordine di priorità fra campagne quando due chiedono lo stesso giorno lo stesso ente o la stessa casella.
+# L'ordine lo decide Fabio più avanti (2/12/2026): resta la PROPOSTA. E (PNRR residuo) dopo la ricerca in rete.
 # Proposta: A (centrali di committenza: pochi enti, molti contratti coperti) e C (PSN: il valore incerto più grande)
 # prima; B dopo, perché la risposta di Consip ad A (ordinativi e transato per marchio) può ridurla; D per ultima.
-ordine_campagne: [cmp-ict-a-convenzioni-documenti, cmp-ict-c-psn-progetti, cmp-ict-b-convenzioni-acquisti, cmp-ict-d-contratti-incerti]
+ordine_campagne: [cmp-ict-a-convenzioni-documenti, cmp-ict-c-psn-progetti, cmp-ict-b-convenzioni-acquisti, cmp-ict-d-contratti-incerti, cmp-ict-e-pnrr-residuo]
 
 # Un CIG chiesto da una campagna non si chiede di nuovo nelle successive (nell'ordine qui sopra, ma C prima di B e D).
-precedenza_cig: [cmp-ict-c-psn-progetti, cmp-ict-b-convenzioni-acquisti, cmp-ict-d-contratti-incerti]
+precedenza_cig: [cmp-ict-c-psn-progetti, cmp-ict-b-convenzioni-acquisti, cmp-ict-d-contratti-incerti, cmp-ict-e-pnrr-residuo]
 
-# Enti fuori calendario (si contano negli scarti, non si pianificano; PROPOSTA, decide Fabio):
-# - «Gestori di Pubblici Servizi» e «Stazioni Appaltanti» di IndicePA: l'accesso civico vale solo per l'attività di
-#   pubblico interesse (art. 2-bis c. 3 d.lgs. 33/2013), da valutare caso per caso;
-# - società quotate (art. 2-bis c. 2 lett. b le esclude): per codice fiscale.
-# Le «Societa' in Conto Economico Consolidato» (società in controllo pubblico, art. 2-bis c. 2 lett. b, «in quanto
-# compatibile»: Consip, Sogei, in-house) restano dentro, nella categoria «societa-pubbliche».
-tipologie_amm_escluse:
-  - "Gestori di Pubblici Servizi"
-  - "Stazioni Appaltanti"
-cf_esclusi:
-  "04245520376": "Hera S.p.A., società quotata (art. 2-bis c. 2 lett. b)"
+# Perimetro dell'accesso civico (decisione di Fabio del 2/12/2026; art. 2-bis d.lgs. 33/2013).
+# Restano TUTTE le pubbliche amministrazioni e TUTTE le società in controllo pubblico (c. 2 lett. b, «in quanto
+# compatibile»), anche se fuori da IndicePA: analisi indicepa-expand (progetto visibilita-pa, run 0.5.1 del 2/12/2026,
+# copia con sha256 in dati/ingressi/indicepa-expand/2026-12r1/), censimento MEF delle partecipazioni 2023 (quota
+# pubblica a catena >= 50 % o controllo dichiarato), società ICT pubbliche di dati/inhouse (#82).
+# Articolazioni di enti (uffici, reparti) ed enti soppressi si riconducono all'ente di appartenenza o al successore.
+# Escono, ciascuna come scarto con motivo e voce R in report/metodo/richieste-e-raccomandazioni.yaml:
+# - società quotate (c. 2 lett. b le esclude) e partecipate pubbliche di minoranza (c. 3);
+# - «Gestori di Pubblici Servizi» e «Stazioni Appaltanti» di IndicePA senza prova di controllo pubblico (c. 3: solo
+#   attività di pubblico interesse);
+# - enti di diritto privato senza controllo pubblico, cessati senza successore, di natura non determinabile.
+perimetro_foia:
+  tipologie_solo_con_controllo_pubblico:
+    - "Gestori di Pubblici Servizi"
+    - "Stazioni Appaltanti"
+  quota_pubblica_min: 50
+  cf_esclusi:
+    "04245520376": "Hera S.p.A., società quotata (art. 2-bis c. 2 lett. b)"
+  indicepa_expand:
+    run: indicepa-expand-extension-2026-12r1
+    metodo: indicepa-expand-extension-0.5.1
+    pagina: "https://visibilita.51-158-36-151.sslip.io/public/indicepa-expand/"
+    extension: dati/ingressi/indicepa-expand/2026-12r1/extension.csv.gz
+    non_incluse: dati/ingressi/indicepa-expand/2026-12r1/not-included.csv.gz
+  societa_ict_pubbliche: dati/inhouse/societa-ict-pa.csv
+  classi_controllo_pubblico: [in-house, controllata, controllo-pubblico-congiunto]
 
 # Categorie degli enti per le sotto-campagne (da tipologia_istat di IndicePA; la prima regola che corrisponde vince).
 categorie_enti:

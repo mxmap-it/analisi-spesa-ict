@@ -1,7 +1,7 @@
 # Campagna B: che cosa è stato comprato con le convenzioni cloud e licenze (#86, #58). PROPOSTA, nessun invio.
 formato: spesaict.accesso-civico-campagna/1
 id: cmp-ict-b-convenzioni-acquisti
-versione: "0.1"
+versione: "0.2"
 lettera: B
 titolo: "Acquisti con le convenzioni cloud e licenze: ordinativi, piani dei fabbisogni, prodotti e quantità"
 scopo: >-
@@ -26,7 +26,8 @@ criteri:
   - "CIG derivati in BDNCP (cig_accordo_quadro = un lotto elencato sotto), anni di pubblicazione 2020-2026, importo > 0, ultima versione del CIG"
   - "un CIG già chiesto dalla campagna C (PSN) non si chiede qui; i CIG chiesti qui non si chiedono in D"
   - "una richiesta per ente con al massimo 10 CIG, ordinati per importo; documenti per richiesta: 3 (4 dove c'è il piano dei fabbisogni)"
-  - "gestori di pubblici servizi, stazioni appaltanti e società quotate contati e fuori calendario; le società in controllo pubblico restano (categoria societa-pubbliche)"
+  - "perimetro dell'accesso civico del programma (perimetro_foia): restano tutte le PA e tutte le società in controllo pubblico, anche fuori da IndicePA (indicepa-expand, MEF 2023); escono con motivo quotate, partecipate di minoranza, gestori e stazioni appaltanti senza prova di controllo pubblico"
+  - "solo CIG da 5.000 € (importo_min_cig del programma, decisione di Fabio del 2/12/2026)"
 costruzione:
   sorgente: bdncp-derivati
   anni: [2020, 2021, 2022, 2023, 2024, 2025, 2026]

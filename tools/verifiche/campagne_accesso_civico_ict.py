@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Campagne di accesso civico sulla spesa ICT: richieste, enti, code per ente e calendario (#86, #58; 0.1, 2/12/2026).
+"""Campagne di accesso civico sulla spesa ICT: richieste, enti, code per ente e calendario (#86, #58; 0.2, 2/12/2026).
 NESSUNA RICHIESTA, NESSUN INVIO: conta e pianifica.
 
 Legge il programma (config/accesso-civico/campagne-ict.yaml: limiti di Accesso Civico Online, casella, scenari, ordine)
@@ -9,12 +9,26 @@ e le campagne config/accesso-civico/campagne/cmp-ict-*.yaml (formato spesaict.ac
   A  elenco-mancanti-A   voci A dell'elenco unico dei mancanti (convenzioni), per centrale di committenza;
   B  bdncp-derivati      CIG derivati (cig_accordo_quadro) dei lotti indicati, per ente aderente;
   C  bdncp-derivati      CIG derivati della convenzione PSN + CIG che l'imbuto o il PNRR attribuiscono al PSN;
-  D  imbuto-incerti      voci B/C dell'elenco unico (già passate per L0-L6) ancora incerte in stati-finali.csv.gz.
+  D  imbuto-incerti      voci B/C dell'elenco unico (già passate per L0-L6) ancora incerte in stati-finali.csv.gz;
+  E  pnrr-residuo        CIG PNRR (Misure 1.1 e 1.2) incerti mai passati per L0-L6: tutti finché la ricerca in rete
+                         (tools/acquisizione/pnrr12.sh) non lascia lavoro/pnrr12/residuo.csv, poi solo il residuo.
 
-Una richiesta = un ente, al massimo 5 documenti (CAM-R04). Più richieste allo stesso ente nella stessa campagna sono
-«giri» successivi (in Accesso Civico Online un ente compare una volta per campagna, CAM-R03). Un CIG chiesto da una
-campagna non torna nelle successive (precedenza_cig). Gli enti si risolvono per codice fiscale su IndicePA (mirror):
-senza codice IPA, senza PEC o con tipologia esclusa (società, gestori, stazioni appaltanti) si contano negli scarti.
+0.2 (decisioni di Fabio del 2/12/2026, DECISIONI.md):
+- una richiesta = un ente, fino a 10 CIG (`limiti.max_cig_per_richiesta`) e al massimo 5 TIPI di documento
+  (`limiti.max_tipi_documento_per_richiesta`): ogni tipo di documento si chiede per ciascun CIG della lista;
+- tutti i CIG da 5.000 € (`importo_min_cig`), niente campione sotto 140.000 €;
+- perimetro dell'accesso civico (art. 2-bis d.lgs. 33/2013, `perimetro_foia` del programma): restano tutte le
+  pubbliche amministrazioni e tutte le società in controllo pubblico, anche fuori da IndicePA (analisi indicepa-expand,
+  censimento MEF delle partecipazioni 2023 con quota pubblica a catena, società ICT pubbliche di dati/inhouse);
+  articolazioni e enti soppressi si riconducono all'ente di appartenenza o al successore; escono, con il motivo,
+  quotate, partecipate di minoranza, gestori e «stazioni appaltanti» di IndicePA senza prova di controllo pubblico,
+  enti di diritto privato, cessati, natura non determinabile. Ogni esclusione è uno scarto con motivo (R-voce in
+  report/metodo/richieste-e-raccomandazioni.yaml).
+
+Più richieste allo stesso ente nella stessa campagna (oltre i 10 CIG) sono «giri» successivi (in Accesso Civico Online
+un ente compare una volta per campagna, CAM-R03). Un CIG chiesto da una campagna non torna nelle successive
+(precedenza_cig). Gli enti si risolvono per codice fiscale (IndicePA del mirror, poi indicepa-expand e censimento MEF);
+gli enti fuori da IndicePA senza PEC nota restano in calendario con la PEC «da trovare» (contati a parte).
 
 Calendario stimato (simulazione giorno per giorno dalla data ipotetica del programma), con i limiti della politica di
 invio di Accesso Civico Online: 1 richiesta ogni 7 giorni per ente su tutte le campagne, giri successivi dello stesso
@@ -46,7 +60,7 @@ from pathlib import Path
 
 import yaml
 
-VERSIONE = "0.1"
+VERSIONE = "0.2"
 R = Path(__file__).resolve().parents[2]
 csv.field_size_limit(10 ** 9)
 PROG = R / "config/accesso-civico/campagne-ict.yaml"
@@ -57,7 +71,10 @@ BD = R / "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset"
 CACHE = R / "lavoro/campagne-ict"
 STATI = R / "lavoro/imbuto/stati-finali.csv.gz"
 ICT = R / "lavoro/imbuto/ict.csv"
-MAXDOC = 5
+MAXDOC = 5      # tipi di documento per richiesta (sovrascritto da limiti.max_tipi_documento_per_richiesta)
+MAXCIG = 10     # CIG per richiesta (limiti.max_cig_per_richiesta)
+MEF = R / ("archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/"
+           "dati_partecipazioni_anno_2023.csv")
 
 
 # ---------------------------------------------------------------- ingressi
@@ -85,7 +102,7 @@ def sha(p):
 
 
 def indicepa():
-    per_cf = {}
+    per_cf, per_cod = {}, {}
     for r in csv.DictReader(open(IPA, encoding="utf-8-sig"), delimiter="\t"):
         pec = next((r[f"mail{i}"] for i in range(1, 6) if (r.get(f"tipo_mail{i}") or "").lower() == "pec"
                     and r.get(f"mail{i}") not in (None, "", "null")), "")
@@ -93,7 +110,91 @@ def indicepa():
         if cf and (cf not in per_cf or (pec and not per_cf[cf]["pec"])):
             per_cf[cf] = {"codice_ipa": r["cod_amm"], "ente": r["des_amm"], "pec": pec.strip().lower(),
                           "tipologia_amm": r["tipologia_amm"], "tipologia_istat": r["tipologia_istat"]}
-    return per_cf
+            per_cod[r["cod_amm"]] = cf
+    return per_cf, per_cod
+
+
+def _cf11(v):
+    v = re.sub(r"[^0-9A-Z]", "", (v or "").upper())
+    return v.zfill(11) if v.isdigit() else v
+
+
+def mef_controllo(ingressi):
+    """Censimento MEF delle partecipazioni 2023: per società, quota pubblica a catena (stessa regola di
+    tools/verifiche/inhouse_censimento.py 0.4, decisione di Fabio per #82), controllo dichiarato, quotata."""
+    ingressi[str(MEF.relative_to(R))] = sha(MEF)
+    dich, segni, ctrl, quot, cqu, stato, nome = (collections.defaultdict(list), set(), collections.defaultdict(set),
+                                                  set(), set(), {}, {})
+    for x in csv.DictReader(open(MEF, encoding="latin1", newline=""), delimiter=";"):
+        p = _cf11(x["Partecipata Codice Fiscale"])
+        if not p:
+            continue
+        q = num((x["Quota partecipazione diretta (%)"] or "").replace(",", "."))
+        dich[p].append((_cf11(x["Amministrazione Codice Fiscale"]), x["Amministrazione Settore Istituzionale"] == "S13", q))
+        tc = (x["Tipo controllo"] or "").lower()
+        if tc.startswith("controllo"):
+            ctrl[p].add(tc)
+        if tc.startswith("controllo") or any(x[f"Modalità affidamento servizio {i}"] == "Diretto" for i in range(1, 6)):
+            segni.add(p)
+        if x["Emittente Azioni Quotate"] == "SI" or x["Emittente Strumenti Quotati"] == "SI":
+            quot.add(p)
+        if x["Società controllata da una quotata"] == "SI":
+            cqu.add(p)
+        stato[p], nome[p] = x["Partecipata Stato Giuridico"], x["Partecipata Denominazione"].strip()
+    pub = {}
+    for _ in range(6):
+        nuova = {p: min(100.0, sum(q for d, s13, q in L if s13 or d in segni or pub.get(d, 0) >= 50)) for p, L in dich.items()}
+        if nuova == pub:
+            break
+        pub = nuova
+    return {p: {"quota": round(pub.get(p, 0), 2), "controllo_dichiarato": sorted(ctrl[p]), "quotata": p in quot,
+                "controllata_da_quotata": p in cqu, "stato": stato[p], "nome": nome[p]} for p in dich}
+
+
+def perimetro(prog, ingressi):
+    """Tutto ciò che serve a decidere se l'accesso civico si applica a un codice fiscale (art. 2-bis d.lgs. 33/2013)."""
+    pf = prog["perimetro_foia"]
+    per_cf, per_cod = indicepa()
+    exp = {}
+    for chiave in ("extension", "non_incluse"):
+        f = R / pf["indicepa_expand"][chiave]
+        ingressi[pf["indicepa_expand"][chiave]] = sha(f)
+        for r in csv.DictReader(gzip.open(f, "rt", encoding="utf-8")):
+            exp[_cf11(r["cf"])] = r
+    inh = {}
+    f = R / pf["societa_ict_pubbliche"]
+    ingressi[pf["societa_ict_pubbliche"]] = sha(f)
+    for r in csv.DictReader(open(f, encoding="utf-8")):
+        if r["classe"] in pf["classi_controllo_pubblico"]:
+            inh[_cf11(r["cf"])] = r["classe"]
+    return {"ipa": per_cf, "ipa_cod": per_cod, "expand": exp, "mef": mef_controllo(ingressi), "inhouse": inh,
+            "risolti": collections.Counter(), "visti": set()}
+
+
+def controllo_pubblico(P, prog, cf):
+    """-> base del controllo pubblico (testo) o None. Prima le società ICT pubbliche verificate a mano (#82), poi MEF."""
+    c = _cf11(cf)
+    if c in P["inhouse"]:
+        return f"società ICT pubblica ({P['inhouse'][c]}, dati/inhouse #82)"
+    m = P["mef"].get(c)
+    if m and not m["quotata"]:
+        soglia = prog["perimetro_foia"].get("quota_pubblica_min", 50)
+        if m["quota"] >= soglia:
+            return f"controllo pubblico MEF 2023 (quota pubblica a catena {m['quota']:g} %)"
+        if m["controllo_dichiarato"]:
+            return f"controllo pubblico MEF 2023 (dichiarato: {m['controllo_dichiarato'][0]})"
+    return None
+
+
+MOTIVI_EXPAND = {  # reason di indicepa-expand -> motivo di scarto (chiave prima dei due punti)
+    "listed_company": "società quotata: art. 2-bis c. 2 lett. b (indicepa-expand)",
+    "minority_stake": "partecipazione pubblica di minoranza: art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand)",
+    "private_law_body": "ente di diritto privato senza controllo pubblico: art. 2-bis c. 3 (indicepa-expand)",
+    "no_public_control_evidence": "nessuna prova di controllo pubblico: fuori da IndicePA (indicepa-expand)",
+    "undetermined_category": "natura giuridica non determinabile: fuori da IndicePA (indicepa-expand)",
+    "ceased": "ente cessato senza successore: indicepa-expand",
+}
+RICONDUCI = {"office_of_ipa_entity", "office_of_autonomous_entity", "merged_into_ipa_entity", "already_in_ipa"}
 
 
 def categoria(prog, tip_istat):
@@ -169,19 +270,61 @@ def bdncp(padri, extra, rifai=False):
 
 
 # ---------------------------------------------------------------- costruzione delle richieste
-def _ente(ipa, prog, cf, nome=""):
-    e = ipa.get((cf or "").strip())
+def _ente(P, prog, cf, nome="", _liv=0):
+    """-> (ente, None) se la richiesta si può fare, (ente o None, motivo) se no. Annota in P["risolti"] la via."""
+    cf = (cf or "").strip()
     if not cf:
         return None, "senza codice fiscale"
-    if e is None:
-        return None, "cf non in IndicePA"
-    if cf in (prog.get("cf_esclusi") or {}):
-        return dict(e, cf=cf), f"cf escluso: {prog['cf_esclusi'][cf]}"
-    if e["tipologia_amm"] in prog.get("tipologie_amm_escluse", []):
-        return dict(e, cf=cf), f"tipologia esclusa: {e['tipologia_amm']}"
-    if not e["pec"]:
-        return dict(e, cf=cf), "senza PEC in IndicePA"
-    return dict(e, cf=cf, categoria=categoria(prog, e["tipologia_istat"]), dominio=e["pec"].split("@")[-1]), None
+    pf = prog["perimetro_foia"]
+    c = _cf11(cf)
+    nota = (lambda k: P["risolti"].update([k]) if (cf, k) not in P["visti"] and not P["visti"].add((cf, k)) else None)
+    if cf in (pf.get("cf_esclusi") or {}) or c in (pf.get("cf_esclusi") or {}):
+        return {"cf": cf, "ente": nome}, f"società quotata: {pf['cf_esclusi'].get(cf) or pf['cf_esclusi'][c]}"
+    m = P["mef"].get(c)
+    base = controllo_pubblico(P, prog, cf)
+    if m and m["quotata"] and not base:
+        return {"cf": cf, "ente": m["nome"]}, "società quotata: art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati)"
+    e = P["ipa"].get(cf) or P["ipa"].get(c)
+    if e:
+        e = dict(e, cf=e and (cf if cf in P["ipa"] else c), base="IndicePA")
+        if e["tipologia_amm"] in pf["tipologie_solo_con_controllo_pubblico"]:
+            if not base:
+                k = ("gestore di pubblici servizi senza prova di controllo pubblico" if "Gestori" in e["tipologia_amm"]
+                     else "stazione appaltante di IndicePA senza prova di controllo pubblico")
+                return e, f"{k}: {e['tipologia_amm']} (art. 2-bis c. 3, solo attività di pubblico interesse)"
+            e["base"] = f"IndicePA ({e['tipologia_amm']}) + {base}"
+            e["tipologia_istat"] = "Societa' in Conto Economico Consolidato"  # categoria societa-pubbliche
+            nota("IndicePA, gestore o stazione appaltante in controllo pubblico")
+        else:
+            nota("IndicePA")
+        if not e["pec"]:
+            return e, "senza PEC in IndicePA"
+        return dict(e, categoria=categoria(prog, e["tipologia_istat"]), dominio=e["pec"].split("@")[-1]), None
+    x = P["expand"].get(c)
+    if x:
+        if x["included"] == "true":
+            nota(f"indicepa-expand incluso: {x['reason']}")
+            cat = "societa-pubbliche" if x["reason"] == "public_control_mef" else "altre"
+            return {"cf": cf, "codice_ipa": "", "ente": x["name"] or nome, "pec": "", "dominio": f"pec-da-trovare:{cf}",
+                    "tipologia_amm": "fuori IndicePA", "tipologia_istat": x["category_source"], "categoria": cat,
+                    "base": f"indicepa-expand 0.5.1: {x['reason']}", "pec_da_trovare": True}, None
+        if x["reason"] in RICONDUCI and _liv < 3:
+            pcf = x["parent_cf"] or P["ipa_cod"].get(x["parent_ipa_code"], "")
+            if pcf and _cf11(pcf) != c:
+                e2, mot2 = _ente(P, prog, pcf, x["parent_name"], _liv + 1)
+                if e2 is not None and not mot2:
+                    nota(f"ricondotto all'ente di appartenenza o successore: {x['reason']}")
+                    e2 = dict(e2, base=f"{e2.get('base')}; ricondotto da {cf} ({x['reason']})")
+                return e2, mot2
+        mot = MOTIVI_EXPAND.get(x["reason"])
+        if mot:
+            return {"cf": cf, "ente": x["name"] or nome}, mot
+    if base:
+        nota("controllo pubblico MEF, fuori da IndicePA e da indicepa-expand")
+        return {"cf": cf, "codice_ipa": "", "ente": (m or {}).get("nome") or nome, "pec": "", "dominio": f"pec-da-trovare:{cf}",
+                "tipologia_amm": "fuori IndicePA", "tipologia_istat": "", "categoria": "societa-pubbliche", "base": base,
+                "pec_da_trovare": True}, None
+    return None, "cf non in IndicePA né in indicepa-expand"
 
 
 def _richieste(camp, sotto, e, docs_unita, per_richiesta, comporre):
@@ -191,10 +334,12 @@ def _richieste(camp, sotto, e, docs_unita, per_richiesta, comporre):
         blocco = docs_unita[i:i + per_richiesta]
         docs = comporre(blocco)
         assert 0 < len(docs) <= MAXDOC, (camp["id"], len(docs))
+        assert len([u for u in blocco if u.get("cig")]) <= MAXCIG, (camp["id"], len(blocco))
         out.append({"campagna": camp["id"], "lettera": camp.get("lettera", ""), "sotto": sotto["id"],
                     "sotto_priorita": sotto.get("priorita", 9), "calendario": sotto.get("calendario", True), "giro": g, "cf": e["cf"], "codice_ipa": e["codice_ipa"],
                     "ente": e["ente"], "pec": e["pec"], "dominio": e["dominio"], "categoria": e["categoria"],
-                    "tipologia_istat": e["tipologia_istat"], "n_documenti": len(docs), "documenti": docs,
+                    "tipologia_istat": e["tipologia_istat"], "base": e.get("base", ""), "pec_da_trovare": bool(e.get("pec_da_trovare")),
+                    "n_documenti": len(docs), "documenti": docs,
                     "cig": [u["cig"] for u in blocco if u.get("cig")], "unita": len(blocco),
                     "importo": round(sum(u.get("importo", 0) for u in blocco), 2),
                     "anni": sorted({str(u.get("anno")) for u in blocco if u.get("anno")})})
@@ -315,6 +460,9 @@ def costruisci_bc(camp, prog, ipa, righe_bd, extra_psn, gia, ingressi):
         if r["anno_pubblicazione"] not in anni or num(r["importo_lotto"]) <= 0:
             conta["fuori anni o importo 0"] += 1
             continue
+        if num(r["importo_lotto"]) < prog.get("importo_min_cig", 0):
+            conta[SOTTO] += 1
+            continue
         if c in escl:
             conta["documenti già acquisiti"] += 1
             continue
@@ -382,6 +530,9 @@ def costruisci_d(camp, prog, ipa, gia, ingressi):
             conta[f"già chiesto in {gia[c]}"] += 1
             continue
         imp = num(r["importo"])
+        if imp < prog.get("importo_min_cig", 0):
+            conta[SOTTO] += 1
+            continue
         e, mot = _ente(ipa, prog, r["cf"])
         if mot:
             scarti.append({"campagna": camp["id"], "sotto": "", "cf": r["cf"], "ente": (e or {}).get("ente") or r["ente"],
@@ -391,10 +542,8 @@ def costruisci_d(camp, prog, ipa, gia, ingressi):
              "pnrr": c in pnrr, "stato": incerti[c]}
         sotto = next(s for s in camp["sotto_campagne"] if _match_d(s.get("filtro") or {}, u))
         unita[(sotto["id"], e["cf"])].append((u, e))
-    # PNRR incerti mai passati per L0-L6: contati, non chiesti
-    nel = visti
-    pnrr_fuori = [c for c in pnrr if c in incerti and c not in nel and c not in gia]
-    conta["pnrr incerti senza L0-L6 (non chiesti)"] = len(pnrr_fuori)
+    # PNRR incerti mai passati per L0-L6: non si chiedono qui, ma nella campagna E dopo la ricerca in rete
+    conta["pnrr incerti senza L0-L6 (campagna E)"] = len([c for c in pnrr if c in incerti and c not in visti and c not in gia])
     tpl = camp["modello_richiesta"]["documenti_richiesti"]
     richieste = []
     for s in camp["sotto_campagne"]:
@@ -409,6 +558,84 @@ def costruisci_d(camp, prog, ipa, gia, ingressi):
                 return [d.format(cig=el) for d in tpl]
             richieste += _richieste(camp, s, ue[0][1], uu, cs["cig_per_richiesta"], comporre)
     return richieste, scarti, dict(conta)
+
+
+SOTTO = "CIG sotto la soglia minima di importo"
+
+
+def pnrr_candidati(cs, ingressi):
+    """CIG PNRR (Misure 1.1 e 1.2) incerti in stati-finali che non sono nell'elenco unico (fonti B/C): mai cercati con
+    L0-L6. -> {cig: (misura, stato)}"""
+    p, pp = R / cs["ingresso"], R / cs["pnrr"]
+    ingressi[cs["ingresso"]], ingressi[cs["pnrr"]] = sha(p), sha(pp)
+    ingressi[str(STATI.relative_to(R))] = sha(STATI)
+    incerti = {r["cig"]: r["stato"] for r in csv.DictReader(gzip.open(STATI, "rt", encoding="utf-8"))
+               if r["stato"] in cs["stati_incerti"]}
+    nel = {r["cig"] for r in csv.DictReader(gzip.open(p, "rt", encoding="utf-8")) if r["fonte"] in cs["fonti_elenco"]}
+    pnrr = {r["cig"]: r["misura"] for r in csv.DictReader(open(pp, encoding="utf-8")) if r["misura"] in cs["misure"]}
+    return {c: (m, incerti[c]) for c, m in pnrr.items() if c in incerti and c not in nel}
+
+
+def costruisci_e(camp, prog, ipa, righe_bd, cand, gia, ingressi):
+    """Residuo PNRR dopo la ricerca in rete. Finché la ricerca non ha lasciato il residuo, numeri PROVVISORI su tutti i
+    candidati (nessun CIG ancora trovato)."""
+    cs = camp["costruzione"]
+    res, fin = R / cs["residuo"], R / cs["residuo_finito"]
+    conta = collections.Counter()
+    if res.exists() and fin.exists():  # residuo definitivo solo a ricerca L3-L4 finita (pnrr12_avanzamento.py)
+        ingressi[cs["residuo"]] = sha(res)
+        tieni = {r["cig"] for r in csv.DictReader(open(res, encoding="utf-8")) if not r.get("gia_chiesto")}
+        conta["provvisorio"] = 0
+    else:
+        tieni = set(cand)
+        conta["provvisorio"] = 1
+    conta["candidati PNRR incerti senza L0-L6"] = len(cand)
+    conta["trovati dalla ricerca in rete (non chiesti)"] = len(set(cand) - tieni)
+    bd = {r["cig"]: r for r in righe_bd}
+    scarti, unita = [], collections.defaultdict(list)
+    for c in sorted(tieni & set(cand)):
+        if c in gia:
+            conta[f"già chiesto in {gia[c]}"] += 1
+            continue
+        r = bd.get(c)
+        if r is None or r["cancellato"]:
+            conta["non in BDNCP 2020-2026 o cancellato"] += 1
+            continue
+        imp = num(r["importo_lotto"])
+        if imp < prog.get("importo_min_cig", 0):
+            conta[SOTTO] += 1
+            continue
+        e, mot = _ente(ipa, prog, r["cf_amministrazione_appaltante"], r["denominazione_amministrazione_appaltante"])
+        if mot:
+            scarti.append({"campagna": camp["id"], "sotto": "", "cf": r["cf_amministrazione_appaltante"],
+                           "ente": (e or {}).get("ente") or r["denominazione_amministrazione_appaltante"],
+                           "unita": c, "importo": imp, "motivo": mot})
+            continue
+        u = {"cig": c, "importo": imp, "anno": r["anno_pubblicazione"], "oggetto": r["oggetto_lotto"] or r["oggetto_gara"],
+             "misura": cand[c][0], "stato": cand[c][1]}
+        sotto = next(s for s in camp["sotto_campagne"] if _match_e(s.get("filtro") or {}, u))
+        unita[(sotto["id"], e["cf"])].append((u, e))
+    tpl = camp["modello_richiesta"]["documenti_richiesti"]
+    richieste = []
+    for s in camp["sotto_campagne"]:
+        for (sid, cf), ue in sorted(unita.items()):
+            if sid != s["id"]:
+                continue
+            uu = sorted((u for u, _ in ue), key=lambda u: -u["importo"])
+
+            def comporre(bl):
+                el = "; ".join(f"{u['cig']} ({u['anno'] or 'anno n.d.'}, «{(u['oggetto'] or '')[:80].strip()}»)" for u in bl)
+                return [d.format(cig=el) for d in tpl]
+            richieste += _richieste(camp, s, ue[0][1], uu, cs["cig_per_richiesta"], comporre)
+    return richieste, scarti, dict(conta)
+
+
+def _match_e(f, u):
+    if "misura" in f and u["misura"] != str(f["misura"]):
+        return False
+    if "importo_min" in f and u["importo"] < f["importo_min"]:
+        return False
+    return True
 
 
 def _match_d(f, u):
@@ -426,8 +653,16 @@ def costruisci(prog=None, camps=None, rifai_bdncp=False):
     ingressi = {str(PROG.relative_to(R)): sha(PROG), str(IPA.relative_to(R)): sha(IPA)}
     for c in camps:
         ingressi[c["_file"]] = sha(R / c["_file"])
-    ipa = indicepa()
+    global MAXDOC, MAXCIG
+    MAXDOC = prog["limiti"].get("max_tipi_documento_per_richiesta", MAXDOC)
+    MAXCIG = prog["limiti"].get("max_cig_per_richiesta", MAXCIG)
+    ipa = perimetro(prog, ingressi)
     padri, extra = set(), set()
+    cand_e = {}
+    for c in camps:
+        if c["costruzione"]["sorgente"] == "pnrr-residuo":
+            cand_e = pnrr_candidati(c["costruzione"], ingressi)
+            extra |= set(cand_e)
     usa_bd = [c for c in camps if c["costruzione"]["sorgente"] == "bdncp-derivati"]
     extra_psn = set()
     for c in usa_bd:
@@ -437,7 +672,7 @@ def costruisci(prog=None, camps=None, rifai_bdncp=False):
         if c["costruzione"].get("cig_extra"):
             extra_psn = _cig_psn_extra(ingressi)
             extra |= extra_psn
-    righe_bd, meta_bd = (bdncp(padri, extra, rifai_bdncp) if usa_bd else ([], {}))
+    righe_bd, meta_bd = (bdncp(padri, extra, rifai_bdncp) if usa_bd or cand_e else ([], {}))
     gia = {}  # cig -> campagna che lo chiede (precedenza_cig)
     tutte, scarti, conti = [], [], {}
     risultati = {}
@@ -452,6 +687,8 @@ def costruisci(prog=None, camps=None, rifai_bdncp=False):
             rr, sc, cn = costruisci_bc(c, prog, ipa, righe_bd, extra_psn, gia, ingressi)
         elif s == "imbuto-incerti":
             rr, sc, cn = costruisci_d(c, prog, ipa, gia, ingressi)
+        elif s == "pnrr-residuo":
+            rr, sc, cn = costruisci_e(c, prog, ipa, [r for r in righe_bd if r["cig"] in cand_e], cand_e, gia, ingressi)
         else:
             raise SystemExit(f"{cid}: sorgente sconosciuta {s}")
         for x in rr:
@@ -463,7 +700,7 @@ def costruisci(prog=None, camps=None, rifai_bdncp=False):
         tutte += rr
         scarti += sc
         conti[c["id"]] = cn
-    return tutte, scarti, conti, ingressi, meta_bd
+    return tutte, scarti, conti, ingressi, meta_bd, ipa["risolti"]
 
 
 # ---------------------------------------------------------------- calendario
@@ -557,13 +794,25 @@ def giorni_lavorativi(a, b, lim):
     return n
 
 
+def _base_breve(b):
+    if b == "IndicePA":
+        return "IndicePA"
+    if b.startswith("IndicePA (") and "ricondotto" not in b:
+        return "IndicePA, gestore o stazione appaltante in controllo pubblico"
+    if "ricondotto" in b:
+        return "ricondotto all'ente di appartenenza o al successore"
+    if b.startswith("indicepa-expand"):
+        return "fuori IndicePA, " + b.replace("indicepa-expand 0.5.1: ", "indicepa-expand ")
+    return "fuori IndicePA e indicepa-expand, " + re.sub(r" \(.*", "", b)
+
+
 # ---------------------------------------------------------------- uscite
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     data = args[0] if args else dt.date.today().isoformat()
     prog = programma()
     camps = campagne(prog)
-    richieste, scarti, conti, ingressi, meta_bd = costruisci(prog, camps, "--rifai-bdncp" in sys.argv)
+    richieste, scarti, conti, ingressi, meta_bd, risolti = costruisci(prog, camps, "--rifai-bdncp" in sys.argv)
     date = {sc: simula(richieste, prog, g) for sc, g in prog["scenari"].items()}
     lim = prog["limiti"]
     out = R / f"esiti/{data}/accesso-civico/campagne"
@@ -622,7 +871,7 @@ def main():
         x0 = richieste[idx[0]]
         n = collections.Counter(richieste[i]["lettera"] for i in idx)
         r = {"cf": cf, "codice_ipa": x0["codice_ipa"], "ente": x0["ente"], "categoria": x0["categoria"], "dominio_pec": x0["dominio"],
-             "richieste": len(idx), "campagne": "".join(sorted(n)), **{f"richieste_{k}": n.get(k, 0) for k in "ABCD"},
+             "richieste": len(idx), "campagne": "".join(sorted(n)), **{f"richieste_{k}": n.get(k, 0) for k in "ABCDE"},
              "importo": round(sum(richieste[i]["importo"] for i in idx))}
         r["fuori_calendario"] = sum(1 for i in idx if not richieste[i]["calendario"])
         for sc in date:
@@ -636,7 +885,7 @@ def main():
         "per_combinazione": dict(collections.Counter(r["campagne"] for r in multi)),
         "distribuzione_richieste_per_ente": dict(collections.Counter(
             "1" if r["richieste"] == 1 else "2-3" if r["richieste"] <= 3 else "4-10" if r["richieste"] <= 10 else ">10" for r in enti)),
-        "primi_15": [{k: r[k] for k in ("ente", "campagne", "richieste", "richieste_A", "richieste_B", "richieste_C", "richieste_D",
+        "primi_15": [{k: r[k] for k in ("ente", "campagne", "richieste", "richieste_A", "richieste_B", "richieste_C", "richieste_D", "richieste_E",
                                          "ultimo_minimo", "ultimo_prudente")} for r in enti[:15]],
     }
     dom = collections.Counter(x["dominio"] for x in richieste)
@@ -645,16 +894,48 @@ def main():
         dd = [d for d in date[sc] if d]
         rie["totale"][f"giorni_lavorativi_{sc}"] = giorni_lavorativi(min(dd), max(dd), lim) if dd else 0
     rie["scarti_totali"] = {"unita": len(scarti), "per_motivo": dict(collections.Counter(re.sub(r":.*", "", s["motivo"]) for s in scarti))}
+    # perimetro dell'accesso civico: esclusioni per motivo (unità, enti, euro) e vie con cui gli enti sono stati risolti
+    pm = collections.defaultdict(lambda: {"unita": 0, "enti": set(), "importo": 0.0})
+    for x in scarti:
+        k = re.sub(r":.*", "", x["motivo"])
+        pm[k]["unita"] += 1
+        pm[k]["enti"].add(x["cf"])
+        pm[k]["importo"] += x["importo"]
+    dati = {"senza codice fiscale", "cf non in IndicePA né in indicepa-expand", "senza PEC in IndicePA"}
+    rie["perimetro"] = {
+        "esclusioni_foia": {k: {"unita": v["unita"], "enti": len(v["enti"]), "importo": round(v["importo"])}
+                            for k, v in sorted(pm.items(), key=lambda kv: -kv[1]["unita"]) if k not in dati},
+        "lacune_dei_dati": {k: {"unita": v["unita"], "enti": len(v["enti"]), "importo": round(v["importo"])}
+                            for k, v in sorted(pm.items(), key=lambda kv: -kv[1]["unita"]) if k in dati},
+        "enti_per_via": dict(risolti.most_common()),
+        "enti_in_richiesta_per_base": dict(collections.Counter(_base_breve(x["base"]) for x in {r["cf"]: r for r in richieste}.values()).most_common()),
+        "enti_con_pec_da_trovare": len({x["cf"] for x in richieste if x["pec_da_trovare"]}),
+        "richieste_con_pec_da_trovare": sum(1 for x in richieste if x["pec_da_trovare"]),
+    }
+    fuori = {}
+    for x in richieste:
+        if x["base"] != "IndicePA":
+            fuori.setdefault(x["cf"], {"cf": x["cf"], "ente": x["ente"].strip(), "base": x["base"], "richieste": 0, "importo": 0.0,
+                                       "pec_da_trovare": x["pec_da_trovare"], "campagne": set()})
+            fuori[x["cf"]]["richieste"] += 1
+            fuori[x["cf"]]["importo"] += x["importo"]
+            fuori[x["cf"]]["campagne"].add(x["lettera"])
+    with open(out / "enti-fuori-indicepa-o-societa.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, ["cf", "ente", "base", "campagne", "richieste", "importo", "pec_da_trovare"])
+        w.writeheader()
+        for r in sorted(fuori.values(), key=lambda r: -r["importo"]):
+            w.writerow(r | {"campagne": "".join(sorted(r["campagne"])), "importo": round(r["importo"])})
+    rie["perimetro"]["enti_societa_o_fuori_indicepa"] = len(fuori)
 
     (out / "riepilogo.json").write_text(json.dumps(rie, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    campi = ["campagna", "sotto", "giro", "cf", "codice_ipa", "ente", "categoria", "dominio", "n_documenti", "cig", "importo",
+    campi = ["campagna", "sotto", "giro", "cf", "codice_ipa", "ente", "categoria", "dominio", "base", "n_documenti", "cig", "importo",
              "anni", *[f"data_{sc}" for sc in date], "documenti"]
     with gzip.GzipFile(out / "richieste.csv.gz", "wb", mtime=0) as g:
         t = io.TextIOWrapper(g, encoding="utf-8", newline="")
         w = csv.DictWriter(t, campi)
         w.writeheader()
         for i, x in enumerate(richieste):
-            w.writerow({k: x.get(k) for k in campi[:9]} | {"cig": " ".join(x["cig"]), "importo": x["importo"],
+            w.writerow({k: x.get(k) for k in campi[:10]} | {"cig": " ".join(x["cig"]), "importo": x["importo"],
                        "anni": " ".join(x["anni"]), **{f"data_{sc}": str(date[sc][i] or "") for sc in date},
                        "documenti": json.dumps(x["documenti"], ensure_ascii=False)})
         t.flush()

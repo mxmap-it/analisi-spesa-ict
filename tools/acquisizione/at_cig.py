@@ -106,6 +106,8 @@ def prendi_seg(s, u, out, salti=3):
 
 
 def cf_dei_cig(cigs):
+    if os.environ.get("CF_JSON") and Path(os.environ["CF_JSON"]).exists():   # CF già calcolati dall'ingresso (pnrr12_ingresso.py)
+        m = json.loads(Path(os.environ["CF_JSON"]).read_text()); return {c: m[c] for c in cigs if c in m}
     import duckdb
     c = duckdb.connect(); c.execute("set memory_limit='6GB'; set threads=2; set preserve_insertion_order=false")
     c.execute(f"set temp_directory='{BASE}/lavoro/duck/tmp'")

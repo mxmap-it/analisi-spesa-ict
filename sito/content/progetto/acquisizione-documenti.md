@@ -29,6 +29,14 @@ Usiamo **più modalità di acquisizione**, in ordine di complessità e costo cre
 - **Ogni modalità è misurata.** Per ciascun livello pubblichiamo la quota di contratti chiusi, il costo e i blocchi incontrati (siti irraggiungibili, scansioni, CAPTCHA che non aggiriamo).
 - **Ogni ostacolo diventa una richiesta di policy.** Se un documento dovuto non è raggiungibile, lo segnaliamo (R16-R20): il link CIG → atto in BDNCP renderebbe superflui i livelli L4-L7.
 
+## Contratti PNRR cloud mai cercati in rete (in corso dal 2/12/2026, #86)
+
+Decisione di Fabio del 2/12/2026: prima di chiederli con l'accesso civico (campagna E delle [campagne sulla spesa ICT](/progetto/campagne-accesso-civico-ict/)), i CIG PNRR delle Misure 1.1 e 1.2 ancora incerti nell'imbuto e mai passati per L0-L6 si cercano con gli stessi livelli. Sono **8.301 CIG per 137,2 M€** (8.300 della Misura 1.2; 8.281 non ancora chiesti in B o C), quasi tutti dei Comuni, 6.371 del 2023. L0-L1 non si rifanno: sono incerti dopo i passaggi deterministici dell'imbuto. Solo 1.115 hanno un link PVL (L3); gli altri vanno a L4.
+
+- Ingresso: `tools/acquisizione/pnrr12_ingresso.py` → `lavoro/pnrr12/ingresso.csv` (per importo decrescente).
+- Giro ripartibile e idempotente: `tools/acquisizione/pnrr12.sh` (L3 → MePA → L4 → L4-js, fasi con FINITO, guardia disco, ≥ 5 s per host, sezioni AT escluse da robots.txt solo di notte con il robots.txt archiviato). Stima 1,5-2 giorni.
+- Misura: `tools/verifiche/pnrr12_avanzamento.py` → `esiti/<data>/acquisizione/pnrr12-avanzamento.json`, `lavoro/pnrr12/STATO.md`; il residuo (`lavoro/pnrr12/residuo.csv`) è l'ingresso della campagna E quando L3-L4 sono finiti. L5 e L6 non partono da soli.
+
 ## Residuo S6: misure finali (9/11/2026, #57)
 
 Giro L3 + MePA finito il 7/11 (37.780 righe di esito, 28.583 CIG); L4 fermato dalla guardia disco il 7/11, ripreso e **finito il 9/11 alle 19:45**: 4.007 enti su 4.352 elaborati (16.127 dei 16.403 CIG senza link); 345 enti con robots.txt che esclude la sezione sono rinviati alla fascia notturna (ORE_AT 21-7). Dal 9/11 sera è in corso il **ripasso dei 436 enti in errore di rete** con lo stesso strumento (#73). Verifica ripetibile: `tools/verifiche/residuo_s6_riepilogo.py 2026-11-09` → `esiti/2026-11-09/acquisizione/residuo-s6-riepilogo.json`, `residuo-s6-piattaforme.csv`, blocchi in `residuo-s6-blocchi.csv` (`residuo_s6_copertura.py`). Ogni atto registra il livello che l'ha trovato (`dati/atti/atti-server.jsonl`, `trovato_con.livello`).
@@ -100,6 +108,7 @@ Dettaglio e percorso multi-livello in [prima-e-dopo-2024.md](https://github.com/
 
 | data | modifica |
 |---|---|
+| 2026-12-02 | contratti PNRR cloud mai cercati in rete: giro L3-L4 avviato, residuo per la campagna E di accesso civico (#86) |
 | 2026-11-19 | revisione di coerenza: stati dei livelli L2, L4, L5, L7 aggiornati (L7 solo alla fine, #78), cella in più nella riga L3 |
 | 2026-11-09 | L4 finito (4.007 enti, residui in #73); misure finali L3, MePA e L4 sul residuo S6, input per l'imbuto (#57, #66) |
 | 2026-11-07 | misure L3 sul residuo S6 della via 6 (#57) |

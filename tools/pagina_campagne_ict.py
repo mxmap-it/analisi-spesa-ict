@@ -15,10 +15,15 @@ from pathlib import Path
 import yaml
 
 R = Path(__file__).resolve().parents[1]
-VERSIONE = "0.1"
+VERSIONE = "0.2"
 ACO = "https://hermescenter.github.io/accessociviconline/"
 MODELLO = ACO + "legale/modello-richiesta.html"
-REGISTRO = [("0.1", "2/12/2026", "prima versione: quattro campagne A-D, sotto-campagne, blocchi di categoria del modello di "
+REGISTRO = [("0.2", "2/12/2026", "decisioni di Fabio del 2/12 sera: fino a 10 CIG dello stesso ente per richiesta (limite di 5 "
+             "documenti letto per tipo), tutti i CIG da 5.000 € (D4 in calendario, niente campione), perimetro dell'accesso civico "
+             "(società in controllo pubblico anche fuori da IndicePA da indicepa-expand e MEF; esclusioni con motivo e R93), "
+             "campagna E «PNRR residuo dopo la ricerca» con numeri provvisori, richiedente Associazione Hermes; "
+             "`campagne_accesso_civico_ict.py` 0.2 (#86)"),
+            ("0.1", "2/12/2026", "prima versione: quattro campagne A-D, sotto-campagne, blocchi di categoria del modello di "
              "richiesta, numeri e calendario stimato da `campagne_accesso_civico_ict.py` 0.1 (#86)")]
 
 
@@ -48,37 +53,46 @@ def main():
     w(f'''---
 title: "Campagne di accesso civico sulla spesa ICT"
 date: {data}
-description: "Quattro campagne di accesso civico generalizzato, solo sulla spesa ICT: documenti mancanti delle convenzioni, acquisti fatti con le convenzioni, progetti PSN, contratti ICT incerti. Obiettivi, documenti chiesti e non chiesti, richieste ed enti calcolati dai dati, calendario stimato. In preparazione: nessuna richiesta inviata. Versione {VERSIONE}."
+description: "Cinque campagne di accesso civico generalizzato, solo sulla spesa ICT: documenti mancanti delle convenzioni, acquisti fatti con le convenzioni, progetti PSN, contratti ICT incerti, residuo dei contratti PNRR cloud dopo la ricerca in rete. Obiettivi, documenti chiesti e non chiesti, richieste ed enti calcolati dai dati, calendario stimato. In preparazione: nessuna richiesta inviata. Versione {VERSIONE}."
 weight: 47
 gruppo: documenti
 ---
 
 **Stato: in preparazione, versione {VERSIONE} ({data_it(data)}), #86 e #58.** Nessuna richiesta è stata inviata. Perimetro, testi, calendario e approvazione spettano a Fabio; per la sua decisione del 19/11/2026 le richieste partono solo dopo il rendiconto del risultato parziale (#78). Ciò che segue è una **proposta per Fabio**, con numeri calcolati dai dati.
 
-**Decisione di Fabio del 2/12/2026:** le campagne di accesso civico dell'osservatorio riguardano **solo la spesa ICT**. Niente campagne su «Amministrazione trasparente», PVL o monitoraggio FOIA, che restano monitoraggio esterno ([DECISIONI.md](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/DECISIONI.md)).
+**Decisioni di Fabio del 2/12/2026** ([DECISIONI.md](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/DECISIONI.md)):
+
+- le campagne di accesso civico dell'osservatorio riguardano **solo la spesa ICT**; niente campagne su «Amministrazione trasparente», PVL o monitoraggio FOIA, che restano monitoraggio esterno;
+- una richiesta può riguardare **fino a {L['max_cig_per_richiesta']} contratti (CIG) dello stesso ente**, con i documenti chiesti per ciascuno: il limite di {L['max_tipi_documento_per_richiesta']} documenti per richiesta di Accesso Civico Online vale **per tipo di documento**;
+- **tutti i contratti da {n(prog['importo_min_cig'])} €** in su, niente campione sotto 140.000 €;
+- restano **tutte le pubbliche amministrazioni e tutte le società in controllo pubblico**, anche fuori da IndicePA; escono, con il motivo registrato come problema, gli enti a cui l'accesso civico non si applica ([perimetro](#perimetro-dellaccesso-civico));
+- i contratti PNRR cloud incerti mai cercati in rete si cercano prima con i livelli L0-L6; il residuo è la **campagna E**;
+- richiedente: **{prog['richiedente']['denominazione']}**, nella persona del legale rappresentante; indirizzo pubblico dell'istanza ancora da decidere;
+- l'ordine delle campagne si decide più avanti: quello sotto è una proposta.
 
 Le campagne gireranno sull'istanza di [Accesso Civico Online]({ACO}) sul server, con il [modello generico di richiesta]({MODELLO}) (accesso civico generalizzato, art. 5 c. 2 d.lgs. 33/2013) e, per ogni campagna, il **blocco di categoria** riportato sotto. Lo strumento che le prepara si ferma alla prova a secco: [dall'osservatorio a una campagna](/progetto/accesso-civico-campagne/).
 
-## Le quattro campagne in breve
+## Le cinque campagne in breve
 
 | | campagna | a quale domanda risponde | destinatari | richieste | enti | documenti chiesti | fine stimata (minimo / prudente) | priorità |
 |---|---|---|---|---|---|---|---|---|''')
     for cid, c in rie["campagne"].items():
         y = camps[cid]
         fc = f" (di cui {n(c['fuori_calendario'])} fuori calendario)" if c.get("fuori_calendario") else ""
+        fc += " (provvisorie: prima della ricerca in rete)" if c["conteggi"].get("provvisorio") else ""
         w(f"| **{c['lettera']}** | [{y['titolo']}](#campagna-{c['lettera'].lower()}) | {re.split(r':| \(|\. ', y['domanda_analisi'])[0]} | "
           f"{y['modello_richiesta']['destinatari']} | {n(c['richieste'])}{fc} | {n(c['enti'])} | {n(c['documenti'])} | "
           f"{data_it(c.get('ultimo_minimo'))} / {data_it(c.get('ultimo_prudente'))} | {y['priorita']} |")
     w(f"""| | **totale** | | | **{n(t['richieste'])}** | **{n(t['enti'])}** | **{n(t['documenti'])}** | **{data_it(t.get('ultimo_minimo'))} / {data_it(t.get('ultimo_prudente'))}** | |
 
-Enti contati una volta sola nel totale: {n(t['enti'])}; {n(rie['code_per_ente']['enti_in_piu_campagne'])} ricevono richieste da più di una campagna ([code per ente](#code-per-ente)). Un CIG chiesto da una campagna non torna nelle successive (C prima di B, B prima di D).
+Enti contati una volta sola nel totale: {n(t['enti'])}; {n(rie['code_per_ente']['enti_in_piu_campagne'])} ricevono richieste da più di una campagna ([code per ente](#code-per-ente)). Un CIG chiesto da una campagna non torna nelle successive (C prima di B, B prima di D, D prima di E).
 
 ## Calendario stimato e limiti
 
 Simulazione giorno per giorno dal **{data_it(str(prog['inizio_ipotetico']))}** (data ipotetica, nessuna data decisa), con i limiti della [politica di invio]({ACO}limiti-di-invio.html) di Accesso Civico Online:
 
 - al massimo **1 richiesta ogni {L['giorni_fra_richieste_per_ente']} giorni per ente**, contando tutte le campagne;
-- al massimo **{L['max_documenti_per_richiesta']} documenti per richiesta**, e un ente compare **una volta per campagna**: oltre i primi 5 documenti servono «giri» successivi (una campagna di Accesso Civico Online per giro);
+- al massimo **{L['max_tipi_documento_per_richiesta']} tipi di documento e {L['max_cig_per_richiesta']} CIG per richiesta**, e un ente compare **una volta per campagna**: oltre i primi {L['max_cig_per_richiesta']} CIG servono «giri» successivi (una campagna di Accesso Civico Online per giro);
 - al massimo {L['invii_giorno_dominio_pec']} invii al giorno verso lo stesso dominio PEC; rampa {'/'.join(map(str, L['rampa_campagna']))} invii al giorno per campagna; casella del richiedente: {prog['casella']['max_per_giorno']} invii al giorno (default prudente di Accesso Civico Online, da verificare sul contratto del gestore);
 - solo lunedì-venerdì 9-12, niente vigilie di festivi né 5-25 agosto.
 
@@ -142,27 +156,52 @@ Il collo di bottiglia non è la casella ma la **coda dei singoli enti** con molt
             w("Gli importi sono quelli lordi dei CIG in BDNCP: alcuni sono massimali o importi da verificare (per esempio un CIG da 2,2 miliardi di «servizi di demand e PMO»), quindi la colonna in euro serve a ordinare, non a misurare.\n")
         if y.get("note"):
             w(f"Nota: {y['note'].strip()}\n")
+    pe = rie["perimetro"]
+    w(f"""## Perimetro dell'accesso civico
+
+L'accesso civico generalizzato vale per le pubbliche amministrazioni e, «in quanto compatibile», per le società in controllo pubblico (art. 2-bis c. 1 e c. 2 d.lgs. 33/2013); per società partecipate di minoranza e gestori di pubblici servizi solo per l'attività di pubblico interesse (c. 3); non per le società quotate. Gli enti si risolvono per codice fiscale in quest'ordine:
+
+1. **IndicePA** (mirror); «Gestori di pubblici servizi» e «Stazioni appaltanti» di IndicePA restano solo con una prova di controllo pubblico;
+2. **[indicepa-expand]({prog['perimetro_foia']['indicepa_expand']['pagina']})** (progetto visibilita-pa, metodo 0.5.1 del 2/12/2026, copia in `dati/ingressi/indicepa-expand/2026-12r1/`): stazioni appaltanti ANAC assenti da IndicePA che dovrebbero esserci (società in controllo pubblico per il censimento MEF, amministrazioni per categoria, enti pubblici economici); articolazioni ed enti soppressi si **riconducono all'ente di appartenenza o al successore**;
+3. **censimento MEF delle partecipazioni 2023**: quota pubblica a catena ≥ {prog['perimetro_foia']['quota_pubblica_min']} % o controllo dichiarato (stessa regola delle [società ICT pubbliche](/rendiconti/societa-ict-pubbliche/)).
+
+Enti con almeno una richiesta, per base: {', '.join(f'{k} {n(v)}' for k, v in pe['enti_in_richiesta_per_base'].items())}. Enti che non sono semplici voci di IndicePA (società in controllo pubblico, enti ricondotti, enti fuori da IndicePA): **{n(pe['enti_societa_o_fuori_indicepa'])}** (elenco in `enti-fuori-indicepa-o-societa.csv`); {n(pe['enti_con_pec_da_trovare'])} non sono in IndicePA e la **PEC va trovata** ({n(pe['richieste_con_pec_da_trovare'])} richieste).
+
+**Esclusioni (accesso civico non applicabile)**, ciascuna registrata come problema (R93 in [raccomandazioni](/progetto/raccomandazioni/)):
+
+| motivo | CIG o voci | enti | importo, M€ |
+|---|---|---|---|""")
+    for k, v in pe["esclusioni_foia"].items():
+        w(f"| {k} | {n(v['unita'])} | {n(v['enti'])} | {mi(v['importo'])} |")
+    w("""
+**Lacune dei dati** (non esclusioni: l'ente esiste ma non si sa dove scrivere):
+
+| motivo | CIG o voci | enti | importo, M€ |
+|---|---|---|---|""")
+    for k, v in pe["lacune_dei_dati"].items():
+        w(f"| {k} | {n(v['unita'])} | {n(v['enti'])} | {mi(v['importo'])} |")
+    w("")
     q = rie["code_per_ente"]
     w(f"""## Code per ente
 
 {n(q['enti'])} enti; richieste per ente: {', '.join(f'{k}: {n(v)}' for k, v in q['distribuzione_richieste_per_ente'].items())}. Enti in più campagne per combinazione: {', '.join(f'{k} {n(v)}' for k, v in sorted(q['per_combinazione'].items(), key=lambda kv: -kv[1]))}.
 
-| ente | campagne | richieste | A | B | C | D | ultimo invio (minimo) | ultimo invio (prudente) |
-|---|---|---|---|---|---|---|---|---|""")
+| ente | campagne | richieste | A | B | C | D | E | ultimo invio (minimo) | ultimo invio (prudente) |
+|---|---|---|---|---|---|---|---|---|---|""")
     for r in q["primi_15"]:
-        w(f"| {r['ente'].strip()} | {r['campagne']} | {r['richieste']} | {r['richieste_A']} | {r['richieste_B']} | {r['richieste_C']} | {r['richieste_D']} | {data_it(r['ultimo_minimo'])} | {data_it(r['ultimo_prudente'])} |")
+        w(f"| {r['ente'].strip()} | {r['campagne']} | {r['richieste']} | {r['richieste_A']} | {r['richieste_B']} | {r['richieste_C']} | {r['richieste_D']} | {r.get('richieste_E', 0)} | {data_it(r['ultimo_minimo'])} | {data_it(r['ultimo_prudente'])} |")
     w(f"""
 Elenco completo (una riga per ente, con codice IPA, dominio PEC e date stimate): `esiti/{data}/accesso-civico/campagne/enti.csv`; una riga per richiesta, con i documenti: `richieste.csv.gz`; scarti con motivo: `scarti.csv`.
 
 ## Proposte e dubbi per Fabio
 
-1. **Ordine.** Proposta: A e C per prime (A tocca 15 centrali di committenza; C il valore PSN di cui non si conosce il servizio), B dopo la risposta di Consip ad A: se Consip consegna ordinativi e transato per marchio, molte richieste B diventano inutili. D per ultima.
-2. **Giri allo stesso ente: 7 o 37 giorni?** Per esempio l'Azienda sanitaria dell'Alto Adige ha 49 richieste (47 in D): con 7 giorni l'ultima parte il {data_it(q['primi_15'][0]['ultimo_minimo'])}, aspettando ogni risposta il {data_it(q['primi_15'][0]['ultimo_prudente'])}. In alternativa si possono chiedere meno contratti per ente (i primi 5-10 per importo).
-3. **Società.** Le società in controllo pubblico (Consip, Sogei, Liguria Digitale e le altre in-house) restano dentro; gestori di pubblici servizi e «stazioni appaltanti» di IndicePA (Trenitalia, Anas e {n(rie['campagne']['cmp-ict-d-contratti-incerti']['scarti']['per_tipologia_esclusa'].get('Gestori di Pubblici Servizi', 0))} CIG di gestori nella sola D) sono fuori, perché l'accesso civico vale solo per le attività di pubblico interesse (art. 2-bis c. 3). Hera è esclusa perché quotata.
-4. **Contratti piccoli.** La sotto-campagna D sotto 140.000 € conta {n(rie['campagne']['cmp-ict-d-contratti-incerti']['sotto_campagne']['d4-sotto-140k']['richieste'])} richieste a {n(rie['campagne']['cmp-ict-d-contratti-incerti']['sotto_campagne']['d4-sotto-140k']['enti'])} enti per {mi(rie['campagne']['cmp-ict-d-contratti-incerti']['sotto_campagne']['d4-sotto-140k']['importo'])} M€: proposta di chiederne solo un campione casuale stratificato e stimare il resto. Oggi è fuori calendario.
-5. **PNRR Misura 1.2.** {n(rie['campagne']['cmp-ict-d-contratti-incerti']['conteggi'].get('pnrr incerti senza L0-L6 (non chiesti)', 0))} CIG PNRR incerti non sono mai passati per i livelli L0-L6 di acquisizione: non si chiedono finché non si è cercato prima in rete (regola dell'imbuto).
-6. **Testo.** Il modello generalizzato v1 di Accesso Civico Online stampa i documenti chiesti ma non ancora «documenti non richiesti» e «ripiego»: lo strumento li carica come variabili della pratica; serve una versione del modello che li stampi (proposta da fare nel repository di Accesso Civico Online).
-7. **Casella.** Con 100 invii al giorno la casella non è il limite; il contratto del gestore PEC e il richiedente restano da decidere.
+1. **Ordine (da decidere più avanti).** Proposta: A e C per prime (A tocca le centrali di committenza; C il valore PSN di cui non si conosce il servizio), B dopo la risposta di Consip ad A (se Consip consegna ordinativi e transato per marchio, molte richieste B diventano inutili), poi D, ed E a ricerca in rete finita.
+2. **Il collo di bottiglia è il limite per dominio PEC.** Con tutti i contratti da 5.000 € il limite di {L['invii_giorno_dominio_pec']} invii al giorno per dominio pesa sui gestori PEC condivisi da migliaia di enti: {', '.join(f'{d} {n(k)} richieste' for d, k in rie['domini_pec_piu_carichi'][:3])}. Solo pec.it richiede circa {n(rie['domini_pec_piu_carichi'][0][1] // L['invii_giorno_dominio_pec'])} giorni di invio. Prova [S] dell'agente (stesse richieste, limite contato per casella dell'ente sui 23 domini con più di 30 richieste): fine il 9/9/2027 invece del {data_it(t.get('ultimo_minimo'))} (scenario minimo). Proposta per Fabio: nella politica di invio di Accesso Civico Online contare il limite per casella sui domini dei gestori PEC condivisi.
+3. **Giri allo stesso ente: 7 o 37 giorni?** Per esempio {q['primi_15'][0]['ente'].strip()} ha {q['primi_15'][0]['richieste']} richieste ({q['primi_15'][0]['richieste_D']} in D, già con 10 CIG ciascuna): con 7 giorni l'ultima parte il {data_it(q['primi_15'][0]['ultimo_minimo'])}, aspettando ogni risposta il {data_it(q['primi_15'][0]['ultimo_prudente'])}.
+4. **Esclusioni da guardare una per una.** Trenitalia ({n(513)} CIG) e Rete Ferroviaria Italiana ({n(87)}) escono come gestori senza prova di controllo pubblico: il censimento MEF non dichiara la catena MEF → FS → controllate, e il gruppo FS emette obbligazioni quotate (società «quotate» per il TUSP, art. 2 lett. p). Invitalia ({n(59)} CIG), RAI e Cassa depositi e prestiti escono come quotate per il flag «emittente di strumenti quotati» del MEF: da confermare. ANCI, Infratel Italia e Autostrade dello Stato escono come «stazioni appaltanti» di IndicePA senza prova di controllo pubblico nel censimento MEF: per Infratel (gruppo Invitalia) e Autostrade dello Stato il controllo pubblico è probabile ma non provato dai dati usati (da verificare). Tutte sono registrate come problema (R93).
+5. **PEC da trovare.** {n(pe['enti_con_pec_da_trovare'])} enti fuori da IndicePA (società in controllo pubblico, enti pubblici economici, amministrazioni come il Museo archeologico nazionale di Taranto) restano in calendario ma senza PEC nota: va cercata sul sito o nel registro delle imprese prima dell'invio, ente per ente.
+6. **Campagna E provvisoria.** I numeri di E contano tutti i {n(rie['campagne']['cmp-ict-e-pnrr-residuo']['conteggi'].get('candidati PNRR incerti senza L0-L6', 0))} CIG PNRR candidati (di cui {n(rie['campagne']['cmp-ict-e-pnrr-residuo']['conteggi'].get('CIG sotto la soglia minima di importo', 0))} sotto 5.000 €): la ricerca in rete (`tools/acquisizione/pnrr12.sh`, avviata il 2/12) li ridurrà; stato in `lavoro/pnrr12/STATO.md`.
+7. **Testo e richiedente.** Richiedente: Associazione Hermes nella persona del legale rappresentante. Indirizzo pubblico dell'istanza da decidere (forse sotto hermescenter.org). La lista di 10 CIG per richiesta e il limite per tipo di documento sono stati portati nel modello di Accesso Civico Online.
 
 ## Come si rifanno i numeri
 
@@ -172,7 +211,7 @@ python3 tools/pagina_campagne_ict.py {data}                                    #
 .venv/bin/python tools/accesso_civico/campagna_aco.py --campagna cmp-ict-c-psn-progetti --sotto c1-centrali --solo-costruisci
 ```
 
-Ingressi con sha256 in `riepilogo.json`: elenco unico dei mancanti del 20/11/2026, stati finali dell'imbuto, tabella PNRR, documenti PSN già acquisiti, IndicePA e i file BDNCP del mirror (CIG derivati, {n(rie['bdncp']['righe'])} righe estratte). Il primo giro estrae i CIG derivati da BDNCP in streaming (circa 15 minuti), poi bastano pochi secondi.
+Ingressi con sha256 in `riepilogo.json`: elenco unico dei mancanti del 20/11/2026, stati finali dell'imbuto, tabella PNRR, documenti PSN già acquisiti, IndicePA, indicepa-expand (run 0.5.1), censimento MEF 2023, società ICT pubbliche e i file BDNCP del mirror (CIG derivati, {n(rie['bdncp']['righe'])} righe estratte). Il primo giro estrae i CIG derivati da BDNCP in streaming (circa 15 minuti), poi bastano pochi secondi.
 
 ## Registro delle revisioni
 

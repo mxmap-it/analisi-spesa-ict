@@ -12,7 +12,7 @@
 #   bassa = sotto 0,1 miliardo, oppure qualità del dato già aggirata.
 # Stato: aperta | in-corso | mitigata | risolta | decisione-fabio
 
-versione: "0.13"
+versione: "0.14"
 aggiornato: 2026-12-02
 
 esiti:
@@ -280,7 +280,7 @@ mancanze:
     peso_mld: 15.09
     gravita: alta
     perche: "Senza l'atto non si sa quale prodotto si compra: il contratto resta incerto su entrambi gli assi."
-    come: "Raffinamento a livelli (L2-L4) per togliere ciò che non è cloud; l'accesso civico massivo solo alla fine, dopo il rendiconto del risultato parziale (#78), sulla lista degli atti che restano mancanti. Strumento pronto e provato fino alla prova a secco, nessun invio (2/12/2026, #86). Decisione di Fabio del 2/12: campagne solo sulla spesa ICT. Quattro campagne in preparazione (pagina «Campagne di accesso civico sulla spesa ICT»): A documenti delle convenzioni (17 richieste, 15 centrali di committenza), B acquisti con le convenzioni (869 richieste, 590 enti), C progetti PSN (444, 439), D contratti incerti (6.991, 4.248, di cui 4.219 sotto 140.000 € fuori calendario); 4.102 richieste in calendario, fine stimata giugno 2027 (giri a 7 giorni) o settembre 2028 (si aspetta ogni risposta)."
+    come: "Raffinamento a livelli (L2-L4) per togliere ciò che non è cloud; l'accesso civico massivo solo alla fine, dopo il rendiconto del risultato parziale (#78), sulla lista degli atti che restano mancanti. Strumento pronto e provato fino alla prova a secco, nessun invio (2/12/2026, #86). Decisione di Fabio del 2/12: campagne solo sulla spesa ICT. Decisioni di Fabio del 2/12 sera: fino a 10 CIG per richiesta, tutti i CIG da 5.000 €, tutte le società in controllo pubblico (anche fuori IndicePA, da indicepa-expand e MEF), esclusioni con motivo (R93), richiedente Associazione Hermes. Cinque campagne in preparazione (pagina «Campagne di accesso civico sulla spesa ICT», 0.2): A documenti delle convenzioni (18 richieste, 16 enti), C progetti PSN (502, 497), B acquisti con le convenzioni (983, 648), D contratti incerti (7.056, 4.788), E residuo PNRR dopo la ricerca in rete (4.141, 4.124, provvisoria: ricerca L3-L4 in corso, tools/acquisizione/pnrr12.sh); 12.700 richieste a 8.000 enti, fine stimata settembre 2028 (limite di 3 invii al giorno per dominio PEC sui gestori condivisi; contato per casella: settembre 2027 [S])."
     ticket: ["#57", "#71", "#78", "#58", "#86"]
     stato: in-corso
   - id: M2
@@ -402,6 +402,7 @@ mancanze:
     stato: decisione-fabio
 
 registro:
+  - {data: 2026-12-02, versione: "0.14", modifica: "M1: decisioni di Fabio del 2/12 sera (10 CIG per richiesta, soglia 5.000 €, perimetro dell'accesso civico con indicepa-expand e MEF, campagna E PNRR residuo); 12.700 richieste a 8.000 enti (#86)."}
   - {data: 2026-12-02, versione: "0.13", modifica: "M1: campagne di accesso civico solo sulla spesa ICT (decisione di Fabio), quattro campagne A-D con richieste, enti e calendario calcolati (#86)."}
   - {data: 2026-12-02, versione: "0.12", modifica: "M1: campagne di accesso civico su Accesso Civico Online pronte fino alla prova a secco (campagna_aco.py, 20 enti reali, nessun invio, #86)."}
   - {data: 2026-11-20, versione: "0.11", modifica: "Dataset nuovo: censimento MEF delle partecipazioni (2012-2023 nel mirror); elenco delle società ICT pubbliche per codice fiscale con siti e analisi open source/riuso (#82). Riproducibilità estesa a tutte le fonti: #81."}

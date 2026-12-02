@@ -1,7 +1,7 @@
 # Campagna D: documenti dei contratti ICT incerti dell'imbuto (#86, #58, #73). PROPOSTA, nessun invio.
 formato: spesaict.accesso-civico-campagna/1
 id: cmp-ict-d-contratti-incerti
-versione: "0.1"
+versione: "0.2"
 lettera: D
 titolo: "Contratti ICT incerti: determine e contratti non trovati dopo i livelli L0-L6"
 scopo: >-
@@ -23,16 +23,17 @@ criteri:
   - "voci delle fonti B (residuo imbuto) e C (via 6 ferma a C1) dell'elenco unico dei mancanti del 20/11/2026: CIG già passati per L0-L6 senza documento che citi il CIG"
   - "solo CIG ancora incerti in lavoro/imbuto/stati-finali.csv.gz (incerto-s6, incerto-marchio)"
   - "esclusi i CIG già chiesti in B o C"
-  - "una richiesta per ente con al massimo 5 CIG (3 documenti che elencano i CIG), ordinati per priorità dell'elenco e poi importo"
-  - "i CIG PNRR 1.1/1.2 incerti che non sono passati per L0-L6 si contano a parte e non si chiedono (prima L0-L6)"
-  - "gestori di pubblici servizi, stazioni appaltanti e società quotate contati e fuori calendario; le società in controllo pubblico restano (categoria societa-pubbliche)"
+  - "una richiesta per ente con al massimo 10 CIG (3 tipi di documento, ciascuno per ogni CIG della lista: decisione di Fabio del 2/12/2026), ordinati per priorità dell'elenco e poi importo"
+  - "i CIG PNRR 1.1/1.2 incerti che non sono passati per L0-L6 non si chiedono qui: prima la ricerca in rete, poi il residuo nella campagna E"
+  - "perimetro dell'accesso civico del programma (perimetro_foia): restano tutte le PA e tutte le società in controllo pubblico, anche fuori da IndicePA (indicepa-expand, MEF 2023); escono con motivo quotate, partecipate di minoranza, gestori e stazioni appaltanti senza prova di controllo pubblico"
+  - "solo CIG da 5.000 € (importo_min_cig del programma, decisione di Fabio del 2/12/2026)"
 costruzione:
   sorgente: imbuto-incerti
   ingresso: esiti/2026-11-20/accesso-civico/elenco-mancanti.csv.gz
   fonti_elenco: [B-residuo-imbuto, C-via6-c1]
   stati_incerti: [incerto-s6, incerto-marchio]
   pnrr: report/metodo/pnrr-contratti-v3.csv
-  cig_per_richiesta: 5
+  cig_per_richiesta: 10
 sotto_campagne:
   - id: d1-pnrr-cloud
     titolo: "Fondi PNRR cloud (Misure 1.1 e 1.2)"
@@ -46,11 +47,10 @@ sotto_campagne:
     titolo: "Importo da 140.000 € a 1 M€ (sopra la soglia dell'affidamento diretto di servizi)"
     filtro: {importo_min: 140000}
     priorita: 3
-  - id: d4-sotto-140k
-    titolo: "Importo sotto 140.000 € (proposta: solo un campione, fuori calendario)"
+  - id: d4-5k-140k
+    titolo: "Importo da 5.000 a 140.000 € (tutti, niente campione: decisione di Fabio del 2/12/2026)"
     filtro: {}
     priorita: 4
-    calendario: false   # contata, non pianificata: proposta per Fabio un campione casuale stratificato
 modello_richiesta:
   categoria: "D. Altri contratti ICT e cloud"
   destinatari: "stazioni appaltanti dei contratti incerti (priorità ai fondi PNRR Misure 1.1 e 1.2)"

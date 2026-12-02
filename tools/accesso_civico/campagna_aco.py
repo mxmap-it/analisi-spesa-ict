@@ -139,7 +139,7 @@ def costruisci_ict(campagna: str, sotto: str, giro: int, limite: int | None):
     c = next((x for x in camps if x["id"] == campagna), None) or sys.exit(f"campagna {campagna} non trovata")
     if sotto not in {s_["id"] for s_ in c["sotto_campagne"]}:
         sys.exit(f"sotto-campagna {sotto} non in {campagna}")
-    richieste, scarti, conti, ingressi, _ = cai.costruisci(prog, camps)
+    richieste, scarti, conti, ingressi, _, _ = cai.costruisci(prog, camps)
     rr = [x for x in richieste if x["campagna"] == campagna and x["sotto"] == sotto and x["giro"] == giro]
     rr.sort(key=lambda x: -x["importo"])
     if limite:

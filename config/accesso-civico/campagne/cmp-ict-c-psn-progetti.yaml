@@ -1,7 +1,7 @@
 # Campagna C: documenti dei progetti PSN acquistati dagli enti (#86, #58, #55). PROPOSTA, nessun invio.
 formato: spesaict.accesso-civico-campagna/1
 id: cmp-ict-c-psn-progetti
-versione: "0.1"
+versione: "0.2"
 lettera: C
 titolo: "Polo Strategico Nazionale: piani dei fabbisogni, progetti e contratti di utenza degli enti"
 scopo: >-
@@ -26,7 +26,8 @@ criteri:
   - "CIG derivati della convenzione PSN (cig_accordo_quadro 9066973ECE) e CIG che l'imbuto attribuisce al PSN (provider «Polo Strategico Nazionale» in lavoro/imbuto/ict.csv o servizio psn in report/metodo/pnrr-contratti-v3.csv)"
   - "esclusi i CIG con documenti già acquisiti in report/convenzioni/psn-database/documenti-psn.csv"
   - "una richiesta per ente con al massimo 10 CIG, ordinati per importo; 4 documenti per richiesta"
-  - "gestori di pubblici servizi, stazioni appaltanti e società quotate contati e fuori calendario; le società in controllo pubblico restano (categoria societa-pubbliche)"
+  - "perimetro dell'accesso civico del programma (perimetro_foia): restano tutte le PA e tutte le società in controllo pubblico, anche fuori da IndicePA (indicepa-expand, MEF 2023); escono con motivo quotate, partecipate di minoranza, gestori e stazioni appaltanti senza prova di controllo pubblico"
+  - "solo CIG da 5.000 € (importo_min_cig del programma, decisione di Fabio del 2/12/2026)"
 costruzione:
   sorgente: bdncp-derivati
   anni: [2022, 2023, 2024, 2025, 2026]

@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-02T13:16:50",
+ "generato": "2026-12-02T13:25:34",
  "data": "2026-12-02",
  "ticket": "#86",
  "definizione": "CIG PNRR 1.1/1.2 (report/metodo/pnrr-contratti-v3.csv) incerti in stati-finali.csv.gz, fuori dalle fonti B/C dell'elenco unico dei mancanti del 20/11/2026 (mai passati per L0-L6)",
@@ -13,8 +13,8 @@
  },
  "l3_l4_finito": false,
  "cig_ingresso": 8301,
- "cig_provati": 0,
- "cig_trovati": 0,
+ "cig_provati": 146,
+ "cig_trovati": 15,
  "cig_con_documento_che_cita_cig": 0,
  "residuo_cig": 8301,
  "residuo_euro": 137181519.46,
@@ -33,18 +33,40 @@
    "euro": 132723830.86,
    "con_link_pvl": 1115,
    "residuo": 8300,
-   "euro_residuo": 132723830.86
+   "euro_residuo": 132723830.86,
+   "provati": 146,
+   "euro_provati": 2951722.57,
+   "trovati": 15,
+   "euro_trovati": 215025.3
   },
   "totale": {
    "cig": 8301,
    "euro": 137181519.46,
    "con_link_pvl": 1115,
    "residuo": 8301,
-   "euro_residuo": 137181519.46
+   "euro_residuo": 137181519.46,
+   "provati": 146,
+   "euro_provati": 2951722.57,
+   "trovati": 15,
+   "euro_trovati": 215025.3
   }
  },
- "per_livello": {},
- "esiti_l3": {},
+ "per_livello": {
+  "L3": {
+   "provati": 146,
+   "trovati": 15
+  }
+ },
+ "esiti_l3": {
+  "senza-link": 7186,
+  "cig-non-trovato": 100,
+  "non-tentato-js": 27,
+  "errore": 21,
+  "cig-nella-pagina": 12,
+  "robots": 8,
+  "documenti": 3,
+  "blocco": 2
+ },
  "enti_l4": 0,
  "enti_l4js": 0,
  "token": 0
