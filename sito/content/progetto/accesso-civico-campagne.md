@@ -1,12 +1,12 @@
 ---
 title: "Dall'osservatorio a una campagna di accesso civico"
 date: 2026-12-02
-description: "Come un elenco prodotto dall'osservatorio (per esempio gli enti con «Amministrazione trasparente» persistentemente non raggiungibile) diventa una campagna su Accesso Civico Online, fermandosi alla prova a secco. Approvazione e invio spettano a Fabio. Versione 0.1."
+description: "Come un elenco prodotto dall'osservatorio (per esempio gli enti con «Amministrazione trasparente» persistentemente non raggiungibile) diventa una campagna su Accesso Civico Online, fermandosi alla prova a secco. Approvazione e invio spettano a Fabio. Versione 0.2."
 weight: 46
 gruppo: documenti
 ---
 
-**Stato: strumento pronto e provato su un'istanza di prova, versione 0.1 (2/12/2026), #86.** Nessuna richiesta è stata inviata; testo e perimetro sono una **proposta per Fabio**.
+**Stato: strumento pronto e provato su un'istanza di prova, versione 0.2 (2/12/2026), #86.** Nessuna richiesta è stata inviata; testo e perimetro sono una **proposta per Fabio**.
 
 ## Il flusso
 
@@ -31,8 +31,13 @@ Istanza locale di prova (anagrafica fittizia del richiedente, casella PEC finta,
 - 25 codici fiscali letti, **5 scartati** perché assenti dall'IndicePA del mirror (da capire: ente cessato o codice fiscale diverso), 20 righe accettate dall'istanza, nessuno scarto lato piattaforma;
 - prova a secco con esito ok, nessuno slot, nessuna pratica, nessun messaggio creato;
 - **20 PDF di prova su 20 corretti** (controllo automatico): ente e PEC di IndicePA, oggetto «accesso civico semplice», documento chiesto con URL e periodo, firma, documento d'identità allegato (2 pagine).
+- una seconda campagna `prova-home-2026-12` (enti con il sito istituzionale che non risponde): 3 righe, prova ok, **1 solo PDF** perché lanciata apposta con `--pdf 1`.
+
+Dalla revisione 0.10 della specifica di Accesso Civico Online i PDF di prova sono un **fac-simile**: stesso testo, ma senza firma e senza copia del documento d'identità (riquadro «FAC-SIMILE»), e si scaricano solo con la campagna in prova a secco. Il PDF completo si vede solo nell'interfaccia web al momento dell'approvazione.
 
 ## Uso
+
+Lo strumento si chiama `campagna_aco.py` e non `campagna.py` perché `tools/accesso_civico/campagna.py` esiste già (#58, formato interno delle campagne) ed è un'altra cosa. Usa un piccolo client su `requests` invece di `aco.client` di Accesso Civico Online, perché i due progetti hanno ambienti Python separati; gli indirizzi dell'API sono gli stessi. Senza `persistenti.csv` accanto al json mancano periodo e URL: lo strumento lo avvisa e, senza `--documento`, scarta ogni ente con il motivo (il riepilogo stampa gli scarti per motivo). Test: `tests/test_accesso_civico_campagna_aco.py`.
 
 ```console
 ACO_URL=https://istanza ACO_TOKEN=aco_… ACO_CASELLA=ricerca@pec.… \
@@ -46,4 +51,5 @@ Uscite (non versionate, contengono il PDF con i dati del richiedente) in `lavoro
 
 | versione | data | modifica |
 |---|---|---|
+| 0.2 | 2/12/2026 | revisione: PDF di prova in fac-simile, nome dello strumento, `--pdf 1` della seconda prova, scarti spiegati, test |
 | 0.1 | 2/12/2026 | prima versione: strumento, flusso e prova su 20 enti (#86) |

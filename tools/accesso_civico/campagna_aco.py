@@ -45,8 +45,11 @@ DOC_HOME = ("Dati e documenti di pubblicazione obbligatoria della sezione «Ammi
 
 
 def _data(s):
-    a, m, g = (s or "")[:10].split("-")
-    return f"{g}/{m}/{a}"
+    """AAAA-MM-GG (anche con l'ora dopo) -> GG/MM/AAAA; altro formato -> None (riga scartata con motivo)."""
+    try:
+        return datetime.date.fromisoformat((s or "")[:10]).strftime("%d/%m/%Y")
+    except ValueError:
+        return None
 
 
 def enti_da_persistenti(p: Path, oggetto: str | None):
@@ -56,6 +59,9 @@ def enti_da_persistenti(p: Path, oggetto: str | None):
     c = p.with_suffix(".csv")
     if c.exists():
         det = {r["cf"]: r for r in csv.DictReader(open(c, encoding="utf-8"))}
+    else:  # senza il dettaglio non c'è periodo né URL: ogni ente resta senza documento, salvo --documento
+        print(f"ATTENZIONE: {c.name} assente accanto a {p.name}: senza --documento tutti gli enti saranno scartati",
+              file=sys.stderr)
     out = []
     for cf in d["cf"]:
         r = det.get(cf, {"cf": cf})
@@ -71,11 +77,13 @@ def enti_da_csv(p: Path):
 
 
 def documento(r: dict) -> str:
-    if not r.get("prima"):
+    """Testo del documento chiesto; vuoto se mancano o non sono date valide `prima` e `ultima`."""
+    prima, ultima = _data(r.get("prima")), _data(r.get("ultima"))
+    if not prima or not ultima:
         return ""
     modello = DOC_HOME if r.get("oggetto", "").startswith("home") else DOC_AT
     url = r.get("at_url") if not r.get("oggetto", "").startswith("home") else r.get("sito_ipa")
-    return modello.format(url=f" ({url})" if url else "", prima=_data(r["prima"]), ultima=_data(r["ultima"]),
+    return modello.format(url=f" ({url})" if url else "", prima=prima, ultima=ultima,
                           prove=r.get("prove", "?"), giorni=r.get("giorni", "?"))
 
 
@@ -95,7 +103,8 @@ def costruisci(enti: list[dict], origine: dict, *, codice: str, documenti_comuni
             ci = x["codice_ipa"]
         docs = [d for d in [documento(r), *documenti_comuni] if d][:MAX_DOCUMENTI]
         if not docs:
-            scartati.append({"cf": r.get("cf"), "codice_ipa": ci, "motivo": "nessun documento"})
+            scartati.append({"cf": r.get("cf"), "codice_ipa": ci,
+                             "motivo": "nessun documento (periodo assente o data non AAAA-MM-GG, nessun --documento)"})
             continue
         righe.append({"codice_ipa": ci, "documenti": docs, "cf": r.get("cf", ""),
                       "denominazione": r.get("denominazione", "")})
@@ -115,6 +124,8 @@ def costruisci(enti: list[dict], origine: dict, *, codice: str, documenti_comuni
 
 
 class Aco:
+    """Client minimo su requests (già nella .venv di questo progetto). Il client ufficiale `aco.client` (httpx) sta
+    nel pacchetto accessociviconline, che non è una dipendenza qui: venv diverse; si usano gli stessi indirizzi API."""
     def __init__(self, url, token):
         self.s = requests.Session()
         self.s.headers["Authorization"] = f"Bearer {token}"
@@ -145,6 +156,11 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     (out / "campagna.json").write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"campagna costruita: {len(c['righe'])} enti, {len(c['scartati'])} scartati -> {out / 'campagna.json'}")
+    motivi = {}
+    for s_ in c["scartati"]:
+        motivi[s_["motivo"]] = motivi.get(s_["motivo"], 0) + 1
+    for m, n in sorted(motivi.items(), key=lambda t: -t[1]):
+        print(f"  scartati per «{m}»: {n}")
     if x.solo_costruisci:
         return
     token = os.environ.get("ACO_TOKEN") or sys.exit("ACO_TOKEN mancante")

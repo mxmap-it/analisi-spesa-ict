@@ -12,8 +12,8 @@
 #   bassa = sotto 0,1 miliardo, oppure qualità del dato già aggirata.
 # Stato: aperta | in-corso | mitigata | risolta | decisione-fabio
 
-versione: "0.11"
-aggiornato: 2026-11-20
+versione: "0.12"
+aggiornato: 2026-12-02
 
 esiti:
   strati: "esiti/*/imbuto/strati.json"            # imbuto L1 (ultimo per data)
@@ -280,8 +280,8 @@ mancanze:
     peso_mld: 15.09
     gravita: alta
     perche: "Senza l'atto non si sa quale prodotto si compra: il contratto resta incerto su entrambi gli assi."
-    come: "Raffinamento a livelli (L2-L4) per togliere ciò che non è cloud; l'accesso civico massivo solo alla fine, dopo il rendiconto del risultato parziale (#78), sulla lista degli atti che restano mancanti."
-    ticket: ["#57", "#71", "#78", "#58"]
+    come: "Raffinamento a livelli (L2-L4) per togliere ciò che non è cloud; l'accesso civico massivo solo alla fine, dopo il rendiconto del risultato parziale (#78), sulla lista degli atti che restano mancanti. Strumento pronto e provato fino alla prova a secco, nessun invio (2/12/2026, #86): tools/accesso_civico/campagna_aco.py crea la campagna su Accesso Civico Online dagli enti con «Amministrazione trasparente» irraggiungibile (pagina «Accesso civico: campagne»); 20 enti reali, 20 PDF di prova."
+    ticket: ["#57", "#71", "#78", "#58", "#86"]
     stato: in-corso
   - id: M2
     titolo: "PSN: servizio comprato non noto"
@@ -402,6 +402,7 @@ mancanze:
     stato: decisione-fabio
 
 registro:
+  - {data: 2026-12-02, versione: "0.12", modifica: "M1: campagne di accesso civico su Accesso Civico Online pronte fino alla prova a secco (campagna_aco.py, 20 enti reali, nessun invio, #86)."}
   - {data: 2026-11-20, versione: "0.11", modifica: "Dataset nuovo: censimento MEF delle partecipazioni (2012-2023 nel mirror); elenco delle società ICT pubbliche per codice fiscale con siti e analisi open source/riuso (#82). Riproducibilità estesa a tutte le fonti: #81."}
   - {data: 2026-11-20, versione: "0.10", modifica: "Livello DC: cloud in proprio (datacenter dell'ente, sovrano IT, decisione di Fabio 20/11) e servizi delle in-house ICT; 1,94 mld dal 2024, precisione in euro 85,7 % a cieco (#52)."}
   - {data: 2026-11-19, versione: "0.9", modifica: "M5 misurata (#77): esclusione S1 precisa al 98,7 % dei CIG su 399 a cieco, 0 cloud, ICT persi 2,3-2,8 mld di valore, gravità media, mitigata. M6 misurata (#76): SmartCIG dal 2024 nell'imbuto sul solo testo, cloud certo 13,6 M€ + residuo 45,1 M€, gravità bassa, mitigata; dataset smartcig usato; R89."}

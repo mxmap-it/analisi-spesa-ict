@@ -5,7 +5,7 @@ Per chiunque riprenda il lavoro, umano o Claude. Si aggiorna a ogni avanzamento.
 **Ultimo aggiornamento:** 2026-11-19 sera
 
 ## 2/12/2026 — #86 campagne su Accesso Civico Online (agente)
-- `tools/accesso_civico/campagna_aco.py` (0.1): da `persistenti.json` (o CSV con cf/codice_ipa) costruisce la campagna e la crea su un'istanza di Accesso Civico Online via API (`ACO_URL`, `ACO_TOKEN`, `ACO_CASELLA`), **fermandosi alla prova a secco** + PDF di prova. Pagina `/progetto/accesso-civico-campagne/`. Il vecchio `campagna.py` (#58, entità campagna interna) resta com'è.
+- `tools/accesso_civico/campagna_aco.py` (0.1): da `persistenti.json` (o CSV con cf/codice_ipa) costruisce la campagna e la crea su un'istanza di Accesso Civico Online via API (`ACO_URL`, `ACO_TOKEN`, `ACO_CASELLA`), **fermandosi alla prova a secco** + PDF di prova. Pagina `/progetto/accesso-civico-campagne/`. Il vecchio `campagna.py` (#58, entità campagna interna) resta com'è (per questo il nome nuovo). 0.2 dopo le revisioni: date validate, avviso senza `persistenti.csv`, scarti per motivo, test `tests/test_accesso_civico_campagna_aco.py`; i PDF di prova ora sono fac-simile senza firma né documento (ACO spec 0.10). Mappa dell'imbuto 0.12 (M1).
 - Prova su istanza locale (`/home/ubuntu/accessociviconline-prove`, dati fittizi): 20 enti, 20/20 PDF corretti, nessun invio. 5 cf su 25 di `persistenti.json` assenti dall'IndicePA del mirror: da capire.
 - **Per Fabio:** testo (accesso civico semplice, art. 37) e perimetro della prima campagna; approvazione e invio solo suoi.
 
