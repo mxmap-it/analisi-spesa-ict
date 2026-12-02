@@ -4,6 +4,10 @@ Per chiunque riprenda il lavoro, umano o Claude. Si aggiorna a ogni avanzamento.
 
 **Ultimo aggiornamento:** 2026-12-02
 
+## 2/12/2026 (sera) — #86 decisioni di Fabio: capogruppo, consorzi, nessun limite per dominio PEC (agente)
+- Ambito soggettivo 0.4: controllate FS dentro solo con catena dal bilancio consolidato FS 2025 + cf da GLEIF (Ferservizi e ANAS [R]); Trenord joint venture (c. 3); nome FS senza scheda → «incerto». Consorzi di bonifica [V] per legge (r.d. 215/1933 art. 59, c.c. 862, leggi regionali; Cassazione [R]), identità da IndicePA (1 non confermato: 00971670674, segnalato). Da fare: Basilicata, testo integrale Cass. 17489/2025, cf Ferservizi, emissioni ANAS 2015.
+- Nessun limite per dominio PEC (ACO 2320de9, `INVII_GIORNO_DOMINIO` = 0); campagne 0.6: 12.891 richieste a 8.058 enti, fine 10/3/2028 / 11/10/2030. Pagine indice `/dati/`, `/dati/ambito-soggettivo/`, `/dati/accesso-civico/`.
+
 ## 2/12/2026 (notte) — #86 ambito soggettivo dell'accesso civico (agente)
 - Pagina `/progetto/ambito-soggettivo-accesso-civico/` 0.1, regole `config/ambito_soggettivo.yaml` 0.1, tabella `dati/ambito-soggettivo/enti.csv` da `tools/verifiche/ambito_soggettivo.py` (legge `scarti.csv` più recente, pochi secondi; rieseguire dopo ogni ricalcolo delle campagne), prove in `report/metodo/prove-ambito-soggettivo/`, R93 aggiornata, DECISIONI.md.
 - **FS, Trenitalia, RFI, ANAS escluse per legge** (FS emittente quotata dal 2013 → art. 2-bis c. 2 lett. b + TUSP art. 2 lett. p; ANAC 3/2020) [V]; RAI e CDP idem [V]. Invitalia incerta (emissione 2017) e da trattare come Infratel. Proposte per Fabio in DECISIONI.md: consorzi di bonifica/ISMEA dentro, c. 3 «solo pubblico interesse», 16 emittenti da verificare, prova pilota art. 35 d.lgs. 36/2023. La pipeline delle campagne non usa ancora le regole (decisione di Fabio).

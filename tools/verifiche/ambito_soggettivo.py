@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
-"""Ambito soggettivo dell'accesso civico per gli enti esclusi o incerti delle campagne ICT (#86). Versione 0.3 (2/12/2026).
+"""Ambito soggettivo dell'accesso civico per gli enti esclusi o incerti delle campagne ICT (#86). Versione 0.4 (2/12/2026).
 
+0.4 (decisioni di Fabio, 2/12/2026): una regola sulla denominazione può portare le sue `fonti` (es. consorzi di bonifica:
+enti pubblici economici per legge) e chiedere il controllo dell'identità (`identita: indicepa`): per ogni ente si cerca il
+cf in IndicePA (denominazione, cf validato, PEC) e l'esito va nella colonna `verifica`; se il cf non c'è, l'ente resta
+nell'esito della regola ma la colonna lo segnala («identità non confermata»). Le controllate del Gruppo FS entrano solo
+con la loro scheda (catena provata); il solo nome dà il tipo controllata-catena-da-provare (incerto).
 0.3: niente inclusioni «a mano» (Fabio, 2/12/2026): la colonna `verifica` riporta anche la catena di controllo (`catena`)
 e le condizioni del c. 2 lett. c (`lett_c`) delle schede; il campo `decisione` resta solo per i criteri decisi (es.
 criterio_quotate), mai per includere un singolo ente.
@@ -34,9 +39,11 @@ from pathlib import Path
 
 import yaml
 
-VERSIONE = "0.3"
+VERSIONE = "0.4"
 R = Path(__file__).resolve().parents[2]
 CONF = R / "config/ambito_soggettivo.yaml"
+IPA = R / ("archivio/mirror/indicepa.gov.it/ipa-dati/dataset/502ff370-1b2c-4310-94c7-f39ceb7500e3/resource/"
+           "3ed63523-ff9c-41f6-a6fe-980f3d9e501f/download/amministrazioni.txt")
 MEF = R / ("archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/"
            "dati_partecipazioni_anno_2023.csv")
 OUT = R / "dati/ambito-soggettivo/enti.csv"
@@ -76,6 +83,32 @@ def mef_flag():
     return out
 
 
+def indicepa():
+    """cf -> (codice IPA, denominazione, cf validato, regione, PEC) dal mirror di IndicePA (amministrazioni.txt)."""
+    out = {}
+    if not IPA.exists():
+        return out
+    for x in csv.DictReader(open(IPA, encoding="utf-8-sig"), delimiter="\t"):
+        c = cf11(x.get("cf"))
+        if not c:
+            continue
+        pec = next((x[f"mail{i}"] for i in range(1, 6) if (x.get(f"tipo_mail{i}") or "").lower() == "pec"
+                    and x.get(f"mail{i}") not in (None, "", "null")), "")
+        if c not in out or (pec and not out[c][4]):
+            out[c] = (x["cod_amm"], x["des_amm"], x.get("cf_validato", ""), x.get("Regione", ""), pec.strip().lower())
+    return out
+
+
+def identita(ipa, cf, parola):
+    """Controllo dell'identità di un ente riconosciuto dal nome: cf in IndicePA con denominazione coerente e PEC."""
+    x = ipa.get(cf)
+    if not x:
+        return "identità non confermata: cf non in IndicePA [segnalare; l'ente non si esclude per questo]"
+    ok = re.search(parola, x[1], re.I) if parola else True
+    return (f"identità: IndicePA {x[0]} «{x[1]}» ({x[3]}), cf validato {x[2] or '?'}, PEC {'presente' if x[4] else 'assente'}"
+            + ("" if ok else " [denominazione IndicePA diversa: da controllare]"))
+
+
 def scarti_per_ente(path):
     ee = {}
     for r in csv.DictReader(open(path, encoding="utf-8")):
@@ -91,23 +124,24 @@ def scarti_per_ente(path):
     return ee
 
 
-def classifica(conf, cf, nome, motivo, flag):
-    """-> (tipo, regola, livello, motivazione, fonti)"""
+def classifica(conf, cf, nome, motivo, flag, ipa=None):
+    """-> (tipo, regola, livello, motivazione, fonti, verifica)"""
     s = conf["enti"].get(cf)
     if s:
-        return s["tipo"], "scheda", s["livello"], s["motivazione"], s.get("fonti", [])
+        return s["tipo"], "scheda", s["livello"], s["motivazione"], s.get("fonti", []), ""
     for r in conf["regole_nome"]:
         if re.search(r["regex"], nome, re.I):
-            return r["tipo"], f"nome:{r['regex'][:40]}", r["livello"], r.get("nota", ""), []
+            ver = identita(ipa or {}, cf, r.get("identita_parola")) if r.get("identita") == "indicepa" else ""
+            return r["tipo"], f"nome:{r['regex'][:40]}", r["livello"], r.get("nota", ""), r.get("fonti", []), ver
     for k in ("azioni_quotate", "controllata_da_quotata", "strumenti_quotati"):
         if k in flag:
             r = conf["regole_mef"][k]
             return r["tipo"], f"mef:{k}", r["livello"], f"censimento MEF 2023: {k.replace('_', ' ')}", \
-                ["mef-partecipazioni-2023"]
+                ["mef-partecipazioni-2023"], ""
     r = conf["regole_motivo"].get(motivo)
     if r:
-        return r["tipo"], f"motivo:{motivo}", r["livello"], r.get("nota", ""), []
-    return "non-determinato", "nessuna regola", "R", "", []
+        return r["tipo"], f"motivo:{motivo}", r["livello"], r.get("nota", ""), [], ""
+    return "non-determinato", "nessuna regola", "R", "", [], ""
 
 
 def main():
@@ -119,6 +153,7 @@ def main():
     conf = yaml.safe_load(CONF.read_text(encoding="utf-8"))
     tipi = {t["id"]: t for t in conf["tipi"]}
     flag = mef_flag()
+    ipa = indicepa()
     righe = []
     ee = scarti_per_ente(scarti)
     # 0.2: gli enti già classificati restano nella tabella anche se le campagne, grazie a questa stessa tabella, non li
@@ -136,7 +171,7 @@ def main():
     for cf, e in ee.items():
         nome = e["nome"].most_common(1)[0][0]
         motivo = e["motivi"].most_common(1)[0][0]
-        tipo, regola, liv, mot, fonti = classifica(conf, cf, nome, motivo, flag.get(cf, set()))
+        tipo, regola, liv, mot, fonti, ver = classifica(conf, cf, nome, motivo, flag.get(cf, set()), ipa)
         t = tipi[tipo]
         sch = conf["enti"].get(cf, {})
         ob = sch.get("obbligazioni") or {}
@@ -153,6 +188,7 @@ def main():
                 f"obbligazioni ante-2016: {ob['esito']}" if ob else "",
                 "catena: " + " ← ".join(f"{c['socio']} {c['quota']}" for c in sch["catena"]) if sch.get("catena") else "",
                 "lett. c: " + ", ".join(f"{k}={v}" for k, v in sch["lett_c"].items()) if sch.get("lett_c") else "",
+                ver,
             ) if x) or t.get("verifica", ""),
             "decisione": sch.get("decisione", "")})
     righe.sort(key=lambda r: (-r["importo"], r["cf"]))
@@ -184,7 +220,8 @@ def main():
             "includere-ente-di-appartenenza": {"enti": sum(r["esito"] == "includere-ente-di-appartenenza" for r in perimetro),
                                                "cig": sum(r["cig"] for r in perimetro if r["esito"] == "includere-ente-di-appartenenza")},
         },
-        "ingressi": {str(p.relative_to(R)): sha(p) for p in (scarti, CONF, MEF) if p.exists()},
+        "identita_non_confermata": [(r["cf"], r["denominazione"]) for r in righe if "identità non confermata" in r["verifica"]],
+        "ingressi": {str(p.relative_to(R)): sha(p) for p in (scarti, CONF, MEF, IPA) if p.exists()},
         "uscita": {str(OUT.relative_to(R)): sha(OUT)},
     }
     od = R / f"esiti/{a.data}/ambito-soggettivo"

@@ -7,7 +7,7 @@
 # Lo usa tools/verifiche/ambito_soggettivo.py, che produce dati/ambito-soggettivo/enti.csv dagli scarti delle campagne.
 # Pagina: sito/content/progetto/ambito-soggettivo-accesso-civico.md
 formato: spesaict.ambito-soggettivo/1
-versione: "0.3"
+versione: "0.4"
 data: 2026-12-02
 stato: proposta   # diventa «approvata» solo con decisione di Fabio in DECISIONI.md
 # 0.2 (2/12/2026, decisione di Fabio): una società è «quotata» per strumenti diversi dalle azioni solo se ha ANCORA IN
@@ -15,6 +15,11 @@ stato: proposta   # diventa «approvata» solo con decisione di Fabio in DECISIO
 # 0.3 (2/12/2026, correzione di Fabio): niente inclusioni «a mano». Un ente entra o esce solo per un criterio dell'art. 2-bis
 # (criterio_ambito) verificato su fonte primaria; ciò che non si conferma resta [R] e l'ente resta FUORI fino a verifica.
 # ANCI, Infratel Italia e Autostrade dello Stato non sono più «incluse per decisione»: schede verificate (prove in enti/).
+# 0.4 (2/12/2026, decisioni di Fabio): regola della capogruppo con catena provata (criterio_ambito.controllate): le
+# controllate del Gruppo FS entrano solo con la riga dell'elenco delle partecipazioni del bilancio consolidato FS 2025 e
+# l'identità del cf (GLEIF, IndicePA o MEF); il riconoscimento dal solo nome lascia l'ente «incerto». Consorzi di bonifica:
+# enti pubblici economici (c. 2 lett. a) per categoria giuridica, con le fonti di legge (regole_nome); l'identità del
+# singolo consorzio si controlla su IndicePA e, se manca, si segnala senza escludere.
 
 # ------------------------------------------------------------------ criterio per includere o escludere un ente
 criterio_ambito:
@@ -22,6 +27,7 @@ criterio_ambito:
   c2_lett_b: "società in controllo pubblico (art. 2 c. 1 lett. b e m TUSP: controllo ex art. 2359 c.c. di una o più PA, anche indiretto) con catena di controllo provata da fonte primaria (bilancio, statuto, Registro imprese, prospetto approvato, legge o DPCM istitutivo, censimento MEF delle partecipazioni) e non «quotata» (criterio_quotate, anche per le società della catena)"
   c2_lett_c: "associazione, fondazione o ente di diritto privato con TUTTE le condizioni: bilancio > 500.000 €; attività finanziata in modo maggioritario da PA per almeno 2 esercizi consecutivi nell'ultimo triennio; totalità dei titolari o dei componenti dell'organo di amministrazione o di indirizzo designata da PA (dallo statuto)"
   c3: "altrimenti, se esercita funzioni amministrative, produce beni o servizi per PA o gestisce servizi pubblici: solo attività di pubblico interesse → esito includere-pubblico-interesse, ESCLUSO dalle campagne, esclusione registrata come problema in R93"
+  controllate: "regola della capogruppo (Fabio, 2/12/2026): una società controllata, anche indirettamente, da una capogruppo con esito «includere» e controllo pubblico verificato (scheda della capogruppo con controllo [V], non «quotata» per criterio_quotate) entra per c. 2 lett. b solo se ogni anello della catena è provato da fonte primaria (elenco delle partecipazioni del bilancio consolidato della capogruppo, o Registro imprese/bilancio della controllata), con quota e metodo di consolidamento (integrale = controllata; joint venture o collegata non bastano), e se l'identità del codice fiscale è confermata (GLEIF registeredAs, IndicePA o censimento MEF; il bilancio non riporta i cf). Si verificano anche le emissioni proprie della controllata (LEI in GLEIF e strumenti in ESMA FIRDS). Il riconoscimento dal solo nome non basta: l'ente resta «incerto» (tipo controllata-catena-da-provare)"
   non_verificato: "una condizione non confermata da fonte primaria si marca [R]: l'ente resta fuori (esito incerto) fino a verifica"
   livello: V
 
@@ -160,6 +166,51 @@ fonti:
     url: "https://api.gleif.org/api/v1/lei-records?filter[fulltext]=<nome>"
     prova: "report/metodo/prove-ambito-soggettivo/enti/infratel-gleif-lei-20261202.json, ads-gleif-lei-20261202.json"
     livello: V
+  rd215-1933-art59:
+    titolo: "r.d. 13 febbraio 1933, n. 215, art. 59: «I consorzi di bonifica sono persone giuridiche pubbliche e svolgono la loro attività entro i limiti consentiti dalle leggi e dagli statuti»"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1933-02-13;215~art59!vig="
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/rd215-1933-art59-normattiva-caricaArticolo-20261202.html
+    livello: V
+  cc-art862:
+    titolo: "codice civile, art. 862 c. 3: i consorzi di bonifica «sono persone giuridiche pubbliche e svolgono la loro attività entro i limiti consentiti dalle leggi e dagli statuti»"
+    url: "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art862!vig="
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/cc-art862-normattiva-caricaArticolo-20261202.html
+    livello: V
+  cass-ssuu-17489-2025:
+    titolo: "Cass., Sezioni Unite, ord. n. 17489/2025 (dep. 29/6/2025): «consorzi di bonifica, i quali hanno natura di enti pubblici economici, perché svolgono attività di tipo imprenditoriale»; in linea con Cass. SS.UU. ord. n. 1548/2017 («consorzio di bonifica – natura di ente pubblico economico»)"
+    url: "https://www.corteconti.it/Download?id=752e199c-c97d-42c2-bd54-b0411f9938cd"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/corteconti-pg-rassegna-ssuu-cass-17489-2025-20261202.pdf
+    livello: R
+    nota: "letta nella rassegna delle Sezioni Unite della Procura generale della Corte dei conti (fonte istituzionale), non sul testo integrale della Cassazione [da verificare su italgiure]; la 1548/2017 solo come oggetto (report/metodo/prove-ambito-soggettivo/consorzi-bonifica/corteconti-pg-rassegna-ssuu-cass-1548-2017-20261202.pdf)"
+  cortecost-160-2018:
+    titolo: "Corte costituzionale, sentenza n. 160/2018, § 3.3: «principio della compresenza di enti pubblici, quali i consorzi di bonifica, e di enti associativi privati»"
+    url: "https://www.gazzettaufficiale.it/eli/gu/2018/07/25/30/s1/pdf"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/cortecost-160-2018-gu-2018-07-25-s1-n30-20261202.pdf
+    livello: V
+  leggi-regionali-bonifica:
+    titolo: "leggi regionali sui consorzi di bonifica: «enti pubblici economici» in Lombardia (l.r. 31/2008 art. 79), Friuli Venezia Giulia (l.r. 28/2002 art. 3), Marche (l.r. 13/2013 art. 5), Sardegna (l.r. 6/2008 art. 14, «economici» dal 2026), Veneto (l.r. 12/2009 art. 3), Toscana (l.r. 79/2012 art. 7), Calabria (l.r. 39/2023 art. 5), Piemonte (l.r. 1/2019 art. 62), Abruzzo (l.r. 45/2019 art. 1 [R, copia ANBI]); «persone giuridiche pubbliche» senza «economico» in Emilia-Romagna (l.r. 42/1984 art. 12), Lazio (l.r. 4/1984 art. 18, rinvio all'art. 59 r.d. 215/1933), Provincia di Bolzano (l.p. 5/2009 art. 4); Sicilia: «persone giuridiche di diritto pubblico, che svolgono attività economica» (l.r. 45/1995 art. 5 [R, copia di un consorzio]); Basilicata non trovata [da verificare]"
+    url: "report/metodo/prove-ambito-soggettivo/consorzi-bonifica/FONTI.tsv"
+    prova: "report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-*.pdf, lr-*.html, lp-bolzano-*.pdf (URL e data in FONTI.tsv; SHA256SUMS)"
+    livello: V
+  fs-rfa-2025:
+    titolo: "Gruppo FS Italiane, Report Integrato 2025 (bilancio consolidato al 31/12/2025), allegati «Area di consolidamento e partecipazioni del Gruppo»: elenco delle imprese controllate (consolidate con il metodo integrale, p. 319 del PDF) e delle joint venture, con sede, capitale, socio diretto e quota"
+    url: "https://www.fsitaliane.it/content/dam/fsitaliane/Documents/investor-relations/relazioni-finanziarie/2026/22.05.2026_REPORT_INTEGRATO_FS2025.pdf"
+    prova: report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf
+    sha256: 0e6ebf5407432d225b83e71dd8010d62990bd02433c325b902aa63f80c73b405
+    livello: V
+    nota: "sha256 del PDF originale (508 pp., 27,5 MB, scaricato il 2/12/2026; copia di lavoro in lavoro/ambito-fs/, LAVORO-SHA256SUMS); in git l'estratto delle pp. 319 e 397-403 del PDF (stampate 317 e 395-401), ricostruito con ghostscript (testo identico, sha256 033b8abb55bc…). Il bilancio non riporta i codici fiscali: l'identità si conferma con GLEIF, IndicePA o MEF"
+  fnm-rfa-2025:
+    titolo: "FNM S.p.A., Relazione finanziaria annuale al 31/12/2025: Trenord S.r.l. «partecipata congiuntamente al 50% con Trenitalia S.p.A.» (p. 20), joint venture valutata con il metodo del patrimonio netto (p. 352)"
+    url: "https://www.fnmgroup.it/wp-content/uploads/2026/04/Relazione-Finanziaria-31.12.25_DEF-FIRMATO-con-relazioni.pdf"
+    prova: report/metodo/prove-ambito-soggettivo/enti/fnm-relazione-finanziaria-2025-estratto-trenord.pdf
+    sha256: 500199b9b402d56f924df45a9f4ff44ce07441670eab9a96206c9b0000964438
+    livello: V
+    nota: "sha256 del PDF originale (485 pp., scaricato il 2/12/2026); in git l'estratto delle pp. 20 e 352"
+  gleif-firds-fs-controllate:
+    titolo: "GLEIF (lei-records, ricerca per nome) e ESMA FIRDS (per LEI) delle controllate del Gruppo FS, 2/12/2026: il campo registeredAs del LEI è il codice fiscale (Grandi Stazioni Rail 05129581004, Busitalia-Sita Nord 06473721006, Busitalia Campania 06667530486, Busitalia Veneto 04874020284, FS Engineering già Italferr 06770620588, Trenitalia 05403151003, RFI 01585570581); nessuno strumento in FIRDS per questi LEI; Ferservizi e FSTechnology senza LEI"
+    url: "https://api.gleif.org/api/v1/lei-records?filter[fulltext]=<nome>"
+    prova: "report/metodo/prove-ambito-soggettivo/enti/fs-gleif-*-20261202.json e *-esma-firds-lei-20261202.json (SHA256SUMS)"
+    livello: V
   anci-statuto-2024:
     titolo: "ANCI, statuto 2024 (portale «Amministrazione trasparente» di ANCI): artt. 5, 6, 15, 16, 17, 18 (requisiti per gli organi, Consiglio nazionale, Comitato direttivo)"
     url: "https://anci.portaletrasparenza.net/download/attachment/7485/o_1ih88e1a5vb4151uc37m11sphg.pdf"
@@ -198,7 +249,7 @@ tipi:
     fonti: [dlgs33-art2bis]
     livello: R
   - id: ente-pubblico-economico
-    descrizione: "ente pubblico economico (es. consorzi di bonifica nella maggior parte delle leggi regionali, ISMEA) e ordini professionali"
+    descrizione: "ente pubblico economico (es. consorzi di bonifica, persone giuridiche pubbliche per l'art. 59 r.d. 215/1933 ed enti pubblici economici per la Cassazione e le leggi regionali; ISMEA) e ordini professionali"
     base: "art. 2-bis c. 2 lett. a"
     trasparenza: "in quanto compatibile"
     acs: si
@@ -312,6 +363,18 @@ tipi:
     via_alternativa: "accesso civico all'ente che ne ha ereditato funzioni o archivio, se si trova"
     fonti: []
     livello: R
+  - id: controllata-catena-da-provare
+    descrizione: "società che il nome riconduce a un gruppo con capogruppo in controllo pubblico (es. Gruppo FS), ma senza la catena di controllo provata da fonte primaria o con il cf non confermato (criterio_ambito.controllate)"
+    base: "art. 2-bis c. 2 lett. b, se la catena si prova"
+    trasparenza: "da verificare"
+    acs: "da verificare"
+    acg: "da verificare"
+    documentale: "da verificare"
+    contratti: "come la capogruppo"
+    esito: incerto
+    verifica: "cercare la società nell'elenco delle partecipazioni del bilancio consolidato della capogruppo e confermare il cf (GLEIF, IndicePA, MEF)"
+    fonti: [dlgs33-art2bis, tusp-art2]
+    livello: R
   - id: non-determinato
     descrizione: "natura giuridica o catena di controllo non determinabile con i dati pubblici (IndicePA, MEF, indicepa-expand)"
     base: "-"
@@ -328,9 +391,9 @@ tipi:
 # ------------------------------------------------------------------ regole automatiche
 # Applicate in ordine dopo le schede per ente (sotto). La prima che corrisponde vince.
 regole_nome:   # regex sulla denominazione (maiuscole e minuscole indifferenti)
-  - {regex: "consorzio (di|per la) bonifica", tipo: ente-pubblico-economico, livello: R, nota: "ente pubblico economico per la legge regionale [da verificare per regione]"}
+  - {regex: "consorzio (di|per la) bonifica", tipo: ente-pubblico-economico, livello: V, identita: indicepa, identita_parola: "bonifica", fonti: [rd215-1933-art59, cc-art862, cass-ssuu-17489-2025, cortecost-160-2018, leggi-regionali-bonifica, dlgs33-art2bis], nota: "decisione di Fabio del 2/12/2026: dentro per categoria giuridica. Persone giuridiche pubbliche per legge statale (art. 59 r.d. 215/1933, art. 862 c.c.) [V]; enti pubblici economici per la Cassazione a Sezioni Unite (ord. 17489/2025 e 1548/2017 [R]) e per la maggior parte delle leggi regionali [V]; dove la legge regionale dice solo «persone giuridiche pubbliche» (Emilia-Romagna, Lazio, Bolzano, Sicilia) l'ente è pubblico comunque: c. 2 lett. a o, se amministrazione pubblica, c. 1 [S]. Il dubbio residuo è solo l'identità del singolo consorzio (cf in IndicePA, colonna verifica): se manca si segnala, non si esclude"}
   - {regex: "^(I\\.?T\\.?S\\.?|ITS|fondazione its|fondazione istituto tecnico superiore)\\b|istituto tecnico superiore", tipo: ente-privato-pubblico-interesse, livello: R, nota: "fondazione ITS Academy (l. 99/2022): requisiti del c. 2 lett. c (organo tutto designato da PA) da verificare; almeno c. 3"}
-  - {regex: "trenitalia|rete ferroviaria italiana|\\bRFI\\b|fstechnology|busitalia|italferr|ferservizi|mercitalia|fs sistemi urbani|grandi stazioni|\\banas\\b|fs logistix|fs security|fs international", tipo: societa-controllo-pubblico, livello: R, nota: "Gruppo Ferrovie dello Stato Italiane: controllata da FS Italiane S.p.A., che dalla 0.2 non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021, criterio_quotate): c. 2 lett. b [S sul criterio; catena di controllo R]"}
+  - {regex: "trenitalia|rete ferroviaria italiana|\\bRFI\\b|fstechnology|busitalia|italferr|ferservizi|mercitalia|fs sistemi urbani|grandi stazioni|\\banas\\b|fs logistix|fs security|fs international", tipo: controllata-catena-da-provare, livello: R, nota: "nome del Gruppo FS senza scheda: la regola della capogruppo vale solo con la catena provata nel bilancio consolidato FS e il cf confermato (criterio_ambito.controllate, 0.4): fino ad allora incerto"}
   - {regex: "^(comando|dipartimento|reparto|legione|centro .*(guardia di finanza|carabinieri|esercito|marina|aeronautica)|scuola nazionale dell.amministrazione|istituto centrale per gli archivi|segretariato|direzione (generale|regionale)|provveditorato|prefettura|questura)", tipo: articolazione-pa, livello: R, nota: "articolazione di un ministero o di un'amministrazione centrale: richiesta all'ente di appartenenza"}
 
 regole_mef:    # dai campi del censimento MEF 2023 per il codice fiscale
@@ -375,41 +438,106 @@ enti:
       - {isin: XS1004118904, emissione: '2013-12-13', scadenza: '2021-12-13', mercato: XMSM, regolamentato: true, rimborso: '2021-12-13', in_circolazione: false, entro_termine: true, livello: V, nota: '600 M€ 3,50 %; rimborso dal bilancio FS 2022'}
       - {isin: XS1339002500, emissione: '2016-01-12', scadenza: '2025-12-31', mercato: null, regolamentato: null, rimborso: rimborsato, in_circolazione: false, entro_termine: false, livello: V, nota: 'final terms del 23/12/2015, regolamento il 12/1/2016: emesso dopo il termine'}
     fonti: [tusp-art2, dlgs33-art2bis, esma-firds]
-    livello: R
+    livello: V   # 0.4: fatti V; criterio della circolazione deciso da Fabio (2/12/2026): FS non è «quotata» ai fini TUSP
   "05403151003":
     slug: trenitalia   # ancora stabile in /progetto/societa-quotate-obbligazioni/#trenitalia (non cambiare)
     denominazione: "Trenitalia S.p.A."
     tipo: societa-controllo-pubblico
-    motivazione: "controllata al 100 % da FS Italiane, che per il criterio della circolazione non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021): controllata dal MEF non per il tramite di quotate, c. 2 lett. b [S sul criterio]; nessuna emissione propria quotata al 31/12/2015 (debito consolidato del gruppo = debito della capogruppo nel bilancio FS 2015) [V]. gestore del trasporto ferroviario passeggeri"
+    motivazione: "controllata al 100 % da FS Italiane, che per il criterio della circolazione non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021): controllata dal MEF non per il tramite di quotate, c. 2 lett. b [criterio deciso da Fabio, 2/12/2026]; nessuna emissione propria quotata al 31/12/2015 (debito consolidato del gruppo = debito della capogruppo nel bilancio FS 2015) [V]. gestore del trasporto ferroviario passeggeri"
     obbligazioni: {esito: "nessuna emissione propria; capogruppo FS non più quotata", termine: "2015-12-31", livello: V}
+    catena: [{socio: "Ferrovie dello Stato Italiane S.p.A. (06359501001)", quota: "100 %", fonte: fs-rfa-2025}]
     esito: includere
-    decisione: "criterio_quotate (Fabio, 2/12/2026)"
-    fonti: [dlgs33-art2bis, tusp-art2, esma-firds]
-    livello: R
+    decisione: "criterio_quotate e regola della capogruppo (Fabio, 2/12/2026)"
+    fonti: [fs-rfa-2025, gleif-firds-fs-controllate, dlgs33-art2bis, tusp-art2, esma-firds]
+    livello: V
   "01585570581":
     slug: rete-ferroviaria-italiana   # ancora stabile in /progetto/societa-quotate-obbligazioni/#rete-ferroviaria-italiana (non cambiare)
     denominazione: "Rete Ferroviaria Italiana S.p.A."
     tipo: societa-controllo-pubblico
-    motivazione: "controllata al 100 % da FS Italiane, che per il criterio della circolazione non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021): controllata dal MEF non per il tramite di quotate, c. 2 lett. b [S sul criterio]; nessuna emissione propria quotata al 31/12/2015 (debito consolidato del gruppo = debito della capogruppo nel bilancio FS 2015) [V]. gestore dell'infrastruttura ferroviaria nazionale"
+    motivazione: "controllata al 100 % da FS Italiane, che per il criterio della circolazione non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021): controllata dal MEF non per il tramite di quotate, c. 2 lett. b [criterio deciso da Fabio, 2/12/2026]; nessuna emissione propria quotata al 31/12/2015 (debito consolidato del gruppo = debito della capogruppo nel bilancio FS 2015) [V]. gestore dell'infrastruttura ferroviaria nazionale"
     obbligazioni: {esito: "nessuna emissione propria; capogruppo FS non più quotata", termine: "2015-12-31", livello: V}
+    catena: [{socio: "Ferrovie dello Stato Italiane S.p.A. (06359501001)", quota: "100 %", fonte: fs-rfa-2025}]
     esito: includere
-    decisione: "criterio_quotate (Fabio, 2/12/2026)"
-    fonti: [dlgs33-art2bis, tusp-art2, esma-firds]
-    livello: R
+    decisione: "criterio_quotate e regola della capogruppo (Fabio, 2/12/2026)"
+    fonti: [fs-rfa-2025, gleif-firds-fs-controllate, dlgs33-art2bis, tusp-art2, esma-firds]
+    livello: V
   "15032391003":
     denominazione: "FSTechnology S.p.A."
     tipo: societa-controllo-pubblico
-    motivazione: "società ICT del Gruppo FS (costituita nel 2019), controllata da FS Italiane, non più quotata per il criterio della circolazione: c. 2 lett. b [S; controllo da verificare su visura]"
+    motivazione: "società ICT del Gruppo FS (costituita nel 2019): 100 % FS Italiane, consolidata integralmente (bilancio consolidato FS 2025, p. 398 del PDF: «FSTechnology SpA | Roma | ... | FS Italiane SpA | 100,00») [V]; FS non è «quotata» (criterio_quotate): c. 2 lett. b. Nessun LEI in GLEIF (2/12/2026): nessuno strumento quotato proprio [V]. Identità del cf: da BDNCP e IndicePA/MEF [R, il bilancio non riporta i cf]"
+    catena: [{socio: "Ferrovie dello Stato Italiane S.p.A. (06359501001)", quota: "100 %", fonte: fs-rfa-2025}]
+    obbligazioni: {esito: "nessun titolo proprio: nessun LEI in GLEIF (2/12/2026); costituita nel 2019", termine: "2015-12-31", prove: [enti/fs-gleif-fstechnology-20261202.json], livello: V}
     esito: includere
-    decisione: "criterio_quotate (Fabio, 2/12/2026)"
-    fonti: [dlgs33-art2bis]
-    livello: R
+    decisione: "criterio_quotate e regola della capogruppo (Fabio, 2/12/2026)"
+    fonti: [fs-rfa-2025, gleif-firds-fs-controllate, dlgs33-art2bis]
+    livello: V
   "06705490966":
     denominazione: "Trenord S.r.l."
     tipo: partecipata-non-controllo
-    motivazione: "50 % FNM S.p.A. (azioni quotate) e 50 % Trenitalia [quote da verificare]. Con FS non più quotata, Trenord è partecipata da PA non per il tramite di quotate (tramite Trenitalia), quindi non è esclusa; il controllo è congiunto e non di una sola parte pubblica: almeno c. 3 (attività di pubblico interesse) [S, da verificare su patti parasociali]"
-    fonti: [dlgs33-art2bis]
+    motivazione: "joint venture: 50 % Trenitalia e 50 % FNM S.p.A. (azioni quotate), a controllo congiunto (bilancio consolidato FS 2025, p. 401 del PDF, «Elenco delle joint venture»; FNM 2025, pp. 20 e 352) [V]. Non è controllata da FS: la regola della capogruppo non basta (criterio_ambito.controllate). Con FS non più quotata, Trenord è partecipata da PA non per il tramite di quotate (tramite Trenitalia), quindi non è esclusa; il controllo è congiunto con una quotata: almeno c. 3 (attività di pubblico interesse) [S; patti parasociali da verificare per il c. 2 lett. b]"
+    catena: [{socio: "Trenitalia S.p.A. (05403151003)", quota: "50 % (controllo congiunto, joint venture)", fonte: fs-rfa-2025}, {socio: "FNM S.p.A.", quota: "50 % (controllo congiunto, joint venture)", fonte: fnm-rfa-2025}]
+    fonti: [fs-rfa-2025, fnm-rfa-2025, dlgs33-art2bis]
     livello: R
+  "05129581004":
+    denominazione: "Grandi Stazioni Rail S.p.A."
+    tipo: societa-controllo-pubblico
+    motivazione: "100 % RFI, a sua volta 100 % FS Italiane; consolidata integralmente (bilancio consolidato FS 2025, p. 398 del PDF: «Grandi Stazioni Rail SpA | Roma | ... | Rete Ferroviaria Italiana - RFI SpA | 100,00») [V]. FS non è «quotata» (criterio_quotate): controllata dal MEF non per il tramite di quotate, c. 2 lett. b (regola della capogruppo, criterio_ambito.controllate). Titoli propri: LEI 549300O4KGNG9YAV0T45 (registeredAs 05129581004, già Grandi Stazioni S.p.A.; LEI scaduto), nessuno strumento in ESMA FIRDS"
+    catena: [{socio: "Rete Ferroviaria Italiana S.p.A. (01585570581)", quota: "100 %", fonte: fs-rfa-2025}, {socio: "Ferrovie dello Stato Italiane S.p.A. (06359501001)", quota: "100 %", fonte: fs-rfa-2025}]
+    obbligazioni: {esito: "nessuno strumento proprio in ESMA FIRDS", termine: "2015-12-31", prove: [enti/fs-gleif-grandi-stazioni-rail-20261202.json, enti/grandi-stazioni-rail-esma-firds-lei-20261202.json], livello: V}
+    esito: includere
+    decisione: "regola della capogruppo con catena provata (Fabio, 2/12/2026)"
+    fonti: [fs-rfa-2025, gleif-firds-fs-controllate, dlgs33-art2bis, tusp-art2]
+    livello: V
+  "06473721006":
+    denominazione: "Busitalia-Sita Nord S.r.l."
+    tipo: societa-controllo-pubblico
+    motivazione: "100 % Trenitalia, a sua volta 100 % FS Italiane; consolidata integralmente (bilancio consolidato FS 2025, p. 397 del PDF: «Busitalia - Sita Nord Srl | Roma | ... | Trenitalia SpA | 100,00») [V]. FS non è «quotata» (criterio_quotate): controllata dal MEF non per il tramite di quotate, c. 2 lett. b (regola della capogruppo, criterio_ambito.controllate). Titoli propri: LEI 549300RRLINOLPT60K76 (registeredAs 06473721006), nessuno strumento in ESMA FIRDS"
+    catena: [{socio: "Trenitalia S.p.A. (05403151003)", quota: "100 %", fonte: fs-rfa-2025}, {socio: "Ferrovie dello Stato Italiane S.p.A. (06359501001)", quota: "100 %", fonte: fs-rfa-2025}]
+    obbligazioni: {esito: "nessuno strumento proprio in ESMA FIRDS", termine: "2015-12-31", prove: [enti/fs-gleif-busitalia-20261202.json, enti/busitalia-sita-nord-esma-firds-lei-20261202.json], livello: V}
+    esito: includere
+    decisione: "regola della capogruppo con catena provata (Fabio, 2/12/2026)"
+    fonti: [fs-rfa-2025, gleif-firds-fs-controllate, dlgs33-art2bis, tusp-art2]
+    livello: V
+  "04207001001":
+    denominazione: "Ferservizi S.p.A."
+    tipo: societa-controllo-pubblico
+    motivazione: "100 % FS Italiane; consolidata integralmente (bilancio consolidato FS 2025, p. 397 del PDF: «Ferservizi SpA | Roma | ... | FS Italiane SpA | 100,00») [V]. FS non è «quotata» (criterio_quotate): controllata dal MEF non per il tramite di quotate, c. 2 lett. b (regola della capogruppo, criterio_ambito.controllate). Titoli propri: nessun LEI in GLEIF (2/12/2026): nessuno strumento quotato proprio. Identità del cf: dalla denominazione in BDNCP [R, da confermare su Registro imprese]"
+    catena: [{socio: "Ferrovie dello Stato Italiane S.p.A. (06359501001)", quota: "100 %", fonte: fs-rfa-2025}]
+    obbligazioni: {esito: "nessun LEI in GLEIF (2/12/2026)", termine: "2015-12-31", prove: [enti/fs-gleif-ferservizi-20261202.json], livello: V}
+    esito: includere
+    decisione: "regola della capogruppo con catena provata (Fabio, 2/12/2026)"
+    fonti: [fs-rfa-2025, gleif-firds-fs-controllate, dlgs33-art2bis, tusp-art2]
+    livello: R   # catena V; identità del cf da confermare (nessun LEI)
+  "06667530486":
+    denominazione: "Busitalia Campania S.p.A."
+    tipo: societa-controllo-pubblico
+    motivazione: "100 % Busitalia-Sita Nord (100 % Trenitalia, 100 % FS Italiane); consolidata integralmente (bilancio consolidato FS 2025, p. 397 del PDF: «Busitalia Campania SpA | Salerno | ... | Busitalia - Sita Nord Srl | 100,00») [V]. FS non è «quotata» (criterio_quotate): controllata dal MEF non per il tramite di quotate, c. 2 lett. b (regola della capogruppo, criterio_ambito.controllate). Titoli propri: LEI 549300ZLEH6IGKU6YF76 (registeredAs 06667530486), nessuno strumento in ESMA FIRDS"
+    catena: [{socio: "Busitalia-Sita Nord S.r.l. (06473721006)", quota: "100 %", fonte: fs-rfa-2025}, {socio: "Trenitalia S.p.A. (05403151003)", quota: "100 %", fonte: fs-rfa-2025}, {socio: "Ferrovie dello Stato Italiane S.p.A. (06359501001)", quota: "100 %", fonte: fs-rfa-2025}]
+    obbligazioni: {esito: "nessuno strumento proprio in ESMA FIRDS", termine: "2015-12-31", prove: [enti/fs-gleif-busitalia-20261202.json, enti/busitalia-campania-esma-firds-lei-20261202.json], livello: V}
+    esito: includere
+    decisione: "regola della capogruppo con catena provata (Fabio, 2/12/2026)"
+    fonti: [fs-rfa-2025, gleif-firds-fs-controllate, dlgs33-art2bis, tusp-art2]
+    livello: V
+  "06770620588":
+    denominazione: "FS Engineering S.p.A. (già Italferr S.p.A.)"
+    tipo: societa-controllo-pubblico
+    motivazione: "100 % RFI, a sua volta 100 % FS Italiane; consolidata integralmente (bilancio consolidato FS 2025, p. 398 del PDF: «FS Engineering SpA (già Italferr SpA) | Roma | ... | Rete Ferroviaria Italiana - RFI SpA | 100,00») [V]. FS non è «quotata» (criterio_quotate): controllata dal MEF non per il tramite di quotate, c. 2 lett. b (regola della capogruppo, criterio_ambito.controllate). Titoli propri: LEI 5493000VDSLZ7UPBWU21 «FS ENGINEERING S.P.A.» (registeredAs 06770620588, altro nome ITALFERR S.P.A.): stesso cf dopo il cambio di denominazione; nessuno strumento in ESMA FIRDS"
+    catena: [{socio: "Rete Ferroviaria Italiana S.p.A. (01585570581)", quota: "100 %", fonte: fs-rfa-2025}, {socio: "Ferrovie dello Stato Italiane S.p.A. (06359501001)", quota: "100 %", fonte: fs-rfa-2025}]
+    obbligazioni: {esito: "nessuno strumento proprio in ESMA FIRDS", termine: "2015-12-31", prove: [enti/fs-gleif-italferr-20261202.json, enti/fs-engineering-italferr-esma-firds-lei-20261202.json], livello: V}
+    esito: includere
+    decisione: "regola della capogruppo con catena provata (Fabio, 2/12/2026)"
+    fonti: [fs-rfa-2025, gleif-firds-fs-controllate, dlgs33-art2bis, tusp-art2]
+    livello: V
+  "04874020284":
+    denominazione: "Busitalia Veneto S.p.A."
+    tipo: societa-controllo-pubblico
+    motivazione: "78,78 % Busitalia-Sita Nord (100 % Trenitalia, 100 % FS Italiane); consolidata integralmente (bilancio consolidato FS 2025, p. 397 del PDF: «Busitalia Veneto SpA | Padova | ... | Busitalia - Sita Nord Srl | 78,78»); il resto è pubblico (Comune di Padova socio nel censimento MEF 2023 [R]) [V]. FS non è «quotata» (criterio_quotate): controllata dal MEF non per il tramite di quotate, c. 2 lett. b (regola della capogruppo, criterio_ambito.controllate). Titoli propri: LEI 549300L4ZRG5U3CWI018 (registeredAs 04874020284), nessuno strumento in ESMA FIRDS"
+    catena: [{socio: "Busitalia-Sita Nord S.r.l. (06473721006)", quota: "78,78 %", fonte: fs-rfa-2025}, {socio: "Trenitalia S.p.A. (05403151003)", quota: "100 %", fonte: fs-rfa-2025}, {socio: "Ferrovie dello Stato Italiane S.p.A. (06359501001)", quota: "100 %", fonte: fs-rfa-2025}]
+    obbligazioni: {esito: "nessuno strumento proprio in ESMA FIRDS", termine: "2015-12-31", prove: [enti/fs-gleif-busitalia-20261202.json, enti/busitalia-veneto-esma-firds-lei-20261202.json], livello: V}
+    esito: includere
+    decisione: "regola della capogruppo con catena provata (Fabio, 2/12/2026)"
+    fonti: [fs-rfa-2025, gleif-firds-fs-controllate, dlgs33-art2bis, tusp-art2]
+    livello: V
   "06382641006":
     slug: rai   # ancora stabile in /progetto/societa-quotate-obbligazioni/#rai (non cambiare)
     denominazione: "RAI - Radiotelevisione italiana S.p.A."
@@ -510,10 +638,11 @@ enti:
     tipo: societa-controllo-pubblico
     motivazione: "nel Gruppo FS dal 18/1/2018: ANAC (3/2020) la riteneva esclusa come partecipata di FS quotata; con FS non più quotata per il criterio della circolazione è controllata da PA non per il tramite di quotate (c. 2 lett. b) [S]. Emissioni proprie quotate al 31/12/2015: nessuna evidenza (Corte dei conti sull'esercizio 2015; bilancio 2024) [R, da verificare sul bilancio ANAS 2015]"
     obbligazioni: {esito: "nessuna evidenza di emissioni proprie [da verificare]", termine: "2015-12-31", livello: R}
+    catena: [{socio: "Ferrovie dello Stato Italiane S.p.A. (06359501001)", quota: "100 %", fonte: fs-rfa-2025}]   # 0.4: bilancio consolidato FS 2025, p. 397 del PDF («Anas SpA | Roma | ... | FS Italiane SpA | 100,00») [V]
     esito: includere
     decisione: "criterio_quotate (Fabio, 2/12/2026)"
-    fonti: [anac-segnalazione-3-2020, dlgs33-art2bis]
-    livello: R
+    fonti: [fs-rfa-2025, anac-segnalazione-3-2020, dlgs33-art2bis]
+    livello: R   # catena V (0.4); resta R per le emissioni proprie al 31/12/2015 [da verificare sul bilancio ANAS 2015]
   "97016000586":
     denominazione: "ENAV S.p.A."
     tipo: societa-quotata-azioni

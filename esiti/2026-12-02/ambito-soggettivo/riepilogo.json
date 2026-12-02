@@ -1,7 +1,7 @@
 {
- "strumento": "tools/verifiche/ambito_soggettivo.py 0.3",
+ "strumento": "tools/verifiche/ambito_soggettivo.py 0.4",
  "data": "2026-12-02",
- "regole": "config/ambito_soggettivo.yaml 0.3 (proposta)",
+ "regole": "config/ambito_soggettivo.yaml 0.4 (proposta)",
  "enti": 407,
  "per_esito": {
   "includere": {
@@ -88,8 +88,8 @@
   }
  },
  "per_livello": {
-  "R": 399,
-  "V": 8
+  "V": 47,
+  "R": 360
  },
  "da_riconsiderare": {
   "includere": [
@@ -130,7 +130,7 @@
    ],
    [
     "05129581004",
-    "GRANDI STAZIONI RAIL S.P.A.",
+    "Grandi Stazioni Rail S.p.A.",
     6
    ],
    [
@@ -175,7 +175,7 @@
    ],
    [
     "06473721006",
-    "Busitalia - Sita Nord S.R.L.",
+    "Busitalia-Sita Nord S.r.l.",
     8
    ],
    [
@@ -230,7 +230,7 @@
    ],
    [
     "04207001001",
-    "FERSERVIZI SPA",
+    "Ferservizi S.p.A.",
     1
    ],
    [
@@ -280,7 +280,7 @@
    ],
    [
     "06667530486",
-    "BUSITALIA CAMPANIA SPA",
+    "Busitalia Campania S.p.A.",
     1
    ],
    [
@@ -300,7 +300,7 @@
    ],
    [
     "06770620588",
-    "ITALFERR S.P.A.",
+    "FS Engineering S.p.A. (già Italferr S.p.A.)",
     1
    ],
    [
@@ -325,7 +325,7 @@
    ],
    [
     "04874020284",
-    "Busitalia Veneto Spa",
+    "Busitalia Veneto S.p.A.",
     1
    ],
    [
@@ -353,12 +353,19 @@
    "cig": 85
   }
  },
+ "identita_non_confermata": [
+  [
+   "00971670674",
+   "CONSORZIO DI BONIFICA NORD BACINO DEL TRONTO-TORDINO E VOMANO"
+  ]
+ ],
  "ingressi": {
   "esiti/2026-12-02/accesso-civico/campagne/scarti.csv": "f5d1778d1ddda9059ed363d163885a906e5449c7b05c69bf256b94096d35181c",
-  "config/ambito_soggettivo.yaml": "44938be81aa22d6c5352fe60f306c65caf642fe1198d7cf0c6f78f8cbc319701",
-  "archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv": "c3c29c9d982879248e5f8dfa49b5cf6b63f6703e8839245ed017afe2dd278d2b"
+  "config/ambito_soggettivo.yaml": "fbce36020ad2bb0014b0c4710da6eb6c07221dc9285109f79b9c0845779cc915",
+  "archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv": "c3c29c9d982879248e5f8dfa49b5cf6b63f6703e8839245ed017afe2dd278d2b",
+  "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/502ff370-1b2c-4310-94c7-f39ceb7500e3/resource/3ed63523-ff9c-41f6-a6fe-980f3d9e501f/download/amministrazioni.txt": "ef7b1a8d10037c35cb94a1dbc8d2d6c595465321370e7a6c55193b8f43cbd912"
  },
  "uscita": {
-  "dati/ambito-soggettivo/enti.csv": "95137fc68592a6e67d06810cbb06a08fde42d3132fbfd8f8e85e957c06943a44"
+  "dati/ambito-soggettivo/enti.csv": "e86f192ce41dffea02b1e00e28b6855014fa7a80e394d0ac6d9d76ab3ed9a161"
  }
 }

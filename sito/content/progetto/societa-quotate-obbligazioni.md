@@ -1,12 +1,12 @@
 ---
 title: "Società con obbligazioni quotate: chi è escluso dall'accesso civico e perché"
 date: 2026-12-02
-description: "Le società pubbliche che hanno emesso obbligazioni quotate: cosa dice la legge (art. 2-bis d.lgs. 33/2013, art. 2 c. 1 lett. p e art. 26 c. 5-bis TUSP), il criterio della circolazione dei titoli, una scheda per società con catena di controllo, titoli (ISIN, date, mercato, rimborso) e prove con sha256. Versione 0.1."
+description: "Le società pubbliche che hanno emesso obbligazioni quotate: cosa dice la legge (art. 2-bis d.lgs. 33/2013, art. 2 c. 1 lett. p e art. 26 c. 5-bis TUSP), il criterio della circolazione dei titoli, una scheda per società con catena di controllo, titoli (ISIN, date, mercato, rimborso) e prove con sha256. Versione 0.2."
 weight: 49
 gruppo: documenti
 ---
 
-**Stato: versione 0.1 (2026-12-02), #86. Analisi nostra, non un parere legale.** Regole: `config/ambito_soggettivo.yaml` 0.3 (sha256 `44938be81aa2…`). Livelli: **[V]** verificato da noi sulla fonte primaria, **[R]** riferito, da verificare; **[S]** nostra interpretazione. Dati aperti: [ambito.json](https://analisi-spesa-ict.mxmap.it/dati/ambito-soggettivo/ambito.json) ([schema](https://analisi-spesa-ict.mxmap.it/dati/ambito-soggettivo/ambito.schema.json)), [ambito.csv](https://analisi-spesa-ict.mxmap.it/dati/ambito-soggettivo/ambito.csv), [titoli.csv](https://analisi-spesa-ict.mxmap.it/dati/ambito-soggettivo/titoli.csv). Quadro generale: [ambito soggettivo dell'accesso civico](/progetto/ambito-soggettivo-accesso-civico/).
+**Stato: versione 0.2 (2026-12-02), #86. Analisi nostra, non un parere legale.** Regole: `config/ambito_soggettivo.yaml` 0.4 (sha256 `fbce36020ad2…`). Livelli: **[V]** verificato da noi sulla fonte primaria, **[R]** riferito, da verificare; **[S]** nostra interpretazione. Dati aperti: [ambito.json](https://analisi-spesa-ict.mxmap.it/dati/ambito-soggettivo/ambito.json) ([schema](https://analisi-spesa-ict.mxmap.it/dati/ambito-soggettivo/ambito.schema.json)), [ambito.csv](https://analisi-spesa-ict.mxmap.it/dati/ambito-soggettivo/ambito.csv), [titoli.csv](https://analisi-spesa-ict.mxmap.it/dati/ambito-soggettivo/titoli.csv). Quadro generale: [ambito soggettivo dell'accesso civico](/progetto/ambito-soggettivo-accesso-civico/).
 
 **A cosa serve.** Ogni scheda qui sotto ha un indirizzo stabile, per esempio `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#rai`. Le richieste di accesso civico a quella società lo citano nel blocco «Ambito di applicazione»: se la società ritiene di non rientrare nell'ambito, deve dire perché, con riferimento ai titoli elencati.
 
@@ -44,9 +44,9 @@ gruppo: documenti
 
 | società | esito | titoli entro il termine ancora in circolazione | livello |
 |---|---|---|---|
-| [Ferrovie dello Stato Italiane S.p.A.](#ferrovie-dello-stato-italiane) | dentro: l'accesso civico si applica | nessuno | [R] |
-| [Trenitalia S.p.A.](#trenitalia) | dentro: l'accesso civico si applica | nessuno | [R] |
-| [Rete Ferroviaria Italiana S.p.A.](#rete-ferroviaria-italiana) | dentro: l'accesso civico si applica | nessuno | [R] |
+| [Ferrovie dello Stato Italiane S.p.A.](#ferrovie-dello-stato-italiane) | dentro: l'accesso civico si applica | nessuno | [V] |
+| [Trenitalia S.p.A.](#trenitalia) | dentro: l'accesso civico si applica | nessuno | [V] |
+| [Rete Ferroviaria Italiana S.p.A.](#rete-ferroviaria-italiana) | dentro: l'accesso civico si applica | nessuno | [V] |
 | [RAI - Radiotelevisione italiana S.p.A.](#rai) | dentro: l'accesso civico si applica | nessuno | [R] |
 | [Cassa depositi e prestiti S.p.A.](#cassa-depositi-e-prestiti) | fuori: «società quotata» o partecipata da quotata | IT0004124464, IT0004980394 | [V] |
 | [Invitalia S.p.A. (Agenzia nazionale per l'attrazione degli investimenti e lo sviluppo d'impresa)](#invitalia) | dentro: l'accesso civico si applica | nessuno | [V] |
@@ -69,9 +69,9 @@ gruppo: documenti
 
 ### Ferrovie dello Stato Italiane S.p.A. {#ferrovie-dello-stato-italiane}
 
-Codice fiscale 06359501001. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#ferrovie-dello-stato-italiane`.
+Codice fiscale 06359501001. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#ferrovie-dello-stato-italiane`.
 
-**Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [R].
+**Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [V].
 
 100 % MEF. I soli titoli quotati su mercato regolamentato emessi entro il 31/12/2015 (EMTN serie 1 e 2, Irish Stock Exchange, 2013) sono rimborsati nel 2020 e nel 2021; la serie 3 (sottoscritta dalla BEI il 23/12/2015) è regolata il 12/1/2016 ed è rimborsata; i prestiti Eurofima non sono quotati. Restano solo emissioni dal 25/7/2016 (16 serie al 31/12/2025, 6.740 M€). Per il criterio della circolazione non è più «quotata»: società in controllo pubblico (c. 2 lett. b) [S sul criterio; fatti V]. Fino alla 0.1 era esclusa come quotata (ANAC 3/2020, quando le serie 1 e 2 erano in circolazione)
 
@@ -89,27 +89,35 @@ Note: XS0954248729: 750 M€ 4,00 %; rimborso dal bilancio FS 2020; XS1004118904
 
 ### Trenitalia S.p.A. {#trenitalia}
 
-Codice fiscale 05403151003. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#trenitalia`.
+Codice fiscale 05403151003. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#trenitalia`.
 
-**Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [R].
+**Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [V].
 
-controllata al 100 % da FS Italiane, che per il criterio della circolazione non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021): controllata dal MEF non per il tramite di quotate, c. 2 lett. b [S sul criterio]; nessuna emissione propria quotata al 31/12/2015 (debito consolidato del gruppo = debito della capogruppo nel bilancio FS 2015) [V]. gestore del trasporto ferroviario passeggeri
+controllata al 100 % da FS Italiane, che per il criterio della circolazione non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021): controllata dal MEF non per il tramite di quotate, c. 2 lett. b [criterio deciso da Fabio, 2/12/2026]; nessuna emissione propria quotata al 31/12/2015 (debito consolidato del gruppo = debito della capogruppo nel bilancio FS 2015) [V]. gestore del trasporto ferroviario passeggeri
+
+**Catena di controllo:** Ferrovie dello Stato Italiane S.p.A. (06359501001) 100 % ([fonte](https://www.fsitaliane.it/content/dam/fsitaliane/Documents/investor-relations/relazioni-finanziarie/2026/22.05.2026_REPORT_INTEGRATO_FS2025.pdf))
 
 **Titoli (termine 2015-12-31):** nessuna emissione propria; capogruppo FS non più quotata [V].
+
+**Prove:** [fs-report-integrato-2025-estratto-partecipazioni.pdf](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf) (sha256 `033b8abb55bc…`).
 
 ### Rete Ferroviaria Italiana S.p.A. {#rete-ferroviaria-italiana}
 
-Codice fiscale 01585570581. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#rete-ferroviaria-italiana`.
+Codice fiscale 01585570581. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#rete-ferroviaria-italiana`.
 
-**Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [R].
+**Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [V].
 
-controllata al 100 % da FS Italiane, che per il criterio della circolazione non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021): controllata dal MEF non per il tramite di quotate, c. 2 lett. b [S sul criterio]; nessuna emissione propria quotata al 31/12/2015 (debito consolidato del gruppo = debito della capogruppo nel bilancio FS 2015) [V]. gestore dell'infrastruttura ferroviaria nazionale
+controllata al 100 % da FS Italiane, che per il criterio della circolazione non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021): controllata dal MEF non per il tramite di quotate, c. 2 lett. b [criterio deciso da Fabio, 2/12/2026]; nessuna emissione propria quotata al 31/12/2015 (debito consolidato del gruppo = debito della capogruppo nel bilancio FS 2015) [V]. gestore dell'infrastruttura ferroviaria nazionale
+
+**Catena di controllo:** Ferrovie dello Stato Italiane S.p.A. (06359501001) 100 % ([fonte](https://www.fsitaliane.it/content/dam/fsitaliane/Documents/investor-relations/relazioni-finanziarie/2026/22.05.2026_REPORT_INTEGRATO_FS2025.pdf))
 
 **Titoli (termine 2015-12-31):** nessuna emissione propria; capogruppo FS non più quotata [V].
 
+**Prove:** [fs-report-integrato-2025-estratto-partecipazioni.pdf](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf) (sha256 `033b8abb55bc…`).
+
 ### RAI - Radiotelevisione italiana S.p.A. {#rai}
 
-Codice fiscale 06382641006. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#rai`.
+Codice fiscale 06382641006. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#rai`.
 
 **Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [R].
 
@@ -129,7 +137,7 @@ Note: XS1237519571: 350 M€ 1,5 %; bilancio RAI 2020; FIRDS: fine negoziazione 
 
 ### Cassa depositi e prestiti S.p.A. {#cassa-depositi-e-prestiti}
 
-Codice fiscale 80199230584. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#cassa-depositi-e-prestiti`.
+Codice fiscale 80199230584. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#cassa-depositi-e-prestiti`.
 
 **Esito: fuori: «società quotata» o partecipata da quotata** (art. 2-bis c. 2 lett. b, ultimo periodo; TUSP art. 2 lett. p, secondo periodo; tipo `societa-quotata-strumenti`) [V].
 
@@ -149,7 +157,7 @@ Note: IT0004124464: 44 M€ tasso variabile, EMTN; IT0004980394: 200 M€ 4,5 %,
 
 ### Invitalia S.p.A. (Agenzia nazionale per l'attrazione degli investimenti e lo sviluppo d'impresa) {#invitalia}
 
-Codice fiscale 05678721001. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#invitalia`.
+Codice fiscale 05678721001. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#invitalia`.
 
 **Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [V].
 
@@ -169,7 +177,7 @@ Note: XS1649668792: primo prestito quotato, deliberato il 22/12/2016; XS25304354
 
 ### Infratel Italia S.p.A. {#infratel-italia}
 
-Codice fiscale 07791571008. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#infratel-italia`.
+Codice fiscale 07791571008. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#infratel-italia`.
 
 **Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [V].
 
@@ -183,19 +191,21 @@ c. 2 lett. b [V]. Catena di controllo: Infratel «wholly owned by Invitalia», I
 
 ### ANAS S.p.A. {#anas}
 
-Codice fiscale 80208450587. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#anas`.
+Codice fiscale 80208450587. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#anas`.
 
 **Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [R].
 
 nel Gruppo FS dal 18/1/2018: ANAC (3/2020) la riteneva esclusa come partecipata di FS quotata; con FS non più quotata per il criterio della circolazione è controllata da PA non per il tramite di quotate (c. 2 lett. b) [S]. Emissioni proprie quotate al 31/12/2015: nessuna evidenza (Corte dei conti sull'esercizio 2015; bilancio 2024) [R, da verificare sul bilancio ANAS 2015]
 
+**Catena di controllo:** Ferrovie dello Stato Italiane S.p.A. (06359501001) 100 % ([fonte](https://www.fsitaliane.it/content/dam/fsitaliane/Documents/investor-relations/relazioni-finanziarie/2026/22.05.2026_REPORT_INTEGRATO_FS2025.pdf))
+
 **Titoli (termine 2015-12-31):** nessuna evidenza di emissioni proprie [da verificare] [R].
 
-**Prove:** [anac-atto-segnalazione-3-2020.pdf](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/anac-atto-segnalazione-3-2020.pdf) (sha256 `96fddd4e929c…`).
+**Prove:** [fs-report-integrato-2025-estratto-partecipazioni.pdf](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf) (sha256 `033b8abb55bc…`); [anac-atto-segnalazione-3-2020.pdf](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/anac-atto-segnalazione-3-2020.pdf) (sha256 `96fddd4e929c…`).
 
 ### SACE S.p.A. {#sace}
 
-Codice fiscale 05804521002. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#sace`.
+Codice fiscale 05804521002. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#sace`.
 
 **Esito: fuori: «società quotata» o partecipata da quotata** (art. 2-bis c. 2 lett. b, ultimo periodo; TUSP art. 2 lett. p, secondo periodo; tipo `societa-quotata-strumenti`) [V].
 
@@ -213,7 +223,7 @@ Note: XS1182150950: 500 M€ subordinato perpetuo 3,875 % poi reset; mancato ric
 
 ### ATM - Azienda Trasporti Milanesi S.p.A. {#atm}
 
-Codice fiscale 97230720159. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#atm`.
+Codice fiscale 97230720159. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#atm`.
 
 **Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [R].
 
@@ -231,7 +241,7 @@ Note: XS1653969953: unico titolo: emesso dopo il termine.
 
 ### MM S.p.A. {#mm}
 
-Codice fiscale 01742310152. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#mm`.
+Codice fiscale 01742310152. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#mm`.
 
 **Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [R].
 
@@ -247,7 +257,7 @@ Note: IT0005225898: da stampa specializzata [R].
 
 ### SMAT - Società Metropolitana Acque Torino S.p.A. {#smat}
 
-Codice fiscale 07937540016. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#smat`.
+Codice fiscale 07937540016. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#smat`.
 
 **Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [R].
 
@@ -263,7 +273,7 @@ Note: senza ISIN: bond 135 M€; ISIN da verificare.
 
 ### CAP Holding S.p.A. {#cap-holding}
 
-Codice fiscale 13187590156. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#cap-holding`.
+Codice fiscale 13187590156. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#cap-holding`.
 
 **Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [R].
 
@@ -282,7 +292,7 @@ Note: IT0003853568: non quotato: non rileva per la lett. p; XS1656754873: emesso
 
 ### Veritas S.p.A. {#veritas}
 
-Codice fiscale 03341820276. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#veritas`.
+Codice fiscale 03341820276. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#veritas`.
 
 **Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [R].
 
@@ -301,7 +311,7 @@ Note: senza ISIN: 100 M€; ISIN da verificare [R]; senza ISIN: sustainability-l
 
 ### TPER S.p.A. {#tper}
 
-Codice fiscale 03182161202. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#tper`.
+Codice fiscale 03182161202. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#tper`.
 
 **Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [R].
 
@@ -320,7 +330,7 @@ Note: senza ISIN: 95 M€; ISIN non riportato; senza ISIN: 100 M€; ISIN non ri
 
 ### Alto Garda Servizi S.p.A. {#alto-garda-servizi}
 
-Codice fiscale 01581060223. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#alto-garda-servizi`.
+Codice fiscale 01581060223. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#alto-garda-servizi`.
 
 **Esito: fuori: «società quotata» o partecipata da quotata** (art. 2-bis c. 2 lett. b, ultimo periodo; TUSP art. 2 lett. p, secondo periodo; tipo `societa-quotata-strumenti`) [V].
 
@@ -338,7 +348,7 @@ Note: IT0005031528: Borsa di Vienna, mercato regolamentato.
 
 ### SEA - Società Esercizi Aeroportuali S.p.A. {#sea}
 
-Codice fiscale 00826040156. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#sea`.
+Codice fiscale 00826040156. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#sea`.
 
 **Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [R].
 
@@ -358,7 +368,7 @@ Note: XS1059994373: 300 M€ 3,125 %; ISIN [R]; rimborso dal bilancio SEA 2021; 
 
 ### AGSM AIM S.p.A. (oggi MAGIS S.p.A.) {#agsm-aim}
 
-Codice fiscale 00215120239. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#agsm-aim`.
+Codice fiscale 00215120239. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#agsm-aim`.
 
 **Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [R].
 
@@ -378,7 +388,7 @@ Note: XS1683476268: comparto energetico (termine 31/12/2021); rimborso dedotto d
 
 ### Alperia S.p.A. {#alperia}
 
-Codice fiscale 02858310218. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#alperia`.
+Codice fiscale 02858310218. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#alperia`.
 
 **Esito: fuori: «società quotata» o partecipata da quotata** (art. 2-bis c. 2 lett. b, ultimo periodo; TUSP art. 2 lett. p, secondo periodo; tipo `societa-quotata-strumenti`) [V].
 
@@ -397,7 +407,7 @@ Note: XS1540956593: comparto energetico (termine 31/12/2021); XS1703060746: comp
 
 ### TEA - Territorio Energia Ambiente Mantova S.p.A. {#tea}
 
-Codice fiscale 01838280202. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#tea`.
+Codice fiscale 01838280202. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#tea`.
 
 **Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [R].
 
@@ -416,7 +426,7 @@ Note: XS1608363690: comparto energetico; rimborso dedotto dalla scadenza; XS3248
 
 ### ESTRA S.p.A. {#estra}
 
-Codice fiscale 02149060978. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#estra`.
+Codice fiscale 02149060978. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#estra`.
 
 **Esito: dentro: l'accesso civico si applica** (art. 2-bis c. 2 lett. b; tipo `societa-controllo-pubblico`) [R].
 
@@ -436,7 +446,7 @@ Note: XS1258827069: MTF, non mercato regolamentato: non rileva; XS1521807724: co
 
 ### Dolomiti Energia Holding S.p.A. {#dolomiti-energia-holding}
 
-Codice fiscale 01614640223. Scheda versione 0.3 del 2026-12-02 (regole sha256 `44938be81aa2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#dolomiti-energia-holding`.
+Codice fiscale 01614640223. Scheda versione 0.4 del 2026-12-02 (regole sha256 `fbce36020ad2…`). URL da citare: `https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#dolomiti-energia-holding`.
 
 **Esito: fuori: «società quotata» o partecipata da quotata** (art. 2-bis c. 2 lett. b, ultimo periodo; TUSP art. 2 lett. p, secondo periodo; tipo `societa-quotata-strumenti`) [R].
 
@@ -457,4 +467,5 @@ Note: IT0004576580: subordinated FRN 5,05 M€, ammesso a XMSM il 14/7/2017; IT0
 
 | versione | data | modifiche |
 |---|---|---|
+| 0.2 | 2/12/2026 | regola della capogruppo con catena provata (controllate del Gruppo FS dal bilancio consolidato FS 2025, identità del cf da GLEIF) e pagina indice dei dati aperti (#86) |
 | 0.1 | 2/12/2026 | prima versione: quadro normativo, criterio della circolazione, una scheda per ognuna delle 22 società verificate con catena di controllo, tabella dei titoli e prove con sha256; dati aperti ambito.json, ambito.csv, titoli.csv con schema (#86) |

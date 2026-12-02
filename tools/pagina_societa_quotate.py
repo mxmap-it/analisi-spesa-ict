@@ -9,7 +9,10 @@ Uscite:
   sito/static/dati/ambito-soggettivo/ambito.json            tutte le schede per ente (formato spesaict.ambito-soggettivo-dati/1);
   sito/static/dati/ambito-soggettivo/ambito.csv             una riga per ente;
   sito/static/dati/ambito-soggettivo/titoli.csv             una riga per titolo;
-  sito/static/dati/ambito-soggettivo/ambito.schema.json     JSON Schema del file JSON.
+  sito/static/dati/ambito-soggettivo/ambito.schema.json     JSON Schema del file JSON;
+  sito/content/dati/ambito-soggettivo.md                    pagina indice della cartella (/dati/ambito-soggettivo/):
+                                                            descrizione, file con dimensione e sha256, licenza, versione.
+0.2 (2/12/2026): pagina indice della cartella dei dati (l'URL della cartella rispondeva 404); licenza nel JSON.
 Il sito li pubblica in https://analisi-spesa-ict.mxmap.it/dati/ambito-soggettivo/. L'URL della scheda di una società è
 quello da citare nelle richieste di accesso civico a quella società (Accesso Civico Online lo importa con `aco ambito aggiorna`).
 Uso: python3 tools/pagina_societa_quotate.py   (pochi secondi, nessun accesso in rete)
@@ -21,12 +24,15 @@ from pathlib import Path
 
 import yaml
 
-VERSIONE = "0.1"
+VERSIONE = "0.2"
 R = Path(__file__).resolve().parents[1]
 CONF = R / "config/ambito_soggettivo.yaml"
 PROVE = R / "report/metodo/prove-ambito-soggettivo"
 PAGINA = R / "sito/content/progetto/societa-quotate-obbligazioni.md"
 DATI = R / "sito/static/dati/ambito-soggettivo"
+INDICE = R / "sito/content/dati/ambito-soggettivo.md"
+LICENZA = "CC BY-SA 4.0"
+URL_LICENZA = "https://creativecommons.org/licenses/by-sa/4.0/deed.it"
 SITO = "https://analisi-spesa-ict.mxmap.it"
 URL_PAGINA = SITO + "/progetto/societa-quotate-obbligazioni/"
 URL_AMBITO = SITO + "/progetto/ambito-soggettivo-accesso-civico/"
@@ -34,7 +40,9 @@ GH = "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/"
 FORMATO = "spesaict.ambito-soggettivo-dati/1"
 MIC = {"XMSM": "Euronext Dublin, Main Securities Market (regolamentato)", "XLUX": "Borsa del Lussemburgo (regolamentato)",
        "WBAH": "Borsa di Vienna, Amtlicher Handel (regolamentato)", "MOTX": "Borsa Italiana MOT (regolamentato)"}
-REGISTRO = [("0.1", "2/12/2026", "prima versione: quadro normativo, criterio della circolazione, una scheda per ognuna delle 22 "
+REGISTRO = [("0.2", "2/12/2026", "regola della capogruppo con catena provata (controllate del Gruppo FS dal bilancio "
+             "consolidato FS 2025, identità del cf da GLEIF) e pagina indice dei dati aperti (#86)"),
+            ("0.1", "2/12/2026", "prima versione: quadro normativo, criterio della circolazione, una scheda per ognuna delle 22 "
              "società verificate con catena di controllo, tabella dei titoli e prove con sha256; dati aperti ambito.json, "
              "ambito.csv, titoli.csv con schema (#86)")]
 ESITI = {"includere": "dentro: l'accesso civico si applica", "escludere": "fuori: «società quotata» o partecipata da quotata",
@@ -285,6 +293,47 @@ Codice fiscale {r['cf']}. Scheda versione {conf['versione']} del {fonte['data']}
     return "".join(w)
 
 
+def indice(rr, conf, fonte):
+    """Pagina indice di /dati/ambito-soggettivo/: descrizione, file (dimensione, sha256), licenza, versione e data."""
+    file = [("ambito.json", "tutte le schede per ente: tipo, categoria dell'art. 2-bis, esito, livello, motivazione, catena di "
+             "controllo, titoli, prove con sha256, URL dell'analisi da citare, frase per il blocco «Ambito di applicazione»"),
+            ("ambito.schema.json", "JSON Schema (draft 2020-12) di ambito.json"),
+            ("ambito.csv", "una riga per ente (le colonne principali di ambito.json)"),
+            ("titoli.csv", "una riga per titolo (ISIN, emissione, mercato, rimborso, in circolazione, entro il termine, fonte)")]
+    esiti = {}
+    for r in rr:
+        esiti[r["esito"]] = esiti.get(r["esito"], 0) + 1
+    w = [f"""---
+title: "Dati aperti: ambito soggettivo dell'accesso civico"
+date: 2026-12-02
+description: "Cartella dei dati aperti sull'ambito soggettivo dell'accesso civico (art. 2-bis d.lgs. 33/2013): schede per ente in JSON e CSV, titoli quotati, JSON Schema. Versione {conf['versione']} del {fonte['data']}, licenza {LICENZA}."
+weight: 10
+---
+
+**Versione {conf['versione']} del {fonte['data']}** (regole `config/ambito_soggettivo.yaml`, sha256 `{fonte['sha256'][:12]}…`). Licenza **[{LICENZA}]({URL_LICENZA})**. Generati da `tools/pagina_societa_quotate.py` {VERSIONE}; formato `{FORMATO}`. Accesso Civico Online li importa con `aco ambito aggiorna`.
+
+Per ogni ente che le campagne di accesso civico dovevano scartare o di cui era dubbia la natura, i file dicono se l'accesso civico si applica (art. 2-bis d.lgs. 33/2013), perché, con quale livello di verifica (**[V]** verificato da noi sulla fonte primaria, **[R]** riferito) e con quali prove. Analisi e metodo: [società con obbligazioni quotate](/progetto/societa-quotate-obbligazioni/) e [ambito soggettivo dell'accesso civico](/progetto/ambito-soggettivo-accesso-civico/).
+
+## File
+
+| file | contenuto | dimensione | sha256 |
+|---|---|---|---|
+"""]
+    for nome, cosa in file:
+        f = DATI / nome
+        w.append(f"| [{nome}]({SITO}/dati/ambito-soggettivo/{nome}) | {cosa} | {f"{f.stat().st_size:,}".replace(",", ".")} byte | `{sha(f)[:16]}…` |\n")
+    w.append(f"""
+Gli sha256 si riferiscono ai file di questa versione; quelli completi stanno nel registro git del progetto.
+
+## Contenuto
+
+{len(rr)} enti con scheda: """ + ", ".join(f"{ESITI.get(k, k)} {n}" for k, n in sorted(esiti.items(), key=lambda kv: -kv[1])) + f""". Tutti gli enti esaminati, comprese le regole per nome (es. consorzi di bonifica), sono nella tabella [`dati/ambito-soggettivo/enti.csv`]({GH}dati/ambito-soggettivo/enti.csv) del repository.
+
+Altre cartelle di dati: [indice dei dati aperti](/dati/).
+""")
+    return "".join(w)
+
+
 def main():
     conf = yaml.safe_load(CONF.read_text(encoding="utf-8"))
     S = somme()
@@ -293,7 +342,7 @@ def main():
     rr = [record(cf, e, conf, S) for cf, e in conf["enti"].items()]
     DATI.mkdir(parents=True, exist_ok=True)
     out = {"formato": FORMATO, "versione": conf["versione"], "data": str(conf["data"]), "strumento": f"tools/pagina_societa_quotate.py {VERSIONE}",
-           "fonte": fonte, "pagina": URL_PAGINA, "esiti": ESITI, "enti": rr}
+           "fonte": fonte, "pagina": URL_PAGINA, "licenza": LICENZA, "esiti": ESITI, "enti": rr}
     (DATI / "ambito.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (DATI / "ambito.schema.json").write_text(json.dumps(schema(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     with open(DATI / "ambito.csv", "w", newline="", encoding="utf-8") as f:
@@ -317,6 +366,8 @@ def main():
                             x.get("entro_termine"), x.get("livello"), x.get("nota") or "", p.get("url") or "", p.get("sha256") or "",
                             r["url_analisi"]])
     PAGINA.write_text(pagina(rr, conf, fonte), encoding="utf-8")
+    INDICE.parent.mkdir(parents=True, exist_ok=True)
+    INDICE.write_text(indice(rr, conf, fonte), encoding="utf-8")
     print(f"{len(rr)} enti, {sum(1 for r in rr if r['slug'])} schede società, {sum(len(r['titoli']) for r in rr)} titoli; "
           f"{PAGINA.relative_to(R)} e {DATI.relative_to(R)}/")
 

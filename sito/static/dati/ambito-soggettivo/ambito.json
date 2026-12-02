@@ -1,16 +1,17 @@
 {
  "formato": "spesaict.ambito-soggettivo-dati/1",
- "versione": "0.3",
+ "versione": "0.4",
  "data": "2026-12-02",
- "strumento": "tools/pagina_societa_quotate.py 0.1",
+ "strumento": "tools/pagina_societa_quotate.py 0.2",
  "fonte": {
   "file": "config/ambito_soggettivo.yaml",
-  "sha256": "44938be81aa22d6c5352fe60f306c65caf642fe1198d7cf0c6f78f8cbc319701",
+  "sha256": "fbce36020ad2bb0014b0c4710da6eb6c07221dc9285109f79b9c0845779cc915",
   "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/ambito_soggettivo.yaml",
-  "versione": "0.3",
+  "versione": "0.4",
   "data": "2026-12-02"
  },
  "pagina": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/",
+ "licenza": "CC BY-SA 4.0",
  "esiti": {
   "includere": "dentro: l'accesso civico si applica",
   "escludere": "fuori: «società quotata» o partecipata da quotata",
@@ -26,7 +27,7 @@
    "tipo": "societa-controllo-pubblico",
    "categoria_art2bis": "art. 2-bis c. 2 lett. b",
    "esito": "includere",
-   "livello": "R",
+   "livello": "V",
    "motivazione": "100 % MEF. I soli titoli quotati su mercato regolamentato emessi entro il 31/12/2015 (EMTN serie 1 e 2, Irish Stock Exchange, 2013) sono rimborsati nel 2020 e nel 2021; la serie 3 (sottoscritta dalla BEI il 23/12/2015) è regolata il 12/1/2016 ed è rimborsata; i prestiti Eurofima non sono quotati. Restano solo emissioni dal 25/7/2016 (16 serie al 31/12/2025, 6.740 M€). Per il criterio della circolazione non è più «quotata»: società in controllo pubblico (c. 2 lett. b) [S sul criterio; fatti V]. Fino alla 0.1 era esclusa come quotata (ANAC 3/2020, quando le serie 1 e 2 erano in circolazione)",
    "catena": [],
    "lett_c": null,
@@ -136,9 +137,15 @@
    "tipo": "societa-controllo-pubblico",
    "categoria_art2bis": "art. 2-bis c. 2 lett. b",
    "esito": "includere",
-   "livello": "R",
-   "motivazione": "controllata al 100 % da FS Italiane, che per il criterio della circolazione non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021): controllata dal MEF non per il tramite di quotate, c. 2 lett. b [S sul criterio]; nessuna emissione propria quotata al 31/12/2015 (debito consolidato del gruppo = debito della capogruppo nel bilancio FS 2015) [V]. gestore del trasporto ferroviario passeggeri",
-   "catena": [],
+   "livello": "V",
+   "motivazione": "controllata al 100 % da FS Italiane, che per il criterio della circolazione non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021): controllata dal MEF non per il tramite di quotate, c. 2 lett. b [criterio deciso da Fabio, 2/12/2026]; nessuna emissione propria quotata al 31/12/2015 (debito consolidato del gruppo = debito della capogruppo nel bilancio FS 2015) [V]. gestore del trasporto ferroviario passeggeri",
+   "catena": [
+    {
+     "socio": "Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+     "quota": "100 %",
+     "fonte": "fs-rfa-2025"
+    }
+   ],
    "lett_c": null,
    "obbligazioni": {
     "esito": "nessuna emissione propria; capogruppo FS non più quotata",
@@ -146,16 +153,25 @@
     "livello": "V"
    },
    "titoli": [],
-   "prove": [],
+   "prove": [
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "sha256": "033b8abb55bc3c45b5681f6a0dd0aedbfda0f01b1e4d311ac81c260fc6f4fcfe",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "nota": "Gruppo FS Italiane, Report Integrato 2025 (bilancio consolidato al 31/12/2025), allegati «Area di consolidamento e partecipazioni del Gruppo»: elenco delle imprese controllate (consolidate con il metodo integrale, p. 319 del PDF) e delle joint venture, con sede, capitale, socio diretto e quota"
+    }
+   ],
    "fonti": [
+    "fs-rfa-2025",
+    "gleif-firds-fs-controllate",
     "dlgs33-art2bis",
     "tusp-art2",
     "esma-firds"
    ],
    "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#trenitalia",
    "termine": "2015-12-31",
-   "controllo": null,
-   "controllo_livello": null,
+   "controllo": "100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+   "controllo_livello": "V",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
    "conclusione_richiesta": null
   },
@@ -166,9 +182,15 @@
    "tipo": "societa-controllo-pubblico",
    "categoria_art2bis": "art. 2-bis c. 2 lett. b",
    "esito": "includere",
-   "livello": "R",
-   "motivazione": "controllata al 100 % da FS Italiane, che per il criterio della circolazione non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021): controllata dal MEF non per il tramite di quotate, c. 2 lett. b [S sul criterio]; nessuna emissione propria quotata al 31/12/2015 (debito consolidato del gruppo = debito della capogruppo nel bilancio FS 2015) [V]. gestore dell'infrastruttura ferroviaria nazionale",
-   "catena": [],
+   "livello": "V",
+   "motivazione": "controllata al 100 % da FS Italiane, che per il criterio della circolazione non è più «quotata» (titoli ante-2016 rimborsati nel 2020-2021): controllata dal MEF non per il tramite di quotate, c. 2 lett. b [criterio deciso da Fabio, 2/12/2026]; nessuna emissione propria quotata al 31/12/2015 (debito consolidato del gruppo = debito della capogruppo nel bilancio FS 2015) [V]. gestore dell'infrastruttura ferroviaria nazionale",
+   "catena": [
+    {
+     "socio": "Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+     "quota": "100 %",
+     "fonte": "fs-rfa-2025"
+    }
+   ],
    "lett_c": null,
    "obbligazioni": {
     "esito": "nessuna emissione propria; capogruppo FS non più quotata",
@@ -176,16 +198,25 @@
     "livello": "V"
    },
    "titoli": [],
-   "prove": [],
+   "prove": [
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "sha256": "033b8abb55bc3c45b5681f6a0dd0aedbfda0f01b1e4d311ac81c260fc6f4fcfe",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "nota": "Gruppo FS Italiane, Report Integrato 2025 (bilancio consolidato al 31/12/2025), allegati «Area di consolidamento e partecipazioni del Gruppo»: elenco delle imprese controllate (consolidate con il metodo integrale, p. 319 del PDF) e delle joint venture, con sede, capitale, socio diretto e quota"
+    }
+   ],
    "fonti": [
+    "fs-rfa-2025",
+    "gleif-firds-fs-controllate",
     "dlgs33-art2bis",
     "tusp-art2",
     "esma-firds"
    ],
    "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#rete-ferroviaria-italiana",
    "termine": "2015-12-31",
-   "controllo": null,
-   "controllo_livello": null,
+   "controllo": "100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+   "controllo_livello": "V",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
    "conclusione_richiesta": null
   },
@@ -196,20 +227,45 @@
    "tipo": "societa-controllo-pubblico",
    "categoria_art2bis": "art. 2-bis c. 2 lett. b",
    "esito": "includere",
-   "livello": "R",
-   "motivazione": "società ICT del Gruppo FS (costituita nel 2019), controllata da FS Italiane, non più quotata per il criterio della circolazione: c. 2 lett. b [S; controllo da verificare su visura]",
-   "catena": [],
+   "livello": "V",
+   "motivazione": "società ICT del Gruppo FS (costituita nel 2019): 100 % FS Italiane, consolidata integralmente (bilancio consolidato FS 2025, p. 398 del PDF: «FSTechnology SpA | Roma | ... | FS Italiane SpA | 100,00») [V]; FS non è «quotata» (criterio_quotate): c. 2 lett. b. Nessun LEI in GLEIF (2/12/2026): nessuno strumento quotato proprio [V]. Identità del cf: da BDNCP e IndicePA/MEF [R, il bilancio non riporta i cf]",
+   "catena": [
+    {
+     "socio": "Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+     "quota": "100 %",
+     "fonte": "fs-rfa-2025"
+    }
+   ],
    "lett_c": null,
-   "obbligazioni": null,
+   "obbligazioni": {
+    "esito": "nessun titolo proprio: nessun LEI in GLEIF (2/12/2026); costituita nel 2019",
+    "termine": "2015-12-31",
+    "livello": "V"
+   },
    "titoli": [],
-   "prove": [],
+   "prove": [
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-gleif-fstechnology-20261202.json",
+     "sha256": "f8cd3ba08103d81df0c8738e2f70b86c128bdfa5eb86c81edee6e120a9b43d48",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-gleif-fstechnology-20261202.json",
+     "nota": null
+    },
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "sha256": "033b8abb55bc3c45b5681f6a0dd0aedbfda0f01b1e4d311ac81c260fc6f4fcfe",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "nota": "Gruppo FS Italiane, Report Integrato 2025 (bilancio consolidato al 31/12/2025), allegati «Area di consolidamento e partecipazioni del Gruppo»: elenco delle imprese controllate (consolidate con il metodo integrale, p. 319 del PDF) e delle joint venture, con sede, capitale, socio diretto e quota"
+    }
+   ],
    "fonti": [
+    "fs-rfa-2025",
+    "gleif-firds-fs-controllate",
     "dlgs33-art2bis"
    ],
    "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
-   "termine": null,
-   "controllo": null,
-   "controllo_livello": null,
+   "termine": "2015-12-31",
+   "controllo": "100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+   "controllo_livello": "V",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
    "conclusione_richiesta": null
   },
@@ -221,20 +277,411 @@
    "categoria_art2bis": "art. 2-bis c. 3",
    "esito": "includere-pubblico-interesse",
    "livello": "R",
-   "motivazione": "50 % FNM S.p.A. (azioni quotate) e 50 % Trenitalia [quote da verificare]. Con FS non più quotata, Trenord è partecipata da PA non per il tramite di quotate (tramite Trenitalia), quindi non è esclusa; il controllo è congiunto e non di una sola parte pubblica: almeno c. 3 (attività di pubblico interesse) [S, da verificare su patti parasociali]",
-   "catena": [],
+   "motivazione": "joint venture: 50 % Trenitalia e 50 % FNM S.p.A. (azioni quotate), a controllo congiunto (bilancio consolidato FS 2025, p. 401 del PDF, «Elenco delle joint venture»; FNM 2025, pp. 20 e 352) [V]. Non è controllata da FS: la regola della capogruppo non basta (criterio_ambito.controllate). Con FS non più quotata, Trenord è partecipata da PA non per il tramite di quotate (tramite Trenitalia), quindi non è esclusa; il controllo è congiunto con una quotata: almeno c. 3 (attività di pubblico interesse) [S; patti parasociali da verificare per il c. 2 lett. b]",
+   "catena": [
+    {
+     "socio": "Trenitalia S.p.A. (05403151003)",
+     "quota": "50 % (controllo congiunto, joint venture)",
+     "fonte": "fs-rfa-2025"
+    },
+    {
+     "socio": "FNM S.p.A.",
+     "quota": "50 % (controllo congiunto, joint venture)",
+     "fonte": "fnm-rfa-2025"
+    }
+   ],
    "lett_c": null,
    "obbligazioni": null,
    "titoli": [],
-   "prove": [],
+   "prove": [
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "sha256": "033b8abb55bc3c45b5681f6a0dd0aedbfda0f01b1e4d311ac81c260fc6f4fcfe",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "nota": "Gruppo FS Italiane, Report Integrato 2025 (bilancio consolidato al 31/12/2025), allegati «Area di consolidamento e partecipazioni del Gruppo»: elenco delle imprese controllate (consolidate con il metodo integrale, p. 319 del PDF) e delle joint venture, con sede, capitale, socio diretto e quota"
+    },
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fnm-relazione-finanziaria-2025-estratto-trenord.pdf",
+     "sha256": "24a02eeaad766cf452720bbc27b17d13c492900fd32dc62f09d9dbf8d2d1099e",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fnm-relazione-finanziaria-2025-estratto-trenord.pdf",
+     "nota": "FNM S.p.A., Relazione finanziaria annuale al 31/12/2025: Trenord S.r.l. «partecipata congiuntamente al 50% con Trenitalia S.p.A.» (p. 20), joint venture valutata con il metodo del patrimonio netto (p. 352)"
+    }
+   ],
    "fonti": [
+    "fs-rfa-2025",
+    "fnm-rfa-2025",
     "dlgs33-art2bis"
    ],
    "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
    "termine": null,
-   "controllo": null,
-   "controllo_livello": null,
+   "controllo": "50 % (controllo congiunto, joint venture) Trenitalia S.p.A. (05403151003) di 50 % (controllo congiunto, joint venture) FNM S.p.A.",
+   "controllo_livello": "R",
    "categoria_richiesta": null,
+   "conclusione_richiesta": null
+  },
+  {
+   "cf": "05129581004",
+   "slug": null,
+   "denominazione": "Grandi Stazioni Rail S.p.A.",
+   "tipo": "societa-controllo-pubblico",
+   "categoria_art2bis": "art. 2-bis c. 2 lett. b",
+   "esito": "includere",
+   "livello": "V",
+   "motivazione": "100 % RFI, a sua volta 100 % FS Italiane; consolidata integralmente (bilancio consolidato FS 2025, p. 398 del PDF: «Grandi Stazioni Rail SpA | Roma | ... | Rete Ferroviaria Italiana - RFI SpA | 100,00») [V]. FS non è «quotata» (criterio_quotate): controllata dal MEF non per il tramite di quotate, c. 2 lett. b (regola della capogruppo, criterio_ambito.controllate). Titoli propri: LEI 549300O4KGNG9YAV0T45 (registeredAs 05129581004, già Grandi Stazioni S.p.A.; LEI scaduto), nessuno strumento in ESMA FIRDS",
+   "catena": [
+    {
+     "socio": "Rete Ferroviaria Italiana S.p.A. (01585570581)",
+     "quota": "100 %",
+     "fonte": "fs-rfa-2025"
+    },
+    {
+     "socio": "Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+     "quota": "100 %",
+     "fonte": "fs-rfa-2025"
+    }
+   ],
+   "lett_c": null,
+   "obbligazioni": {
+    "esito": "nessuno strumento proprio in ESMA FIRDS",
+    "termine": "2015-12-31",
+    "livello": "V"
+   },
+   "titoli": [],
+   "prove": [
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-gleif-grandi-stazioni-rail-20261202.json",
+     "sha256": "d9eb6d3b1e2cc0bfa9455dc34350f2ec1f4a329881f77ef4b6dbbfdbef241c9b",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-gleif-grandi-stazioni-rail-20261202.json",
+     "nota": null
+    },
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/grandi-stazioni-rail-esma-firds-lei-20261202.json",
+     "sha256": "d0545b19f2715b26312d87d04e4be9d17c4d6cf2b7b0af924f533eb1ad0ff945",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/grandi-stazioni-rail-esma-firds-lei-20261202.json",
+     "nota": null
+    },
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "sha256": "033b8abb55bc3c45b5681f6a0dd0aedbfda0f01b1e4d311ac81c260fc6f4fcfe",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "nota": "Gruppo FS Italiane, Report Integrato 2025 (bilancio consolidato al 31/12/2025), allegati «Area di consolidamento e partecipazioni del Gruppo»: elenco delle imprese controllate (consolidate con il metodo integrale, p. 319 del PDF) e delle joint venture, con sede, capitale, socio diretto e quota"
+    }
+   ],
+   "fonti": [
+    "fs-rfa-2025",
+    "gleif-firds-fs-controllate",
+    "dlgs33-art2bis",
+    "tusp-art2"
+   ],
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": "2015-12-31",
+   "controllo": "100 % Rete Ferroviaria Italiana S.p.A. (01585570581) di 100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+   "controllo_livello": "V",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": null
+  },
+  {
+   "cf": "06473721006",
+   "slug": null,
+   "denominazione": "Busitalia-Sita Nord S.r.l.",
+   "tipo": "societa-controllo-pubblico",
+   "categoria_art2bis": "art. 2-bis c. 2 lett. b",
+   "esito": "includere",
+   "livello": "V",
+   "motivazione": "100 % Trenitalia, a sua volta 100 % FS Italiane; consolidata integralmente (bilancio consolidato FS 2025, p. 397 del PDF: «Busitalia - Sita Nord Srl | Roma | ... | Trenitalia SpA | 100,00») [V]. FS non è «quotata» (criterio_quotate): controllata dal MEF non per il tramite di quotate, c. 2 lett. b (regola della capogruppo, criterio_ambito.controllate). Titoli propri: LEI 549300RRLINOLPT60K76 (registeredAs 06473721006), nessuno strumento in ESMA FIRDS",
+   "catena": [
+    {
+     "socio": "Trenitalia S.p.A. (05403151003)",
+     "quota": "100 %",
+     "fonte": "fs-rfa-2025"
+    },
+    {
+     "socio": "Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+     "quota": "100 %",
+     "fonte": "fs-rfa-2025"
+    }
+   ],
+   "lett_c": null,
+   "obbligazioni": {
+    "esito": "nessuno strumento proprio in ESMA FIRDS",
+    "termine": "2015-12-31",
+    "livello": "V"
+   },
+   "titoli": [],
+   "prove": [
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-gleif-busitalia-20261202.json",
+     "sha256": "f49cc05534aaa0fb3eaabc06dfff48ba370a5c45f60747774095fd16c9e716e3",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-gleif-busitalia-20261202.json",
+     "nota": null
+    },
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/busitalia-sita-nord-esma-firds-lei-20261202.json",
+     "sha256": "957ba1212f4fc7ac2d3fafe4200acfc872a806d86ff75958befce7c16be03116",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/busitalia-sita-nord-esma-firds-lei-20261202.json",
+     "nota": null
+    },
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "sha256": "033b8abb55bc3c45b5681f6a0dd0aedbfda0f01b1e4d311ac81c260fc6f4fcfe",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "nota": "Gruppo FS Italiane, Report Integrato 2025 (bilancio consolidato al 31/12/2025), allegati «Area di consolidamento e partecipazioni del Gruppo»: elenco delle imprese controllate (consolidate con il metodo integrale, p. 319 del PDF) e delle joint venture, con sede, capitale, socio diretto e quota"
+    }
+   ],
+   "fonti": [
+    "fs-rfa-2025",
+    "gleif-firds-fs-controllate",
+    "dlgs33-art2bis",
+    "tusp-art2"
+   ],
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": "2015-12-31",
+   "controllo": "100 % Trenitalia S.p.A. (05403151003) di 100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+   "controllo_livello": "V",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": null
+  },
+  {
+   "cf": "04207001001",
+   "slug": null,
+   "denominazione": "Ferservizi S.p.A.",
+   "tipo": "societa-controllo-pubblico",
+   "categoria_art2bis": "art. 2-bis c. 2 lett. b",
+   "esito": "includere",
+   "livello": "R",
+   "motivazione": "100 % FS Italiane; consolidata integralmente (bilancio consolidato FS 2025, p. 397 del PDF: «Ferservizi SpA | Roma | ... | FS Italiane SpA | 100,00») [V]. FS non è «quotata» (criterio_quotate): controllata dal MEF non per il tramite di quotate, c. 2 lett. b (regola della capogruppo, criterio_ambito.controllate). Titoli propri: nessun LEI in GLEIF (2/12/2026): nessuno strumento quotato proprio. Identità del cf: dalla denominazione in BDNCP [R, da confermare su Registro imprese]",
+   "catena": [
+    {
+     "socio": "Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+     "quota": "100 %",
+     "fonte": "fs-rfa-2025"
+    }
+   ],
+   "lett_c": null,
+   "obbligazioni": {
+    "esito": "nessun LEI in GLEIF (2/12/2026)",
+    "termine": "2015-12-31",
+    "livello": "V"
+   },
+   "titoli": [],
+   "prove": [
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-gleif-ferservizi-20261202.json",
+     "sha256": "24f98824d9d79314b9204e2ee0dab104c561cd44de44fcb36cc4e74cd31f5e91",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-gleif-ferservizi-20261202.json",
+     "nota": null
+    },
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "sha256": "033b8abb55bc3c45b5681f6a0dd0aedbfda0f01b1e4d311ac81c260fc6f4fcfe",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "nota": "Gruppo FS Italiane, Report Integrato 2025 (bilancio consolidato al 31/12/2025), allegati «Area di consolidamento e partecipazioni del Gruppo»: elenco delle imprese controllate (consolidate con il metodo integrale, p. 319 del PDF) e delle joint venture, con sede, capitale, socio diretto e quota"
+    }
+   ],
+   "fonti": [
+    "fs-rfa-2025",
+    "gleif-firds-fs-controllate",
+    "dlgs33-art2bis",
+    "tusp-art2"
+   ],
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": "2015-12-31",
+   "controllo": "100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+   "controllo_livello": "R",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": null
+  },
+  {
+   "cf": "06667530486",
+   "slug": null,
+   "denominazione": "Busitalia Campania S.p.A.",
+   "tipo": "societa-controllo-pubblico",
+   "categoria_art2bis": "art. 2-bis c. 2 lett. b",
+   "esito": "includere",
+   "livello": "V",
+   "motivazione": "100 % Busitalia-Sita Nord (100 % Trenitalia, 100 % FS Italiane); consolidata integralmente (bilancio consolidato FS 2025, p. 397 del PDF: «Busitalia Campania SpA | Salerno | ... | Busitalia - Sita Nord Srl | 100,00») [V]. FS non è «quotata» (criterio_quotate): controllata dal MEF non per il tramite di quotate, c. 2 lett. b (regola della capogruppo, criterio_ambito.controllate). Titoli propri: LEI 549300ZLEH6IGKU6YF76 (registeredAs 06667530486), nessuno strumento in ESMA FIRDS",
+   "catena": [
+    {
+     "socio": "Busitalia-Sita Nord S.r.l. (06473721006)",
+     "quota": "100 %",
+     "fonte": "fs-rfa-2025"
+    },
+    {
+     "socio": "Trenitalia S.p.A. (05403151003)",
+     "quota": "100 %",
+     "fonte": "fs-rfa-2025"
+    },
+    {
+     "socio": "Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+     "quota": "100 %",
+     "fonte": "fs-rfa-2025"
+    }
+   ],
+   "lett_c": null,
+   "obbligazioni": {
+    "esito": "nessuno strumento proprio in ESMA FIRDS",
+    "termine": "2015-12-31",
+    "livello": "V"
+   },
+   "titoli": [],
+   "prove": [
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-gleif-busitalia-20261202.json",
+     "sha256": "f49cc05534aaa0fb3eaabc06dfff48ba370a5c45f60747774095fd16c9e716e3",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-gleif-busitalia-20261202.json",
+     "nota": null
+    },
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/busitalia-campania-esma-firds-lei-20261202.json",
+     "sha256": "1649bc89c577fe0a65466b68e522e5f5482403b3af7a4c9ca314cc3c5f887e00",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/busitalia-campania-esma-firds-lei-20261202.json",
+     "nota": null
+    },
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "sha256": "033b8abb55bc3c45b5681f6a0dd0aedbfda0f01b1e4d311ac81c260fc6f4fcfe",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "nota": "Gruppo FS Italiane, Report Integrato 2025 (bilancio consolidato al 31/12/2025), allegati «Area di consolidamento e partecipazioni del Gruppo»: elenco delle imprese controllate (consolidate con il metodo integrale, p. 319 del PDF) e delle joint venture, con sede, capitale, socio diretto e quota"
+    }
+   ],
+   "fonti": [
+    "fs-rfa-2025",
+    "gleif-firds-fs-controllate",
+    "dlgs33-art2bis",
+    "tusp-art2"
+   ],
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": "2015-12-31",
+   "controllo": "100 % Busitalia-Sita Nord S.r.l. (06473721006) di 100 % Trenitalia S.p.A. (05403151003) di 100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+   "controllo_livello": "V",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": null
+  },
+  {
+   "cf": "06770620588",
+   "slug": null,
+   "denominazione": "FS Engineering S.p.A. (già Italferr S.p.A.)",
+   "tipo": "societa-controllo-pubblico",
+   "categoria_art2bis": "art. 2-bis c. 2 lett. b",
+   "esito": "includere",
+   "livello": "V",
+   "motivazione": "100 % RFI, a sua volta 100 % FS Italiane; consolidata integralmente (bilancio consolidato FS 2025, p. 398 del PDF: «FS Engineering SpA (già Italferr SpA) | Roma | ... | Rete Ferroviaria Italiana - RFI SpA | 100,00») [V]. FS non è «quotata» (criterio_quotate): controllata dal MEF non per il tramite di quotate, c. 2 lett. b (regola della capogruppo, criterio_ambito.controllate). Titoli propri: LEI 5493000VDSLZ7UPBWU21 «FS ENGINEERING S.P.A.» (registeredAs 06770620588, altro nome ITALFERR S.P.A.): stesso cf dopo il cambio di denominazione; nessuno strumento in ESMA FIRDS",
+   "catena": [
+    {
+     "socio": "Rete Ferroviaria Italiana S.p.A. (01585570581)",
+     "quota": "100 %",
+     "fonte": "fs-rfa-2025"
+    },
+    {
+     "socio": "Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+     "quota": "100 %",
+     "fonte": "fs-rfa-2025"
+    }
+   ],
+   "lett_c": null,
+   "obbligazioni": {
+    "esito": "nessuno strumento proprio in ESMA FIRDS",
+    "termine": "2015-12-31",
+    "livello": "V"
+   },
+   "titoli": [],
+   "prove": [
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-gleif-italferr-20261202.json",
+     "sha256": "0cae26728eaabcb7929a3acfce7968c80deb9f805bc1be6b7d35766e5ca12dac",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-gleif-italferr-20261202.json",
+     "nota": null
+    },
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-engineering-italferr-esma-firds-lei-20261202.json",
+     "sha256": "45be4bffd25461cf91494e935297bbd8efb709fb6abe881c042204f58b52e30d",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-engineering-italferr-esma-firds-lei-20261202.json",
+     "nota": null
+    },
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "sha256": "033b8abb55bc3c45b5681f6a0dd0aedbfda0f01b1e4d311ac81c260fc6f4fcfe",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "nota": "Gruppo FS Italiane, Report Integrato 2025 (bilancio consolidato al 31/12/2025), allegati «Area di consolidamento e partecipazioni del Gruppo»: elenco delle imprese controllate (consolidate con il metodo integrale, p. 319 del PDF) e delle joint venture, con sede, capitale, socio diretto e quota"
+    }
+   ],
+   "fonti": [
+    "fs-rfa-2025",
+    "gleif-firds-fs-controllate",
+    "dlgs33-art2bis",
+    "tusp-art2"
+   ],
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": "2015-12-31",
+   "controllo": "100 % Rete Ferroviaria Italiana S.p.A. (01585570581) di 100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+   "controllo_livello": "V",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
+   "conclusione_richiesta": null
+  },
+  {
+   "cf": "04874020284",
+   "slug": null,
+   "denominazione": "Busitalia Veneto S.p.A.",
+   "tipo": "societa-controllo-pubblico",
+   "categoria_art2bis": "art. 2-bis c. 2 lett. b",
+   "esito": "includere",
+   "livello": "V",
+   "motivazione": "78,78 % Busitalia-Sita Nord (100 % Trenitalia, 100 % FS Italiane); consolidata integralmente (bilancio consolidato FS 2025, p. 397 del PDF: «Busitalia Veneto SpA | Padova | ... | Busitalia - Sita Nord Srl | 78,78»); il resto è pubblico (Comune di Padova socio nel censimento MEF 2023 [R]) [V]. FS non è «quotata» (criterio_quotate): controllata dal MEF non per il tramite di quotate, c. 2 lett. b (regola della capogruppo, criterio_ambito.controllate). Titoli propri: LEI 549300L4ZRG5U3CWI018 (registeredAs 04874020284), nessuno strumento in ESMA FIRDS",
+   "catena": [
+    {
+     "socio": "Busitalia-Sita Nord S.r.l. (06473721006)",
+     "quota": "78,78 %",
+     "fonte": "fs-rfa-2025"
+    },
+    {
+     "socio": "Trenitalia S.p.A. (05403151003)",
+     "quota": "100 %",
+     "fonte": "fs-rfa-2025"
+    },
+    {
+     "socio": "Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+     "quota": "100 %",
+     "fonte": "fs-rfa-2025"
+    }
+   ],
+   "lett_c": null,
+   "obbligazioni": {
+    "esito": "nessuno strumento proprio in ESMA FIRDS",
+    "termine": "2015-12-31",
+    "livello": "V"
+   },
+   "titoli": [],
+   "prove": [
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-gleif-busitalia-20261202.json",
+     "sha256": "f49cc05534aaa0fb3eaabc06dfff48ba370a5c45f60747774095fd16c9e716e3",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-gleif-busitalia-20261202.json",
+     "nota": null
+    },
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/busitalia-veneto-esma-firds-lei-20261202.json",
+     "sha256": "04e10b46a73a1c28dadb56d72df680f61ef2f209ef005d93922e029e00e700eb",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/busitalia-veneto-esma-firds-lei-20261202.json",
+     "nota": null
+    },
+    {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "sha256": "033b8abb55bc3c45b5681f6a0dd0aedbfda0f01b1e4d311ac81c260fc6f4fcfe",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "nota": "Gruppo FS Italiane, Report Integrato 2025 (bilancio consolidato al 31/12/2025), allegati «Area di consolidamento e partecipazioni del Gruppo»: elenco delle imprese controllate (consolidate con il metodo integrale, p. 319 del PDF) e delle joint venture, con sede, capitale, socio diretto e quota"
+    }
+   ],
+   "fonti": [
+    "fs-rfa-2025",
+    "gleif-firds-fs-controllate",
+    "dlgs33-art2bis",
+    "tusp-art2"
+   ],
+   "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/",
+   "termine": "2015-12-31",
+   "controllo": "78,78 % Busitalia-Sita Nord S.r.l. (06473721006) di 100 % Trenitalia S.p.A. (05403151003) di 100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+   "controllo_livello": "V",
+   "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
    "conclusione_richiesta": null
   },
   {
@@ -794,7 +1241,13 @@
    "esito": "includere",
    "livello": "R",
    "motivazione": "nel Gruppo FS dal 18/1/2018: ANAC (3/2020) la riteneva esclusa come partecipata di FS quotata; con FS non più quotata per il criterio della circolazione è controllata da PA non per il tramite di quotate (c. 2 lett. b) [S]. Emissioni proprie quotate al 31/12/2015: nessuna evidenza (Corte dei conti sull'esercizio 2015; bilancio 2024) [R, da verificare sul bilancio ANAS 2015]",
-   "catena": [],
+   "catena": [
+    {
+     "socio": "Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+     "quota": "100 %",
+     "fonte": "fs-rfa-2025"
+    }
+   ],
    "lett_c": null,
    "obbligazioni": {
     "esito": "nessuna evidenza di emissioni proprie [da verificare]",
@@ -804,6 +1257,12 @@
    "titoli": [],
    "prove": [
     {
+     "file": "report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "sha256": "033b8abb55bc3c45b5681f6a0dd0aedbfda0f01b1e4d311ac81c260fc6f4fcfe",
+     "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/enti/fs-report-integrato-2025-estratto-partecipazioni.pdf",
+     "nota": "Gruppo FS Italiane, Report Integrato 2025 (bilancio consolidato al 31/12/2025), allegati «Area di consolidamento e partecipazioni del Gruppo»: elenco delle imprese controllate (consolidate con il metodo integrale, p. 319 del PDF) e delle joint venture, con sede, capitale, socio diretto e quota"
+    },
+    {
      "file": "report/metodo/prove-ambito-soggettivo/anac-atto-segnalazione-3-2020.pdf",
      "sha256": "96fddd4e929c3d4f882e0f5a17506f12a54cf53c53110e470f523a799188c45c",
      "url": "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/prove-ambito-soggettivo/anac-atto-segnalazione-3-2020.pdf",
@@ -811,13 +1270,14 @@
     }
    ],
    "fonti": [
+    "fs-rfa-2025",
     "anac-segnalazione-3-2020",
     "dlgs33-art2bis"
    ],
    "url_analisi": "https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/#anas",
    "termine": "2015-12-31",
-   "controllo": null,
-   "controllo_livello": null,
+   "controllo": "100 % Ferrovie dello Stato Italiane S.p.A. (06359501001)",
+   "controllo_livello": "R",
    "categoria_richiesta": "società in controllo pubblico (art. 2-bis, comma 2, lettera b), del d.lgs. 33/2013)",
    "conclusione_richiesta": null
   },

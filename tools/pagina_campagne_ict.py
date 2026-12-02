@@ -15,10 +15,14 @@ from pathlib import Path
 import yaml
 
 R = Path(__file__).resolve().parents[1]
-VERSIONE = "0.5"
+VERSIONE = "0.6"
 ACO = "https://hermescenter.github.io/accessociviconline/"
 MODELLO = ACO + "legale/modello-richiesta.html"
-REGISTRO = [("0.5", "2/12/2026", "correzioni di Fabio: niente inclusioni a mano (tolte `inclusioni_manuali` e `cf_esclusi`); "
+REGISTRO = [("0.6", "2/12/2026", "decisioni di Fabio: nessun limite per gestore o dominio PEC (scenario unico, calendario "
+             "ricalcolato; Accesso Civico Online 0.7 con `invii_giorno_dominio` = 0); regola della capogruppo con catena provata "
+             "(controllate del Gruppo FS dal bilancio consolidato FS 2025) e consorzi di bonifica dentro come enti pubblici economici "
+             "per legge (ambito soggettivo 0.4); strumento 0.5 (#86)"),
+            ("0.5", "2/12/2026", "correzioni di Fabio: niente inclusioni a mano (tolte `inclusioni_manuali` e `cf_esclusi`); "
              "Infratel Italia e Autostrade dello Stato entrano per c. 2 lett. b verificato su fonti primarie, ANCI esce (c. 3: organo non "
              "tutto designato da PA), ambito soggettivo 0.3; il limite di 3 invii al giorno per dominio PEC non è stato deciso (era "
              "registrato per errore come decisione): calendario con due scenari, default prudente con limite; strumento 0.4 (#86)"),
@@ -87,8 +91,10 @@ gruppo: documenti
 
 **Decisioni e correzioni di Fabio del 2/12/2026:**
 
-- **limite per dominio PEC: decisione aperta.** Toglierlo (il limite varrebbe solo per ente) è una proposta, non una decisione: fino alla decisione i calcoli usano lo scenario prudente, al massimo {L['invii_giorno_dominio_pec']} invii al giorno verso lo stesso dominio PEC; la pagina mostra anche lo scenario senza limite ([calendario](#calendario-stimato-e-limiti));
-- **niente inclusioni a mano:** ogni ente entra o esce per un criterio dell'art. 2-bis verificato su fonte primaria ([ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/) 0.3): Infratel Italia e Autostrade dello Stato entrano (c. 2 lett. b), ANCI esce (c. 3);
+- **nessun limite per gestore o dominio PEC** (decisione di Fabio del 2/12/2026, che chiude la proposta registrata prima per errore come decisione): il limite vale per ente e per casella; un solo scenario di calendario ([calendario](#calendario-stimato-e-limiti));
+- **niente inclusioni a mano:** ogni ente entra o esce per un criterio dell'art. 2-bis verificato su fonte primaria ([ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/) 0.4): Infratel Italia e Autostrade dello Stato entrano (c. 2 lett. b), ANCI esce (c. 3);
+- **regola della capogruppo con catena provata:** le controllate del Gruppo FS entrano solo se l'elenco delle partecipazioni del bilancio consolidato FS 2025 le riporta come controllate e il codice fiscale è confermato; Trenord (joint venture al 50 %) no;
+- **consorzi di bonifica dentro** come enti pubblici economici (art. 2-bis c. 2 lett. a), natura pubblica stabilita dalla legge ([perché prima erano in dubbio](/progetto/ambito-soggettivo-accesso-civico/#consorzi-di-bonifica));
 - la **PEC degli enti che ne sono privi** si cerca con una procedura riproducibile, con prova di ogni indirizzo ([PEC da trovare](#pec-degli-enti-che-ne-sono-privi)).
 
 Le campagne gireranno sull'istanza di [Accesso Civico Online]({ACO}) sul server, con il [modello generico di richiesta]({MODELLO}) (accesso civico generalizzato, art. 5 c. 2 d.lgs. 33/2013) e, per ogni campagna, il **blocco di categoria** riportato sotto. Lo strumento che le prepara si ferma alla prova a secco: [dall'osservatorio a una campagna](/progetto/accesso-civico-campagne/).
@@ -114,7 +120,7 @@ Simulazione giorno per giorno dal **{data_it(str(prog['inizio_ipotetico']))}** (
 
 - al massimo **1 richiesta ogni {L['giorni_fra_richieste_per_ente']} giorni per ente**, contando tutte le campagne;
 - al massimo **{L['max_tipi_documento_per_richiesta']} tipi di documento e {L['max_cig_per_richiesta']} CIG per richiesta**, e un ente compare **una volta per campagna**: oltre i primi {L['max_cig_per_richiesta']} CIG servono «giri» successivi (una campagna di Accesso Civico Online per giro);
-- {"nessun limite per dominio PEC" if not L.get('invii_giorno_dominio_pec') else f"al massimo {L['invii_giorno_dominio_pec']} invii al giorno verso lo stesso dominio PEC (scenario prudente, default finché Fabio non decide)"}; rampa {'/'.join(map(str, L['rampa_campagna']))} invii al giorno per campagna; casella del richiedente: {prog['casella']['max_per_giorno']} invii al giorno (default prudente di Accesso Civico Online, da verificare sul contratto del gestore);
+- {"nessun limite per gestore o dominio PEC (decisione di Fabio del 2/12/2026)" if not L.get('invii_giorno_dominio_pec') else f"al massimo {L['invii_giorno_dominio_pec']} invii al giorno verso lo stesso dominio PEC"}; rampa {'/'.join(map(str, L['rampa_campagna']))} invii al giorno per campagna; casella del richiedente: {prog['casella']['max_per_giorno']} invii al giorno (default prudente di Accesso Civico Online, da verificare sul contratto del gestore);
 - solo lunedì-venerdì 9-12, niente vigilie di festivi né 5-25 agosto.
 
 Due scenari per i giri successivi allo stesso ente: **minimo** ({prog['scenari']['minimo']} giorni, la sola regola della piattaforma) e **prudente** ({prog['scenari']['prudente']} giorni: si aspetta la risposta, 30 giorni per legge, prima del giro successivo).
@@ -124,16 +130,9 @@ Due scenari per i giri successivi allo stesso ente: **minimo** ({prog['scenari']
 | minimo | {n(cal)} | {data_it(t.get('primo_minimo'))} | {data_it(t.get('ultimo_minimo'))} | {t.get('settimane_minimo')} | {t.get('giorni_invio_minimo')} |
 | prudente | {n(cal)} | {data_it(t.get('primo_prudente'))} | {data_it(t.get('ultimo_prudente'))} | {t.get('settimane_prudente')} | {t.get('giorni_invio_prudente')} |
 
-**Limite per dominio PEC, due scenari (decisione aperta).** Le date sopra sono con il limite di {L['invii_giorno_dominio_pec']} invii al giorno per dominio PEC (default prudente). Senza limite per dominio:
-
-| scenario dei giri | con limite per dominio (default) | senza limite per dominio (proposta) |
-|---|---|---|
-| minimo | {data_it(t.get('ultimo_minimo'))} | {data_it(t.get('ultimo_minimo__senza_limite'))} |
-| prudente | {data_it(t.get('ultimo_prudente'))} | {data_it(t.get('ultimo_prudente__senza_limite'))} |
-
 Nello scenario prudente la fine dipende dai giri verso pochi enti (Trenitalia): l'ordine degli invii può spostarla di qualche settimana anche nella direzione opposta a quella attesa.
 
-Il collo di bottiglia non è la casella ma la **coda dei singoli enti** con molti contratti: un'azienda sanitaria con decine di CIG incerti riceve una richiesta a settimana per mesi. I domini PEC più carichi (vincolo nello scenario con limite): {', '.join(f'{d} ({n(k)})' for d, k in rie['domini_pec_piu_carichi'][:6])}.
+Il collo di bottiglia non è la casella ma la **coda dei singoli enti** con molti contratti: un'azienda sanitaria con decine di CIG incerti riceve una richiesta a settimana per mesi. I domini PEC più carichi (solo informazione: nessun limite per dominio): {', '.join(f'{d} ({n(k)})' for d, k in rie['domini_pec_piu_carichi'][:6])}.
 """)
     for cid, c in rie["campagne"].items():
         y = camps[cid]
@@ -196,7 +195,7 @@ L'accesso civico generalizzato vale per le pubbliche amministrazioni e, «in qua
 3. **censimento MEF delle partecipazioni 2023**: quota pubblica a catena ≥ {prog['perimetro_foia']['quota_pubblica_min']} % o controllo dichiarato (stessa regola delle [società ICT pubbliche](/rendiconti/societa-ict-pubbliche/));
 4. **nessuna inclusione o esclusione a mano** (correzione di Fabio del 2/12/2026): ANCI, Infratel Italia e Autostrade dello Stato, prima incluse a mano, ora passano per il punto 5 come ogni altro ente;
 
-5. **[analisi dell'ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/)** (0.3, proposta; criterio dell'art. 2-bis verificato su fonte primaria; emittenti di obbligazioni secondo la verifica dei titoli): degli enti scartati dalle regole automatiche entrano quelli che l'analisi classifica «includere» ({', '.join(f"{k.split('(')[-1].rstrip(')')} {n(v)}" for k, v in pe['enti_per_via'].items() if k.startswith('ambito'))} enti: soprattutto consorzi di bonifica, enti pubblici economici dell'art. 2-bis c. 2 lett. a, e le società non più «quotate»: gruppo FS, RAI, Invitalia, società locali; gli altri esiti («solo attività di pubblico interesse», «incerto», «all'ente di appartenenza») restano scarti, con l'esito annotato nel motivo in `scarti.csv`.
+5. **[analisi dell'ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/)** (0.4, proposta; criterio dell'art. 2-bis verificato su fonte primaria; emittenti di obbligazioni secondo la verifica dei titoli): degli enti scartati dalle regole automatiche entrano quelli che l'analisi classifica «includere» ({', '.join(f"{k.split('(')[-1].rstrip(')')} {n(v)}" for k, v in pe['enti_per_via'].items() if k.startswith('ambito'))} enti: soprattutto consorzi di bonifica, enti pubblici economici dell'art. 2-bis c. 2 lett. a per legge, e le società non più «quotate»: gruppo FS (controllate con catena provata nel bilancio consolidato FS), RAI, Invitalia, società locali; gli altri esiti («solo attività di pubblico interesse», «incerto», «all'ente di appartenenza») restano scarti, con l'esito annotato nel motivo in `scarti.csv`.
 
 Enti con almeno una richiesta, per base: {', '.join(f'{k} {n(v)}' for k, v in pe['enti_in_richiesta_per_base'].items())}. Enti che non sono semplici voci di IndicePA (società in controllo pubblico, enti ricondotti, enti fuori da IndicePA): **{n(pe['enti_societa_o_fuori_indicepa'])}** (elenco in `enti-fuori-indicepa-o-societa.csv`); la PEC di {n(sum(pe.get('enti_con_pec_da_tabella', {}).values()))} enti viene dalla [ricerca delle PEC](#pec-degli-enti-che-ne-sono-privi) ({', '.join(f'{k} {n(v)}' for k, v in pe.get('enti_con_pec_da_tabella', {}).items())}); per **{n(pe['enti_con_pec_da_trovare'])}** la **PEC manca ancora** ({n(pe['richieste_con_pec_da_trovare'])} richieste).
 
@@ -237,6 +236,30 @@ Ogni pagina letta è archiviata (sha256). **[V] verificata**: PEC di IndicePA pe
 
 Esiti delle visite ai siti: {', '.join(f"{k} {n(v)}" for k, v in pc['esiti_visite'].items())}. Tabella usata dalle campagne: `dati/accesso-civico/pec-enti.csv` (una riga per ente, con URL, data, sha256, livello, metodo e attendibilità); tutti i bersagli con l'esito: `esiti/{data}/accesso-civico/pec/esiti.csv`. INI-PEC e registro delle imprese non consultabili senza CAPTCHA sono una richiesta in [raccomandazioni](/progetto/raccomandazioni/) (R94).
 """)
+    rp = R / f"esiti/{data}/accesso-civico/recapiti/riepilogo.json"
+    if rp.exists():   # recapiti (tools/verifiche/recapiti_pec.py): instradamenti e controlli sopra la ricerca delle PEC
+        rc = json.loads(rp.read_text(encoding="utf-8"))
+        ip = rc["indicepa_senza_pec"]
+        w(f"""### Recapiti: unità IndicePA, ente padre, successore
+
+Sopra la ricerca delle PEC, `tools/verifiche/recapiti_pec.py` {rc['versione']} sceglie per ogni ente il **recapito** a cui mandare l'istanza e lo scrive in `config/accesso-civico/recapiti-pec.csv` (codice fiscale, denominazione, PEC, tipo, URL della fonte, sha256, data, livello, note), che le campagne usano quando manca la PEC IndicePA; nella colonna `pec_fonte` delle richieste il recapito compare come «recapito <tipo> [V/R]». Le strade, in ordine:
+
+1. **voci curate** (`config/accesso-civico/recapiti-pec-voci.yaml`), con la PEC riletta da IndicePA o da una pagina archiviata: uffici dello Stato che hanno un proprio codice fiscale ma in IndicePA compaiono solo come AOO del ministero (Scuola nazionale dell'amministrazione, Istituto centrale per gli archivi, Comando interforze cyber), **successori** di enti soppressi (ANPAL → Ministero del lavoro: il dominio `pec.anpal.gov.it` non ha più record MX) ed **enti di appartenenza** (centrale di committenza → Comune);
+2. la ricerca delle PEC qui sopra (L1-L4);
+3. AOO o UO di IndicePA con denominazione identica [R];
+4. indirizzi che IndicePA registra con tipo «Altro» ma su un dominio servito da un gestore PEC [R].
+
+Controlli su ogni indirizzo: sintassi, record MX del dominio, **gestore PEC noto** (il dominio MX serve almeno {rc['gestori_pec']['soglia']} dei {n(rc['gestori_pec']['campione_domini_indicepa'])} domini PEC più frequenti di IndicePA: {', '.join(rc['gestori_pec']['domini_mx'])}). Nessuna email di prova.
+
+| | enti |
+|---|---|
+| bersagli (ricerca delle PEC più scarti «ente di appartenenza» e voci curate) | {n(rc['bersagli'])} |
+| con recapito | **{n(rc['con_recapito'])}** ({', '.join(f"[{k}] {n(v)}" for k, v in sorted(rc['per_livello'].items(), key=lambda kv: kv[0] != 'V'))}) |
+""" + "\n".join(f"| di cui {k} | {n(v)} |" for k, v in rc['per_strada_tipo_livello'].items()) + f"""
+| **senza recapito** | **{n(rc['senza_recapito'])}** ({n(rc['senza_recapito_richieste'])} richieste) |
+
+Gli scarti «includere-ente-di-appartenenza» dell'ambito soggettivo hanno ora un recapito (AOO dell'ente o ente padre) ma restano scarti finché Fabio non decide di includerli. Senza recapito, con il motivo: `esiti/{data}/accesso-civico/recapiti/mancanti.csv`; tutti i candidati con i controlli: `candidati.csv`. In IndicePA {n(ip['senza_pec'])} amministrazioni su {n(ip['amministrazioni'])} non hanno un indirizzo di tipo PEC; {n(ip['con_indirizzo_altro_su_gestore_pec'])} di queste hanno una PEC registrata come «Altro» (raccomandazione ad AgID R95).
+""")
     q = rie["code_per_ente"]
     w(f"""## Code per ente
 
@@ -252,18 +275,19 @@ Elenco completo (una riga per ente, con codice IPA, dominio PEC e date stimate):
 ## Proposte e dubbi per Fabio
 
 1. **Ordine (da decidere più avanti).** Proposta: A e C per prime (A tocca le centrali di committenza; C il valore PSN di cui non si conosce il servizio), B dopo la risposta di Consip ad A (se Consip consegna ordinativi e transato per marchio, molte richieste B diventano inutili), poi D, ed E a ricerca in rete finita.
-2. **Limite per dominio PEC: da decidere (Fabio).** Non è stato deciso: il default è prudente, {L['invii_giorno_dominio_pec']} invii al giorno per dominio. Con il limite la fine stimata è il {data_it(t.get('ultimo_minimo'))} (minimo) / {data_it(t.get('ultimo_prudente'))} (prudente); senza, il {data_it(t.get('ultimo_minimo__senza_limite'))} / {data_it(t.get('ultimo_prudente__senza_limite'))}. A favore del limite: prudenza verso l'antispam dei gestori e le reti regionali condivise. Contro: molti enti diversi condividono pochi domini (pec.it, legalmail.it) e il carico per ente è già governato dal limite per ente. Il ritmo dipende anche dalla rampa e dalla casella del richiedente ({prog['casella']['max_per_giorno']} invii al giorno: da verificare sul contratto del gestore). Picco verso un solo gestore: {rie['domini_pec_piu_carichi'][0][0]} riceve {n(rie['domini_pec_piu_carichi'][0][1])} richieste in tutto.
+2. **Limite per dominio PEC: deciso (Fabio, 2/12/2026), nessun limite.** Fine stimata {data_it(t.get('ultimo_minimo'))} (minimo) / {data_it(t.get('ultimo_prudente'))} (prudente). Il ritmo dipende dalla rampa e dalla casella del richiedente ({prog['casella']['max_per_giorno']} invii al giorno: da verificare sul contratto del gestore). Gestore più carico: {rie['domini_pec_piu_carichi'][0][0]} riceve {n(rie['domini_pec_piu_carichi'][0][1])} richieste in tutto, distribuite nel calendario.
 3. **Giri allo stesso ente: 7 o 37 giorni?** Per esempio {q['primi_15'][0]['ente'].strip()} ha {q['primi_15'][0]['richieste']} richieste ({q['primi_15'][0]['richieste_D']} in D, già con 10 CIG ciascuna): con 7 giorni l'ultima parte il {data_it(q['primi_15'][0]['ultimo_minimo'])}, aspettando ogni risposta il {data_it(q['primi_15'][0]['ultimo_prudente'])}.
 4. **Emittenti di obbligazioni: decide la verifica dei titoli (0.4).** Per decisione di Fabio del 2/12 una società è «quotata» solo se ha ancora in circolazione titoli emessi entro il 31/12/2015 (31/12/2021 per il comparto energetico) su un mercato regolamentato ([ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/) 0.2, con ISIN, date e prove). FS Italiane ha rimborsato nel 2020-2021 i titoli del 2013: entrano FS, Trenitalia ({n(506)} CIG), RFI ({n(86)}) e le altre società del gruppo; entrano anche RAI (titolo del 2015 rimborsato nel 2020), Invitalia (primo titolo nel 2017) e 10 società locali. Restano escluse CDP (titoli 2006 e 2013 fino al 2028-2029), SACE (perpetuo del 2015), Alto Garda Servizi, Alperia e Dolomiti Energia. **Rischio:** RAI e Veritas sono state trattate come quotate dal giudice o si dichiarano tali anche dopo il rimborso; il criterio è una lettura da sottoporre agli avvocati (R93). Le sole 53 richieste a Trenitalia (10 CIG ciascuna, una ogni 7 o 37 giorni) portano la fine stimata al {data_it(t.get('ultimo_minimo'))} / {data_it(t.get('ultimo_prudente'))}: proposta per Fabio, più CIG per richiesta o un canale concordato con Trenitalia. Infratel Italia e Autostrade dello Stato, prima escluse come «stazioni appaltanti» senza prova di controllo pubblico, entrano per il c. 2 lett. b verificato su fonti primarie (ambito soggettivo 0.3); ANCI resta fuori (c. 3). Herambiente, Iren Energia e Ireti entrano per «controllo congiunto per effetto di norme di legge» dichiarato nel censimento MEF, ma sono controllate da società quotate (Hera, Iren): da confermare con l'analisi dell'ambito soggettivo. Tutte le esclusioni sono registrate come problema (R93).
 5. **PEC ancora mancanti e PEC [R].** {n(pe['enti_con_pec_da_trovare'])} enti restano in calendario senza PEC; le PEC [R] (riferite: unità IndicePA scelta fra più unità con lo stesso codice fiscale, sito non confermato, atti di terzi) vanno controllate a mano prima dell'invio. Proposta per Fabio: per i residui, una consultazione a mano del registro delle imprese (visura) o una telefonata all'ente, registrata come voce `manuale`.
 6. **Campagna E provvisoria.** I numeri di E contano tutti i {n(rie['campagne']['cmp-ict-e-pnrr-residuo']['conteggi'].get('candidati PNRR incerti senza L0-L6', 0))} CIG PNRR candidati (di cui {n(rie['campagne']['cmp-ict-e-pnrr-residuo']['conteggi'].get('CIG sotto la soglia minima di importo', 0))} sotto 5.000 €): la ricerca in rete (`tools/acquisizione/pnrr12.sh`, avviata il 2/12) li ridurrà; stato in `lavoro/pnrr12/STATO.md`.
-7. **Ambito soggettivo applicato solo per «includere» [S].** L'analisi giuridica è una proposta: qui entrano soltanto gli enti che classifica «includere» (per esempio 31 consorzi di bonifica e ISMEA). Da confermare: ANPAL (soppressa dal 1/3/2024, funzioni al Ministero del lavoro) e il Consorzio industriale di Rieti (fuso nel Consorzio industriale del Lazio) sono «includere» ma andrebbero ricondotti al successore; Infratel si dichiara fuori dal d.lgs. 33/2013 dal 2017 come controllata di Invitalia (emittente di obbligazioni), ma Invitalia non ha mai emesso titoli quotati prima del 2016 (verifica 0.2): entrambe incluse; i «solo pubblico interesse» ({n(91)} enti) restano fuori finché non decidi se chiedere solo i contratti strumentali.
+7. **Ambito soggettivo applicato solo per «includere» [S].** L'analisi giuridica è una proposta: qui entrano soltanto gli enti che classifica «includere» (per esempio 30 consorzi di bonifica, ora per categoria giuridica con le fonti di legge, e ISMEA). Da confermare: ANPAL (soppressa dal 1/3/2024, funzioni al Ministero del lavoro) e il Consorzio industriale di Rieti (fuso nel Consorzio industriale del Lazio) sono «includere» ma andrebbero ricondotti al successore; Infratel si dichiara fuori dal d.lgs. 33/2013 dal 2017 come controllata di Invitalia (emittente di obbligazioni), ma Invitalia non ha mai emesso titoli quotati prima del 2016 (verifica 0.2): entrambe incluse; i «solo pubblico interesse» ({n(91)} enti) restano fuori finché non decidi se chiedere solo i contratti strumentali.
 8. **Testo e richiedente.** Richiedente: Associazione Hermes nella persona del legale rappresentante. Indirizzo pubblico dell'istanza da decidere (forse sotto hermescenter.org). La lista di 10 CIG per richiesta e il limite per tipo di documento sono stati portati nel modello di Accesso Civico Online.
 
 ## Come si rifanno i numeri
 
 ```console
 nice .venv/bin/python tools/accesso_civico/pec_enti.py {data}                  # PEC degli enti che ne sono privi (rete; ripartibile)
+nice .venv/bin/python tools/verifiche/recapiti_pec.py {data}                  # recapiti: unità IndicePA, ente padre, successore, MX
 nice .venv/bin/python tools/verifiche/campagne_accesso_civico_ict.py {data}   # numeri, code, calendario
 python3 tools/pagina_campagne_ict.py {data}                                    # questa pagina
 .venv/bin/python tools/accesso_civico/campagna_aco.py --campagna cmp-ict-c-psn-progetti --sotto c1-centrali --solo-costruisci

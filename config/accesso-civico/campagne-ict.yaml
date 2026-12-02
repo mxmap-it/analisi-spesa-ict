@@ -5,28 +5,23 @@
 # limiti di invio dell'istanza, casella, data ipotetica di inizio, scenari e ordine di priorità.
 # Lo usa tools/verifiche/campagne_accesso_civico_ict.py (numeri e calendario) e tools/accesso_civico/campagna_aco.py.
 formato: spesaict.accesso-civico-programma/1
-versione: "0.5"
+versione: "0.6"
 data: 2026-12-02
 stato: proposta            # diventa «approvata» solo con decisione di Fabio in DECISIONI.md
 istanza: "Accesso Civico Online sul server (ACO_URL); approvazione e invio solo da persona (API-R22)"
 
-# Limiti della politica di invio di Accesso Civico Online, versione 0.6 del 2/12/2026
-# (https://hermescenter.github.io/accessociviconline/limiti-di-invio.html; la 0.5, commit cf5a13b, aveva tolto il limite per
-# dominio PEC come «decisione di Fabio», ma era solo una proposta: la 0.6 torna al default prudente di 3). Le campagne possono solo stringerli.
+# Limiti della politica di invio di Accesso Civico Online, versione 0.7 del 2/12/2026
+# (https://hermescenter.github.io/accessociviconline/limiti-di-invio.html): nessun limite per gestore o dominio PEC
+# (decisione di Fabio del 2/12/2026, DECISIONI.md; la 0.6 lo teneva a 3 come default prudente). Le campagne possono solo stringerli.
 limiti:
   giorni_fra_richieste_per_ente: 7      # su tutte le campagne della piattaforma
   richieste_aperte_per_ente_per_campagna: 1   # CAM-R03: un ente compare una volta per campagna -> più richieste = più giri
   max_documenti_per_richiesta: 5        # CAM-R04, letto per TIPO di documento (decisione di Fabio 2/12/2026)
   max_tipi_documento_per_richiesta: 5   # ogni tipo si chiede per ciascun CIG della lista  (ACO 0.7 CAM-R04, LIM-04 tipi_documento_per_richiesta)
   max_cig_per_richiesta: 10             # fino a 10 contratti dello stesso ente in una richiesta (decisione di Fabio 2/12/2026) (ACO CAM-R04b, LIM-04b cig_per_richiesta; modello richiesta_generalizzato-v3)
-  # Limite per dominio PEC destinatario: DECISIONE APERTA (proposta del 2/12/2026, in attesa di Fabio; DECISIONI.md).
-  # I calcoli usano lo scenario di default (prudente, con limite); il riepilogo riporta anche lo scenario senza limite
-  # (scenari_dominio_pec qui sotto). Restano in entrambi 1 richiesta ogni 7 giorni per ente e i limiti della casella.
-  invii_giorno_dominio_pec: 3
-  scenari_dominio_pec:      # nome -> invii al giorno per dominio PEC (null = nessun limite)
-    con_limite: 3           # default prudente, come Accesso Civico Online 0.6 (LIM-05)
-    senza_limite: null      # proposta: il limite vale solo per ente
-  scenario_dominio_pec_default: con_limite
+  # Nessun limite per gestore o dominio PEC destinatario (decisione di Fabio del 2/12/2026, DECISIONI.md): il limite
+  # vale per ente (1 richiesta ogni 7 giorni) e per casella. Scenario unico.
+  invii_giorno_dominio_pec: null
   rampa_campagna: [50, 200, 500]        # invii al giorno per campagna, settimane 1, 2, dalla 3
   giorni_invio: [0, 1, 2, 3, 4]         # lun-ven, 9-12
   niente_vigilia_festivi: true

@@ -29,7 +29,9 @@ e le campagne config/accesso-civico/campagne/cmp-ict-*.yaml (formato spesaict.ac
 - il limite di invio vale per ENTE destinatario: nessun limite per dominio PEC (`limiti.invii_giorno_dominio_pec: null`,
   come la politica di invio di Accesso Civico Online); restano 1 richiesta ogni 7 giorni per ente e la casella;
 - (tolte nella 0.4) inclusioni manuali motivate di ANCI, Infratel Italia, Autostrade dello Stato;
-- PEC degli enti che ne sono privi dalla tabella di tools/accesso_civico/pec_enti.py (`pec_enti.tabella`, [V]/[R]);
+- PEC degli enti che ne sono privi dalla tabella di tools/accesso_civico/pec_enti.py (`pec_enti.tabella`, [V]/[R]) e dai
+  recapiti di tools/verifiche/recapiti_pec.py (`pec_enti.recapiti`, default config/accesso-civico/recapiti-pec.csv: unità
+  IndicePA, ente padre, successore, controllo MX); `pec_fonte` = «recapito <tipo> [V|R]» indica l'instradamento;
 - analisi dell'ambito soggettivo (config/ambito_soggettivo.yaml 0.1, dati/ambito-soggettivo/enti.csv): entrano gli enti
   scartati che l'analisi classifica «includere»; gli altri esiti restano scarti con l'esito annotato nel motivo.
 
@@ -41,6 +43,10 @@ e le campagne config/accesso-civico/campagne/cmp-ict-*.yaml (formato spesaict.ac
   (con_limite = 3 al giorno, senza_limite = nessun limite) incrociato con gli scenari dei giri (minimo, prudente); le
   chiavi senza suffisso (`ultimo_minimo`, `ultimo_prudente`, `data_*`) sono quelle dello scenario di default
   (`scenario_dominio_pec_default`, prudente: con limite); le altre hanno il suffisso `__<scenario PEC>`.
+
+0.5 (decisione di Fabio del 2/12/2026): nessun limite per gestore o dominio PEC (`limiti.invii_giorno_dominio_pec: null`,
+come Accesso Civico Online 0.7 con `invii_giorno_dominio` = 0). Scenario unico: tolti `scenari_dominio_pec` e i suffissi
+`__<scenario PEC>`; restano gli scenari dei giri (minimo, prudente). Se il programma imposta un valore positivo, vale.
 
 Più richieste allo stesso ente nella stessa campagna (oltre i 10 CIG) sono «giri» successivi (in Accesso Civico Online
 un ente compare una volta per campagna, CAM-R03). Un CIG chiesto da una campagna non torna nelle successive
@@ -77,7 +83,7 @@ from pathlib import Path
 
 import yaml
 
-VERSIONE = "0.4"
+VERSIONE = "0.5"
 R = Path(__file__).resolve().parents[2]
 csv.field_size_limit(10 ** 9)
 PROG = R / "config/accesso-civico/campagne-ict.yaml"
@@ -191,6 +197,12 @@ def perimetro(prog, ingressi):
         for r in csv.DictReader(open(R / pe["tabella"], encoding="utf-8")):
             if r["pec"] and r["attendibilita"] in pe.get("attendibilita_ammesse", ["V"]):
                 pec[_cf11(r["cf"])] = r
+    rec, rc = {}, pe.get("recapiti", "config/accesso-civico/recapiti-pec.csv")   # tools/verifiche/recapiti_pec.py (#86)
+    if rc and (R / rc).exists():
+        ingressi[rc] = sha(R / rc)
+        for r in csv.DictReader(open(R / rc, encoding="utf-8")):
+            if r["pec"] and r["livello"] in pe.get("attendibilita_ammesse", ["V"]):
+                rec[_cf11(r["cf"])] = r
     amb, ambito = prog.get("ambito_soggettivo"), {}
     if amb and (R / amb).exists():   # analisi giuridica 0.1 (tools/verifiche/ambito_soggettivo.py): si applica solo «includere»
         ingressi[amb] = sha(R / amb)
@@ -198,13 +210,19 @@ def perimetro(prog, ingressi):
         if t.exists():
             ingressi[str(t.relative_to(R))] = sha(t)
             ambito = {_cf11(r["cf"]): r for r in csv.DictReader(open(t, encoding="utf-8"))}
-    return {"ipa": per_cf, "ipa_cod": per_cod, "expand": exp, "mef": mef_controllo(ingressi), "inhouse": inh, "pec": pec, "ambito": ambito,
+    return {"ipa": per_cf, "ipa_cod": per_cod, "expand": exp, "mef": mef_controllo(ingressi), "inhouse": inh, "pec": pec, "recapiti": rec, "ambito": ambito,
             "risolti": collections.Counter(), "visti": set()}
 
 
 def con_pec(P, e):
-    """Ente senza PEC: la cerca nella tabella delle PEC trovate (pec_enti.py). -> ente con pec e dominio, o None."""
-    t = P["pec"].get(_cf11(e["cf"]))
+    """Ente senza PEC: la cerca nella tabella delle PEC trovate (pec_enti.py), poi nei recapiti (recapiti_pec.py).
+    -> ente con pec e dominio, o None."""
+    t, x = P["pec"].get(_cf11(e["cf"])), P.get("recapiti", {}).get(_cf11(e["cf"]))
+    # recapiti (recapiti_pec.py, con controllo MX e gestore): unità IndicePA, ente padre, successore, o una PEC migliore di
+    # quella della tabella; il tipo è il motivo di instradamento
+    if x and (not t or x["pec"] != t["pec"]):
+        return dict(e, pec=x["pec"], dominio=x["pec"].split("@")[-1], pec_da_trovare=False,
+                    pec_fonte=f"recapito {x['tipo']} [{x['livello']}]" + (f": {x['ente_destinatario']}" if x["tipo"] in ("ente_padre", "successore") else ""))
     if not t:
         return None
     return dict(e, pec=t["pec"], dominio=t["pec"].split("@")[-1], pec_da_trovare=False,
@@ -886,13 +904,8 @@ def main():
     camps = campagne(prog)
     richieste, scarti, conti, ingressi, meta_bd, risolti = costruisci(prog, camps, "--rifai-bdncp" in sys.argv)
     lim = prog["limiti"]
-    sdp = lim.get("scenari_dominio_pec") or {"con_limite": lim.get("invii_giorno_dominio_pec")}
-    sdef = lim.get("scenario_dominio_pec_default") or next(iter(sdp))
-    # chiavi senza suffisso = scenario PEC di default (prudente); le altre con «__<scenario PEC>»
-    date = {}
-    for sp, ld in sorted(sdp.items(), key=lambda kv: kv[0] != sdef):
-        for sc, g in prog["scenari"].items():
-            date[sc if sp == sdef else f"{sc}__{sp}"] = simula(richieste, prog, g, ld)
+    lim_dom = lim.get("invii_giorno_dominio_pec") or None   # 0.5: nessun limite per dominio PEC (decisione di Fabio)
+    date = {sc: simula(richieste, prog, g, lim_dom) for sc, g in prog["scenari"].items()}
     out = R / f"esiti/{data}/accesso-civico/campagne"
     out.mkdir(parents=True, exist_ok=True)
 
@@ -916,8 +929,8 @@ def main():
 
     rie = {"formato": "spesaict.accesso-civico-campagne-ict/1", "versione": VERSIONE, "data": data,
            "programma": {k: prog[k] for k in ("limiti", "casella", "inizio_ipotetico", "scenari", "ordine_campagne")},
-           "scenari_dominio_pec": {"default": sdef, "valori": sdp,
-                                   "nota": "decisione aperta (Fabio): chiavi senza suffisso = default; altre con __<scenario>"},
+           "limite_dominio_pec": {"invii_giorno": lim_dom,
+                                  "nota": "nessun limite per gestore o dominio PEC: decisione di Fabio del 2/12/2026"},
            "campagne": {}, "totale": riass(range(len(richieste))), "ingressi": ingressi,
            "bdncp": {k: meta_bd.get(k) for k in ("righe", "zip")} if meta_bd else None}
     rie["programma"]["inizio_ipotetico"] = str(prog["inizio_ipotetico"])
@@ -1032,10 +1045,7 @@ def main():
         w.writerows(sorted(scarti, key=lambda s: (s["campagna"], s["motivo"], -s["importo"])))
     t = rie["totale"]
     print(f"{t['richieste']} richieste a {t['enti']} enti; fine minimo {t.get('ultimo_minimo')}, prudente {t.get('ultimo_prudente')} "
-          f"(dominio PEC {sdef})")
-    for sp in sdp:
-        if sp != sdef:
-            print(f"  scenario dominio PEC {sp}: fine minimo {t.get(f'ultimo_minimo__{sp}')}, prudente {t.get(f'ultimo_prudente__{sp}')}")
+          f"(limite per dominio PEC: {lim_dom or 'nessuno'})")
     for cid, c in rie["campagne"].items():
         print(f"  {c['lettera']} {cid}: {c['richieste']} richieste, {c['enti']} enti, {c['cig']} CIG, {c['importo'] / 1e6:.1f} M€, "
               f"fine {c.get('ultimo_minimo')} / {c.get('ultimo_prudente')}; scarti {c['scarti']['unita']}")
