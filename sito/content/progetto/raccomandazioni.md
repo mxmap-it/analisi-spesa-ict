@@ -3,14 +3,14 @@ title: "Raccomandazioni"
 date: 2026-11-09
 weight: 50
 gruppo: autorita
-datiAl: 2026-12-02
+datiAl: 2026-12-03
 ---
 
 <!-- Generato da tools/raccomandazioni_pagina.py dal registro report/metodo/richieste-e-raccomandazioni.yaml: non modificare a mano. -->
 
 > **Proposte di lavoro.** Sono le richieste e raccomandazioni annotate durante l'analisi per rendere misurabile la spesa ICT della PA. **Nulla è stato inviato agli enti**, salvo quanto indicato nella colonna «inviata» (oggi: nessuna). Ogni invio richiede l'approvazione di Fabio Pietrosanti e, per i difetti, evidenza riproducibile con sha256, azione correttiva e metrica (AGENTS.md §3).
 
-**Voci:** 95 · verificate 56 · da verificare 5 · proposte 34 · inviate 0.
+**Voci:** 96 · verificate 56 · da verificare 5 · proposte 35 · inviate 0.
 
 Scarica: [CSV](/dati/raccomandazioni.csv) · [JSON](/dati/raccomandazioni.json) · registro sorgente [richieste-e-raccomandazioni.yaml](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/richieste-e-raccomandazioni.yaml).
 
@@ -21,16 +21,16 @@ Scarica: [CSV](/dati/raccomandazioni.csv) · [JSON](/dati/raccomandazioni.json) 
 | Destinatario | Voci | Verificate | Da verificare | Proposte |
 |---|---|---|---|---|
 | [ANAC](#dest-anac) | 57 | 38 | 5 | 14 |
-| [ACN](#dest-acn) | 8 | 5 | 0 | 3 |
-| [AgID](#dest-agid) | 18 | 13 | 1 | 4 |
-| [DTD](#dest-dtd) | 13 | 5 | 0 | 8 |
+| [ACN](#dest-acn) | 9 | 5 | 0 | 4 |
+| [AgID](#dest-agid) | 19 | 13 | 1 | 5 |
+| [DTD](#dest-dtd) | 14 | 5 | 0 | 9 |
 | [Consip](#dest-consip) | 17 | 4 | 1 | 12 |
 | [PSN](#dest-psn) | 8 | 1 | 0 | 7 |
 | [MEF-RGS / BDAP / Sogei](#dest-mef-rgs-bdap-sogei) | 13 | 11 | 0 | 2 |
 | [IndicePA](#dest-indicepa) | 5 | 5 | 0 | 0 |
 | [Centrali di committenza / soggetti aggregatori](#dest-centrali-di-committenza-soggetti-aggregatori) | 6 | 0 | 0 | 6 |
 | [Gestori piattaforme e-procurement](#dest-gestori-piattaforme-e-procurement) | 5 | 2 | 0 | 3 |
-| [Enti e stazioni appaltanti](#dest-enti-e-stazioni-appaltanti) | 27 | 13 | 4 | 10 |
+| [Enti e stazioni appaltanti](#dest-enti-e-stazioni-appaltanti) | 28 | 13 | 4 | 11 |
 | [Legislatore / Funzione pubblica](#dest-legislatore-funzione-pubblica) | 3 | 2 | 1 | 0 |
 | [Commissione europea / UE](#dest-commissione-europea-ue) | 3 | 3 | 0 | 0 |
 | [Registro imprese / GLEIF](#dest-registro-imprese-gleif) | 2 | 2 | 0 | 0 |
@@ -40,13 +40,13 @@ Scarica: [CSV](/dati/raccomandazioni.csv) · [JSON](/dati/raccomandazioni.json) 
 
 | Tema | Voci | Verificate | Da verificare | Proposte |
 |---|---|---|---|---|
-| [Trasparenza art. 9 / Amministrazione trasparente](#tema-trasparenza-art-9-amministrazione-trasparente) | 15 | 8 | 4 | 3 |
-| [Accesso civico](#tema-accesso-civico) | 9 | 6 | 0 | 3 |
-| [Cloud, ACN e PSN](#tema-cloud-acn-e-psn) | 35 | 15 | 1 | 19 |
+| [Trasparenza art. 9 / Amministrazione trasparente](#tema-trasparenza-art-9-amministrazione-trasparente) | 16 | 8 | 4 | 4 |
+| [Accesso civico](#tema-accesso-civico) | 10 | 6 | 0 | 4 |
+| [Cloud, ACN e PSN](#tema-cloud-acn-e-psn) | 36 | 15 | 1 | 20 |
 | [Convenzioni e accordi quadro](#tema-convenzioni-e-accordi-quadro) | 20 | 9 | 1 | 10 |
 | [Classificazione (CPV, prodotto, ICT)](#tema-classificazione-cpv-prodotto-ict) | 40 | 25 | 1 | 14 |
 | [Qualità del dato](#tema-qualit-del-dato) | 29 | 22 | 1 | 6 |
-| [Dati aperti e accesso ai dataset](#tema-dati-aperti-e-accesso-ai-dataset) | 48 | 28 | 0 | 20 |
+| [Dati aperti e accesso ai dataset](#tema-dati-aperti-e-accesso-ai-dataset) | 49 | 28 | 0 | 21 |
 | [Spesa e bilancio (BDAP, SIOPE, PNRR)](#tema-spesa-e-bilancio-bdap-siope-pnrr) | 19 | 15 | 0 | 4 |
 | [Altro](#tema-altro) | 2 | 2 | 0 | 0 |
 
@@ -114,7 +114,7 @@ Scarica: [CSV](/dati/raccomandazioni.csv) · [JSON](/dati/raccomandazioni.json) 
 | [R92](#r92) | Verifica periodica automatica degli indirizzi comunicati (sezione «Amministrazione trasparente», sito IndicePA, link agli atti dei CIG) | ANAC, AgID | proposta | 2026-11-26 | [indisponibilita-persistente.md](/progetto/indisponibilita-persistente/) | [#85](https://github.com/mxmap-it/analisi-spesa-ict/issues/85), [#84](https://github.com/mxmap-it/analisi-spesa-ict/issues/84), [#61](https://github.com/mxmap-it/analisi-spesa-ict/issues/61) |
 | [R93](#r93) | Non si sa con dati pubblici a quali stazioni appaltanti si applica l'accesso civico: gestori, «stazioni appaltanti» di IndicePA e società senza prova di controllo pubblico escono dalle campagne | ANAC (registro delle stazioni appaltanti e indicazioni sull'art. 2-bis), AgID (IndicePA), Dipartimento della funzione pubblica, MEF (censimento delle partecipazioni) | verificato | 2026-12-02 | [tools/verifiche/campagne_accesso_civico_ict.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/campagne_accesso_civico_ict.py) · [esiti/2026-12-02/accesso-civico/campagne/riepilogo.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-02/accesso-civico/campagne/riepilogo.json) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), [#58](https://github.com/mxmap-it/analisi-spesa-ict/issues/58), R82, [#88](https://github.com/mxmap-it/analisi-spesa-ict/issues/88) |
 
-### ACN (8) {#dest-acn}
+### ACN (9) {#dest-acn}
 
 | Id | Raccomandazione | Destinatario | Stato | Data | Evidenze | Ticket |
 |---|---|---|---|---|---|---|
@@ -126,8 +126,9 @@ Scarica: [CSV](/dati/raccomandazioni.csv) · [JSON](/dati/raccomandazioni.json) 
 | [R73](#r73) | Elenco dei servizi cloud qualificati senza l'infrastruttura su cui gira ogni SaaS né la P.IVA del fornitore | ACN | verificato | 2026-11-09 | [tools/verifiche/pnrr12_prodotto.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/pnrr12_prodotto.py) · [esiti/2026-11-09/pnrr12/pnrr12-prodotto.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-11-09/pnrr12/pnrr12-prodotto.json) · [tools/verifiche/saas_infra_pilota.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/saas_infra_pilota.py) | [#43](https://github.com/mxmap-it/analisi-spesa-ict/issues/43), [#45](https://github.com/mxmap-it/analisi-spesa-ict/issues/45), R55, R50 |
 | [R79](#r79) | Il vocabolario CPV 2008 non distingue il cloud: nessun codice per IaaS, PaaS, SaaS, modello di erogazione, sede dei dati | Commissione europea (DG GROW, revisione del vocabolario CPV); ANAC; AgID, ACN | verificato | 2026-11-09 | [tools/verifiche/cpv_rapporto.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/cpv_rapporto.py) · [esiti/2026-11-09/cpv/rapporto-cpv.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-11-09/cpv/rapporto-cpv.json) · [config/perimetro_cpv.yaml](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/perimetro_cpv.yaml) | [#59](https://github.com/mxmap-it/analisi-spesa-ict/issues/59), [#44](https://github.com/mxmap-it/analisi-spesa-ict/issues/44), R21 |
 | [R78](#r78) | Infrastruttura sottostante dei SaaS e ripartizione PSN per famiglia non pubbliche per contratto | ACN, DTD (PA Digitale 2026), fornitori SaaS qualificati, PSN S.p.A. | verificato | 2026-11-09 | [tools/verifiche/infrastruttura_sottostante.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/infrastruttura_sottostante.py) · [config/saas_infrastruttura.yaml](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/saas_infrastruttura.yaml) · [esiti/2026-11-09/infrastruttura-sottostante/](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-11-09/infrastruttura-sottostante/) | [#43](https://github.com/mxmap-it/analisi-spesa-ict/issues/43), [#45](https://github.com/mxmap-it/analisi-spesa-ict/issues/45), R50, R55, R73, R74 |
+| [R97](#r97) | Manca un inventario pubblico, per ente, dei servizi cloud in uso con contratto (CIG), fornitore e luogo dei dati: senza, misurare la spesa cloud richiede decine di migliaia di documenti chiesti uno per uno | AgID e Dipartimento per la trasformazione digitale (Piano triennale per l'informatica nella PA); ACN (regolamento sui servizi cloud); amministrazioni e società in controllo pubblico | proposta | 2026-12-03 | [tools/verifiche/vincolo_4_mesi_aco.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/vincolo_4_mesi_aco.py) · [esiti/2026-12-03/accesso-civico/vincolo-4-mesi/](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-03/accesso-civico/vincolo-4-mesi/) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86) |
 
-### AgID (18) {#dest-agid}
+### AgID (19) {#dest-agid}
 
 | Id | Raccomandazione | Destinatario | Stato | Data | Evidenze | Ticket |
 |---|---|---|---|---|---|---|
@@ -149,8 +150,9 @@ Scarica: [CSV](/dati/raccomandazioni.csv) · [JSON](/dati/raccomandazioni.json) 
 | [R94](#r94) | La PEC delle società in controllo pubblico fuori da IndicePA non si può ottenere in modo automatico: INI-PEC e registro delle imprese hanno un CAPTCHA, senza open data né API libere | InfoCamere e Unioncamere (INI-PEC, registro delle imprese), AgID (IndicePA), MIMIT | verificato | 2026-12-02 | [tools/accesso_civico/pec_enti.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/accesso_civico/pec_enti.py) · [esiti/2026-12-02/accesso-civico/pec/evidenze-registro.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-02/accesso-civico/pec/evidenze-registro.json) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), [#58](https://github.com/mxmap-it/analisi-spesa-ict/issues/58), R93 |
 | [R95](#r95) | IndicePA non dà un domicilio digitale certo a molti enti tenuti all'accesso civico: uffici statali con codice fiscale proprio registrati solo come AOO del ministero, PEC registrate come «Altro», enti soppressi ancora presenti, società in controllo pubblico assenti | AgID (IndicePA) | verificato | 2026-12-02 | [esiti/2026-12-02/accesso-civico/recapiti/riepilogo.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-02/accesso-civico/recapiti/riepilogo.json) · [config/accesso-civico/recapiti-pec.csv](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/accesso-civico/recapiti-pec.csv) · [lavoro/accesso-civico-pec/mx.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/lavoro/accesso-civico-pec/mx.json) · [tools/verifiche/recapiti_pec.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/recapiti_pec.py) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), R94, R93 |
 | [R96](#r96) | I limiti di invio delle caselle PEC non sono pubblicati in modo uniforme: nessuna norma li fissa, pochi gestori li dichiarano e nessuno documenta errori SMTP e durata dei blocchi | AgID (vigilanza sui gestori PEC, DM 2/11/2005) e gestori PEC accreditati | verificato | 2026-12-02 | https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html (tabella per gestore e piano con URL e sha256 dei documenti) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), hermescenter/accessociviconline#6 |
+| [R97](#r97) | Manca un inventario pubblico, per ente, dei servizi cloud in uso con contratto (CIG), fornitore e luogo dei dati: senza, misurare la spesa cloud richiede decine di migliaia di documenti chiesti uno per uno | AgID e Dipartimento per la trasformazione digitale (Piano triennale per l'informatica nella PA); ACN (regolamento sui servizi cloud); amministrazioni e società in controllo pubblico | proposta | 2026-12-03 | [tools/verifiche/vincolo_4_mesi_aco.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/vincolo_4_mesi_aco.py) · [esiti/2026-12-03/accesso-civico/vincolo-4-mesi/](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-03/accesso-civico/vincolo-4-mesi/) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86) |
 
-### DTD (13) {#dest-dtd}
+### DTD (14) {#dest-dtd}
 
 | Id | Raccomandazione | Destinatario | Stato | Data | Evidenze | Ticket |
 |---|---|---|---|---|---|---|
@@ -167,6 +169,7 @@ Scarica: [CSV](/dati/raccomandazioni.csv) · [JSON](/dati/raccomandazioni.json) 
 | [R74](#r74) | Misura 1.2: candidature senza elenco dei servizi migrati e CIG senza aggiudicatario | DTD (PA Digitale 2026), ANAC, enti beneficiari | verificato | 2026-11-09 | [tools/verifiche/pnrr12_prodotto.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/pnrr12_prodotto.py) · [esiti/2026-11-09/pnrr12/pnrr12-prodotto.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-11-09/pnrr12/pnrr12-prodotto.json) | [#43](https://github.com/mxmap-it/analisi-spesa-ict/issues/43), R57, R58 |
 | [R78](#r78) | Infrastruttura sottostante dei SaaS e ripartizione PSN per famiglia non pubbliche per contratto | ACN, DTD (PA Digitale 2026), fornitori SaaS qualificati, PSN S.p.A. | verificato | 2026-11-09 | [tools/verifiche/infrastruttura_sottostante.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/infrastruttura_sottostante.py) · [config/saas_infrastruttura.yaml](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/saas_infrastruttura.yaml) · [esiti/2026-11-09/infrastruttura-sottostante/](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-11-09/infrastruttura-sottostante/) | [#43](https://github.com/mxmap-it/analisi-spesa-ict/issues/43), [#45](https://github.com/mxmap-it/analisi-spesa-ict/issues/45), R50, R55, R73, R74 |
 | [R91](#r91) | La Strategia Cloud Italia 2027-2029 vuole «mappare e ridurre le dipendenze da fornitori extra-UE» ma non ne è pubblicato il testo né la base di partenza | Dipartimento per la trasformazione digitale (Strategia Cloud Italia 2027-2029) | proposta | 2026-11-21 | archivio/mirror/innovazione.gov.it/notizie/articoli/strategia-cloud-italia-2027-2029-levoluzione-delle-infrastrutture-digitali-del-nostro-paese | [#83](https://github.com/mxmap-it/analisi-spesa-ict/issues/83) |
+| [R97](#r97) | Manca un inventario pubblico, per ente, dei servizi cloud in uso con contratto (CIG), fornitore e luogo dei dati: senza, misurare la spesa cloud richiede decine di migliaia di documenti chiesti uno per uno | AgID e Dipartimento per la trasformazione digitale (Piano triennale per l'informatica nella PA); ACN (regolamento sui servizi cloud); amministrazioni e società in controllo pubblico | proposta | 2026-12-03 | [tools/verifiche/vincolo_4_mesi_aco.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/vincolo_4_mesi_aco.py) · [esiti/2026-12-03/accesso-civico/vincolo-4-mesi/](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-03/accesso-civico/vincolo-4-mesi/) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86) |
 
 ### Consip (17) {#dest-consip}
 
@@ -252,7 +255,7 @@ Scarica: [CSV](/dati/raccomandazioni.csv) · [JSON](/dati/raccomandazioni.json) 
 | [R35](#r35) | Niente CAPTCHA, WAF o robots.txt restrittivi sulle pagine dei documenti di gara; elenco documenti anche in HTML statico | Gestori delle piattaforme; stazioni appaltanti | proposta | 2026-11-04 | [report/metodo/accessibilita-documenti-normativa.md](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/accessibilita-documenti-normativa.md) | [#63](https://github.com/mxmap-it/analisi-spesa-ict/issues/63), R28, R29 |
 | [R68](#r68) | robots.txt delle piattaforme di e-procurement esclude le pagine pubbliche delle procedure | AgID (certificazione piattaforme); gestori delle piattaforme di e-procurement | verificato | 2026-11-09 | [esiti/2026-11-09/acquisizione/residuo-s6-blocchi.csv](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-11-09/acquisizione/residuo-s6-blocchi.csv) | [#57](https://github.com/mxmap-it/analisi-spesa-ict/issues/57), R44 |
 
-### Enti e stazioni appaltanti (27) {#dest-enti-e-stazioni-appaltanti}
+### Enti e stazioni appaltanti (28) {#dest-enti-e-stazioni-appaltanti}
 
 | Id | Raccomandazione | Destinatario | Stato | Data | Evidenze | Ticket |
 |---|---|---|---|---|---|---|
@@ -283,6 +286,7 @@ Scarica: [CSV](/dati/raccomandazioni.csv) · [JSON](/dati/raccomandazioni.json) 
 | [R93](#r93) | Non si sa con dati pubblici a quali stazioni appaltanti si applica l'accesso civico: gestori, «stazioni appaltanti» di IndicePA e società senza prova di controllo pubblico escono dalle campagne | ANAC (registro delle stazioni appaltanti e indicazioni sull'art. 2-bis), AgID (IndicePA), Dipartimento della funzione pubblica, MEF (censimento delle partecipazioni) | verificato | 2026-12-02 | [tools/verifiche/campagne_accesso_civico_ict.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/campagne_accesso_civico_ict.py) · [esiti/2026-12-02/accesso-civico/campagne/riepilogo.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-02/accesso-civico/campagne/riepilogo.json) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), [#58](https://github.com/mxmap-it/analisi-spesa-ict/issues/58), R82, [#88](https://github.com/mxmap-it/analisi-spesa-ict/issues/88) |
 | [R94](#r94) | La PEC delle società in controllo pubblico fuori da IndicePA non si può ottenere in modo automatico: INI-PEC e registro delle imprese hanno un CAPTCHA, senza open data né API libere | InfoCamere e Unioncamere (INI-PEC, registro delle imprese), AgID (IndicePA), MIMIT | verificato | 2026-12-02 | [tools/accesso_civico/pec_enti.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/accesso_civico/pec_enti.py) · [esiti/2026-12-02/accesso-civico/pec/evidenze-registro.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-02/accesso-civico/pec/evidenze-registro.json) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), [#58](https://github.com/mxmap-it/analisi-spesa-ict/issues/58), R93 |
 | [R95](#r95) | IndicePA non dà un domicilio digitale certo a molti enti tenuti all'accesso civico: uffici statali con codice fiscale proprio registrati solo come AOO del ministero, PEC registrate come «Altro», enti soppressi ancora presenti, società in controllo pubblico assenti | AgID (IndicePA) | verificato | 2026-12-02 | [esiti/2026-12-02/accesso-civico/recapiti/riepilogo.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-02/accesso-civico/recapiti/riepilogo.json) · [config/accesso-civico/recapiti-pec.csv](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/accesso-civico/recapiti-pec.csv) · [lavoro/accesso-civico-pec/mx.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/lavoro/accesso-civico-pec/mx.json) · [tools/verifiche/recapiti_pec.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/recapiti_pec.py) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), R94, R93 |
+| [R97](#r97) | Manca un inventario pubblico, per ente, dei servizi cloud in uso con contratto (CIG), fornitore e luogo dei dati: senza, misurare la spesa cloud richiede decine di migliaia di documenti chiesti uno per uno | AgID e Dipartimento per la trasformazione digitale (Piano triennale per l'informatica nella PA); ACN (regolamento sui servizi cloud); amministrazioni e società in controllo pubblico | proposta | 2026-12-03 | [tools/verifiche/vincolo_4_mesi_aco.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/vincolo_4_mesi_aco.py) · [esiti/2026-12-03/accesso-civico/vincolo-4-mesi/](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-03/accesso-civico/vincolo-4-mesi/) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86) |
 
 ### Legislatore / Funzione pubblica (3) {#dest-legislatore-funzione-pubblica}
 
@@ -315,7 +319,7 @@ Scarica: [CSV](/dati/raccomandazioni.csv) · [JSON](/dati/raccomandazioni.json) 
 
 ## Per tema
 
-### Trasparenza art. 9 / Amministrazione trasparente (15) {#tema-trasparenza-art-9-amministrazione-trasparente}
+### Trasparenza art. 9 / Amministrazione trasparente (16) {#tema-trasparenza-art-9-amministrazione-trasparente}
 
 | Id | Raccomandazione | Destinatario | Stato | Data | Evidenze | Ticket |
 |---|---|---|---|---|---|---|
@@ -334,8 +338,9 @@ Scarica: [CSV](/dati/raccomandazioni.csv) · [JSON](/dati/raccomandazioni.json) 
 | [R86](#r86) | Il robots.txt di dati.consip.it esclude l'API CKAN (/api/): il catalogo si legge solo dalle pagine HTML | Consip (dati.consip.it) | verificato | 2026-11-19 | [tools/acquisizione/consip_html.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/acquisizione/consip_html.py) · [tools/verifiche/mirror_fonti.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/mirror_fonti.py) | [#11](https://github.com/mxmap-it/analisi-spesa-ict/issues/11), [#17](https://github.com/mxmap-it/analisi-spesa-ict/issues/17) |
 | [R92](#r92) | Verifica periodica automatica degli indirizzi comunicati (sezione «Amministrazione trasparente», sito IndicePA, link agli atti dei CIG) | ANAC, AgID | proposta | 2026-11-26 | [indisponibilita-persistente.md](/progetto/indisponibilita-persistente/) | [#85](https://github.com/mxmap-it/analisi-spesa-ict/issues/85), [#84](https://github.com/mxmap-it/analisi-spesa-ict/issues/84), [#61](https://github.com/mxmap-it/analisi-spesa-ict/issues/61) |
 | [R94](#r94) | La PEC delle società in controllo pubblico fuori da IndicePA non si può ottenere in modo automatico: INI-PEC e registro delle imprese hanno un CAPTCHA, senza open data né API libere | InfoCamere e Unioncamere (INI-PEC, registro delle imprese), AgID (IndicePA), MIMIT | verificato | 2026-12-02 | [tools/accesso_civico/pec_enti.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/accesso_civico/pec_enti.py) · [esiti/2026-12-02/accesso-civico/pec/evidenze-registro.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-02/accesso-civico/pec/evidenze-registro.json) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), [#58](https://github.com/mxmap-it/analisi-spesa-ict/issues/58), R93 |
+| [R97](#r97) | Manca un inventario pubblico, per ente, dei servizi cloud in uso con contratto (CIG), fornitore e luogo dei dati: senza, misurare la spesa cloud richiede decine di migliaia di documenti chiesti uno per uno | AgID e Dipartimento per la trasformazione digitale (Piano triennale per l'informatica nella PA); ACN (regolamento sui servizi cloud); amministrazioni e società in controllo pubblico | proposta | 2026-12-03 | [tools/verifiche/vincolo_4_mesi_aco.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/vincolo_4_mesi_aco.py) · [esiti/2026-12-03/accesso-civico/vincolo-4-mesi/](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-03/accesso-civico/vincolo-4-mesi/) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86) |
 
-### Accesso civico (9) {#tema-accesso-civico}
+### Accesso civico (10) {#tema-accesso-civico}
 
 | Id | Raccomandazione | Destinatario | Stato | Data | Evidenze | Ticket |
 |---|---|---|---|---|---|---|
@@ -348,8 +353,9 @@ Scarica: [CSV](/dati/raccomandazioni.csv) · [JSON](/dati/raccomandazioni.json) 
 | [R94](#r94) | La PEC delle società in controllo pubblico fuori da IndicePA non si può ottenere in modo automatico: INI-PEC e registro delle imprese hanno un CAPTCHA, senza open data né API libere | InfoCamere e Unioncamere (INI-PEC, registro delle imprese), AgID (IndicePA), MIMIT | verificato | 2026-12-02 | [tools/accesso_civico/pec_enti.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/accesso_civico/pec_enti.py) · [esiti/2026-12-02/accesso-civico/pec/evidenze-registro.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-02/accesso-civico/pec/evidenze-registro.json) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), [#58](https://github.com/mxmap-it/analisi-spesa-ict/issues/58), R93 |
 | [R95](#r95) | IndicePA non dà un domicilio digitale certo a molti enti tenuti all'accesso civico: uffici statali con codice fiscale proprio registrati solo come AOO del ministero, PEC registrate come «Altro», enti soppressi ancora presenti, società in controllo pubblico assenti | AgID (IndicePA) | verificato | 2026-12-02 | [esiti/2026-12-02/accesso-civico/recapiti/riepilogo.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-02/accesso-civico/recapiti/riepilogo.json) · [config/accesso-civico/recapiti-pec.csv](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/accesso-civico/recapiti-pec.csv) · [lavoro/accesso-civico-pec/mx.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/lavoro/accesso-civico-pec/mx.json) · [tools/verifiche/recapiti_pec.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/recapiti_pec.py) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), R94, R93 |
 | [R96](#r96) | I limiti di invio delle caselle PEC non sono pubblicati in modo uniforme: nessuna norma li fissa, pochi gestori li dichiarano e nessuno documenta errori SMTP e durata dei blocchi | AgID (vigilanza sui gestori PEC, DM 2/11/2005) e gestori PEC accreditati | verificato | 2026-12-02 | https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html (tabella per gestore e piano con URL e sha256 dei documenti) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), hermescenter/accessociviconline#6 |
+| [R97](#r97) | Manca un inventario pubblico, per ente, dei servizi cloud in uso con contratto (CIG), fornitore e luogo dei dati: senza, misurare la spesa cloud richiede decine di migliaia di documenti chiesti uno per uno | AgID e Dipartimento per la trasformazione digitale (Piano triennale per l'informatica nella PA); ACN (regolamento sui servizi cloud); amministrazioni e società in controllo pubblico | proposta | 2026-12-03 | [tools/verifiche/vincolo_4_mesi_aco.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/vincolo_4_mesi_aco.py) · [esiti/2026-12-03/accesso-civico/vincolo-4-mesi/](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-03/accesso-civico/vincolo-4-mesi/) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86) |
 
-### Cloud, ACN e PSN (35) {#tema-cloud-acn-e-psn}
+### Cloud, ACN e PSN (36) {#tema-cloud-acn-e-psn}
 
 | Id | Raccomandazione | Destinatario | Stato | Data | Evidenze | Ticket |
 |---|---|---|---|---|---|---|
@@ -388,6 +394,7 @@ Scarica: [CSV](/dati/raccomandazioni.csv) · [JSON](/dati/raccomandazioni.json) 
 | [R79](#r79) | Il vocabolario CPV 2008 non distingue il cloud: nessun codice per IaaS, PaaS, SaaS, modello di erogazione, sede dei dati | Commissione europea (DG GROW, revisione del vocabolario CPV); ANAC; AgID, ACN | verificato | 2026-11-09 | [tools/verifiche/cpv_rapporto.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/cpv_rapporto.py) · [esiti/2026-11-09/cpv/rapporto-cpv.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-11-09/cpv/rapporto-cpv.json) · [config/perimetro_cpv.yaml](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/perimetro_cpv.yaml) | [#59](https://github.com/mxmap-it/analisi-spesa-ict/issues/59), [#44](https://github.com/mxmap-it/analisi-spesa-ict/issues/44), R21 |
 | [R78](#r78) | Infrastruttura sottostante dei SaaS e ripartizione PSN per famiglia non pubbliche per contratto | ACN, DTD (PA Digitale 2026), fornitori SaaS qualificati, PSN S.p.A. | verificato | 2026-11-09 | [tools/verifiche/infrastruttura_sottostante.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/infrastruttura_sottostante.py) · [config/saas_infrastruttura.yaml](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/saas_infrastruttura.yaml) · [esiti/2026-11-09/infrastruttura-sottostante/](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-11-09/infrastruttura-sottostante/) | [#43](https://github.com/mxmap-it/analisi-spesa-ict/issues/43), [#45](https://github.com/mxmap-it/analisi-spesa-ict/issues/45), R50, R55, R73, R74 |
 | [R89](#r89) | Gli open data SmartCIG non hanno CPV né aggiudicatario: la spesa sotto soglia si classifica solo dal testo e non si sa chi è stato pagato | ANAC (BDNCP, dataset smartcig) | verificato | 2026-11-19 | [tools/verifiche/imbuto_smartcig.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/imbuto_smartcig.py) · [esiti/2026-11-19/imbuto/smartcig/](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-11-19/imbuto/smartcig/) · [report/metodo/imbuto/smartcig-campione-cieco.csv](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/report/metodo/imbuto/smartcig-campione-cieco.csv) | [#76](https://github.com/mxmap-it/analisi-spesa-ict/issues/76), M6, P09 |
+| [R97](#r97) | Manca un inventario pubblico, per ente, dei servizi cloud in uso con contratto (CIG), fornitore e luogo dei dati: senza, misurare la spesa cloud richiede decine di migliaia di documenti chiesti uno per uno | AgID e Dipartimento per la trasformazione digitale (Piano triennale per l'informatica nella PA); ACN (regolamento sui servizi cloud); amministrazioni e società in controllo pubblico | proposta | 2026-12-03 | [tools/verifiche/vincolo_4_mesi_aco.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/vincolo_4_mesi_aco.py) · [esiti/2026-12-03/accesso-civico/vincolo-4-mesi/](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-03/accesso-civico/vincolo-4-mesi/) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86) |
 
 ### Convenzioni e accordi quadro (20) {#tema-convenzioni-e-accordi-quadro}
 
@@ -493,7 +500,7 @@ Scarica: [CSV](/dati/raccomandazioni.csv) · [JSON](/dati/raccomandazioni.json) 
 | [R94](#r94) | La PEC delle società in controllo pubblico fuori da IndicePA non si può ottenere in modo automatico: INI-PEC e registro delle imprese hanno un CAPTCHA, senza open data né API libere | InfoCamere e Unioncamere (INI-PEC, registro delle imprese), AgID (IndicePA), MIMIT | verificato | 2026-12-02 | [tools/accesso_civico/pec_enti.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/accesso_civico/pec_enti.py) · [esiti/2026-12-02/accesso-civico/pec/evidenze-registro.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-02/accesso-civico/pec/evidenze-registro.json) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), [#58](https://github.com/mxmap-it/analisi-spesa-ict/issues/58), R93 |
 | [R95](#r95) | IndicePA non dà un domicilio digitale certo a molti enti tenuti all'accesso civico: uffici statali con codice fiscale proprio registrati solo come AOO del ministero, PEC registrate come «Altro», enti soppressi ancora presenti, società in controllo pubblico assenti | AgID (IndicePA) | verificato | 2026-12-02 | [esiti/2026-12-02/accesso-civico/recapiti/riepilogo.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-02/accesso-civico/recapiti/riepilogo.json) · [config/accesso-civico/recapiti-pec.csv](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/accesso-civico/recapiti-pec.csv) · [lavoro/accesso-civico-pec/mx.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/lavoro/accesso-civico-pec/mx.json) · [tools/verifiche/recapiti_pec.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/recapiti_pec.py) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), R94, R93 |
 
-### Dati aperti e accesso ai dataset (48) {#tema-dati-aperti-e-accesso-ai-dataset}
+### Dati aperti e accesso ai dataset (49) {#tema-dati-aperti-e-accesso-ai-dataset}
 
 | Id | Raccomandazione | Destinatario | Stato | Data | Evidenze | Ticket |
 |---|---|---|---|---|---|---|
@@ -545,6 +552,7 @@ Scarica: [CSV](/dati/raccomandazioni.csv) · [JSON](/dati/raccomandazioni.json) 
 | [R93](#r93) | Non si sa con dati pubblici a quali stazioni appaltanti si applica l'accesso civico: gestori, «stazioni appaltanti» di IndicePA e società senza prova di controllo pubblico escono dalle campagne | ANAC (registro delle stazioni appaltanti e indicazioni sull'art. 2-bis), AgID (IndicePA), Dipartimento della funzione pubblica, MEF (censimento delle partecipazioni) | verificato | 2026-12-02 | [tools/verifiche/campagne_accesso_civico_ict.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/campagne_accesso_civico_ict.py) · [esiti/2026-12-02/accesso-civico/campagne/riepilogo.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-02/accesso-civico/campagne/riepilogo.json) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), [#58](https://github.com/mxmap-it/analisi-spesa-ict/issues/58), R82, [#88](https://github.com/mxmap-it/analisi-spesa-ict/issues/88) |
 | [R94](#r94) | La PEC delle società in controllo pubblico fuori da IndicePA non si può ottenere in modo automatico: INI-PEC e registro delle imprese hanno un CAPTCHA, senza open data né API libere | InfoCamere e Unioncamere (INI-PEC, registro delle imprese), AgID (IndicePA), MIMIT | verificato | 2026-12-02 | [tools/accesso_civico/pec_enti.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/accesso_civico/pec_enti.py) · [esiti/2026-12-02/accesso-civico/pec/evidenze-registro.json](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-02/accesso-civico/pec/evidenze-registro.json) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), [#58](https://github.com/mxmap-it/analisi-spesa-ict/issues/58), R93 |
 | [R96](#r96) | I limiti di invio delle caselle PEC non sono pubblicati in modo uniforme: nessuna norma li fissa, pochi gestori li dichiarano e nessuno documenta errori SMTP e durata dei blocchi | AgID (vigilanza sui gestori PEC, DM 2/11/2005) e gestori PEC accreditati | verificato | 2026-12-02 | https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html (tabella per gestore e piano con URL e sha256 dei documenti) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), hermescenter/accessociviconline#6 |
+| [R97](#r97) | Manca un inventario pubblico, per ente, dei servizi cloud in uso con contratto (CIG), fornitore e luogo dei dati: senza, misurare la spesa cloud richiede decine di migliaia di documenti chiesti uno per uno | AgID e Dipartimento per la trasformazione digitale (Piano triennale per l'informatica nella PA); ACN (regolamento sui servizi cloud); amministrazioni e società in controllo pubblico | proposta | 2026-12-03 | [tools/verifiche/vincolo_4_mesi_aco.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/vincolo_4_mesi_aco.py) · [esiti/2026-12-03/accesso-civico/vincolo-4-mesi/](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-03/accesso-civico/vincolo-4-mesi/) | [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86) |
 
 ### Spesa e bilancio (BDAP, SIOPE, PNRR) (19) {#tema-spesa-e-bilancio-bdap-siope-pnrr}
 
@@ -1604,6 +1612,17 @@ Scarica: [CSV](/dati/raccomandazioni.csv) · [JSON](/dati/raccomandazioni.json) 
 - **Prova:** https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html (tabella per gestore e piano con URL e sha256 dei documenti)
 - **Riferimenti:** [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86), hermescenter/accessociviconline#6
 
+### R97 — Manca un inventario pubblico, per ente, dei servizi cloud in uso con contratto (CIG), fornitore e luogo dei dati: senza, misurare la spesa cloud richiede decine di migliaia di documenti chiesti uno per uno {#r97}
+
+- **Destinatario:** AgID e Dipartimento per la trasformazione digitale (Piano triennale per l'informatica nella PA); ACN (regolamento sui servizi cloud); amministrazioni e società in controllo pubblico
+- **Tema:** Trasparenza art. 9 / Amministrazione trasparente; Accesso civico; Cloud, ACN e PSN; Dati aperti e accesso ai dataset · **Tipo:** dati-mancanti
+- **Stato:** proposta (3/12/2026), dai numeri del vincolo dei 4 mesi; nessuna richiesta inviata · **Data:** 2026-12-03 · **Inviata:** no
+- **Richiesta:** Pubblicare, nella sezione Amministrazione trasparente o come dato aperto, l'inventario dei servizi cloud in uso (servizio, fornitore, qualificazione ACN, giurisdizione e luogo dei dati, CIG del contratto, importo annuo), aggiornato ogni anno; in subordine renderlo disponibile su richiesta come documento esistente
+- **Perché serve:** Un inventario per ente sostituisce migliaia di richieste di accesso civico per singolo contratto e riduce il carico per gli uffici (Circolare FOIA 2/2017 § 7 lett. d); rende ripetibile ogni anno la misura della spesa cloud per giurisdizione
+- **Evidenza:** Programmazione delle campagne di accesso civico ICT (tools/verifiche/vincolo_4_mesi_aco.py 0.1, esiti/2026-12-03/accesso-civico/vincolo-4-mesi/): 8.066 enti, 20.978 richieste, 87.642 documenti (tipo di documento per CIG); 476 enti con più di 4 richieste concentrano il 47,9 % dei documenti; con la regola di una richiesta al mese l'ultima partirebbe al mese 54 (Trenitalia, 505 CIG). Lo scenario che rispetta i 4 mesi senza richieste pesanti chiede ai 476 enti un «elenco» di documenti già esistenti (piano ICT o di migrazione al cloud, inventario dei servizi cloud, registro dei contratti) al posto di 4.745 CIG
+- **Prova:** https://analisi-spesa-ict.mxmap.it/progetto/campagne-accesso-civico-ict/#vincolo-4-mesi ([tools/verifiche/vincolo_4_mesi_aco.py](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/tools/verifiche/vincolo_4_mesi_aco.py) · [esiti/2026-12-03/accesso-civico/vincolo-4-mesi/](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/esiti/2026-12-03/accesso-civico/vincolo-4-mesi/))
+- **Riferimenti:** [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86)
+
 ## Voci da completare
 
 Controllo automatico del registro (`tools/raccomandazioni_pagina.py --verifica`). Gli sha256 vanno aggiunti prima di qualsiasi comunicazione a un ente.
@@ -1686,3 +1705,4 @@ Controllo automatico del registro (`tools/raccomandazioni_pagina.py --verifica`)
 - R92: nessuno sha256 (richiesto da AGENTS.md §3 prima di comunicarla)
 - R92: manca «perche_serve»
 - R96: la prova non cita un file del repository
+- R97: nessuno sha256 (richiesto da AGENTS.md §3 prima di comunicarla)

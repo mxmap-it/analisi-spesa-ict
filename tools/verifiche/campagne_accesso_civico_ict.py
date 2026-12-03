@@ -53,6 +53,9 @@ gli uffici con esito «includere-ente-di-appartenenza» (articolazioni di una PA
 c. 1) entrano: la richiesta è intestata all'ente di appartenenza e va all'ufficio che detiene gli atti di gara (art. 5
 c. 3 lett. a d.lgs. 33/2013), al recapito di tools/verifiche/recapiti_pec.py (AOO IndicePA dell'ufficio o successore).
 
+0.7 (decisione di Fabio del 3/12/2026): giorni di invio 7 su 7 (`giorno_valido`: festivi, vigilie e pausa d'agosto
+diventano opzioni del programma, spente di default); `importi_cig` in ogni richiesta per gli scenari del vincolo dei 4 mesi.
+
 Più richieste allo stesso ente nella stessa campagna (oltre i 10 CIG) sono «giri» successivi (in Accesso Civico Online
 un ente compare una volta per campagna, CAM-R03). Un CIG chiesto da una campagna non torna nelle successive
 (precedenza_cig). Gli enti si risolvono per codice fiscale (IndicePA del mirror, poi indicepa-expand e censimento MEF);
@@ -61,7 +64,8 @@ gli enti fuori da IndicePA senza PEC nota restano in calendario con la PEC «da 
 Calendario stimato (simulazione giorno per giorno dalla data ipotetica del programma), con i limiti della politica di
 invio di Accesso Civico Online: 1 richiesta ogni 7 giorni per ente su tutte le campagne, giri successivi dello stesso
 ente dopo 7 (scenario «minimo») o 37 giorni («prudente»: si aspetta la risposta), limite per dominio PEC solo se impostato,
-rampa 50/200/500 al giorno per campagna, tetto giornaliero della casella, lun-ven, niente vigilie di festivi né 5-25 agosto.
+rampa 50/200/500 al giorno per campagna, tetto giornaliero della casella, giorni di invio del programma (dal 3/12/2026
+7 giorni su 7; festivi, vigilie e agosto solo come opzioni).
 
 I CIG derivati da BDNCP si estraggono in una passata in streaming (file annuali 2020-2025 + aggiornamenti mensili, vince
 l'ultima versione; esclusi i CIG cancellati) e si tengono in lavoro/campagne-ict/bdncp.csv.gz (rigenerato se cambiano i
@@ -88,7 +92,7 @@ from pathlib import Path
 
 import yaml
 
-VERSIONE = "0.6"
+VERSIONE = "0.7"
 R = Path(__file__).resolve().parents[2]
 csv.field_size_limit(10 ** 9)
 PROG = R / "config/accesso-civico/campagne-ict.yaml"
@@ -441,6 +445,8 @@ def _richieste(camp, sotto, e, docs_unita, per_richiesta, comporre):
         um = max(blocco, key=lambda u: u.get("importo", 0))
         out[-1]["n_doc_cig"] = len(docs) * max(1, len(out[-1]["cig"]))
         out[-1]["singola"] = {"documento": comporre([um])[0], "cig": um.get("cig", ""), "importo": um.get("importo", 0)}
+        # scenari del vincolo dei 4 mesi (tools/verifiche/vincolo_4_mesi_aco.py): importo di ciascun CIG del giro
+        out[-1]["importi_cig"] = [round(u.get("importo", 0) or 0, 2) for u in blocco if u.get("cig")]
         # resto del giro dopo la singola: il primo documento senza quel CIG (se ne restano), gli altri per tutti i CIG
         altri = [u for u in blocco if u is not um]
         out[-1]["resto_documenti"] = ([comporre(altri)[0]] if altri else []) + docs[1:]
@@ -836,14 +842,21 @@ def festivi(a):
 
 
 def giorno_valido(d, lim):
-    if d.weekday() not in lim["giorni_invio"]:
+    """Giorno di invio. Dal 3/12/2026 (decisione di Fabio) il default è 7 giorni su 7 senza esclusioni: festivi
+    (`escludi_festivi`), vigilie (`niente_vigilia_festivi`) e agosto (`pausa_agosto`) sono opzioni. Un programma senza
+    queste chiavi mantiene il comportamento precedente (festivi esclusi; pausa d'agosto solo se indicata)."""
+    if d.weekday() not in lim.get("giorni_invio", range(7)):
         return False
     fe = festivi(d.year) | festivi(d.year + 1)
-    if d in fe or (lim.get("niente_vigilia_festivi") and d + dt.timedelta(days=1) in fe):
+    if lim.get("escludi_festivi", True) and d in fe:
         return False
-    a, b = lim.get("pausa_agosto", ["08-05", "08-25"])
-    if f"{d.month:02d}-{d.day:02d}" >= a and f"{d.month:02d}-{d.day:02d}" <= b:
+    if lim.get("niente_vigilia_festivi") and d + dt.timedelta(days=1) in fe:
         return False
+    pa = lim.get("pausa_agosto")
+    if pa:
+        a, b = pa
+        if a <= f"{d.month:02d}-{d.day:02d}" <= b:
+            return False
     return True
 
 

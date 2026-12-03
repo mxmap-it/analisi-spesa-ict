@@ -16,7 +16,7 @@ Decisione di Fabio del 2/12/2026 (DECISIONI.md), parametri in `programmazione_me
 Documento = un tipo di documento per un contratto (CIG); per la campagna A, che non chiede per CIG, un tipo di documento per
 un'iniziativa (convenzione o accordo quadro). Una richiesta con 3 tipi e 10 CIG conta 30 documenti.
 
-Calendario: simulazione giorno per giorno da `inizio_ipotetico`, lun-ven, niente vigilie di festivi né 5-25 agosto, tetto
+Calendario: simulazione giorno per giorno da `inizio_ipotetico`, nei giorni di invio del programma (dal 3/12/2026 7 su 7), tetto
 della casella (`casella.caselle` x tetto di una casella; tetto = min(max_per_giorno, max_per_ora x 3, max_per_minuto x 180) nella
 finestra 9-12, come SCH-R42 di Accesso Civico Online), rampa 50/200/500 per campagna (le singole di una campagna sono una campagna a sé, `ict-<lettera>-singola`).
 Ogni giorno passa prima l'ente con più richieste ancora da inviare (la coda lunga non slitta). «Mese k» = giorni
@@ -28,6 +28,9 @@ con mese in cui partono tutte le prime richieste e fine.
 limiti misurati, invii nelle 24 ore): tetto nella finestra della casella (`finestra_ore`, 24) e TARATURA simulata come la spec
 02 PEC-R05d di ACO: ogni casella parte da `taratura.inizio` invii al giorno e cresce del `passo` dopo ogni giorno in cui il pool
 ha usato almeno `soglia_giorno_provato` della sua capacità, fino al tetto a regime; scenari con 2, 3 e 5 caselle di invio.
+0.4 (decisioni di Fabio del 3/12/2026): invio 7 giorni su 7 (festivi, vigilie e agosto solo come opzioni del programma);
+`simula_mensile` accetta un intervallo per ente (`gap_ente`) per gli scenari del vincolo dei 4 mesi
+(tools/verifiche/vincolo_4_mesi_aco.py).
 Confronto con la programmazione precedente: gli scenari `minimo` e `prudente` di campagne_accesso_civico_ict.simula.
 
 Uscite in esiti/<DATA>/accesso-civico/programmazione-mensile/: riepilogo.json, enti.csv (una riga per ente),
@@ -51,7 +54,7 @@ R = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import campagne_accesso_civico_ict as cai  # noqa: E402
 
-VERSIONE = "0.3"
+VERSIONE = "0.4"
 FASCE_RICH = [("1", 1, 1), ("2", 2, 2), ("3", 3, 3), ("4", 4, 4), ("5", 5, 5), ("6-10", 6, 10), ("11-20", 11, 20), (">20", 21, 10**9)]
 FASCE_DOC = [("1", 1, 1), ("2-5", 2, 5), ("6-10", 6, 10), ("11-20", 11, 20), ("21-50", 21, 50), ("51-100", 51, 100), (">100", 101, 10**9)]
 CATEGORIE = {"comuni": "comuni", "sanita": "sanità", "regioni": "regioni", "centrali": "centrali",
@@ -107,8 +110,9 @@ def sequenze(richieste, prog):
     return seq
 
 
-def simula_mensile(seq, prog, caselle=None, fino_a=None):
-    """Assegna la data a ogni richiesta della sequenza. fino_a: ferma la simulazione a quella data (per la ricerca delle caselle)."""
+def simula_mensile(seq, prog, caselle=None, fino_a=None, gap_ente=None):
+    """Assegna la data a ogni richiesta della sequenza. fino_a: ferma la simulazione a quella data (per la ricerca delle caselle).
+    gap_ente: {cf: giorni} intervallo per ente diverso da quello del programma (mai sotto il minimo della piattaforma)."""
     lim, cas, pm = prog["limiti"], prog["casella"], prog["programmazione_mensile"]
     gap = max(pm["intervallo_giorni_per_ente"], lim["giorni_fra_richieste_per_ente"])
     n_cas = caselle or cas["caselle"]
@@ -129,7 +133,9 @@ def simula_mensile(seq, prog, caselle=None, fino_a=None):
         if not cai.giorno_valido(giorno, lim):
             giorno += dt.timedelta(days=1)
             continue
-        pronti = [cf for cf in attivi if cf not in ultimo or (giorno - ultimo[cf]).days >= gap]
+        gx = gap_ente or {}
+        pronti = [cf for cf in attivi if cf not in ultimo
+                  or (giorno - ultimo[cf]).days >= max(gx.get(cf, gap), lim["giorni_fra_richieste_per_ente"])]
         pronti.sort(key=lambda cf: (-(len(seq[cf]) - pos[cf]), rango.get(seq[cf][pos[cf]]["campagna"], 99),
                                     -seq[cf][pos[cf]]["importo"], cf))
         cap = n_cas * per_casella

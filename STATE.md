@@ -4,6 +4,13 @@ Per chiunque riprenda il lavoro, umano o Claude. Si aggiorna a ogni avanzamento.
 
 **Ultimo aggiornamento:** 2026-12-03
 
+## 3/12/2026 — #86 invio 7/7, caselle 1+3, vincolo dei 4 mesi (agente)
+
+- Decisioni di Fabio del 3/12 (DECISIONI.md; ACO D-29): invio 7 giorni su 7 nelle 24 ore (festivi, vigilie, agosto solo opzioni), prima campagna con 1 casella di ricezione + 3 di invio di gestori diversi e taratura a ritmo costante (ACO SCH-R02.6, commit 123112d), **tutto inviato entro 4 mesi**.
+- Programma 0.10 (`giorni_invio` 0-6, `vincolo_mesi: 4`); `campagne_accesso_civico_ict.py` 0.7 (`giorno_valido` con esclusioni opzionali, `importi_cig`), `programmazione_mensile_aco.py` 0.4 (`gap_ente`), nuovo `tools/verifiche/vincolo_4_mesi_aco.py` 0.1: oggi 476 enti, 1.517 richieste, 27.748 documenti oltre il mese 4 (fine mese 54); otto scenari, proposta S7 (15 giorni + «elenco» + contratti maggiori), alternativa S5.
+- Rendiconti automatici per soggetto: `tools/verifiche/rendiconti_soggetti.py` 0.1 + `config/rendiconti-soggetti.yaml` (Trenitalia, RAI, CDP) in `/rendiconti/soggetti/`; estensione #90. R97 inventario dei servizi cloud.
+- Pagina campagne 0.12 con la sezione «Vincolo dei 4 mesi: scenari e criticità». Prossimo passo: scelta di Fabio fra S7 e S5 e per i gruppi anomali, poi la regola entra in `programmazione_mensile` e in `campagna_aco.py`.
+
 ## 3/12/2026 — #89 progetto della pipeline giornaliera e della campagna permanente (agente)
 
 - Obiettivo di Fabio: sistema online che ogni giorno rifà mirror, imbuto, acquisizione L0-L7 (sezione AT da transparency-monitor) e manda il residuo all'accesso civico in una campagna permanente di Accesso Civico Online. Solo progetto: nessun cron, nessun invio.

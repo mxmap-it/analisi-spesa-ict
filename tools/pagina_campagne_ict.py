@@ -15,10 +15,17 @@ from pathlib import Path
 import yaml
 
 R = Path(__file__).resolve().parents[1]
-VERSIONE = "0.11"
+VERSIONE = "0.12"
 ACO = "https://hermescenter.github.io/accessociviconline/"
 MODELLO = ACO + "legale/modello-richiesta.html"
-REGISTRO = [("0.11", "2/12/2026", "decisione di Fabio (D-27 di Accesso Civico Online): niente Legalmail Massiva, troppo "
+REGISTRO = [("0.12", "3/12/2026", "decisioni di Fabio del 3/12/2026: invio 7 giorni su 7 nelle 24 ore (festivi, vigilie e "
+             "agosto solo come opzioni), 1 casella di sola ricezione + 3 caselle di invio di gestori diversi con la taratura a ritmo "
+             "costante, **vincolo: tutto inviato entro 4 mesi**; calendario e programmazione ricalcolati (7/7); nuova sezione "
+             "[vincolo dei 4 mesi](#vincolo-4-mesi) con la situazione attuale, otto scenari (aggregazione, "
+             "intervallo più corto, tetto per importo, richiesta «elenco» e combinazioni), criticità per gruppo e proposta dei "
+             "[rendiconti automatici per soggetto](/rendiconti/soggetti/) (prototipi Trenitalia, RAI, CDP); "
+             "`vincolo_4_mesi_aco.py` 0.1, `programmazione_mensile_aco.py` 0.4, `campagne_accesso_civico_ict.py` 0.7 (#86)"),
+            ("0.11", "2/12/2026", "decisione di Fabio (D-27 di Accesso Civico Online): niente Legalmail Massiva, troppo "
              "costosa; più caselle PEC economiche con i limiti misurati dalla taratura di ACO (da 50 invii al giorno per casella, "
              "+25 % dopo ogni giorno provato), 1 casella di ricezione separata, invii nelle 24 ore; programmazione ricalcolata "
              "con `programmazione_mensile_aco.py` 0.3 negli scenari con 2, 3 e 5 caselle di invio, con la taratura e a regime "
@@ -71,6 +78,21 @@ REGISTRO = [("0.11", "2/12/2026", "decisione di Fabio (D-27 di Accesso Civico On
              "richiesta, numeri e calendario stimato da `campagne_accesso_civico_ict.py` 0.1 (#86)")]
 
 
+def ultima_data(data, rel):
+    """Data D <= data della cartella esiti/D/<rel> più recente (gli esiti di PEC e recapiti non si rifanno a ogni giro)."""
+    dd = sorted(q.parts[-1 - len(Path(rel).parts)] for q in R.glob(f"esiti/*/{rel}"))
+    dd = [d for d in dd if d <= data]
+    return dd[-1] if dd else data
+
+
+def giorni_testo(L):
+    g = L.get("giorni_invio", list(range(7)))
+    base = "7 giorni su 7" if len(g) == 7 else ("lunedì-venerdì" if list(g) == [0, 1, 2, 3, 4] else f"giorni {g}")
+    esc = [t for t, k in (("festivi", L.get("escludi_festivi", True)), ("vigilie di festivi", L.get("niente_vigilia_festivi")),
+                          (f"{L['pausa_agosto'][0][-2:]}-{L['pausa_agosto'][1][-2:]} agosto" if L.get("pausa_agosto") else "", L.get("pausa_agosto"))) if k]
+    return base + (", esclusi " + ", ".join(esc) if esc else ", senza esclusioni (festivi, vigilie e agosto sono opzioni spente)")
+
+
 def cai_tetto(cas):
     """Tetto giornaliero di una casella nella sua finestra (SCH-R42 di Accesso Civico Online), come le verifiche."""
     h = cas.get("finestra_ore", 3)
@@ -116,7 +138,7 @@ Come si conta (scelte dichiarate, da confermare da Fabio):
 
 - **documento** = un tipo di documento per un contratto (CIG); per la campagna A, che non chiede per CIG, un tipo di documento per un'iniziativa (convenzione o accordo quadro). Una richiesta con 3 tipi e 10 CIG conta 30 documenti;
 - **regola del primo documento** (proposta, riproducibile): {'; '.join(P['regola_primo_documento'])};
-- i {P['intervallo_giorni_per_ente']} giorni sono **giorni di calendario contati dall'invio** della richiesta precedente (non dalla consegna); se il giorno cade in un giorno senza invii (fine settimana, vigilia di festivo, 5-25 agosto) si va al primo giorno utile;
+- i {P['intervallo_giorni_per_ente']} giorni sono **giorni di calendario contati dall'invio** della richiesta precedente (non dalla consegna); con l'invio 7 giorni su 7 (decisione di Fabio del 3/12/2026) non ci sono giorni senza invii; se si attivano le esclusioni opzionali (festivi, vigilie, agosto) si va al primo giorno utile;
 - una richiesta appartiene a una sola campagna di [Accesso Civico Online]({ACO}) (un ente compare una volta per campagna): le richieste aggregate sono quelle della sezione precedente, senza mescolare campagne; il primo giro perde il documento già chiesto con la singola;
 - caselle del richiedente (**decisione di Fabio del 2/12/2026**, D-27 di Accesso Civico Online): {P['casella']['caselle']} caselle PEC economiche di invio più {P['casella'].get('caselle_ricezione', 0)} di ricezione; ogni casella di invio parte dalla taratura ({P['casella']['taratura']['inizio'] if P['casella'].get('taratura') else '—'} invii al giorno) e sale fino a {n(pm['tetto_giorno_casella'])} al giorno [S] nelle 24 ore ([limiti dei gestori PEC](https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html)); rampa {'/'.join(map(str, P['limiti']['rampa_campagna']))} al giorno per campagna, con le richieste singole di ogni campagna come campagna a sé;
 - quando la casella non basta, ogni giorno passa prima l'ente con **più richieste ancora da inviare** (così la coda lunga non slitta), poi l'ordine delle campagne;
@@ -218,6 +240,167 @@ Esiti: [CSV per ente](/dati/accesso-civico/programmazione-mensile-enti.csv) (cf,
 """)
 
 
+PROCONTRO = {
+    "S0": ("carico leggero e prevedibile: una richiesta al mese, al massimo 50 documenti (10 CIG per 5 tipi)",
+           "non rispetta il vincolo: gli enti con più di 4 richieste finiscono oltre il mese 4, l'ultimo al mese {mese_finale}"),
+    "S1": ("tutto chiesto nel dettaglio, poche richieste per ente",
+           "richieste enormi (fino a {max_documenti_richiesta} documenti, {ore0}-{ore1} ore di lavoro [S]); {richieste_oltre_soglia_doc} richieste oltre 50 documenti: rischio concreto di diniego per manifesta irragionevolezza o di invito a ridefinire l'oggetto (Circolare 2/2017 § 7 lett. d); {miste} richieste mescolano campagne, cosa che Accesso Civico Online non prevede (una richiesta, una campagna); il raggruppamento per anno o per tipo di documento cambia la forma, non il carico"),
+    "S2": ("richieste leggere come oggi; motivazione: gli enti con molti contratti hanno uffici acquisti più grandi [S]",
+           "non basta: {enti_fuori} enti restano oltre il mese 4 (fine al mese {mese_finale}); fino a {max_documenti_30_giorni_ente} documenti in 30 giorni per ente, e la Circolare 2/2017 consente all'ente di valutare l'impatto cumulativo di più domande dello stesso richiedente"),
+    "S2b": ("richieste leggere; usa il minimo della piattaforma (7 giorni)",
+            "non basta: {enti_fuori} enti oltre il mese 4 (fine al mese {mese_finale}); una richiesta a settimana per mesi, fino a {max_documenti_30_giorni_ente} documenti in 30 giorni: impatto cumulativo alto"),
+    "S3": ("rispetta il vincolo chiedendo tutto ({enti_fuori} enti fuori)",
+           "richieste fino a {max_documenti_richiesta} documenti, {richieste_oltre_soglia_doc} oltre 50, fino a {max_documenti_30_giorni_ente} documenti in 30 giorni per ente; {miste} richieste miste"),
+    "S4": ("richieste leggere, entro il mese {mese_finale}; resta il {importo_oltre_soglia_coperto_in_dettaglio_pct} % dell'importo degli enti oltre soglia",
+           "non rispetta il vincolo: {cig_rinviati} CIG di {enti_fuori} enti rinviati a una fase 2 ({richieste_fase_2} richieste)"),
+    "S5": ("rispetta il vincolo con 4 richieste al massimo per ente e richieste leggere; nel dettaglio il {importo_oltre_soglia_coperto_in_dettaglio_pct} % dell'importo degli enti oltre soglia",
+           "{cig_coperti_solo_da_elenco} CIG coperti solo dall'«elenco»: se l'ente risponde che i documenti chiesti non esistono, per quei CIG non si ottiene nulla; l'accesso generalizzato riguarda documenti e dati detenuti, l'ente non è tenuto a elaborarne di nuovi [R: Linee guida ANAC 1309/2016 § 4.2, da verificare]"),
+    "S6": ("richieste leggere, entro il mese {mese_finale}; nel dettaglio il {importo_oltre_soglia_coperto_in_dettaglio_pct} % dell'importo degli enti oltre soglia",
+           "non rispetta il vincolo: {cig_rinviati} CIG di {enti_fuori} enti rinviati a una fase 2"),
+    "S7": ("rispetta il vincolo ({enti_fuori} enti fuori), richieste leggere, al massimo {max_richieste_ente} per ente; nel dettaglio il {importo_oltre_soglia_coperto_in_dettaglio_pct} % dell'importo degli enti oltre soglia; l'elenco copre gli altri {cig_coperti_solo_da_elenco} CIG",
+           "due richieste al mese agli enti oltre soglia (fino a {max_documenti_30_giorni_ente} documenti in 30 giorni): impatto cumulativo da motivare; stessi limiti dell'«elenco» di S5"),
+}
+
+
+def sezione_vincolo(w, data, prog):
+    """Vincolo dei 4 mesi (decisione di Fabio del 3/12/2026) da tools/verifiche/vincolo_4_mesi_aco.py."""
+    p = R / f"esiti/{data}/accesso-civico/vincolo-4-mesi/riepilogo.json"
+    if not p.exists():
+        return
+    v = json.loads(p.read_text(encoding="utf-8"))
+    P, a, sc, c = v["parametri"], v["attuale"], v["scenari"], v["criticita"]
+    S = {x["nome"].split()[0]: x for x in sc}
+    pct_ = lambda x, t: pc(100 * x / t) if t else "0"  # noqa: E731
+    pm = P["richieste_nei_4_mesi_per_intervallo"]
+    w(f"""## Vincolo dei 4 mesi: scenari e criticità {{#vincolo-4-mesi}}
+
+**Decisione di Fabio del 3/12/2026:** entro **4 mesi** dall'inizio si invia **tutto**, cioè tutte le richieste di tutte le campagne. Con mese = {P['mese_giorni']} giorni, sono {P['giorni_vincolo']} giorni: dal {data_it(P['inizio_ipotetico'])} al {data_it(P['fine_vincolo'])} (data di inizio ipotetica). Stesse regole di sopra: {giorni_testo(prog['limiti'])}, {P['casella']['caselle']} caselle di invio di gestori diversi più {P['casella'].get('caselle_ricezione', 1)} di sola ricezione, taratura da {P['casella']['taratura']['inizio']} invii al giorno per casella a ritmo costante, rampa per campagna. Calcolo: `tools/verifiche/vincolo_4_mesi_aco.py` {v['versione']}; nessuna richiesta è stata inviata.
+
+**Ritmo costante della taratura, verificato sul software** (decisione di Fabio del 3/12/2026; Accesso Civico Online, [spec 04](https://hermescenter.github.io/accessociviconline/spec/04-campagne-scheduler.html) SCH-R02.6 e LIM-07/LIM-08, [spec 02](https://hermescenter.github.io/accessociviconline/spec/02-pec.html) PEC-R05d, D-29): lo scheduler gira ogni 5 minuti (288 giri nelle 24 ore) e la quota di ogni giro non supera 1,2 × tetto del giorno / 288, dove il tetto è il minimo fra rampa, limite di campagna e capacità del pool; le caselle ricevono gli invii in proporzione alla loro capacità. Con 50 invii al giorno per casella vuol dire circa un invio ogni 29 minuti per casella, tutto il giorno; un avvio a metà giornata o una pausa **non** si recuperano con una raffica. La taratura conta il giorno «provato» sul giorno di calendario (invii ≥ 80 % del limite, senza segnali) e solo allora alza il limite del 25 %; al primo segnale torna all'ultimo valore sicuro. Prima della D-29 la quota del giorno poteva essere recuperata a raffica dopo un avvio tardivo: corretto con test nel commit `123112d` di Accesso Civico Online.
+
+### Situazione attuale: quanto sfora
+
+Con la regola «prima singola, poi una aggregata ogni {P['intervallo_giorni_per_ente']} giorni» un ente riceve al massimo **{pm['30']} richieste in 4 mesi**: l'ultima richiesta singola parte il giorno {P['ultima_singola_giorno']} (con {P['margine_giorni']} giorni di margine, la quarta cade entro il giorno {P['ultima_singola_giorno'] + P['margine_giorni'] + 3 * P['intervallo_giorni_per_ente']}). Ogni ente con più di {pm['30']} richieste sfora: sono gli **enti oltre soglia**.
+
+| | totale | entro il mese 4 | **oltre il mese 4** | % oltre |
+|---|---|---|---|---|
+| enti | {n(a['enti'])} | {n(a['enti'] - a['enti_fuori'])} | **{n(a['enti_fuori'])}** | {pct_(a['enti_fuori'], a['enti'])} |
+| richieste (PEC) | {n(a['richieste'])} | {n(a['richieste'] - a['richieste_fuori'])} | **{n(a['richieste_fuori'])}** | {pct_(a['richieste_fuori'], a['richieste'])} |
+| documenti | {n(a['documenti'])} | {n(a['documenti'] - a['documenti_fuori'])} | **{n(a['documenti_fuori'])}** | {pct_(a['documenti_fuori'], a['documenti'])} |
+
+Gli enti oltre soglia sono {n(a['enti_oltre_soglia'])}: pochi enti, ma con {n(a['richieste_enti_oltre_soglia'])} richieste, {n(a['documenti_enti_oltre_soglia'])} documenti ({pct_(a['documenti_enti_oltre_soglia'], a['documenti'])} % del totale) e {mi(a['importo_enti_oltre_soglia'])} M€ di CIG su {mi(a['importo'])} ({pct_(a['importo_enti_oltre_soglia'], a['importo'])} %). Ultimo invio con la regola attuale: **{data_it(a['fine'])}, mese {a['mese_finale']}**. Per categoria: {', '.join(f'{k} {n(x)}' for k, x in sorted(a['oltre_soglia_per_categoria'].items(), key=lambda kv: -kv[1]))}.
+
+| mese | dal | al | enti | PEC | documenti |
+|---|---|---|---|---|---|""")
+    for m in a["per_mese"][:6]:
+        w(f"| {m['mese']} | {data_it(m['dal'])} | {data_it(m['al'])} | {n(m['enti'])} | {n(m['pec'])} | {n(m['documenti'])} |")
+    rest = a["per_mese"][6:]
+    if rest:
+        w(f"| {rest[0]['mese']}-{rest[-1]['mese']} | {data_it(rest[0]['dal'])} | {data_it(rest[-1]['al'])} | da {rest[0]['enti']} a {rest[-1]['enti']} al mese | {n(sum(m['pec'] for m in rest))} | {n(sum(m['documenti'] for m in rest))} |")
+    w("""
+| categoria | enti | richieste | documenti | enti oltre il mese 4 | richieste oltre | documenti oltre |
+|---|---|---|---|---|---|---|""")
+    for k, x in sorted(a["per_categoria"].items(), key=lambda kv: -kv[1]["documenti_fuori"]):
+        w(f"| {k} | {n(x['enti'])} | {n(x['richieste'])} | {n(x['documenti'])} | {n(x['enti_fuori'])} | {n(x['richieste_fuori'])} | {n(x['documenti_fuori'])} |")
+    w(f"""
+Il carico non è uniforme: la sanità ha {n(a['per_categoria'].get('sanità', {}).get('enti_fuori', 0))} enti oltre soglia su {n(a['per_categoria'].get('sanità', {}).get('enti', 0))}. Istogramma delle richieste per ente (richieste: enti): {', '.join(f'{k}: {n(x)}' for k, x in a['istogramma_richieste_per_ente'].items())}.
+
+### Scenari che rispettano i 4 mesi
+
+Ogni scenario cambia la regola **solo per gli enti oltre soglia**; gli altri {n(a['enti'] - a['enti_oltre_soglia'])} enti restano come oggi (singola, poi una al mese). Tutti gli scenari sono simulati con le stesse caselle, la taratura e la rampa. **Carico per richiesta [S]:** documenti × {P['minuti_per_documento_S'][0]}-{P['minuti_per_documento_S'][1]} minuti (trovare l'atto, valutare omissis e limiti dell'art. 5-bis, inviare): ipotesi nostra, non misurata. La [Circolare FOIA 2/2017](https://docs.italia.it/italia/funzione-pubblica/foia-circolare2-docs/) (§ 7 lett. d, letta sul testo archiviato, sha256 `3795d479…`) [V] chiede di valutare la ragionevolezza con l'attività di elaborazione, le risorse «da quantificare in rapporto al numero di ore di lavoro per unità di personale» e la rilevanza dell'interesse; ammette il diniego solo per un onere che comprometta il buon andamento, dopo aver proposto al richiedente di ridefinire la domanda, e consente di valutare **l'impatto cumulativo** di più domande dello stesso soggetto in un periodo limitato. Riferimento per «richiesta leggera»: {P['soglia_documenti_richiesta']} documenti, il massimo per richiesta già deciso da Fabio (10 CIG per 5 tipi).
+
+| scenario | regola per gli enti oltre soglia | richieste | documenti chiesti uno per uno | max richieste per ente | richiesta più pesante (documenti, ore [S]) | richieste oltre {P['soglia_documenti_richiesta']} documenti | max documenti in 30 giorni per ente | mese dell'ultimo invio | enti oltre il mese 4 o rinviati | documenti oltre o rinviati | importo degli enti oltre soglia chiesto nel dettaglio |
+|---|---|---|---|---|---|---|---|---|---|---|---|""")
+    for x in sc:
+        w(f"| **{x['nome']}** | {x['descrizione']} | {n(x['richieste'])} | {n(x['documenti'])} | {x['max_richieste_ente']} | {n(x['max_documenti_richiesta'])} ({pc(x['ore_richiesta_piu_pesante'][0])}-{pc(x['ore_richiesta_piu_pesante'][1])} h; {x['ente_richiesta_piu_pesante']}) | {n(x['richieste_oltre_soglia_doc'])} | {n(x['max_documenti_30_giorni_ente'])} | {x['mese_finale']} | {n(x['enti_fuori'])} | {n(x['documenti_fuori'])} | {pc(x['importo_oltre_soglia_coperto_in_dettaglio_pct'])} % |")
+    w(f"""
+La richiesta da {n(S['S0']['max_documenti_richiesta'])} documenti di {S['S0']['ente_richiesta_piu_pesante']} è della campagna A (documenti per iniziativa, non per CIG) e resta uguale in tutti gli scenari. «Elenco» = una richiesta di **{P['documenti_richiesta_elenco']} documenti che l'ente già detiene** e che elencano i suoi contratti e servizi cloud: piano triennale ICT o piano di migrazione al cloud, inventario dei servizi cloud in uso, registro dei contratti o tabelle dell'art. 1 c. 32 l. 190/2012; i CIG «solo nell'elenco» non hanno una richiesta di documenti propria.
+
+**Pro e contro** (i numeri sono quelli della tabella):
+""")
+    for k, x in S.items():
+        if k in PROCONTRO:
+            pro, contro = PROCONTRO[k]
+            d = dict(x, ore0=pc(x['ore_richiesta_piu_pesante'][0]), ore1=pc(x['ore_richiesta_piu_pesante'][1]),
+                     importo_oltre_soglia_coperto_in_dettaglio_pct=pc(x['importo_oltre_soglia_coperto_in_dettaglio_pct']),
+                     cig_rinviati=n(x['cig_rinviati']), cig_coperti_solo_da_elenco=n(x['cig_coperti_solo_da_elenco']),
+                     max_documenti_richiesta=n(x['max_documenti_richiesta']), richieste_fase_2=n(x['richieste_fase_2']))
+            w(f"- **{x['nome']}.** Pro: {pro.format(**d)}. Contro: {contro.format(**d)}.")
+    fst = ""
+    jt = R / f"esiti/{data}/rendiconti-soggetti/trenitalia.json"
+    if jt.exists():
+        rt = json.loads(jt.read_text(encoding="utf-8"))
+        ag = [x for x in rt.get("aggiudicatari", []) if "FSTECHNOLOGY" in x[0].upper()]
+        if ag:
+            fst = (f"Dal [rendiconto automatico](/rendiconti/soggetti/trenitalia/): dei suoi {n(rt['cig_ict'])} CIG ICT nella misura "
+                   f"({mi(rt['importo_netto'])} M€), {n(ag[0][1])} per {mi(ag[0][2])} M€ sono aggiudicati a **FSTechnology**, società ICT "
+                   f"del gruppo; i maggiori sono «contratti applicativi» annuali (tabella dei contratti di importo maggiore nel rendiconto).")
+    s7 = S.get("S7", {})
+    ok = [k for k, x in S.items() if x["enti_fuori"] == 0]
+    leggeri = [k for k in ok if S[k]["richieste_oltre_soglia_doc"] <= S["S0"]["richieste_oltre_soglia_doc"]]
+    no = [k for k, x in S.items() if x["enti_fuori"] > 0 and k != "S0"]
+    w(f"""
+**Rispettano il vincolo** (nessun ente oltre il mese 4 né rinviato): {', '.join(ok)}; di questi senza richieste più pesanti di oggi: {', '.join(leggeri)}. **Non lo rispettano:** {', '.join(f"{k} ({S[k]['enti_fuori']} enti)" for k in no)}.
+
+**Proposta per Fabio: S7** (intervallo di 15 giorni, richiesta «elenco» e contratti di importo maggiore nel dettaglio, solo per gli enti oltre soglia): tutto parte entro il mese {s7.get('mese_finale')}, ogni ente riceve al massimo {s7.get('max_richieste_ente')} richieste da al massimo {P['soglia_documenti_richiesta']} documenti (salvo la richiesta A di Consip), e nel dettaglio resta il {pc(s7.get('importo_oltre_soglia_coperto_in_dettaglio_pct', 0))} % dell'importo degli enti oltre soglia. L'alternativa più prudente sul carico è **S5** (stesso schema con l'intervallo di 30 giorni: al massimo 4 richieste, una al mese, ma nel dettaglio solo il {pc(S['S5']['importo_oltre_soglia_coperto_in_dettaglio_pct'])} %). S3 rispetta il vincolo solo con richieste da centinaia di documenti. La scelta per gli enti anomali resta a Fabio, caso per caso (sotto).
+
+Esempio concreto (Trenitalia, {n(c['trenitalia']['cig'])} CIG): oggi {c['trenitalia']['richieste']} richieste fino al mese {c['trenitalia']['mese_finale']}; con S7 {c['trenitalia']['esiti'].get('S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto', {}).get('richieste', '—')} richieste in 4 mesi (singola, elenco, 5 da 10 CIG con i contratti più grandi) e {n(c['trenitalia']['esiti'].get('S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto', {}).get('cig_solo_elenco', 0))} CIG solo nell'elenco; con S1 4 richieste, ma una da {n(c['trenitalia']['esiti'].get('S1 (i) aggregazione', {}).get('max_doc', 0))} documenti.
+
+### Criticità e anomalie da decidere caso per caso
+
+Per ogni gruppo: i dati e una **proposta per Fabio** di strategia (analisi apposita, richiesta su misura, rendiconto automatico dai dati pubblici).
+
+**1. Trenitalia.** {n(c['trenitalia']['cig'])} CIG nelle campagne (voci per campagna: {', '.join(f'{k} {n(x)}' for k, x in c['trenitalia']['unita_per_campagna'].items())}), {mi(c['trenitalia']['importo'])} M€, {c['trenitalia']['richieste']} richieste e {n(c['trenitalia']['documenti'])} documenti con la regola attuale. Ambito: inclusa con rischio alto di diniego (segue FS Italiane). {fst} **Proposta:** S7 con una richiesta su misura al posto dei documenti per CIG: i contratti applicativi con FSTechnology (uno per anno) e l'elenco dei servizi cloud acquistati tramite FSTechnology; rendiconto automatico pubblicato in ogni caso; un diniego per ambito si registra (R93) e chiude la sequenza.
+
+**2. Coda lunga: i 20 enti con più richieste.**
+
+| ente | categoria | campagne | CIG | M€ | richieste oggi | documenti | ultimo mese oggi | S7: richieste | S7: CIG nel dettaglio | S7: CIG solo nell'elenco |
+|---|---|---|---|---|---|---|---|---|---|---|""")
+    k7 = "S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto"
+    for x in c["coda_lunga"]:
+        e7 = x["esiti"].get(k7, {})
+        w(f"| {x['ente']} | {CAT.get(x['categoria'], x['categoria'])} | {x['campagne']} | {n(x['cig'])} | {mi(x['importo'])} | {x['richieste']} | {n(x['documenti'])} | {x['mese_finale']} | {e7.get('richieste', '—')} | {n(x['cig'] - e7.get('cig_solo_elenco', 0)) if e7 else '—'} | {n(e7.get('cig_solo_elenco', 0)) if e7 else '—'} |")
+    w("""
+**Proposta:** S7 per tutti; per le aziende sanitarie (6 dei primi 20, quasi tutti CIG incerti della campagna D) un'**analisi apposita** prima dell'invio: molti CIG incerti di un'azienda sanitaria sono rinnovi o lotti della stessa gara, e una richiesta per gara al posto che per CIG riduce il carico; per Consip la campagna A resta a sé (centrale di committenza, documenti per iniziativa).
+
+**3. Società «inclusa con rischio alto» e altre società dell'[analisi giuridica](/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/).**
+
+| società | conclusione | rischio di diniego | CIG nelle campagne | M€ | richieste oggi | documenti |
+|---|---|---|---|---|---|---|""")
+    for x in sorted(c["analisi_giuridica"], key=lambda x: (x["conclusione"] != "inclusa-rischio-alto", -x["importo"])):
+        if x["conclusione"] == "esclusa":
+            w(f"| {x['denominazione'] or x['ente']} | esclusa | – | {n(x.get('voci_escluse', 0))} voci escluse | {mi(x.get('importo_escluso', 0))} | – | – |")
+        else:
+            w(f"| {x['denominazione'] or x['ente']} | {x['conclusione']} | {x['rischio_diniego']} | {n(x['cig'])} | {mi(x['importo'])} | {x['richieste']} | {n(x['documenti'])} |")
+    w(f"""
+**Proposta:** per le «inclusa con rischio alto» (Gruppo FS, ANAS, Veritas, SEA, AGSM AIM, TEA, ESTRA) la sequenza normale con le basi in subordine già nel blocco «Ambito di applicazione»; per la **RAI** (rischio molto alto: precedente specifico) solo la richiesta singola come prova, e le altre solo se non c'è diniego per ambito; per tutte un **rendiconto automatico** ([RAI](/rendiconti/soggetti/rai/), [Trenitalia](/rendiconti/soggetti/trenitalia/)). Le escluse (CDP, SACE, Alperia, Dolomiti Energia, Alto Garda Servizi, Trenord, Aeroporti di Roma) non ricevono richieste: rendiconto automatico ([CDP](/rendiconti/soggetti/cassa-depositi-e-prestiti/)).
+
+**4. Esclusi dall'accesso civico** (scarti delle campagne, {n(c['esclusi_totale'])} enti; lacune dei dati a parte):
+
+| motivo | enti | voci | M€ |
+|---|---|---|---|""")
+    for k, x in sorted(c["esclusi_per_motivo"].items(), key=lambda kv: -kv[1]["importo"]):
+        w(f"| {k} | {n(x['enti'])} | {n(x['voci'])} | {mi(x['importo'])} |")
+    w("""
+| i 12 esclusi di importo maggiore | motivo | campagne | voci | M€ |
+|---|---|---|---|---|""")
+    for x in c["esclusi"][:12]:
+        w(f"| {x['ente']} | {x['motivo']} | {x['campagne']} | {n(x['voci'])} | {mi(x['importo'])} |")
+    w(f"""
+Per le voci della campagna A l'importo è il valore dell'iniziativa (convenzione o accordo quadro, contato una volta), non la spesa dell'ente: per Hera è quasi tutto di un'iniziativa A. La tabella delle esclusioni nella sezione «Perimetro» conta invece l'importo una volta per voce.
+
+**Proposta:** quotate e controllate di quotate (Hera, ENAV, CDP, Poste, Aeroporti di Roma, ENI, IREN, ACEA…): **rendiconto automatico** e, dove la spesa passa per una convenzione o un accordo quadro, accesso civico verso la centrale di committenza o l'amministrazione vigilante; «nessuna prova di controllo pubblico» e «gestore senza prova»: **analisi apposita dell'ambito soggettivo**, perché fra gli esclusi ci sono anomalie evidenti (per esempio l'Archivio centrale dello Stato, istituto del Ministero della cultura [S], da ricondurre all'ente di appartenenza; Croce Rossa Italiana, da classificare); ogni esclusione resta registrata (R93). Elenco completo: `esiti/{data}/accesso-civico/vincolo-4-mesi/esclusi.csv`.
+
+**5. Enti ancora senza PEC:** {n(len(c['senza_pec']))} enti, {n(sum(x['richieste'] for x in c['senza_pec']))} richieste. I primi per importo: {'; '.join(f"{x['ente']} ({x['cig']} CIG, {mi(x['importo'])} M€)" for x in c['senza_pec'][:8])}. **Proposta:** domicilio digitale dal registro delle imprese consultato a mano (INI-PEC chiede un CAPTCHA, che non risolviamo) e registrato come voce `manuale`; in mancanza, la richiesta all'email ordinaria è valida (art. 65 CAD, Circolare 2/2017) ma senza ricevuta di consegna. Elenco: `esiti/{data}/accesso-civico/vincolo-4-mesi/senza-pec.csv`.
+
+### Proposta: rendiconti automatici per soggetto
+
+Per ogni soggetto che si sottrae alla trasparenza (quotate e controllate escluse, società con rischio alto di diniego, enti che non pubblicano) un **rendiconto generato in automatico dai dati già nostri** e ripubblicato a ogni giro: CIG e importi BDNCP nell'imbuto, aggiudicatari, stato e giurisdizione cloud, pubblicità su PVL e Amministrazione trasparente, esito dell'ambito soggettivo con le fonti, posto nelle campagne. Prototipi: [Trenitalia](/rendiconti/soggetti/trenitalia/), [RAI](/rendiconti/soggetti/rai/), [Cassa depositi e prestiti](/rendiconti/soggetti/cassa-depositi-e-prestiti/) ([elenco](/rendiconti/soggetti/)); generatore `tools/verifiche/rendiconti_soggetti.py`, soggetti in `config/rendiconti-soggetti.yaml`. Estensione a tutti i soggetti: [#90](https://github.com/mxmap-it/analisi-spesa-ict/issues/90). Non sostituisce la richiesta: dice che cosa si sa già e che cosa manca.
+
+Esiti: `esiti/{data}/accesso-civico/vincolo-4-mesi/` con `riepilogo.json`, `scenari.csv`, `enti-oltre-soglia.csv` (una riga per ente oltre soglia con l'esito in ogni scenario), `esclusi.csv`, `senza-pec.csv`.
+""")
+
+
 def main():
     data = sys.argv[1] if len(sys.argv) > 1 else dt.date.today().isoformat()
     rie = json.loads((R / f"esiti/{data}/accesso-civico/campagne/riepilogo.json").read_text(encoding="utf-8"))
@@ -258,6 +441,12 @@ gruppo: documenti
 - **consorzi di bonifica dentro** come enti pubblici economici (art. 2-bis c. 2 lett. a), natura pubblica stabilita dalla legge ([perché prima erano in dubbio](/progetto/ambito-soggettivo-accesso-civico/#consorzi-di-bonifica));
 - la **PEC degli enti che ne sono privi** si cerca con una procedura riproducibile, con prova di ogni indirizzo ([PEC da trovare](#pec-degli-enti-che-ne-sono-privi)).
 
+**Decisioni di Fabio del 3/12/2026:**
+
+- **invio 7 giorni su 7, nelle 24 ore**: festivi, vigilie e agosto non sono più esclusi di default (restano opzioni);
+- prima campagna con **1 casella di sola ricezione e 3 caselle di invio di gestori diversi**; la taratura misura i limiti inviando a **ritmo costante** (invii distribuiti in modo uniforme nelle 24 ore al valore corrente, poi aumento graduale);
+- **vincolo: entro 4 mesi dall'inizio si invia tutto** (tutte le richieste di tutte le campagne). Con la regola attuale non ci si sta: [scenari e criticità](#vincolo-4-mesi), con la scelta per gli enti anomali lasciata a Fabio.
+
 Le campagne gireranno sull'istanza di [Accesso Civico Online]({ACO}) sul server, con il [modello generico di richiesta]({MODELLO}) (accesso civico generalizzato, art. 5 c. 2 d.lgs. 33/2013) e, per ogni campagna, il **blocco di categoria** riportato sotto. Lo strumento che le prepara si ferma alla prova a secco: [dall'osservatorio a una campagna](/progetto/accesso-civico-campagne/).
 
 ## Le cinque campagne in breve
@@ -282,7 +471,7 @@ Simulazione giorno per giorno dal **{data_it(str(prog['inizio_ipotetico']))}** (
 - al massimo **1 richiesta ogni {L['giorni_fra_richieste_per_ente']} giorni per ente**, contando tutte le campagne;
 - al massimo **{L['max_tipi_documento_per_richiesta']} tipi di documento e {L['max_cig_per_richiesta']} CIG per richiesta**, e un ente compare **una volta per campagna**: oltre i primi {L['max_cig_per_richiesta']} CIG servono «giri» successivi (una campagna di Accesso Civico Online per giro);
 - {"nessun limite per gestore o dominio PEC (decisione di Fabio del 2/12/2026)" if not L.get('invii_giorno_dominio_pec') else f"al massimo {L['invii_giorno_dominio_pec']} invii al giorno verso lo stesso dominio PEC"}; rampa {'/'.join(map(str, L['rampa_campagna']))} invii al giorno per campagna; caselle del richiedente: {prog['casella']['caselle']} di invio con tetto di {n(cai_tetto(prog['casella']))} invii al giorno ciascuna a regime [S] (decisione di Fabio D-27: più caselle economiche con limiti misurati, [limiti dei gestori PEC](https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html));
-- solo lunedì-venerdì, invii distribuiti nelle 24 ore (decisione di Fabio D-27), niente vigilie di festivi né 5-25 agosto.
+- {giorni_testo(L)}; invii distribuiti nelle 24 ore (decisioni di Fabio D-27 del 2/12/2026 e del 3/12/2026).
 
 Due scenari per i giri successivi allo stesso ente: **minimo** ({prog['scenari']['minimo']} giorni, la sola regola della piattaforma) e **prudente** ({prog['scenari']['prudente']} giorni: si aspetta la risposta, 30 giorni per legge, prima del giro successivo).
 
@@ -296,6 +485,7 @@ Nello scenario prudente la fine dipende dai giri verso pochi enti (Trenitalia): 
 Il collo di bottiglia non è la casella ma la **coda dei singoli enti** con molti contratti: un'azienda sanitaria con decine di CIG incerti riceve una richiesta a settimana per mesi. I domini PEC più carichi (solo informazione: nessun limite per dominio): {', '.join(f'{d} ({n(k)})' for d, k in rie['domini_pec_piu_carichi'][:6])}.
 """)
     sezione_mensile(w, data, prog, rie)
+    sezione_vincolo(w, data, prog)
     for cid, c in rie["campagne"].items():
         y = camps[cid]
         m = y["modello_richiesta"]
@@ -375,7 +565,8 @@ Enti con almeno una richiesta, per base: {', '.join(f'{k} {n(v)}' for k, v in pe
     for k, v in pe["lacune_dei_dati"].items():
         w(f"| {k} | {n(v['unita'])} | {n(v['enti'])} | {mi(v['importo'])} |")
     w("")
-    pp = R / f"esiti/{data}/accesso-civico/pec/riepilogo.json"
+    dpec = ultima_data(data, "accesso-civico/pec/riepilogo.json")
+    pp = R / f"esiti/{dpec}/accesso-civico/pec/riepilogo.json"
     if pp.exists():
         pc = json.loads(pp.read_text(encoding="utf-8"))
         w(f"""## PEC degli enti che ne sono privi
@@ -396,9 +587,10 @@ Ogni pagina letta è archiviata (sha256). **[V] verificata**: PEC di IndicePA pe
 """ + "\n".join(f"| di cui {k} | {n(v)} |" for k, v in pc['per_livello'].items()) + f"""
 | **ancora mancanti** | **{n(pc['mancanti'])}** ({n(pc['mancanti_richieste'])} richieste) |
 
-Esiti delle visite ai siti: {', '.join(f"{k} {n(v)}" for k, v in pc['esiti_visite'].items())}. Tabella usata dalle campagne: `dati/accesso-civico/pec-enti.csv` (una riga per ente, con URL, data, sha256, livello, metodo e attendibilità); tutti i bersagli con l'esito: `esiti/{data}/accesso-civico/pec/esiti.csv`. INI-PEC e registro delle imprese non consultabili senza CAPTCHA sono una richiesta in [raccomandazioni](/progetto/raccomandazioni/) (R94).
+Esiti delle visite ai siti: {', '.join(f"{k} {n(v)}" for k, v in pc['esiti_visite'].items())}. Tabella usata dalle campagne: `dati/accesso-civico/pec-enti.csv` (una riga per ente, con URL, data, sha256, livello, metodo e attendibilità); tutti i bersagli con l'esito: `esiti/{dpec}/accesso-civico/pec/esiti.csv`. INI-PEC e registro delle imprese non consultabili senza CAPTCHA sono una richiesta in [raccomandazioni](/progetto/raccomandazioni/) (R94).
 """)
-    rp = R / f"esiti/{data}/accesso-civico/recapiti/riepilogo.json"
+    drec = ultima_data(data, "accesso-civico/recapiti/riepilogo.json")
+    rp = R / f"esiti/{drec}/accesso-civico/recapiti/riepilogo.json"
     if rp.exists():   # recapiti (tools/verifiche/recapiti_pec.py): instradamenti e controlli sopra la ricerca delle PEC
         rc = json.loads(rp.read_text(encoding="utf-8"))
         ip = rc["indicepa_senza_pec"]
@@ -420,7 +612,7 @@ Controlli su ogni indirizzo: sintassi, record MX del dominio, **gestore PEC noto
 """ + "\n".join(f"| di cui {k} | {n(v)} |" for k, v in rc['per_strada_tipo_livello'].items()) + f"""
 | **senza recapito** | **{n(rc['senza_recapito'])}** ({n(rc['senza_recapito_richieste'])} richieste) |
 
-Gli uffici «includere-ente-di-appartenenza» dell'ambito soggettivo (articolazioni di una PA con codice fiscale proprio) **entrano dalla 0.8**: la richiesta è intestata all'ente di appartenenza e va all'ufficio che detiene gli atti di gara, alla PEC della sua AOO in IndicePA (art. 5 c. 3 lett. a d.lgs. 33/2013; [analisi](/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/#uffici)); i recapiti [R] si controllano a mano prima dell'invio. Senza recapito, con il motivo: `esiti/{data}/accesso-civico/recapiti/mancanti.csv`; tutti i candidati con i controlli: `candidati.csv`. In IndicePA {n(ip['senza_pec'])} amministrazioni su {n(ip['amministrazioni'])} non hanno un indirizzo di tipo PEC; {n(ip['con_indirizzo_altro_su_gestore_pec'])} di queste hanno una PEC registrata come «Altro» (raccomandazione ad AgID R95).
+Gli uffici «includere-ente-di-appartenenza» dell'ambito soggettivo (articolazioni di una PA con codice fiscale proprio) **entrano dalla 0.8**: la richiesta è intestata all'ente di appartenenza e va all'ufficio che detiene gli atti di gara, alla PEC della sua AOO in IndicePA (art. 5 c. 3 lett. a d.lgs. 33/2013; [analisi](/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/#uffici)); i recapiti [R] si controllano a mano prima dell'invio. Senza recapito, con il motivo: `esiti/{drec}/accesso-civico/recapiti/mancanti.csv`; tutti i candidati con i controlli: `candidati.csv`. In IndicePA {n(ip['senza_pec'])} amministrazioni su {n(ip['amministrazioni'])} non hanno un indirizzo di tipo PEC; {n(ip['con_indirizzo_altro_su_gestore_pec'])} di queste hanno una PEC registrata come «Altro» (raccomandazione ad AgID R95).
 """)
     q = rie["code_per_ente"]
     w(f"""## Code per ente
@@ -452,6 +644,8 @@ nice .venv/bin/python tools/accesso_civico/pec_enti.py {data}                  #
 nice .venv/bin/python tools/verifiche/recapiti_pec.py {data}                  # recapiti: unità IndicePA, ente padre, successore, MX
 nice .venv/bin/python tools/verifiche/campagne_accesso_civico_ict.py {data}   # numeri, code, calendario
 nice .venv/bin/python tools/verifiche/programmazione_mensile_aco.py {data}     # prima singola, poi una al mese
+nice .venv/bin/python tools/verifiche/vincolo_4_mesi_aco.py {data}            # vincolo dei 4 mesi: situazione, scenari, criticità
+nice .venv/bin/python tools/verifiche/rendiconti_soggetti.py {data}                       # rendiconti automatici per soggetto
 python3 tools/pagina_campagne_ict.py {data}                                    # questa pagina
 .venv/bin/python tools/accesso_civico/campagna_aco.py --campagna cmp-ict-c-psn-progetti --sotto c1-centrali --solo-costruisci
 ```

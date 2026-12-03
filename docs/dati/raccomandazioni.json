@@ -1708,5 +1708,23 @@
   "prova": "https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html (tabella per gestore e piano con URL e sha256 dei documenti)",
   "file_prova": "",
   "rif": "#86, hermescenter/accessociviconline#6"
+ },
+ {
+  "id": "R97",
+  "titolo": "Manca un inventario pubblico, per ente, dei servizi cloud in uso con contratto (CIG), fornitore e luogo dei dati: senza, misurare la spesa cloud richiede decine di migliaia di documenti chiesti uno per uno",
+  "destinatario": "AgID e Dipartimento per la trasformazione digitale (Piano triennale per l'informatica nella PA); ACN (regolamento sui servizi cloud); amministrazioni e società in controllo pubblico",
+  "destinatari_norm": "ACN; AgID; DTD; Enti e stazioni appaltanti",
+  "temi": "Trasparenza art. 9 / Amministrazione trasparente; Accesso civico; Cloud, ACN e PSN; Dati aperti e accesso ai dataset",
+  "tipo": "dati-mancanti",
+  "stato": "proposta",
+  "stato_esteso": "proposta (3/12/2026), dai numeri del vincolo dei 4 mesi; nessuna richiesta inviata",
+  "inviata": "no",
+  "data": "2026-12-03",
+  "richiesta": "Pubblicare, nella sezione Amministrazione trasparente o come dato aperto, l'inventario dei servizi cloud in uso (servizio, fornitore, qualificazione ACN, giurisdizione e luogo dei dati, CIG del contratto, importo annuo), aggiornato ogni anno; in subordine renderlo disponibile su richiesta come documento esistente",
+  "perche_serve": "Un inventario per ente sostituisce migliaia di richieste di accesso civico per singolo contratto e riduce il carico per gli uffici (Circolare FOIA 2/2017 § 7 lett. d); rende ripetibile ogni anno la misura della spesa cloud per giurisdizione",
+  "evidenza": "Programmazione delle campagne di accesso civico ICT (tools/verifiche/vincolo_4_mesi_aco.py 0.1, esiti/2026-12-03/accesso-civico/vincolo-4-mesi/): 8.066 enti, 20.978 richieste, 87.642 documenti (tipo di documento per CIG); 476 enti con più di 4 richieste concentrano il 47,9 % dei documenti; con la regola di una richiesta al mese l'ultima partirebbe al mese 54 (Trenitalia, 505 CIG). Lo scenario che rispetta i 4 mesi senza richieste pesanti chiede ai 476 enti un «elenco» di documenti già esistenti (piano ICT o di migrazione al cloud, inventario dei servizi cloud, registro dei contratti) al posto di 4.745 CIG",
+  "prova": "https://analisi-spesa-ict.mxmap.it/progetto/campagne-accesso-civico-ict/#vincolo-4-mesi",
+  "file_prova": "tools/verifiche/vincolo_4_mesi_aco.py; esiti/2026-12-03/accesso-civico/vincolo-4-mesi/",
+  "rif": "#86"
  }
 ]

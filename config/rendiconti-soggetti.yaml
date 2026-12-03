@@ -1,0 +1,21 @@
+# Rendiconti automatici per soggetto (#86; proposta del 3/12/2026, PROTOTIPO).
+# Per ogni soggetto che si sottrae alla trasparenza (società quotate o controllate escluse dall'accesso civico, società
+# «inclusa con rischio alto» di diniego, enti che non pubblicano) un rendiconto generato SOLO dai dati già nostri:
+# CIG ICT e importi BDNCP nell'imbuto, aggiudicatari, stato e giurisdizione cloud, pubblicità su PVL e Amministrazione
+# trasparente, esito dell'ambito soggettivo con le fonti, posto nelle campagne di accesso civico.
+# Generatore: tools/verifiche/rendiconti_soggetti.py [DATA] -> sito/content/rendiconti/soggetti/<slug>.md, ripubblicato a ogni giro.
+# Estensione a tutti i soggetti: ticket #90. I testi «perche» sono fatti, non giudizi.
+formato: spesaict.rendiconti-soggetti/1
+versione: "0.1"
+data: 2026-12-03
+stato: prototipo
+soggetti:
+  - cf: "05403151003"
+    slug: trenitalia
+    perche: "inclusa nell'accesso civico con rischio alto di diniego (segue FS Italiane); la coda più lunga della programmazione: 54 richieste e 1.519 documenti con la regola attuale"
+  - cf: "06382641006"
+    slug: rai
+    perche: "inclusa nell'accesso civico con rischio molto alto di diniego: TAR Lazio 7333/2021 e Consiglio di Stato 2655/2022 l'hanno trattata come «quotata» anche dopo il rimborso del titolo del 2015"
+  - cf: "80199230584"
+    slug: cassa-depositi-e-prestiti
+    perche: "esclusa dall'accesso civico generalizzato: titoli emessi nel 2006 e nel 2013 ancora in circolazione su un mercato regolamentato fino al 2028-2029"

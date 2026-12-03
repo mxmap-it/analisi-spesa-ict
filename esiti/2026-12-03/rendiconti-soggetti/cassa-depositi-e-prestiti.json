@@ -1,0 +1,277 @@
+{
+ "formato": "spesaict.rendiconto-soggetto/1",
+ "versione": "0.1",
+ "data": "2026-12-03",
+ "cf": "80199230584",
+ "slug": "cassa-depositi-e-prestiti",
+ "denominazione": "Cassa depositi e prestiti S.p.A.",
+ "perche": "esclusa dall'accesso civico generalizzato: titoli emessi nel 2006 e nel 2013 ancora in circolazione su un mercato regolamentato fino al 2028-2029",
+ "ambito": {
+  "esito": "escludere",
+  "tipo": "societa-quotata-strumenti",
+  "analisi_giuridica": {
+   "conclusione": "esclusa",
+   "rischio_diniego": "-",
+   "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+   "nota": "titoli 2006 e 2013 ancora in circolazione su mercato regolamentato (XLUX): «quotata» per entrambe le letture"
+  },
+  "livello": "V"
+ },
+ "cig_ict": 892,
+ "importo_netto": 597467007,
+ "cig_fuori_misura": 10,
+ "importo_fuori_misura": 9306482,
+ "per_anno": {
+  "2022": [
+   69,
+   102205359.13
+  ],
+  "2023": [
+   112,
+   109774283.24000002
+  ],
+  "2025": [
+   214,
+   154042932.39999998
+  ],
+  "2024": [
+   207,
+   115462042.53
+  ],
+  "2020": [
+   65,
+   29737920.189999998
+  ],
+  "2021": [
+   98,
+   49804482.580000006
+  ],
+  "2026": [
+   127,
+   36439987.160000004
+  ]
+ },
+ "per_stato": {
+  "ICT non cloud (escluso certo)": [
+   752,
+   473981355.4899999
+  ],
+  "incerto (residuo)": [
+   80,
+   52049749.17000001
+  ],
+  "cloud (incluso certo)": [
+   18,
+   29396695.549999997
+  ],
+  "incerto (marchio)": [
+   24,
+   37782209.02
+  ],
+  "fuori misura (padre di accordo quadro, contato negli attuativi)": [
+   10,
+   9306481.77
+  ],
+  "datacenter o infrastruttura propria": [
+   18,
+   4256998.0
+  ]
+ },
+ "per_giurisdizione_cloud": {
+  "EXTRA-UE": [
+   13,
+   21807540.96
+  ],
+  "UE": [
+   4,
+   7465698.590000001
+  ],
+  "IT": [
+   1,
+   123456.0
+  ]
+ },
+ "per_provider": {
+  "Microsoft": [
+   4,
+   11299885.71
+  ],
+  "Salesforce": [
+   1,
+   9507751.64
+  ],
+  "SAP": [
+   4,
+   7465698.590000001
+  ],
+  "Oracle": [
+   2,
+   730568.0
+  ],
+  "TIM": [
+   1,
+   123456.0
+  ],
+  "Adobe": [
+   3,
+   212422.59999999998
+  ],
+  "Amazon Web Services": [
+   1,
+   29145.0
+  ],
+  "Cisco Webex": [
+   1,
+   22768.01
+  ],
+  "Google": [
+   1,
+   5000.0
+  ]
+ },
+ "pvl": {
+  "cf_ente": "80199230584",
+  "ente": "CASSA DEPOSITI E PRESTITI SOCIETA PER AZIONI",
+  "cig": "1780",
+  "in_pvl": "1670",
+  "con_link": "1605",
+  "pct_in_pvl": "93.8",
+  "pct_link": "90.2",
+  "importo_mln": "714.9",
+  "pct_importo_link": "83.8"
+ },
+ "at": {
+  "at_url_dichiarato": null,
+  "http": null,
+  "classe": null,
+  "esito_l4js": null
+ },
+ "aggiudicatari": [
+  [
+   "non indicato in BDNCP",
+   266,
+   188088538
+  ],
+  [
+   "TIM S.P.A.",
+   50,
+   45648314
+  ],
+  [
+   "BE SHAPING THE FUTURE, DIGITECH SOLUTIONS S.P.A. IN FORMA ABBREVIATA  BE SOLUTIONS S.P.A. O BE DIGITECH SOLUTIONS S.P.A ; BUSINESS INTEGRATION PARTNERS S.P.A. ; DIGITOUCH TECHNOLOGIES S.R.L. ; ENGINEERING ; ISIWAY S.R.L.",
+   1,
+   29705120
+  ],
+  [
+   "ALMAVIVA - THE ITALIAN INNOVATION COMPANY S.P.A. IN BREVE ALMAVIVA S.P.A. ; BUSINESS INTEGRATION PARTNERS S.P.A. ; DEDA NEXT S.R.L. ; ENGINEERING ; NTT DATA ITALIA S.P.A. ; PEGASO 2000 S.R.L. ; RAD INFORMATICA S.R.L. ; REACTIVE S.R.L. ; REPLY PUBLIC SECTOR ; SISTEMI INFORMATIVI S.R.L. ; TECHNOLOGY REPLY ROMA S.R.L. ; WHITEHALL REPLY S.R.L.",
+   1,
+   26439600
+  ],
+  [
+   "ACCENTURE FINANCIAL ADVANCED SOLUTIONS &AMP; TECHNOLOGY S.R.L. ; ACCENTURE S.P.A. ; ACCENTURE TECHNOLOGY SOLUTIONS S.R.L. ; NSR S.R.L.",
+   2,
+   21085000
+  ],
+  [
+   "VAR GROUP S.P.A.",
+   5,
+   20073615
+  ],
+  [
+   "NTT DATA ITALIA S.P.A. ; PEGASO 2000 S.R.L. ; REPLY PUBLIC SECTOR ; TECHNOLOGY REPLY ROMA S.R.L. ; WHITEHALL REPLY S.R.L.",
+   1,
+   17785602
+  ],
+  [
+   "MUREX S.A.S.",
+   2,
+   15834471
+  ],
+  [
+   "BUSINESS INTEGRATION PARTNERS S.P.A. ; REPLY PUBLIC SECTOR",
+   4,
+   12647110
+  ],
+  [
+   "ALMAVIVA - THE ITALIAN INNOVATION COMPANY S.P.A. IN BREVE ALMAVIVA S.P.A. ; SFERANET S.R.L. ; SORINT.LAB SOCIETA' PER AZIONI",
+   1,
+   11024780
+  ],
+  [
+   "ALTEA UP S.R.L. ; MASHFROG GROUP S.R.L.",
+   1,
+   8399820
+  ],
+  [
+   "ACCENTURE S.P.A.",
+   11,
+   7666124
+  ],
+  [
+   "DEDA NEXT S.R.L. ; KPMG ADVISORY S.P.A. ; MAJOR BIT CONSULTING S.R.L. ; NTT DATA ITALIA S.P.A. ; REPLY PUBLIC SECTOR ; SYSLINE SPA ; TECHNOLOGY REPLY ROMA S.R.L. ; WHITEHALL AI REPLY S.R.L. ; WHITEHALL REPLY S.R.L.",
+   1,
+   7350000
+  ],
+  [
+   "S.M.I. TECHNOLOGIES AND CONSULTING S.R.L.",
+   1,
+   7321043
+  ],
+  [
+   "ACCENTURE S.P.A. ; ACCENTURE TECHNOLOGY SOLUTIONS S.R.L.",
+   1,
+   7199544
+  ],
+  [
+   "ACCENTURE S.P.A. ; NSR S.R.L.",
+   1,
+   7182000
+  ],
+  [
+   "BLOOMBERG FINANCE LP.",
+   3,
+   6671336
+  ],
+  [
+   "CERVED GROUP S.P.A. ; CERVED GROUP SPA ; SPAZIODATI S.R.L.",
+   1,
+   5832000
+  ],
+  [
+   "CLUSTER REPLY ROMA S.R.L. ; DEDA NEXT S.R.L. ; REPLY PUBLIC SECTOR ; SYSLINE SPA ; TECHNOLOGY REPLY ROMA S.R.L. ; WHITEHALL REPLY S.R.L. ; XISTER REPLY S.R.L.",
+   1,
+   5658773
+  ],
+  [
+   "EY ADVISORY S.P.A.",
+   9,
+   5515927
+  ]
+ ],
+ "accesso_civico": {
+  "programmazione": {},
+  "esclusione": {
+   "cf": "80199230584",
+   "ente": "'CASSA DEPOSITI E PRESTITI SOCIETA' PER AZIONI'                  (DENOMINATA ANCHE : 'CDP S.P.A.)",
+   "motivo": "società quotata",
+   "voci": "62",
+   "importo": "29919003",
+   "campagne": "BD"
+  },
+  "scenari": {}
+ },
+ "ingressi": {
+  "config/rendiconti-soggetti.yaml": "d273698a1443fe597c7b79f46b720547946ef1ed2ed69b61385659d87f1665e0",
+  "config/ambito_soggettivo.yaml": "dcf9b8189e982f87020f937d4d5dbfe63eca09ac6a1576e881e2379751086e1d",
+  "dati/ambito-soggettivo/enti.csv": "040ac438c89881b39e2f9c36ca12cbc263626b2d975aeee8357193db98e1a36c",
+  "lavoro/inhouse/cig-cf.csv.gz": "1056ed9b76fac44cb5bc6ba6806257d22657a6761030cb98cb68e634579bc6a0",
+  "lavoro/imbuto/stati-finali.csv.gz": "5014261ba76861118dbbc7a70506685ec728bc62c4e7d10c9478f28631e0494d",
+  "lavoro/imbuto/ict.csv": "9604940172cd6f80b52617cf302fcaa7c7002fd06a1162ea93c782c9f8a2fd5c",
+  "lavoro/pvl/enti_sistemi.csv": "5ed5376852b0b3ae104e41cb8b3fc9950962a61f3e5b7f2f078e5f5d1a3e9d6f",
+  "esiti/pvl-link-cig/2026-11-04/stazione-appaltante.csv": "1d9c53795357d0040136c4644e5f75ab8961cb0f35e53ce776c93ae7601b4849",
+  "esiti/2026-12-03/accesso-civico/programmazione-mensile/enti.csv": "3a9ee2d137a6e826625d8c509a727475c00ff672abc9335f9a109408d8676cd7",
+  "esiti/2026-12-03/accesso-civico/vincolo-4-mesi/riepilogo.json": "871a75d56936483f3e6fbc15ace8efdbd2add0d1b8b434a01e019c443586edcd",
+  "esiti/2026-12-03/accesso-civico/vincolo-4-mesi/esclusi.csv": "49bc8542eb188557cb8c16ccc2fb1434438f080b21143c922493631cc59f9ffc",
+  "esiti/2026-11-09/acquisizione/l4js-url-at.csv": "13c5a6481369a5d39c844de8016537c70f3a2750f3ef72e3dd461f62fbaa7f64"
+ }
+}
