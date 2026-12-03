@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-03T10:16:56",
+ "generato": "2026-12-03T11:17:00",
  "data": "2026-12-03",
  "ticket": "#86",
  "definizione": "CIG PNRR 1.1/1.2 (report/metodo/pnrr-contratti-v3.csv) incerti in stati-finali.csv.gz, fuori dalle fonti B/C dell'elenco unico dei mancanti del 20/11/2026 (mai passati per L0-L6)",
@@ -13,11 +13,11 @@
  },
  "l3_l4_finito": false,
  "cig_ingresso": 8301,
- "cig_provati": 5009,
- "cig_trovati": 1204,
- "cig_con_documento_che_cita_cig": 28,
- "residuo_cig": 8273,
- "residuo_euro": 129625260.53,
+ "cig_provati": 5160,
+ "cig_trovati": 1236,
+ "cig_con_documento_che_cita_cig": 29,
+ "residuo_cig": 8272,
+ "residuo_euro": 129618690.53,
  "residuo_file": "lavoro/pnrr12/residuo.csv",
  "residuo_l5l6_file": null,
  "uso_residuo": "ingresso della futura campagna E di accesso civico (CIG senza documento che cita il CIG); i CIG con gia_chiesto non vuoto sono già nelle campagne B/C",
@@ -36,27 +36,27 @@
    "cig": 8300,
    "euro": 132723830.86,
    "con_link_pvl": 1115,
-   "provati": 5008,
-   "euro_provati": 120349241.12,
-   "residuo": 8273,
-   "euro_residuo": 129625260.53,
-   "trovati": 1203,
-   "euro_trovati": 41144573.54,
-   "con_documento_che_cita_cig": 27,
-   "euro_con_documento_che_cita_cig": 3098570.33
+   "provati": 5159,
+   "euro_provati": 121299764.7,
+   "residuo": 8272,
+   "euro_residuo": 129618690.53,
+   "trovati": 1235,
+   "euro_trovati": 41355036.28,
+   "con_documento_che_cita_cig": 28,
+   "euro_con_documento_che_cita_cig": 3105140.33
   },
   "totale": {
    "cig": 8301,
    "euro": 137181519.46,
    "con_link_pvl": 1115,
-   "provati": 5009,
-   "euro_provati": 124806929.72,
-   "residuo": 8273,
-   "euro_residuo": 129625260.53,
-   "trovati": 1204,
-   "euro_trovati": 45602262.14,
-   "con_documento_che_cita_cig": 28,
-   "euro_con_documento_che_cita_cig": 7556258.93
+   "provati": 5160,
+   "euro_provati": 125757453.3,
+   "residuo": 8272,
+   "euro_residuo": 129618690.53,
+   "trovati": 1236,
+   "euro_trovati": 45812724.88,
+   "con_documento_che_cita_cig": 29,
+   "euro_con_documento_che_cita_cig": 7562828.93
   }
  },
  "per_livello": {
@@ -66,9 +66,9 @@
    "cita_cig": 26
   },
   "L4": {
-   "provati": 4819,
-   "trovati": 1098,
-   "cita_cig": 2
+   "provati": 4994,
+   "trovati": 1131,
+   "cita_cig": 3
   },
   "L3-mepa": {
    "provati": 27
@@ -87,7 +87,7 @@
   "blocco": 23,
   "cig-in-sottopagina": 1
  },
- "enti_l4": 3397,
+ "enti_l4": 3541,
  "enti_l4js": 0,
  "token": 0
 }
