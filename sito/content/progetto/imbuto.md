@@ -1,7 +1,7 @@
 ---
 title: "L'imbuto: come funziona e dove siamo"
 date: 2026-11-03
-lastmod: 2026-12-02
+lastmod: 2026-12-03
 description: "Come i contratti pubblici ANAC vengono esclusi, inclusi o lasciati incerti, strato per strato, con i numeri aggiornati dagli esiti: spesa ICT, cloud certo e sua giurisdizione, residuo incerto, livelli di raffinamento."
 weight: 11
 gruppo: inizio

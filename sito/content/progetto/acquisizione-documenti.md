@@ -19,7 +19,7 @@ Usiamo **più modalità di acquisizione**, in ordine di complessità e costo cre
 | **L4** | Crawling mirato di Amministrazione trasparente | sito dell'ente da IndicePA → sezione «Bandi di gara e contratti» → riconoscimento del software di trasparenza (pochi fornitori coprono la maggior parte degli enti) → ricerca per CIG → scaricamento | medio, deterministico e ripetibile | in uso: residuo S6 finito il 9/11 (#68), ripassi in #73 (misure sotto) |
 | **L5** | Ricerca assistita da modello linguistico | per i casi che L1-L4 non chiudono: l'agente cerca sul web e nei siti degli enti, scarica con lo strumento di archiviazione, legge il testo estratto | alto (token) | in uso sul residuo (via 6; livello L4 del [raffinamento](/progetto/raffinamento-imbuto/)) |
 | **L6** | Segnalazione umana | gli annotatori indicano quale documento esterno servirebbe (determina, piano dei fabbisogni, contratto, convenzione, scheda prodotto); le richieste alimentano una coda (`dati/annotazioni/documenti-da-cercare.jsonl`) per L2-L5 | tempo dei volontari | in uso ([annotazioni](/annotazioni/)) |
-| **L7** | Accesso civico generalizzato (FOIA) | richiesta formale all'ente per i documenti non pubblicati | molto alto: richiede un sistema dedicato per richieste massive, scadenze, solleciti e ricorsi; è un **progetto a parte** | ultima istanza: elenco preparato, nulla inviato; si fa **solo alla fine**, dopo il rendiconto del risultato parziale (decisione di Fabio del 19/11/2026, #78) |
+| **L7** | Accesso civico generalizzato (FOIA) | richiesta formale all'ente per i documenti non pubblicati | molto alto: richiede un sistema dedicato per richieste massive, scadenze, solleciti e ricorsi; è un **progetto a parte** | ultima istanza: elenco preparato, nulla inviato; si fa **solo alla fine**, dopo il rendiconto del risultato parziale (decisione di Fabio del 19/11/2026, #78); a regime in una campagna permanente alimentata ogni giorno dalla [pipeline giornaliera](/progetto/pipeline-giornaliera/) (progetto 0.1, #89) |
 
 ## Principi
 
@@ -108,6 +108,7 @@ Dettaglio e percorso multi-livello in [prima-e-dopo-2024.md](https://github.com/
 
 | data | modifica |
 |---|---|
+| 2026-12-03 | L7: rimando alla pipeline giornaliera e alla campagna permanente di accesso civico (progetto, #89) |
 | 2026-12-02 | contratti PNRR cloud mai cercati in rete: giro L3-L4 avviato, residuo per la campagna E di accesso civico (#86) |
 | 2026-11-19 | revisione di coerenza: stati dei livelli L2, L4, L5, L7 aggiornati (L7 solo alla fine, #78), cella in più nella riga L3 |
 | 2026-11-09 | L4 finito (4.007 enti, residui in #73); misure finali L3, MePA e L4 sul residuo S6, input per l'imbuto (#57, #66) |

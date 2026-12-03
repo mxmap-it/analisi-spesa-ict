@@ -6,7 +6,7 @@ gruppo: inizio
 ---
 
 
-**Stato:** proposta · **Ultimo aggiornamento:** 2026-12-02 · versione 1.3
+**Stato:** proposta · **Ultimo aggiornamento:** 2026-12-03 · versione 1.4
 
 Lo scopo del progetto è uno: misurare **verso quale giurisdizione va l'euro speso in digitale
 dalla PA italiana**. Tutto il resto è strumentale, e va tenuto strumentale.
@@ -244,6 +244,7 @@ Le voci già pronte all'apertura del registro, tutte verificate:
 | Quando | Cosa |
 |---|---|
 | Giornaliero | Sonda di disponibilità su tutte le risorse; dashboard rigenerata |
+| Giornaliero (progetto, #89) | [Pipeline giornaliera](/progetto/pipeline-giornaliera/): mirror incrementale, imbuto se cambiano gli ingressi, acquisizione L0-L4 dei contratti incerti nuovi, residuo verso la campagna permanente di accesso civico, pubblicazione; nessun cron prima dell'ok di Fabio |
 | Mensile | Fetch di ciò che scade: delta ANAC, annualità Consip, SIOPE |
 | Trimestrale | Report per autorità, pubblicati e notificati |
 | All'evento | Regressione grave: voce nel registro e notifica immediata |
@@ -346,6 +347,7 @@ Numeri verificati da noi [V] salvo dove indicato; ogni cifra ha la sua verifica 
 
 | Versione | Data | Cosa cambia |
 |---|---|---|
+| 1.4 | 2026-12-03 | § 7: pipeline giornaliera e campagna permanente di accesso civico, in progetto (#89) |
 | 1.3 | 2026-12-02 | Accesso civico massivo: campagne solo sulla spesa ICT (decisione di Fabio), quattro campagne A-D in preparazione (#86) |
 | 1.2 | 2026-11-19 | Revisione di coerenza: avviso sul § 10 (fotografia del 9/11, rimando a punto nave e mappa), OCDS bulk nel mirror (§ 1C), accesso civico solo alla fine (#78), link alle pagine del sito invece dei file `docs/` |
 | 1.1 | 2026-11-09 | § 10: risultati del 9/11 (BDAP, SIOPE, residuo S6, P15, CPV, PNRR 1.2, infrastruttura sottostante, rivenditori v4.3, lente cieco 4/5, accesso civico, R53) e prossime tappe |

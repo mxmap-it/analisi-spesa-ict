@@ -4,7 +4,7 @@ Una riga per decisione, con data, chi l'ha presa e perché. Le decisioni non si 
 un fatto nuovo; se una cambia, si aggiunge una riga nuova che la sostituisce, non si cancella la
 vecchia.
 
-**Ultimo aggiornamento:** 2026-12-02
+**Ultimo aggiornamento:** 2026-12-03
 
 ## Obiettivo e perimetro
 
@@ -405,6 +405,20 @@ Scelte di attuazione dell'agente, dichiarate e da confermare (proposta per Fabio
 - quando la casella non basta passa prima l'ente con più richieste ancora da inviare.
 
 Esito (`tools/verifiche/programmazione_mensile_aco.py` 0.1, `esiti/2026-12-02/accesso-civico/programmazione-mensile/`): 8.066 enti, 20.978 PEC (8.066 singole, prima 12.912), 87.642 documenti; nessun ente riceve soltanto la singola; fine stimata 27/6/2031 per le 54 richieste a Trenitalia (prima 10/3/2028 con giri a 7 giorni, 11/10/2030 a 37); con una casella le prime richieste partono entro il mese 6, ne servirebbero 5 per farle partire tutte nel mese 1. In Accesso Civico Online: limiti di campagna `richiesta_singola` e `prima_richiesta_singola` (spec 04 0.12, CAM-R04c e CAM-R04d, commit 8b5eb51).
+
+## 2026-12-03 — Pipeline giornaliera e campagna permanente di accesso civico (obiettivo di Fabio; il resto è PROPOSTA PER FABIO, #89)
+
+**Obiettivo di Fabio (3/12/2026):** un sistema online che ogni giorno, in automatico, riprocessa la pipeline (mirror, imbuto, acquisizione L0-L7 compresa la sezione Amministrazione trasparente, fonte canonica AT in transparency-monitor) e invia l'accesso civico dove serve tramite Accesso Civico Online, con una campagna permanente.
+
+**Progetto (proposta, nessun cron, nessun invio):** pagina [Pipeline giornaliera](https://analisi-spesa-ict.mxmap.it/progetto/pipeline-giornaliera/) 0.1; spec 19 di Accesso Civico Online (hermescenter/accessociviconline#18); epica #89 con i passi mancanti P0-P11.
+
+**Proposte per Fabio:**
+- **approvazione per regole** della campagna permanente: Fabio approva una volta campagna e regole (categorie, soglie, enti ammessi, testo); le righe conformi entrano in coda da sole con digest giornaliero, limite di 50 righe nuove al giorno, campione del 5 % da confermare, pausa immediata, regole valide 90 giorni; le righe fuori regola aspettano il suo sì. **Cambia la decisione «ogni campagna approvata da una persona prima dell'invio»**: senza il sì esplicito vale l'alternativa prudente (un'approvazione al giorno del lotto del giorno). Proposta: la prudente per 30 giorni, poi le regole;
+- **la decisione del 19/11 resta** (accesso civico solo dopo il rendiconto del risultato parziale, #78): la pipeline prepara le righe, la campagna resta in bozza;
+- orari della pipeline (01:00 mirror, 02:00 imbuto, 04:00 acquisizione, 07:00 righe, 09:00 pubblicazione) come cron solo dopo 14 giorni di prova a vuoto e con l'ok di Fabio;
+- L5 (ricerca con modello) nella pipeline: da decidere, con tetto di token al giorno.
+
+**Perché:** un documento introvabile oggi si chiede una volta sola, senza preparare a mano una campagna per ogni lotto; ogni documento ottenuto torna nell'imbuto come atto L7 con sha256.
 
 ## 2026-12-02 — Caselle PEC: più caselle economiche invece di Legalmail Massiva (Fabio, #86)
 

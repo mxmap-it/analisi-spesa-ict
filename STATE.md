@@ -2,7 +2,16 @@
 
 Per chiunque riprenda il lavoro, umano o Claude. Si aggiorna a ogni avanzamento.
 
-**Ultimo aggiornamento:** 2026-12-02
+**Ultimo aggiornamento:** 2026-12-03
+
+## 3/12/2026 — #89 progetto della pipeline giornaliera e della campagna permanente (agente)
+
+- Obiettivo di Fabio: sistema online che ogni giorno rifà mirror, imbuto, acquisizione L0-L7 (sezione AT da transparency-monitor) e manda il residuo all'accesso civico in una campagna permanente di Accesso Civico Online. Solo progetto: nessun cron, nessun invio.
+- Pagina `/progetto/pipeline-giornaliera/` 0.1 (diagramma `sito/static/img/pipeline-giornaliera/flusso.svg`): orari proposti 01:00 mirror, 02:00 imbuto (solo se cambiano gli ingressi, unico job pesante), 04:00 L0-L4, 07:00 righe + documenti noti, 09:00 pubblicazione; durate misurate (sonda 4,5 min, imbuto 0.3.4 36-53 min, L4 ~1 min per ente); stima ~45 righe al giorno a ondate mensili.
+- Accesso Civico Online: spec 19 «Campagna permanente» 0.2 (PERM-R01..R28, proposta), issue hermescenter/accessociviconline#18, indice 0.29, roadmap 0.5, D-28 aperta (approvazione per regole, cambia CAM-R06).
+- Epica #89 (P0-P11) collegata a #86, #87, transparency-monitor#4, ACO#18. Proposte per Fabio in DECISIONI.md; mappa dell'imbuto 0.15 (M1), roadmap 1.4 § 7, acquisizione-documenti (L7).
+- Prossimo: decisioni di Fabio (approvazione per regole, #78, cron, L5), poi P0 orchestratore e P1 mirror giornaliero.
+
 
 ## 2/12/2026 (notte, tardi) — #86 limiti reali della casella PEC (agente)
 
