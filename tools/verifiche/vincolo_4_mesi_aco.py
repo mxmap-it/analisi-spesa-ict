@@ -30,6 +30,8 @@ dell'art. 5-bis, inviare): ipotesi dichiarata, non misurata. Soglia di riferimen
 tipi), il massimo già deciso da Fabio il 2/12/2026; la Circolare FOIA n. 2/2017 (§ 7 lett. d) ammette il rifiuto solo
 per le domande «manifestamente irragionevoli» per il carico di lavoro e chiede prima un dialogo con il richiedente.
 
+0.2 (3/12/2026): negli esclusi l'importo si conta una volta per CIG anche se il CIG è scartato in più campagne (B e D).
+
 Uscite in esiti/<DATA>/accesso-civico/vincolo-4-mesi/: riepilogo.json, scenari.csv (una riga per scenario),
 enti-oltre-soglia.csv (una riga per ente oltre soglia, con l'esito in ogni scenario), senza-pec.csv, esclusi.csv.
 Uso (server): nice .venv/bin/python tools/verifiche/vincolo_4_mesi_aco.py [DATA]
@@ -49,7 +51,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import campagne_accesso_civico_ict as cai  # noqa: E402
 import programmazione_mensile_aco as pma  # noqa: E402
 
-VERSIONE = "0.1"
+VERSIONE = "0.2"
 SOGLIA_DOC = 50            # documenti per richiesta: 10 CIG x 5 tipi, massimo deciso da Fabio il 2/12/2026
 MIN_DOC = (5, 15)          # [S] minuti per documento (ipotesi dichiarata)
 DOC_ELENCO = 3             # documenti di una richiesta «elenco»: piano ICT/migrazione, inventario cloud, registro contratti
@@ -328,13 +330,13 @@ def main():
     # esclusi dalle campagne (scarti): per ente, con motivo
     esc = collections.defaultdict(lambda: {"unita": 0, "importo": 0.0, "motivo": "", "ente": "", "campagne": set()})
     lacune = ("cf non in IndicePA", "senza codice fiscale")
-    visti = set()   # per A una voce per tipo di documento della stessa iniziativa: l'importo si conta una volta
+    visti = set()   # per A una voce per tipo di documento della stessa iniziativa, e lo stesso CIG in B e D: l'importo si conta una volta
     for s in scarti:
         if s["motivo"].startswith(lacune):
             continue
         e = esc[s["cf"]]
         e["unita"] += 1
-        k = (s["cf"], s["campagna"], str(s.get("unita", "")).split(":")[0])
+        k = (s["cf"], str(s.get("unita", "")).split(":")[0])   # 0.2: un CIG scartato in più campagne (B e D) conta una volta
         if k not in visti:
             visti.add(k)
             e["importo"] += float(s.get("importo") or 0)

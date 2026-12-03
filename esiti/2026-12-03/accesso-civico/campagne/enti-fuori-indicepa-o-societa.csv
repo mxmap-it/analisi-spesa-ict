@@ -8,6 +8,7 @@ cf,ente,base,campagne,richieste,importo,pec_da_trovare,pec_fonte
 80236190585,Arma dei Carabinieri,IndicePA; ricondotto da 97906210584 (office_of_ipa_entity),BCD,19,129641360,False,
 80219290584,"MINISTERO INTERNO-DIP.VIGILI FUOCO,SOCC.PUBBL.E DIFESA CIVILE",indicepa-expand 0.5.1: public_administration_category,BCD,13,109815849,False,L1-indicepa [R]
 01585570581,Rete Ferroviaria Italiana,"ambito soggettivo: societa-controllo-pubblico (art. 2-bis c. 2 lett. b; criterio: criterio generale: criterio_quotate e regola della capogruppo (Fabio, 2/12/2026), applicato dall'analisi giuridica del progetto (rendiconto ambito-soggettivo-gruppo-fs-e-emittenti), da revisione legale)",CD,11,106589342,False,
+80184430587,Ministero della Giustizia,IndicePA; ricondotto da 80252050580 (office_of_ipa_entity),D,6,87285867,False,
 97904380587,Ministero della Cultura,IndicePA; ricondotto da 97832870584 (office_of_ipa_entity),BCD,11,72287788,False,
 00399810589,Istituto Poligrafico e Zecca dello Stato S.P.A.,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),BD,11,71878618,False,
 01995120019,Consorzio per il sistema informativo CSI-Piemonte,"IndicePA (Stazioni Appaltanti) + società ICT pubblica (in-house, dati/inhouse #82)",ABD,7,67737755,False,
@@ -25,6 +26,7 @@ cf,ente,base,campagne,richieste,importo,pec_da_trovare,pec_fonte
 97230720159,AZIENDA TRASPORTI MILANESI S.P.A.  IN FORMA ABBREVIATA  A.T.M. S .P.A.,"ambito soggettivo: societa-controllo-pubblico (art. 2-bis c. 2 lett. b; criterio: criterio generale: criterio_quotate (Fabio, 2/12/2026), applicato dall'analisi giuridica del progetto (rendiconto ambito-soggettivo-gruppo-fs-e-emittenti), da revisione legale)",BCD,9,25772960,False,L1-indicepa [V]
 10735431008,Roma Servizi per La Mobilita Srl,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),BCD,5,24921116,False,
 01742310152,MM S.P.A.,"ambito soggettivo: societa-controllo-pubblico (art. 2-bis c. 2 lett. b; criterio: criterio generale: criterio_quotate (Fabio, 2/12/2026), applicato dall'analisi giuridica del progetto (rendiconto ambito-soggettivo-gruppo-fs-e-emittenti), da revisione legale)",BD,6,22507826,False,L1-indicepa [V]
+80415740580,Ministero dell'Economia e delle Finanze,IndicePA; ricondotto da 80226750588 (office_of_ipa_entity),D,1,22342219,False,
 15376371009,PagoPA S.p.A.,"IndicePA (Gestori di Pubblici Servizi) + società ICT pubblica (controllata, dati/inhouse #82)",BCD,6,22287690,False,
 00292210630,Ente Autonomo Volturno Srl,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),BCD,6,22175925,False,
 05877611003,ACQUIRENTE UNICO SPA,IndicePA (Stazioni Appaltanti) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),BCD,8,21073363,False,
@@ -33,7 +35,7 @@ cf,ente,base,campagne,richieste,importo,pec_da_trovare,pec_fonte
 00990320228,Trentino Digitale S.p.a.,"IndicePA (Gestori di Pubblici Servizi) + società ICT pubblica (in-house, dati/inhouse #82)",BCD,9,16662854,False,
 97447760584,MARINA MILITARE C.R.A. UFFICIOGENERALE,indicepa-expand 0.5.1: public_administration_category; ricondotto da 80234970582 (office_of_autonomous_entity),BD,9,16470737,False,L1-indicepa [V]
 06937950639,AZIENDA NAPOLETANA MOBILITA' SPA,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (dichiarato: controllo analogo),BCD,5,16149429,False,
-80194230589,Guardia di Finanza,IndicePA; ricondotto da 93078000663 (office_of_ipa_entity),D,10,15343641,False,
+80194230589,Guardia di Finanza,IndicePA; ricondotto da 93078000663 (office_of_ipa_entity),D,10,15629040,False,
 07791571008,Infratel Italia S.p.A.,ambito soggettivo: societa-controllo-pubblico (art. 2-bis c. 2 lett. b),CD,4,13767872,False,
 02559020793,Societa' Risorse Idriche Calabresi,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 53.5 %),BD,4,13628595,False,
 05445891004,Ama S.P.A.,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),BCD,5,12732032,False,
@@ -50,15 +52,15 @@ cf,ente,base,campagne,richieste,importo,pec_da_trovare,pec_fonte
 13187590156,CAP HOLDING S.P.A.,"ambito soggettivo: societa-controllo-pubblico (art. 2-bis c. 2 lett. b; criterio: criterio generale: criterio_quotate (Fabio, 2/12/2026), applicato dall'analisi giuridica del progetto (rendiconto ambito-soggettivo-gruppo-fs-e-emittenti), da revisione legale)",BD,6,9037367,False,L1-indicepa [V]
 03341820276,VENEZIANA ENERGIA RISORSE IDRICHE TERRITORIO AMBIENTE SERVIZI -  V.E.R.I.T.A.S. S.P.A.,"ambito soggettivo: societa-controllo-pubblico (art. 2-bis c. 2 lett. b; criterio: criterio generale: criterio_quotate (Fabio, 2/12/2026), applicato dall'analisi giuridica del progetto (rendiconto ambito-soggettivo-gruppo-fs-e-emittenti), da revisione legale)",BD,5,8399221,False,L1-indicepa [V]
 02934390929,Abbanoa S.P.A.,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 99.94 %),BD,6,8298001,False,
-80415740580,Ministero dell'Economia e delle Finanze,IndicePA; ricondotto da 80226750588 (office_of_ipa_entity),D,1,8121006,False,
 97254170588,AGENZIA INDUSTRIE DIFESA,indicepa-expand 0.5.1: public_administration_category,BD,3,7689569,False,L1-indicepa [R]
 00347000721,Acquedotto Pugliese S.P.A.,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),BD,5,6707087,False,
-80184430587,Ministero della Giustizia,IndicePA; ricondotto da 80252050580 (office_of_ipa_entity),D,6,6300897,False,
 06208031002,GESTORE DEI MERCATI ENERGETICI SPA,IndicePA (Stazioni Appaltanti) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),BD,4,6278364,False,
 04797200823,Amap S.P.A.,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),BD,5,6275942,False,
 94036550781,PARCO ARCHEOLOGICO DI SIBARI,indicepa-expand 0.5.1: public_administration_category,BD,3,6191387,False,L1-indicepa [V]
 06043731006,Cotral Spa,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),BD,5,6100501,False,
 03094610726,AEROPORTI DI PUGLIA - SOCIETA' PER AZIONI (IN SIGLA S.P.A.),indicepa-expand 0.5.1: public_control_mef,D,3,5944732,False,L4-ricerca-web [R]
+11513540960,Agenzia Regionale Emergenza Urgenza,IndicePA; ricondotto da 03128170135 (merged_into_ipa_entity),D,1,5871827,False,
+01991530799,Azienda Ospedaliero-Universitaria Renato Dulbecco,IndicePA; ricondotto da 01991520790 (merged_into_ipa_entity),D,2,5837990,False,
 03278040245,ETRA S.p.A. Società Benefit,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 95.07 %),BD,4,5707272,False,
 10698880159,ACI GLOBAL S.P.A.,indicepa-expand 0.5.1: public_control_mef,BD,6,5252165,False,recapito ente [V]
 97315390589,UFFICIO NAZIONALE PER IL SERVIZIO CIVILE,indicepa-expand 0.5.1: public_administration_category,CD,2,5071881,False,L1-indicepa [V]
@@ -68,7 +70,6 @@ cf,ente,base,campagne,richieste,importo,pec_da_trovare,pec_fonte
 04906911005,Risorse per Roma SpA,IndicePA (Stazioni Appaltanti) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),BCD,3,4792112,False,
 06553251007,INPS Servizi S.p.A.,IndicePA (Stazioni Appaltanti) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),BD,2,4540713,False,
 03119540130,LARIO RETI HOLDING SPA,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 98.54 %),D,3,4515059,False,
-01991530799,Azienda Ospedaliero-Universitaria Renato Dulbecco,IndicePA; ricondotto da 01991520790 (merged_into_ipa_entity),D,2,4190356,False,
 80417530583,COMANDO GENERALE CORPO CAPITANERIE DI PORTO MINISTERO TRASPORTI,indicepa-expand 0.5.1: public_administration_category,D,3,4145977,False,L1-indicepa [R]
 11345641002,DIFESA SERVIZI SPA,indicepa-expand 0.5.1: public_control_mef,CD,4,4066440,False,L3-sito [V]
 08670661001,Aequa Roma S.P.A.,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),BD,5,4032173,False,
@@ -84,6 +85,7 @@ cf,ente,base,campagne,richieste,importo,pec_da_trovare,pec_fonte
 07679350632,ABC - ACQUA BENE COMUNE NAPOLI,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),BCD,5,3026038,False,
 08037790584,Istituto di Servizi per il mercato agricolo alimentare,ambito soggettivo: ente-pubblico-economico (art. 2-bis c. 2 lett. a),BD,3,3024785,False,
 80013370277,Actv Spa,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (dichiarato: controllo analogo congiunto),BD,3,2845681,False,
+96443320583,Agenzia Nazionale per La Sicurezza Delle Ferrovie e Delle Infrastrutture Stradali e Autostradali,IndicePA; ricondotto da 94165250484 (merged_into_ipa_entity),D,1,2845577,False,
 03237330232,UNI.CO.G.E. SRL,controllo pubblico MEF 2023 (quota pubblica a catena 89.97 %),D,1,2800000,True,
 05175700482,Acque spa,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (dichiarato: controllo congiunto per effetto di patti parasociali),D,2,2636435,False,
 02175430392,HERAMBIENTE S.P.A.,controllo pubblico MEF 2023 (dichiarato: controllo congiunto per effetto di norme di legge),D,2,2586690,True,
@@ -358,6 +360,7 @@ cf,ente,base,campagne,richieste,importo,pec_da_trovare,pec_fonte
 03062710235,Esa-com Spa,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (dichiarato: controllo analogo congiunto),D,1,202850,False,
 02059030417,Marche Multiservizi S.P.A.,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 52.84 %),D,2,202580,False,
 01526780216,Azienda Servizi Municipalizzati di Merano SpA,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),D,1,200917,False,
+80007350749,Comune di San Pancrazio Salentino,IndicePA; ricondotto da 00198010746 (already_in_ipa),D,1,200465,False,
 03513620173,Brescia Trasporti S.P.A.,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (dichiarato: controllo solitario - maggioranza dei voti esercitabili nell'assemblea ordinaria),D,1,200000,False,
 91018080688,AMBIENTE SPA,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 99.19 %),D,2,200000,False,
 01037490297,Asm Rovigo Spa,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),D,1,200000,False,
@@ -490,10 +493,8 @@ cf,ente,base,campagne,richieste,importo,pec_da_trovare,pec_fonte
 02338840800,Hermes Servizi Metropolitani Srl,IndicePA (Stazioni Appaltanti) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),D,1,116076,False,
 03064390655,Sistemi Salerno - Servizi Utility S.r.l.,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (dichiarato: controllo analogo),D,1,115914,False,
 03542680834,Messina Social City,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),D,1,115500,False,
-96443320583,Agenzia Nazionale per La Sicurezza Delle Ferrovie e Delle Infrastrutture Stradali e Autostradali,IndicePA; ricondotto da 94165250484 (merged_into_ipa_entity),D,1,114300,False,
 91021680250,Comune di Setteville,IndicePA; ricondotto da 00207050253 (merged_into_ipa_entity),DE,2,113096,False,
 03730240409,Anthea Srl,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (dichiarato: controllo analogo congiunto),D,1,112876,False,
-11513540960,Agenzia Regionale Emergenza Urgenza,IndicePA; ricondotto da 03128170135 (merged_into_ipa_entity),D,1,112455,False,
 01372010387,A.F.M. FARMACIE COMUNALI FERRARA S.R.L.,indicepa-expand 0.5.1: public_control_mef,D,1,110928,False,L3-sito [V]
 00053520326,AZIENDA TERRITORIALE PER L'EDILIZIA RESIDENZIALE DI TRIESTE,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),D,1,110000,False,
 04525451219,Agenzia Locale di Sviluppo Dei Comuni dell'Area Nolana S.C.P.A.,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 97.01 %),D,2,109500,False,
@@ -520,11 +521,11 @@ cf,ente,base,campagne,richieste,importo,pec_da_trovare,pec_fonte
 03309020653,SALERNO MOBILITA' -S.P.A.,indicepa-expand 0.5.1: public_control_mef,D,1,98800,False,L3-sito [V]
 97902710587,PARCO ARCHEOLOGICO APPIA ANTICA,indicepa-expand 0.5.1: public_administration_category,D,1,97273,False,L1-indicepa [V]
 00857440242,Soraris Spa,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),D,1,96945,False,
+80001250689,Comune di Carpineto della Nora,IndicePA; ricondotto da 91143180684 (office_of_ipa_entity),D,1,96931,False,
 93028760143,FONDAZIONE ISTITUTO TECNICO SUPERIORE PER L'INNOVAZIONE DEL SISTEMA AGROALIMENTARE,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (dichiarato: controllo congiunto),D,1,95392,False,
 01976500817,Trapani Servizi S.P.A.,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),D,1,95000,False,
 02714420284,CONSORZIO PER LA RICERCA SANITARIA - CORIS,indicepa-expand 0.5.1: public_control_mef,D,1,95000,False,L3-sito [V]
 01206200535,NET-SPRING S.R.L.,indicepa-expand 0.5.1: public_control_mef,BD,2,94720,True,
-80007350749,Comune di San Pancrazio Salentino,IndicePA; ricondotto da 00198010746 (already_in_ipa),D,1,94315,False,
 01178460257,FONDAZIONE DMO DOLOMITI BELLUNESI,IndicePA (Stazioni Appaltanti) + controllo pubblico MEF 2023 (dichiarato: controllo congiunto),D,1,93524,False,
 91021610802,ISTITUTO COMPRENSIVO - 2 S. ALESSIO CONTESTABILE,IndicePA; ricondotto da 91021480800 (merged_into_ipa_entity),D,1,93443,False,
 92025940344,Consorzio di Bonifica Parmense,ambito soggettivo: ente-pubblico-economico (art. 2-bis c. 2 lett. a),D,1,93000,False,
@@ -539,6 +540,7 @@ cf,ente,base,campagne,richieste,importo,pec_da_trovare,pec_fonte
 01500620701,S.E.A. Servizi Ed Ambiente S.P.A.,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),D,1,88270,False,
 01683140931,HYDROGEA SPA,indicepa-expand 0.5.1: public_control_mef,D,1,87071,False,L3-sito [R]
 00267120541,SOCIETA' REGIONALE PER LO SVILUPPO ECONOMICO DELL'UMBRIA - SVILUPPUMBRIA S.P.A.,indicepa-expand 0.5.1: public_control_mef,D,1,87000,False,L3-sito [V]
+04137960136,Comune di Uggiate con Ronago,IndicePA; ricondotto da 00429100134 (merged_into_ipa_entity),E,1,86038,False,
 04939590727,AMIU S.p.A,IndicePA (Stazioni Appaltanti) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),BD,2,85832,False,
 01271960021,Cordar Valsesia Spa,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 81.87 %),D,1,85680,False,
 01880180060,GESTIONE ACQUA S.P.A.,IndicePA (Stazioni Appaltanti) + controllo pubblico MEF 2023 (dichiarato: controllo congiunto - maggioranza dei voti esercitabili nell'assemblea ordinaria ed effettivo esercizio del potere di controllo anche tramite comportamenti concludenti),D,1,85000,False,
@@ -619,7 +621,6 @@ cf,ente,base,campagne,richieste,importo,pec_da_trovare,pec_fonte
 06178350481,PROMOFIRENZE AZIENDA SPECIALE DELLA CAMERA DI COMMERCIO DI FIRENZE,indicepa-expand 0.5.1: public_control_mef,D,1,59784,False,L1-indicepa [V]
 04874020284,Busitalia Veneto Spa,"ambito soggettivo: societa-controllo-pubblico (art. 2-bis c. 2 lett. b; criterio: criterio generale: regola della capogruppo con catena provata (Fabio, 2/12/2026), applicato dall'analisi giuridica del progetto (rendiconto ambito-soggettivo-gruppo-fs-e-emittenti), da revisione legale)",D,1,59520,False,
 83002690275,A.S.V.O. - AMBIENTE SERVIZI VENEZIA ORIENTALE - S.P.A.,indicepa-expand 0.5.1: public_control_mef,D,1,59400,False,L3-sito [V]
-80001250689,Comune di Carpineto della Nora,IndicePA; ricondotto da 91143180684 (office_of_ipa_entity),D,1,58056,False,
 92004460512,Azienda Territoriale Arezzo Mobilita' Spa,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 99.92 %),D,1,58000,False,
 00122950421,Conerobus Spa,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 87.51 %),D,1,57800,False,
 97629700010,FONDAZIONE TORINO MUSEI,controllo pubblico MEF 2023 (quota pubblica a catena 100 %),D,1,57200,False,L3-sito [V]
@@ -711,7 +712,6 @@ cf,ente,base,campagne,richieste,importo,pec_da_trovare,pec_fonte
 01811460227,GIUDICARIE ENERGIA ACQUA SERVIZI S.P.A.,indicepa-expand 0.5.1: public_control_mef,D,1,19890,False,L3-sito [V]
 03786281208,ART-ER S. CONS. P.A.,IndicePA (Stazioni Appaltanti) + controllo pubblico MEF 2023 (quota pubblica a catena 99.41 %),D,1,18000,False,
 03291390874,SIDRA SPA,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),C,1,17575,False,
-04137960136,Comune di Uggiate con Ronago,IndicePA; ricondotto da 00429100134 (merged_into_ipa_entity),E,1,16498,False,
 80000230211,Consorzio di Bonifica Foce Passirio Foce Dell Isarco,ambito soggettivo: ente-pubblico-economico (art. 2-bis c. 2 lett. a),D,1,15000,False,
 00123080228,Istituto Trentino per L'Edilizia Abitativa Societa' per Azioni,IndicePA (Gestori di Pubblici Servizi) + controllo pubblico MEF 2023 (quota pubblica a catena 100 %),D,1,14880,False,
 93185540239,ISTITUTO COMPRENSIVO 16-17 Valpantena Montorio,IndicePA; ricondotto da 93185090235 (merged_into_ipa_entity),E,1,14050,False,

@@ -56,6 +56,11 @@ c. 3 lett. a d.lgs. 33/2013), al recapito di tools/verifiche/recapiti_pec.py (AO
 0.7 (decisione di Fabio del 3/12/2026): giorni di invio 7 su 7 (`giorno_valido`: festivi, vigilie e pausa d'agosto
 diventano opzioni del programma, spente di default); `importi_cig` in ogni richiesta per gli scenari del vincolo dei 4 mesi.
 
+0.8 (3/12/2026): nel perimetro (esclusioni e lacune dei dati) l'importo si conta una volta per CIG e, per A, una volta
+per iniziativa: prima si sommava una volta per voce (Hera: 8 voci della stessa iniziativa A; 33 CIG scartati sia in B
+sia in D); `cig` = CIG distinti (A: iniziative), `unita` = voci scartate. Anche in enti.csv e
+enti-fuori-indicepa-o-societa.csv l'importo per ente conta una volta ogni iniziativa A (Consip: 3 richieste A).
+
 Più richieste allo stesso ente nella stessa campagna (oltre i 10 CIG) sono «giri» successivi (in Accesso Civico Online
 un ente compare una volta per campagna, CAM-R03). Un CIG chiesto da una campagna non torna nelle successive
 (precedenza_cig). Gli enti si risolvono per codice fiscale (IndicePA del mirror, poi indicepa-expand e censimento MEF);
@@ -92,7 +97,7 @@ from pathlib import Path
 
 import yaml
 
-VERSIONE = "0.7"
+VERSIONE = "0.8"
 R = Path(__file__).resolve().parents[2]
 csv.field_size_limit(10 ** 9)
 PROG = R / "config/accesso-civico/campagne-ict.yaml"
@@ -962,6 +967,11 @@ def main():
     out = R / f"esiti/{data}/accesso-civico/campagne"
     out.mkdir(parents=True, exist_ok=True)
 
+    def imp_unico(rr):
+        """0.8: importo di un gruppo di richieste con ogni iniziativa A contata una volta (B-E: CIG già unici)."""
+        ini = {k: v for x in rr for k, v in (x.get("ini_importi") or {}).items()}
+        return round(sum(ini.values()) + sum(x["importo"] for x in rr if not x.get("ini_importi")))
+
     def riass(idx):
         rr = [richieste[i] for i in idx]
         ini = {k: v for x in rr for k, v in (x.get("ini_importi") or {}).items()}
@@ -993,7 +1003,7 @@ def main():
         cc = riass(idx) | {"titolo": c["titolo"], "lettera": c.get("lettera"), "priorita": c.get("priorita"),
                            "conteggi": conti[c["id"]],
                            "scarti": {"unita": len(sc), "enti": len({s["cf"] for s in sc}),
-                                      "importo": round(sum(s["importo"] for s in sc)),
+                                      "importo": round(sum({str(s["unita"]).split(":")[0]: s["importo"] for s in sc}.values())),  # 0.8: A una volta per iniziativa
                                       "per_motivo": dict(collections.Counter(re.sub(r":.*", "", s["motivo"]) for s in sc)),
                                       "per_tipologia_esclusa": dict(collections.Counter(s["motivo"].split(": ", 1)[1] for s in sc if ": " in s["motivo"]))},
                            "sotto_campagne": {}}
@@ -1018,7 +1028,7 @@ def main():
         n = collections.Counter(richieste[i]["lettera"] for i in idx)
         r = {"cf": cf, "codice_ipa": x0["codice_ipa"], "ente": x0["ente"], "categoria": x0["categoria"], "dominio_pec": x0["dominio"],
              "richieste": len(idx), "campagne": "".join(sorted(n)), **{f"richieste_{k}": n.get(k, 0) for k in "ABCDE"},
-             "importo": round(sum(richieste[i]["importo"] for i in idx))}
+             "importo": imp_unico([richieste[i] for i in idx])}
         r["fuori_calendario"] = sum(1 for i in idx if not richieste[i]["calendario"])
         for sc in date:
             dd = sorted(date[sc][i] for i in idx if date[sc][i])
@@ -1041,17 +1051,22 @@ def main():
         rie["totale"][f"giorni_lavorativi_{sc}"] = giorni_lavorativi(min(dd), max(dd), lim) if dd else 0
     rie["scarti_totali"] = {"unita": len(scarti), "per_motivo": dict(collections.Counter(re.sub(r":.*", "", s["motivo"]) for s in scarti))}
     # perimetro dell'accesso civico: esclusioni per motivo (unità, enti, euro) e vie con cui gli enti sono stati risolti
-    pm = collections.defaultdict(lambda: {"unita": 0, "enti": set(), "importo": 0.0})
+    # 0.8: l'importo si conta una volta per CIG (lo stesso CIG scartato in B e in D) e, per A, una volta per iniziativa
+    # (una voce per tipo di documento della stessa iniziativa); «unita» resta il numero di voci scartate
+    pm = collections.defaultdict(lambda: {"unita": 0, "enti": set(), "importo": 0.0, "chiavi": set()})
     for x in scarti:
         k = re.sub(r":.*", "", x["motivo"])
         pm[k]["unita"] += 1
         pm[k]["enti"].add(x["cf"])
-        pm[k]["importo"] += x["importo"]
+        ch = str(x["unita"]).split(":")[0]
+        if ch not in pm[k]["chiavi"]:
+            pm[k]["chiavi"].add(ch)
+            pm[k]["importo"] += x["importo"]
     dati = {"senza codice fiscale", "cf non in IndicePA né in indicepa-expand", "senza PEC in IndicePA"}
     rie["perimetro"] = {
-        "esclusioni_foia": {k: {"unita": v["unita"], "enti": len(v["enti"]), "importo": round(v["importo"])}
+        "esclusioni_foia": {k: {"unita": v["unita"], "cig": len(v["chiavi"]), "enti": len(v["enti"]), "importo": round(v["importo"])}
                             for k, v in sorted(pm.items(), key=lambda kv: -kv[1]["unita"]) if k not in dati},
-        "lacune_dei_dati": {k: {"unita": v["unita"], "enti": len(v["enti"]), "importo": round(v["importo"])}
+        "lacune_dei_dati": {k: {"unita": v["unita"], "cig": len(v["chiavi"]), "enti": len(v["enti"]), "importo": round(v["importo"])}
                             for k, v in sorted(pm.items(), key=lambda kv: -kv[1]["unita"]) if k in dati},
         "enti_per_via": dict(risolti.most_common()),
         "enti_in_richiesta_per_base": dict(collections.Counter(_base_breve(x["base"]) for x in {r["cf"]: r for r in richieste}.values()).most_common()),
@@ -1061,12 +1076,15 @@ def main():
         "richieste_con_pec_da_tabella": sum(1 for x in richieste if x["pec_fonte"]),
     }
     fuori = {}
+    rr_cf = collections.defaultdict(list)
+    for x in richieste:
+        rr_cf[x["cf"]].append(x)
     for x in richieste:
         if x["base"] != "IndicePA":
             fuori.setdefault(x["cf"], {"cf": x["cf"], "ente": x["ente"].strip(), "base": x["base"], "richieste": 0, "importo": 0.0,
                                        "pec_da_trovare": x["pec_da_trovare"], "pec_fonte": x["pec_fonte"], "campagne": set()})
             fuori[x["cf"]]["richieste"] += 1
-            fuori[x["cf"]]["importo"] += x["importo"]
+            fuori[x["cf"]]["importo"] = imp_unico(rr_cf[x["cf"]])
             fuori[x["cf"]]["campagne"].add(x["lettera"])
     with open(out / "enti-fuori-indicepa-o-societa.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, ["cf", "ente", "base", "campagne", "richieste", "importo", "pec_da_trovare", "pec_fonte"])

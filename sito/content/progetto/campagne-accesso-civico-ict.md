@@ -1,12 +1,12 @@
 ---
 title: "Campagne di accesso civico sulla spesa ICT"
 date: 2026-12-03
-description: "Cinque campagne di accesso civico generalizzato, solo sulla spesa ICT: documenti mancanti delle convenzioni, acquisti fatti con le convenzioni, progetti PSN, contratti ICT incerti, residuo dei contratti PNRR cloud dopo la ricerca in rete. Obiettivi, documenti chiesti e non chiesti, richieste ed enti calcolati dai dati, calendario stimato. In preparazione: nessuna richiesta inviata. Versione 0.12."
+description: "Cinque campagne di accesso civico generalizzato, solo sulla spesa ICT: documenti mancanti delle convenzioni, acquisti fatti con le convenzioni, progetti PSN, contratti ICT incerti, residuo dei contratti PNRR cloud dopo la ricerca in rete. Obiettivi, documenti chiesti e non chiesti, richieste ed enti calcolati dai dati, calendario stimato. In preparazione: nessuna richiesta inviata. Versione 0.13."
 weight: 47
 gruppo: documenti
 ---
 
-**Stato: in preparazione, versione 0.12 (3/12/2026), #86 e #58.** Nessuna richiesta è stata inviata. Perimetro, testi, calendario e approvazione spettano a Fabio; per la sua decisione del 19/11/2026 le richieste partono solo dopo il rendiconto del risultato parziale (#78). Ciò che segue è una **proposta per Fabio**, con numeri calcolati dai dati.
+**Stato: in preparazione, versione 0.13 (3/12/2026), #86 e #58.** Nessuna richiesta è stata inviata. Perimetro, testi, calendario e approvazione spettano a Fabio; per la sua decisione del 19/11/2026 le richieste partono solo dopo il rendiconto del risultato parziale (#78). Ciò che segue è una **proposta per Fabio**, con numeri calcolati dai dati.
 
 **Decisioni di Fabio del 2/12/2026** ([DECISIONI.md](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/DECISIONI.md)):
 
@@ -218,7 +218,7 @@ Esiti: [CSV per ente](/dati/accesso-civico/programmazione-mensile-enti.csv) (cf,
 
 ## Vincolo dei 4 mesi: scenari e criticità {#vincolo-4-mesi}
 
-**Decisione di Fabio del 3/12/2026:** entro **4 mesi** dall'inizio si invia **tutto**, cioè tutte le richieste di tutte le campagne. Con mese = 30 giorni, sono 120 giorni: dal 11/1/2027 al 10/5/2027 (data di inizio ipotetica). Stesse regole di sopra: 7 giorni su 7, senza esclusioni (festivi, vigilie e agosto sono opzioni spente), 3 caselle di invio di gestori diversi più 1 di sola ricezione, taratura da 50 invii al giorno per casella a ritmo costante, rampa per campagna. Calcolo: `tools/verifiche/vincolo_4_mesi_aco.py` 0.1; nessuna richiesta è stata inviata.
+**Decisione di Fabio del 3/12/2026:** entro **4 mesi** dall'inizio si invia **tutto**, cioè tutte le richieste di tutte le campagne. Con mese = 30 giorni, sono 120 giorni: dal 11/1/2027 al 10/5/2027 (data di inizio ipotetica). Stesse regole di sopra: 7 giorni su 7, senza esclusioni (festivi, vigilie e agosto sono opzioni spente), 3 caselle di invio di gestori diversi più 1 di sola ricezione, taratura da 50 invii al giorno per casella a ritmo costante, rampa per campagna. Calcolo: `tools/verifiche/vincolo_4_mesi_aco.py` 0.2; nessuna richiesta è stata inviata.
 
 **Ritmo costante della taratura, verificato sul software** (decisione di Fabio del 3/12/2026; Accesso Civico Online, [spec 04](https://hermescenter.github.io/accessociviconline/spec/04-campagne-scheduler.html) SCH-R02.6 e LIM-07/LIM-08, [spec 02](https://hermescenter.github.io/accessociviconline/spec/02-pec.html) PEC-R05d, D-29): lo scheduler gira ogni 5 minuti (288 giri nelle 24 ore) e la quota di ogni giro non supera 1,2 × tetto del giorno / 288, dove il tetto è il minimo fra rampa, limite di campagna e capacità del pool; le caselle ricevono gli invii in proporzione alla loro capacità. Con 50 invii al giorno per casella vuol dire circa un invio ogni 29 minuti per casella, tutto il giorno; un avvio a metà giornata o una pausa **non** si recuperano con una raffica. La taratura conta il giorno «provato» sul giorno di calendario (invii ≥ 80 % del limite, senza segnali) e solo allora alza il limite del 25 %; al primo segnale torna all'ultimo valore sicuro. Prima della D-29 la quota del giorno poteva essere recuperata a raffica dopo un avvio tardivo: corretto con test nel commit `123112d` di Accesso Civico Online.
 
@@ -355,7 +355,7 @@ Per ogni gruppo: i dati e una **proposta per Fabio** di strategia (analisi appos
 | CAP Holding S.p.A. | inclusa | basso | 32 | 9,0 | 7 | 96 |
 | TPER S.p.A. | inclusa | basso | 4 | 3,2 | 5 | 12 |
 | Trenord S.r.l. | esclusa | – | 20 voci escluse | 1,5 | – | – |
-| Cassa depositi e prestiti S.p.A. | esclusa | – | 62 voci escluse | 29,9 | – | – |
+| Cassa depositi e prestiti S.p.A. | esclusa | – | 62 voci escluse | 28,1 | – | – |
 | Associazione nazionale dei Comuni italiani (ANCI) | esclusa | – | 9 voci escluse | 46,1 | – | – |
 | SACE S.p.A. | esclusa | – | 3 voci escluse | 0,9 | – | – |
 | Alto Garda Servizi S.p.A. | esclusa | – | 2 voci escluse | 1,7 | – | – |
@@ -369,11 +369,11 @@ Per ogni gruppo: i dati e una **proposta per Fabio** di strategia (analisi appos
 
 | motivo | enti | voci | M€ |
 |---|---|---|---|
-| società quotata | 19 | 279 | 236,7 |
-| nessuna prova di controllo pubblico | 37 | 189 | 166,5 |
-| stazione appaltante di IndicePA senza prova di controllo pubblico | 38 | 143 | 74,1 |
-| gestore di pubblici servizi senza prova di controllo pubblico | 75 | 232 | 47,8 |
-| partecipazione pubblica di minoranza | 13 | 58 | 10,9 |
+| società quotata | 19 | 279 | 233,9 |
+| nessuna prova di controllo pubblico | 37 | 189 | 163,7 |
+| stazione appaltante di IndicePA senza prova di controllo pubblico | 38 | 143 | 70,3 |
+| gestore di pubblici servizi senza prova di controllo pubblico | 75 | 232 | 45,9 |
+| partecipazione pubblica di minoranza | 13 | 58 | 10,2 |
 | natura giuridica non determinabile | 10 | 15 | 1,7 |
 | ente cessato senza successore | 7 | 11 | 0,7 |
 | ente di diritto privato senza controllo pubblico | 2 | 2 | 0,3 |
@@ -383,17 +383,17 @@ Per ogni gruppo: i dati e una **proposta per Fabio** di strategia (analisi appos
 | E-DISTRIBUZIONE SPA | nessuna prova di controllo pubblico | D | 8 | 120,7 |
 | HERA S.P.A. | società quotata | AD | 62 | 111,3 |
 | Associazione Nazionale Dei Comuni Italiani | stazione appaltante di IndicePA senza prova di controllo pubblico | BD | 9 | 46,1 |
-| ENAV S.P.A. | società quotata | BD | 47 | 37,4 |
-| 'CASSA DEPOSITI E PRESTITI SOCIETA' PER AZIONI'                  (DENOMINATA ANCHE : 'CDP S.P.A.) | società quotata | BD | 62 | 29,9 |
+| ENAV S.P.A. | società quotata | BD | 47 | 36,4 |
+| 'CASSA DEPOSITI E PRESTITI SOCIETA' PER AZIONI'                  (DENOMINATA ANCHE : 'CDP S.P.A.) | società quotata | BD | 62 | 28,1 |
 | POSTE ITALIANE - SOCIETA' PER AZIONI | società quotata | D | 30 | 27,6 |
 | MILANO SERRAVALLE - MILANO TANGENZIALI S.P.A. | nessuna prova di controllo pubblico | BD | 45 | 12,3 |
 | TERNA-RETE ELETTRICA NAZIONALE SOCIETA' PER AZIONI | nessuna prova di controllo pubblico | D | 24 | 12,2 |
 | 'AEROPORTI DI ROMA S.P.A'  IN FORMA ABBREVIATA 'ADR S.P.A' | società quotata | D | 36 | 8,3 |
 | SAGAT SPA | gestore di pubblici servizi senza prova di controllo pubblico | D | 7 | 8,1 |
 | Enel Italia SPA | gestore di pubblici servizi senza prova di controllo pubblico | D | 7 | 7,6 |
-| SERVIZI FONDO BOMBOLE METANO | stazione appaltante di IndicePA senza prova di controllo pubblico | CD | 8 | 6,9 |
+| ACEA S.P.A. | società quotata | B | 4 | 6,6 |
 
-Per le voci della campagna A l'importo è il valore dell'iniziativa (convenzione o accordo quadro, contato una volta), non la spesa dell'ente: per Hera è quasi tutto di un'iniziativa A. La tabella delle esclusioni nella sezione «Perimetro» conta invece l'importo una volta per voce.
+Per le voci della campagna A l'importo è il valore dell'iniziativa (convenzione o accordo quadro, contato una volta), non la spesa dell'ente: per Hera è quasi tutto di un'iniziativa A. In tutte le tabelle degli esclusi (qui e nella sezione «Perimetro») l'importo conta una volta per CIG, anche se il CIG è scartato in più campagne, e una volta per iniziativa A; «voci» conta invece le voci scartate.
 
 **Proposta:** quotate e controllate di quotate (Hera, ENAV, CDP, Poste, Aeroporti di Roma, ENI, IREN, ACEA…): **rendiconto automatico** e, dove la spesa passa per una convenzione o un accordo quadro, accesso civico verso la centrale di committenza o l'amministrazione vigilante; «nessuna prova di controllo pubblico» e «gestore senza prova»: **analisi apposita dell'ambito soggettivo**, perché fra gli esclusi ci sono anomalie evidenti (per esempio l'Archivio centrale dello Stato, istituto del Ministero della cultura [S], da ricondurre all'ente di appartenenza; Croce Rossa Italiana, da classificare); ogni esclusione resta registrata (R93). Elenco completo: `esiti/2026-12-03/accesso-civico/vincolo-4-mesi/esclusi.csv`.
 
@@ -654,23 +654,23 @@ Enti con almeno una richiesta, per base: IndicePA 7.320, IndicePA, gestore o sta
 
 **Esclusioni (accesso civico non applicabile)**, ciascuna registrata come problema (R93 in [raccomandazioni](/progetto/raccomandazioni/)):
 
-| motivo | CIG o voci | enti | importo, M€ |
-|---|---|---|---|
-| società quotata | 279 | 19 | 939,8 |
-| gestore di pubblici servizi senza prova di controllo pubblico | 232 | 75 | 47,8 |
-| nessuna prova di controllo pubblico | 189 | 37 | 166,5 |
-| stazione appaltante di IndicePA senza prova di controllo pubblico | 143 | 38 | 74,1 |
-| partecipazione pubblica di minoranza | 58 | 13 | 10,9 |
-| natura giuridica non determinabile | 15 | 10 | 1,7 |
-| ente cessato senza successore | 11 | 7 | 0,7 |
-| ente di diritto privato senza controllo pubblico | 2 | 2 | 0,3 |
+| motivo | voci | CIG distinti (A: iniziative) | enti | importo, M€ (una volta per CIG o iniziativa) |
+|---|---|---|---|---|
+| società quotata | 279 | 264 | 19 | 233,9 |
+| gestore di pubblici servizi senza prova di controllo pubblico | 232 | 227 | 75 | 45,9 |
+| nessuna prova di controllo pubblico | 189 | 184 | 37 | 163,7 |
+| stazione appaltante di IndicePA senza prova di controllo pubblico | 143 | 138 | 38 | 70,3 |
+| partecipazione pubblica di minoranza | 58 | 57 | 13 | 10,2 |
+| natura giuridica non determinabile | 15 | 15 | 10 | 1,7 |
+| ente cessato senza successore | 11 | 11 | 7 | 0,7 |
+| ente di diritto privato senza controllo pubblico | 2 | 2 | 2 | 0,3 |
 
 **Lacune dei dati** (non esclusioni: l'ente esiste ma non si sa dove scrivere):
 
-| motivo | CIG o voci | enti | importo, M€ |
-|---|---|---|---|
-| cf non in IndicePA né in indicepa-expand | 333 | 138 | 103,9 |
-| senza codice fiscale | 2 | 1 | 0,0 |
+| motivo | voci | CIG distinti (A: iniziative) | enti | importo, M€ (una volta per CIG o iniziativa) |
+|---|---|---|---|---|
+| cf non in IndicePA né in indicepa-expand | 333 | 325 | 138 | 94,7 |
+| senza codice fiscale | 2 | 1 | 1 | 0,0 |
 
 ## PEC degli enti che ne sono privi
 
@@ -785,6 +785,7 @@ Ingressi con sha256 in `riepilogo.json`: elenco unico dei mancanti del 20/11/202
 
 | versione | data | modifica |
 |---|---|---|
+| 0.13 | 3/12/2026 | correzione: la tabella delle esclusioni e quella delle lacune dei dati nella sezione «Perimetro» contavano l'importo una volta per voce (società quotate 939,8 M€ invece di 233,9; l'iniziativa A di Hera contata 8 volte); ora ogni CIG conta una volta (per A ogni iniziativa), con la colonna dei CIG distinti; lo stesso CIG scartato sia in B sia in D (33 CIG) contava due volte anche negli esclusi del [vincolo dei 4 mesi](#vincolo-4-mesi) (quotate da 236,7 a 233,9 M€) e nel [rendiconto di CDP](/rendiconti/soggetti/cassa-depositi-e-prestiti/) (da 29,9 a 28,1 M€); `campagne_accesso_civico_ict.py` 0.8, `vincolo_4_mesi_aco.py` 0.2 (#86) |
 | 0.12 | 3/12/2026 | decisioni di Fabio del 3/12/2026: invio 7 giorni su 7 nelle 24 ore (festivi, vigilie e agosto solo come opzioni), 1 casella di sola ricezione + 3 caselle di invio di gestori diversi con la taratura a ritmo costante, **vincolo: tutto inviato entro 4 mesi**; calendario e programmazione ricalcolati (7/7); nuova sezione [vincolo dei 4 mesi](#vincolo-4-mesi) con la situazione attuale, otto scenari (aggregazione, intervallo più corto, tetto per importo, richiesta «elenco» e combinazioni), criticità per gruppo e proposta dei [rendiconti automatici per soggetto](/rendiconti/soggetti/) (prototipi Trenitalia, RAI, CDP); `vincolo_4_mesi_aco.py` 0.1, `programmazione_mensile_aco.py` 0.4, `campagne_accesso_civico_ict.py` 0.7 (#86) |
 | 0.11 | 2/12/2026 | decisione di Fabio (D-27 di Accesso Civico Online): niente Legalmail Massiva, troppo costosa; più caselle PEC economiche con i limiti misurati dalla taratura di ACO (da 50 invii al giorno per casella, +25 % dopo ogni giorno provato), 1 casella di ricezione separata, invii nelle 24 ore; programmazione ricalcolata con `programmazione_mensile_aco.py` 0.3 negli scenari con 2, 3 e 5 caselle di invio, con la taratura e a regime (200 al giorno, tetto pubblicato di Postecertifica Base [S]) (#86) |
 | 0.10 | 2/12/2026 | limiti della casella dal contratto del gestore invece del default di 100 al giorno, che non aveva fonte ([analisi dei gestori PEC](https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html) di Accesso Civico Online 0.1): proposta una casella Legalmail Massiva/Maxi Essential (60 al minuto e 10.000 al giorno da contratto, configurata a 30/1.000/5.000); programmazione ricalcolata con `programmazione_mensile_aco.py` 0.2 in quattro scenari di casella e calendario con `campagne_accesso_civico_ict.py` (tetto della casella come SCH-R42 di ACO) (#86) |

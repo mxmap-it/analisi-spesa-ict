@@ -15,10 +15,16 @@ from pathlib import Path
 import yaml
 
 R = Path(__file__).resolve().parents[1]
-VERSIONE = "0.12"
+VERSIONE = "0.13"
 ACO = "https://hermescenter.github.io/accessociviconline/"
 MODELLO = ACO + "legale/modello-richiesta.html"
-REGISTRO = [("0.12", "3/12/2026", "decisioni di Fabio del 3/12/2026: invio 7 giorni su 7 nelle 24 ore (festivi, vigilie e "
+REGISTRO = [("0.13", "3/12/2026", "correzione: la tabella delle esclusioni e quella delle lacune dei dati nella sezione "
+             "«Perimetro» contavano l'importo una volta per voce (società quotate 939,8 M€ invece di 233,9; l'iniziativa A di Hera "
+             "contata 8 volte); ora ogni CIG conta una volta (per A ogni iniziativa), con la colonna dei CIG distinti; lo stesso CIG "
+             "scartato sia in B sia in D (33 CIG) contava due volte anche negli esclusi del [vincolo dei 4 mesi](#vincolo-4-mesi) "
+             "(quotate da 236,7 a 233,9 M€) e nel [rendiconto di CDP](/rendiconti/soggetti/cassa-depositi-e-prestiti/) (da 29,9 a 28,1 M€); "
+             "`campagne_accesso_civico_ict.py` 0.8, `vincolo_4_mesi_aco.py` 0.2 (#86)"),
+            ("0.12", "3/12/2026", "decisioni di Fabio del 3/12/2026: invio 7 giorni su 7 nelle 24 ore (festivi, vigilie e "
              "agosto solo come opzioni), 1 casella di sola ricezione + 3 caselle di invio di gestori diversi con la taratura a ritmo "
              "costante, **vincolo: tutto inviato entro 4 mesi**; calendario e programmazione ricalcolati (7/7); nuova sezione "
              "[vincolo dei 4 mesi](#vincolo-4-mesi) con la situazione attuale, otto scenari (aggregazione, "
@@ -387,7 +393,7 @@ Per ogni gruppo: i dati e una **proposta per Fabio** di strategia (analisi appos
     for x in c["esclusi"][:12]:
         w(f"| {x['ente']} | {x['motivo']} | {x['campagne']} | {n(x['voci'])} | {mi(x['importo'])} |")
     w(f"""
-Per le voci della campagna A l'importo è il valore dell'iniziativa (convenzione o accordo quadro, contato una volta), non la spesa dell'ente: per Hera è quasi tutto di un'iniziativa A. La tabella delle esclusioni nella sezione «Perimetro» conta invece l'importo una volta per voce.
+Per le voci della campagna A l'importo è il valore dell'iniziativa (convenzione o accordo quadro, contato una volta), non la spesa dell'ente: per Hera è quasi tutto di un'iniziativa A. In tutte le tabelle degli esclusi (qui e nella sezione «Perimetro») l'importo conta una volta per CIG, anche se il CIG è scartato in più campagne, e una volta per iniziativa A; «voci» conta invece le voci scartate.
 
 **Proposta:** quotate e controllate di quotate (Hera, ENAV, CDP, Poste, Aeroporti di Roma, ENI, IREN, ACEA…): **rendiconto automatico** e, dove la spesa passa per una convenzione o un accordo quadro, accesso civico verso la centrale di committenza o l'amministrazione vigilante; «nessuna prova di controllo pubblico» e «gestore senza prova»: **analisi apposita dell'ambito soggettivo**, perché fra gli esclusi ci sono anomalie evidenti (per esempio l'Archivio centrale dello Stato, istituto del Ministero della cultura [S], da ricondurre all'ente di appartenenza; Croce Rossa Italiana, da classificare); ogni esclusione resta registrata (R93). Elenco completo: `esiti/{data}/accesso-civico/vincolo-4-mesi/esclusi.csv`.
 
@@ -553,17 +559,17 @@ Enti con almeno una richiesta, per base: {', '.join(f'{k} {n(v)}' for k, v in pe
 
 **Esclusioni (accesso civico non applicabile)**, ciascuna registrata come problema (R93 in [raccomandazioni](/progetto/raccomandazioni/)):
 
-| motivo | CIG o voci | enti | importo, M€ |
-|---|---|---|---|""")
+| motivo | voci | CIG distinti (A: iniziative) | enti | importo, M€ (una volta per CIG o iniziativa) |
+|---|---|---|---|---|""")
     for k, v in pe["esclusioni_foia"].items():
-        w(f"| {k} | {n(v['unita'])} | {n(v['enti'])} | {mi(v['importo'])} |")
+        w(f"| {k} | {n(v['unita'])} | {n(v['cig'])} | {n(v['enti'])} | {mi(v['importo'])} |")
     w("""
 **Lacune dei dati** (non esclusioni: l'ente esiste ma non si sa dove scrivere):
 
-| motivo | CIG o voci | enti | importo, M€ |
-|---|---|---|---|""")
+| motivo | voci | CIG distinti (A: iniziative) | enti | importo, M€ (una volta per CIG o iniziativa) |
+|---|---|---|---|---|""")
     for k, v in pe["lacune_dei_dati"].items():
-        w(f"| {k} | {n(v['unita'])} | {n(v['enti'])} | {mi(v['importo'])} |")
+        w(f"| {k} | {n(v['unita'])} | {n(v['cig'])} | {n(v['enti'])} | {mi(v['importo'])} |")
     w("")
     dpec = ultima_data(data, "accesso-civico/pec/riepilogo.json")
     pp = R / f"esiti/{dpec}/accesso-civico/pec/riepilogo.json"
