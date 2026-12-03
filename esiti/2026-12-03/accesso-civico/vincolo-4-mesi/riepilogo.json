@@ -1,6 +1,6 @@
 {
  "formato": "spesaict.accesso-civico-vincolo-mesi/1",
- "versione": "0.1",
+ "versione": "0.2",
  "data": "2026-12-03",
  "parametri": {
   "vincolo_mesi": 4,
@@ -3459,7 +3459,7 @@
     "rischio_diniego": "-",
     "nota": "titoli 2006 e 2013 ancora in circolazione su mercato regolamentato (XLUX): «quotata» per entrambe le letture",
     "voci_escluse": 62,
-    "importo_escluso": 29919003,
+    "importo_escluso": 28093896,
     "motivo_escluso": "società quotata"
    },
    {
@@ -4563,27 +4563,27 @@
    "nessuna prova di controllo pubblico": {
     "enti": 37,
     "voci": 189,
-    "importo": 166486549
+    "importo": 163670760
    },
    "società quotata": {
     "enti": 19,
     "voci": 279,
-    "importo": 236720852
+    "importo": 233873736
    },
    "stazione appaltante di IndicePA senza prova di controllo pubblico": {
     "enti": 38,
     "voci": 143,
-    "importo": 74057357
+    "importo": 70315356
    },
    "gestore di pubblici servizi senza prova di controllo pubblico": {
     "enti": 75,
     "voci": 232,
-    "importo": 47758813
+    "importo": 45896446
    },
    "partecipazione pubblica di minoranza": {
     "enti": 13,
     "voci": 58,
-    "importo": 10918801
+    "importo": 10199667
    },
    "natura giuridica non determinabile": {
     "enti": 10,
@@ -4631,7 +4631,7 @@
     "ente": "ENAV S.P.A.",
     "motivo": "società quotata",
     "voci": 47,
-    "importo": 37447058,
+    "importo": 36425049,
     "campagne": "BD"
    },
    {
@@ -4639,7 +4639,7 @@
     "ente": "'CASSA DEPOSITI E PRESTITI SOCIETA' PER AZIONI'                  (DENOMINATA ANCHE : 'CDP S.P.A.)",
     "motivo": "società quotata",
     "voci": 62,
-    "importo": 29919003,
+    "importo": 28093896,
     "campagne": "BD"
    },
    {
@@ -4691,14 +4691,6 @@
     "campagne": "D"
    },
    {
-    "cf": "00804510584",
-    "ente": "SERVIZI FONDO BOMBOLE METANO",
-    "motivo": "stazione appaltante di IndicePA senza prova di controllo pubblico",
-    "voci": 8,
-    "importo": 6893086,
-    "campagne": "CD"
-   },
-   {
     "cf": "05394801004",
     "ente": "ACEA S.P.A.",
     "motivo": "società quotata",
@@ -4707,28 +4699,20 @@
     "campagne": "B"
    },
    {
-    "cf": "13669721006",
-    "ente": "Croce Rossa Italiana",
-    "motivo": "gestore di pubblici servizi senza prova di controllo pubblico",
-    "voci": 16,
-    "importo": 5587203,
-    "campagne": "BCD"
-   },
-   {
-    "cf": "80215390586",
-    "ente": "ARCHIVIO CENTRALE DELLO STATAO",
-    "motivo": "nessuna prova di controllo pubblico",
-    "voci": 5,
-    "importo": 4913299,
-    "campagne": "CD"
-   },
-   {
     "cf": "00484960588",
     "ente": "ENI S.P.A.",
     "motivo": "società quotata",
     "voci": 3,
     "importo": 4320000,
     "campagne": "D"
+   },
+   {
+    "cf": "13669721006",
+    "ente": "Croce Rossa Italiana",
+    "motivo": "gestore di pubblici servizi senza prova di controllo pubblico",
+    "voci": 16,
+    "importo": 3724836,
+    "campagne": "BCD"
    },
    {
     "cf": "05816611007",
@@ -4745,6 +4729,14 @@
     "voci": 14,
     "importo": 3611884,
     "campagne": "BD"
+   },
+   {
+    "cf": "00804510584",
+    "ente": "SERVIZI FONDO BOMBOLE METANO",
+    "motivo": "stazione appaltante di IndicePA senza prova di controllo pubblico",
+    "voci": 8,
+    "importo": 3538287,
+    "campagne": "CD"
    },
    {
     "cf": "07129470014",
@@ -4787,12 +4779,12 @@
     "campagne": "D"
    },
    {
-    "cf": "92085010095",
-    "ente": "FONDAZIONE CIMA",
-    "motivo": "partecipazione pubblica di minoranza",
-    "voci": 10,
-    "importo": 2273404,
-    "campagne": "BCD"
+    "cf": "80215390586",
+    "ente": "ARCHIVIO CENTRALE DELLO STATAO",
+    "motivo": "nessuna prova di controllo pubblico",
+    "voci": 5,
+    "importo": 2559044,
+    "campagne": "CD"
    },
    {
     "cf": "05820021003",
@@ -4841,6 +4833,14 @@
     "voci": 9,
     "importo": 1562910,
     "campagne": "D"
+   },
+   {
+    "cf": "92085010095",
+    "ente": "FONDAZIONE CIMA",
+    "motivo": "partecipazione pubblica di minoranza",
+    "voci": 10,
+    "importo": 1554270,
+    "campagne": "BCD"
    },
    {
     "cf": "06705490966",

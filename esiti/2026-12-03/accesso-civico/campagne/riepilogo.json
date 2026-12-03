@@ -1,6 +1,6 @@
 {
  "formato": "spesaict.accesso-civico-campagne-ict/1",
- "versione": "0.7",
+ "versione": "0.8",
  "data": "2026-12-03",
  "programma": {
   "limiti": {
@@ -88,7 +88,7 @@
    "scarti": {
     "unita": 8,
     "enti": 1,
-    "importo": 803545416,
+    "importo": 100443177,
     "per_motivo": {
      "società quotata": 8
     },
@@ -2140,41 +2140,49 @@
   "esclusioni_foia": {
    "società quotata": {
     "unita": 279,
+    "cig": 264,
     "enti": 19,
-    "importo": 939823091
+    "importo": 233873736
    },
    "gestore di pubblici servizi senza prova di controllo pubblico": {
     "unita": 232,
+    "cig": 227,
     "enti": 75,
-    "importo": 47758810
+    "importo": 45896444
    },
    "nessuna prova di controllo pubblico": {
     "unita": 189,
+    "cig": 184,
     "enti": 37,
-    "importo": 166486549
+    "importo": 163670761
    },
    "stazione appaltante di IndicePA senza prova di controllo pubblico": {
     "unita": 143,
+    "cig": 138,
     "enti": 38,
-    "importo": 74057356
+    "importo": 70315355
    },
    "partecipazione pubblica di minoranza": {
     "unita": 58,
+    "cig": 57,
     "enti": 13,
-    "importo": 10918801
+    "importo": 10199667
    },
    "natura giuridica non determinabile": {
     "unita": 15,
+    "cig": 15,
     "enti": 10,
     "importo": 1715347
    },
    "ente cessato senza successore": {
     "unita": 11,
+    "cig": 11,
     "enti": 7,
     "importo": 695664
    },
    "ente di diritto privato senza controllo pubblico": {
     "unita": 2,
+    "cig": 2,
     "enti": 2,
     "importo": 270316
    }
@@ -2182,13 +2190,15 @@
   "lacune_dei_dati": {
    "cf non in IndicePA né in indicepa-expand": {
     "unita": 333,
+    "cig": 325,
     "enti": 138,
-    "importo": 103873137
+    "importo": 94698319
    },
    "senza codice fiscale": {
     "unita": 2,
+    "cig": 1,
     "enti": 1,
-    "importo": 12721
+    "importo": 6361
    }
   },
   "enti_per_via": {
