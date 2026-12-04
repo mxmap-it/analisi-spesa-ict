@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-04T09:08:35",
+ "generato": "2026-12-04T10:07:53",
  "data": "2026-12-04",
  "ticket": "#86",
  "definizione": "CIG PNRR 1.1/1.2 (report/metodo/pnrr-contratti-v3.csv) incerti in stati-finali.csv.gz, fuori dalle fonti B/C dell'elenco unico dei mancanti del 20/11/2026 (mai passati per L0-L6)",
@@ -8,18 +8,18 @@
   "MePA vetrina (mepa_cig.py)": true,
   "ingresso L4 (residuo dopo L3)": true,
   "L4 Amministrazione trasparente (at_cig.py)": true,
-  "L4-js pagine AT con browser (at_cig_js.py)": false,
-  "L4-js Difesa di notte": false
+  "L4-js pagine AT con browser (at_cig_js.py)": true,
+  "L4-js Difesa di notte": true
  },
- "l3_l4_finito": false,
+ "l3_l4_finito": true,
  "cig_ingresso": 8301,
  "cig_provati": 8049,
- "cig_trovati": 2126,
+ "cig_trovati": 2134,
  "cig_con_documento_che_cita_cig": 29,
  "residuo_cig": 8272,
  "residuo_euro": 129618690.53,
  "residuo_file": "lavoro/pnrr12/residuo.csv",
- "residuo_l5l6_file": null,
+ "residuo_l5l6_file": "lavoro/pnrr12/residuo-l5l6.csv",
  "uso_residuo": "ingresso della futura campagna E di accesso civico (CIG senza documento che cita il CIG); i CIG con gia_chiesto non vuoto sono già nelle campagne B/C",
  "per_misura": {
   "1.1": {
@@ -40,8 +40,8 @@
    "euro_provati": 129559527.27,
    "residuo": 8272,
    "euro_residuo": 129618690.53,
-   "trovati": 2125,
-   "euro_trovati": 44823569.83,
+   "trovati": 2133,
+   "euro_trovati": 44828327.83,
    "con_documento_che_cita_cig": 28,
    "euro_con_documento_che_cita_cig": 3105140.33
   },
@@ -53,8 +53,8 @@
    "euro_provati": 134017215.87,
    "residuo": 8272,
    "euro_residuo": 129618690.53,
-   "trovati": 2126,
-   "euro_trovati": 49281258.43,
+   "trovati": 2134,
+   "euro_trovati": 49286016.43,
    "con_documento_che_cita_cig": 29,
    "euro_con_documento_che_cita_cig": 7562828.93
   }
@@ -71,8 +71,8 @@
    "cita_cig": 3
   },
   "L4-js": {
-   "provati": 949,
-   "trovati": 68
+   "provati": 1053,
+   "trovati": 76
   },
   "L3-mepa": {
    "provati": 27
@@ -92,6 +92,6 @@
   "cig-in-sottopagina": 1
  },
  "enti_l4": 6275,
- "enti_l4js": 858,
+ "enti_l4js": 960,
  "token": 0
 }
