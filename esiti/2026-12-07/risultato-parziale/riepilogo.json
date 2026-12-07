@@ -1,5 +1,13 @@
 {
  "data": "2026-12-07",
+ "enti_dal_2024": {
+  "con_cloud_certo": 1964,
+  "con_cloud_certo_EXTRA-UE": 1701,
+  "con_cloud_certo_IT": 466,
+  "con_cloud_certo_UE": 67,
+  "con_cloud_certo_non determinata": 5,
+  "con_contratti_ict": 20402
+ },
  "formato": "spesaict.risultato-parziale/1",
  "ingressi": {
   "campagne_rendiconto_1_0": {
@@ -8,6 +16,14 @@
   "campagne_richieste": {
    "file": "esiti/2026-12-07/accesso-civico/campagne/richieste.csv.gz",
    "sha256": "672570a7c8b78ed267db62c4c376337bce5b02c61b3640fe3be56195bbdf3766"
+  },
+  "categorie_enti_e_fasce": {
+   "file": "config/accesso-civico/campagne-ict.yaml",
+   "sha256": "aaf6f730e17f9a674736af246bad48a96d4639650931fde396ae843cabb2cca8"
+  },
+  "cig_cf": {
+   "file": "lavoro/inhouse/cig-cf.csv.gz",
+   "sha256": "1056ed9b76fac44cb5bc6ba6806257d22657a6761030cb98cb68e634579bc6a0"
   },
   "elenco_mancanti": {
    "file": "esiti/2026-11-20/accesso-civico/elenco-mancanti.csv.gz",
@@ -20,6 +36,10 @@
   "incerti_fuori_elenco": {
    "file": "esiti/2026-12-07/accesso-civico/incerti-fuori-elenco.csv.gz",
    "sha256": "0a9ca4fea100f6f0499c81c62c15ec7433e9aca3cd43b9d6e932e88f5b44a870"
+  },
+  "indicepa": {
+   "file": "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/502ff370-1b2c-4310-94c7-f39ceb7500e3/resource/3ed63523-ff9c-41f6-a6fe-980f3d9e501f/download/amministrazioni.txt",
+   "sha256": "112159030856758f85f723bd67380c80613bd1b90f85eba9bee8d4082b1268b1"
   },
   "scarti_campagne": {
    "file": "esiti/2026-12-07/accesso-civico/campagne/scarti.csv",
@@ -869,5 +889,5 @@
   }
  ],
  "strumento": "tools/verifiche/risultato_parziale.py",
- "versione": "0.2"
+ "versione": "0.3"
 }

@@ -63,7 +63,11 @@ confronta esiti/$GIORNO/accesso-civico/campagne/scarti.csv
 confronta esiti/$GIORNO/accesso-civico/campagne/enti.csv
 passo p5-risultato $PY tools/verifiche/risultato_parziale.py "$GIORNO"
 confronta esiti/$GIORNO/risultato-parziale/riepilogo.md
-confronta sito/static/img/risultato-parziale/forbice.svg
+confronta esiti/$GIORNO/risultato-parziale/riepilogo.json
+for g in forbice composizione produttori anni enti importi campagne; do   # grafici del rendiconto 1.2 e i loro dati
+  confronta sito/static/img/risultato-parziale/$g.svg
+  confronta sito/static/dati/risultato-parziale/grafici/$g.csv
+done
 passo p6-dati-aperti $PY tools/verifiche/dati_aperti_risultato.py "$GIORNO"
 for f in contratti.csv.gz dizionario.csv riepilogo.json LICENZA.txt SHA256SUMS; do confronta sito/static/dati/risultato-parziale/$f; done
 confronta sito/content/dati/risultato-parziale.md

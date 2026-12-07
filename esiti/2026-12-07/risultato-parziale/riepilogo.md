@@ -1,6 +1,6 @@
 # Risultato parziale per giurisdizione — 2026-12-07
 
-Strumento `tools/verifiche/risultato_parziale.py` 0.2. Euro al netto dei massimali, milioni.
+Strumento `tools/verifiche/risultato_parziale.py` 0.3. Euro al netto dei massimali, milioni.
 
 | ingresso | file | sha256 |
 |---|---|---|
@@ -12,6 +12,9 @@ Strumento `tools/verifiche/risultato_parziale.py` 0.2. Euro al netto dei massima
 | incerti_fuori_elenco | `esiti/2026-12-07/accesso-civico/incerti-fuori-elenco.csv.gz` | `0a9ca4fea100f6f0499c81c62c15ec7433e9aca3cd43b9d6e932e88f5b44a870` |
 | scarti_campagne | `esiti/2026-12-07/accesso-civico/campagne/scarti.csv` | `a46860c6168e6fc87fae7e216336934f05572a53bffa4d20f972bbbdcb690063` |
 | campagne_rendiconto_1_0 | `d9160921:esiti/2026-12-07/accesso-civico/campagne/richieste.csv.gz` | `(git)` |
+| cig_cf | `lavoro/inhouse/cig-cf.csv.gz` | `1056ed9b76fac44cb5bc6ba6806257d22657a6761030cb98cb68e634579bc6a0` |
+| indicepa | `archivio/mirror/indicepa.gov.it/ipa-dati/dataset/502ff370-1b2c-4310-94c7-f39ceb7500e3/resource/3ed63523-ff9c-41f6-a6fe-980f3d9e501f/download/amministrazioni.txt` | `112159030856758f85f723bd67380c80613bd1b90f85eba9bee8d4082b1268b1` |
+| categorie_enti_e_fasce | `config/accesso-civico/campagne-ict.yaml` | `aaf6f730e17f9a674736af246bad48a96d4639650931fde396ae843cabb2cca8` |
 
 ## dal-2024
 
