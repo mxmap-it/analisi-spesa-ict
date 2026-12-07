@@ -61,6 +61,11 @@ per iniziativa: prima si sommava una volta per voce (Hera: 8 voci della stessa i
 sia in D); `cig` = CIG distinti (A: iniziative), `unita` = voci scartate. Anche in enti.csv e
 enti-fuori-indicepa-o-societa.csv l'importo per ente conta una volta ogni iniziativa A (Consip: 3 richieste A).
 
+0.9 (7/12/2026): indicepa-expand run 2026-12r2 (metodo 0.5.2, lo stesso del rilascio «IndicePA arricchito 2026-12»;
+nuovo motivo `individual_enterprise`); campagna E definitiva (ricerca L3-L4 di pnrr12.sh finita il 4/12/2026); l'esito
+«escludere» dell'ambito soggettivo prevale anche quando IndicePA, indicepa-expand o MEF includerebbero (conflitti in
+tools/verifiche/conflitti_indicepa_expand.py).
+
 Più richieste allo stesso ente nella stessa campagna (oltre i 10 CIG) sono «giri» successivi (in Accesso Civico Online
 un ente compare una volta per campagna, CAM-R03). Un CIG chiesto da una campagna non torna nelle successive
 (precedenza_cig). Gli enti si risolvono per codice fiscale (IndicePA del mirror, poi indicepa-expand e censimento MEF);
@@ -97,7 +102,7 @@ from pathlib import Path
 
 import yaml
 
-VERSIONE = "0.8"
+VERSIONE = "0.9"
 R = Path(__file__).resolve().parents[2]
 csv.field_size_limit(10 ** 9)
 PROG = R / "config/accesso-civico/campagne-ict.yaml"
@@ -265,6 +270,7 @@ MOTIVI_EXPAND = {  # reason di indicepa-expand -> motivo di scarto (chiave prima
     "no_public_control_evidence": "nessuna prova di controllo pubblico: fuori da IndicePA (indicepa-expand)",
     "undetermined_category": "natura giuridica non determinabile: fuori da IndicePA (indicepa-expand)",
     "ceased": "ente cessato senza successore: indicepa-expand",
+    "individual_enterprise": "impresa individuale, non è un'amministrazione (indicepa-expand)",
 }
 RICONDUCI = {"office_of_ipa_entity", "office_of_autonomous_entity", "merged_into_ipa_entity", "already_in_ipa"}
 
@@ -348,7 +354,11 @@ def _ente(P, prog, cf, nome="", _liv=0):
     («includere-pubblico-interesse», «incerto») restano scarti, col motivo annotato; dalla 0.6 entra anche
     «includere-ente-di-appartenenza» (ufficio di una PA: richiesta all'ufficio che detiene gli atti, art. 5 c. 3 lett. a)."""
     e, mot = _ente_regole(P, prog, cf, nome, _liv)
-    a = P.get("ambito", {}).get(_cf11(cf)) if mot else None
+    a = P.get("ambito", {}).get(_cf11(cf))
+    if not mot and a and a["esito"] == "escludere":   # 0.9: l'analisi giuridica prevale anche quando le regole includono
+        P["risolti"].update(["ambito soggettivo: escludere prevale sulle regole (indicepa-expand o MEF)"])
+        return e, f"ambito soggettivo: escludere ({a['tipo']}, {a['base_giuridica']})"
+    a = a if mot else None
     if not a:
         return e, mot
     if a["esito"] not in ("includere", "includere-ente-di-appartenenza"):   # 0.6: uffici verso l'ufficio che detiene
@@ -407,7 +417,7 @@ def _ente_regole(P, prog, cf, nome="", _liv=0):
             cat = "societa-pubbliche" if x["reason"] == "public_control_mef" else "altre"
             e = {"cf": cf, "codice_ipa": "", "ente": x["name"] or nome, "pec": "", "dominio": f"pec-da-trovare:{cf}",
                  "tipologia_amm": "fuori IndicePA", "tipologia_istat": x["category_source"], "categoria": cat,
-                 "base": f"indicepa-expand 0.5.1: {x['reason']}", "pec_da_trovare": True}
+                 "base": f"indicepa-expand {pf['indicepa_expand']['metodo'].rsplit('-', 1)[-1]}: {x['reason']}", "pec_da_trovare": True}
             return con_pec(P, e) or e, None
         if x["reason"] in RICONDUCI and _liv < 3:
             pcf = x["parent_cf"] or P["ipa_cod"].get(x["parent_ipa_code"], "")
@@ -712,7 +722,9 @@ def costruisci_e(camp, prog, ipa, righe_bd, cand, gia, ingressi):
     conta = collections.Counter()
     if res.exists() and fin.exists():  # residuo definitivo solo a ricerca L3-L4 finita (pnrr12_avanzamento.py)
         ingressi[cs["residuo"]] = sha(res)
-        tieni = {r["cig"] for r in csv.DictReader(open(res, encoding="utf-8")) if not r.get("gia_chiesto")}
+        # 0.9: anche i CIG con gia_chiesto (B/C) restano qui e li toglie precedenza_cig, così «trovati» conta solo
+        # i CIG con un documento che cita il CIG (prima i 18 già chiesti in B finivano fra i trovati)
+        tieni = {r["cig"] for r in csv.DictReader(open(res, encoding="utf-8"))}
         conta["provvisorio"] = 0
     else:
         tieni = set(cand)
@@ -950,7 +962,7 @@ def _base_breve(b):
     if "ricondotto" in b:
         return "ricondotto all'ente di appartenenza o al successore"
     if b.startswith("indicepa-expand"):
-        return "fuori IndicePA, " + b.replace("indicepa-expand 0.5.1: ", "indicepa-expand ")
+        return "fuori IndicePA, " + re.sub(r"indicepa-expand [0-9.]+: ", "indicepa-expand ", b)
     return "fuori IndicePA e indicepa-expand, " + re.sub(r" \(.*", "", b)
 
 

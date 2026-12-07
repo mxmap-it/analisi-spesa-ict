@@ -1,0 +1,326 @@
+{
+ "formato": "spesaict.rendiconto-soggetto/1",
+ "versione": "0.1",
+ "data": "2026-12-07",
+ "cf": "05403151003",
+ "slug": "trenitalia",
+ "denominazione": "Trenitalia S.p.A.",
+ "perche": "inclusa nell'accesso civico con rischio alto di diniego (segue FS Italiane); la coda più lunga della programmazione: 54 richieste e 1.519 documenti con la regola attuale",
+ "ambito": {
+  "esito": "includere",
+  "tipo": "societa-controllo-pubblico",
+  "analisi_giuridica": {
+   "conclusione": "inclusa-rischio-alto",
+   "rischio_diniego": "alto",
+   "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+   "nota": "segue FS: se FS è «quotata», Trenitalia è «partecipata da quotata» non controllata da PA in altro modo"
+  },
+  "livello": "V"
+ },
+ "cig_ict": 630,
+ "importo_netto": 467843271,
+ "cig_fuori_misura": 155,
+ "importo_fuori_misura": 5436750781,
+ "per_anno": {
+  "2021": [
+   217,
+   320912096.3999999
+  ],
+  "2022": [
+   17,
+   19893399.19
+  ],
+  "2020": [
+   307,
+   83479680.07999997
+  ],
+  "2024": [
+   35,
+   23754368.89
+  ],
+  "2025": [
+   20,
+   13859428.120000001
+  ],
+  "2023": [
+   22,
+   5228078.460000001
+  ],
+  "2026": [
+   12,
+   716219.4
+  ]
+ },
+ "per_stato": {
+  "fuori misura (padre di accordo quadro, contato negli attuativi)": [
+   154,
+   5436679465.909997
+  ],
+  "incerto (residuo)": [
+   518,
+   390028118.39
+  ],
+  "ICT non cloud (escluso certo)": [
+   110,
+   76505484.75
+  ],
+  "datacenter o infrastruttura propria": [
+   1,
+   1297728.0
+  ],
+  "non ICT (escluso certo)": [
+   1,
+   71315.37
+  ],
+  "cloud (incluso certo)": [
+   1,
+   11939.4
+  ]
+ },
+ "per_giurisdizione_cloud": {
+  "EXTRA-UE": [
+   1,
+   11939.4
+  ]
+ },
+ "per_provider": {
+  "Amazon Web Services": [
+   1,
+   11939.4
+  ]
+ },
+ "pvl": {
+  "cf_ente": "05403151003",
+  "ente": "TRENITALIA SPA",
+  "cig": "3713",
+  "in_pvl": "2674",
+  "con_link": "2568",
+  "pct_in_pvl": "72.0",
+  "pct_link": "69.2",
+  "importo_mln": "21471.2",
+  "pct_importo_link": "61.7"
+ },
+ "at": {
+  "at_url_dichiarato": "https://www.gare.trenitalia.it/content/dam/gare_trenitalia/trasparenza/",
+  "http": "404",
+  "classe": "cartella-file",
+  "esito_l4js": "pagina-quasi-vuota-js"
+ },
+ "aggiudicatari": [
+  [
+   "FSTECHNOLOGY S.P.A.",
+   419,
+   374871799
+  ],
+  [
+   "ALMAVIVA - THE ITALIAN INNOVATION COMPANY S.P.A. IN BREVE ALMAVIVA S.P.A. ; ENGINEERING - INGEGNERIA INFORMATICA - S.P.A. ; HITACHI RAIL STS S.P.A. ; TIM S.P.A.",
+   4,
+   24600232
+  ],
+  [
+   "ALMAVIVA - THE ITALIAN INNOVATION COMPANY S.P.A. IN BREVE ALMAVIVA S.P.A.",
+   13,
+   19136820
+  ],
+  [
+   "TIM S.P.A.",
+   15,
+   11824378
+  ],
+  [
+   "non indicato in BDNCP",
+   107,
+   7868679
+  ],
+  [
+   "SIGMA S.P.A.",
+   1,
+   7231261
+  ],
+  [
+   "ITALIAN LIFESTYLE SRL",
+   1,
+   3305868
+  ],
+  [
+   "ALSTOM FERROVIARIA S.P.A.",
+   3,
+   2932841
+  ],
+  [
+   "BOMBARDIER TRANSPORTATION ITALY SPA",
+   3,
+   2539896
+  ],
+  [
+   "RAI COM S.P.A. ; TIM S.P.A.",
+   1,
+   1725702
+  ],
+  [
+   "ACCENTURE S.P.A.",
+   1,
+   1368710
+  ],
+  [
+   "INNOVATESAPP S.R.L.",
+   1,
+   1138400
+  ],
+  [
+   "ASSYTECH S.R.L. ; COPTRON SOCIETA' COOPERATIVA",
+   2,
+   1065205
+  ],
+  [
+   "NET MEDIA S.R.L.",
+   2,
+   924986
+  ],
+  [
+   "HITACHI RAIL STS S.P.A.",
+   3,
+   801000
+  ],
+  [
+   "INTESA SANPAOLO SPA",
+   1,
+   674962
+  ],
+  [
+   "MIOS ELETTRONICA S.R.L.",
+   1,
+   532000
+  ],
+  [
+   "THE BOSTON CONSULTING GROUP S.R.L.",
+   1,
+   500000
+  ],
+  [
+   "ANTHARES ENGINEERING SYSTEM S.R.L.",
+   1,
+   478224
+  ],
+  [
+   "RAI COM S.P.A.",
+   2,
+   428900
+  ]
+ ],
+ "accesso_civico": {
+  "programmazione": {
+   "cf": "05403151003",
+   "codice_ipa": "CCBINGJF",
+   "ente": "Trenitalia S.p.A.",
+   "categoria": "altre",
+   "richieste": "54",
+   "documenti": "1519",
+   "mesi": "54",
+   "prima": "2027-01-11",
+   "ultima": "2031-05-20",
+   "campagne": "AD",
+   "campagna_singola": "A",
+   "cig_singolo": "cig-7991036B82",
+   "documento_singolo": "Listini e offerte economiche aggiudicate, con l'elenco dei prodotti e dei marchi, per l'iniziativa: Trenitalia, affidamento di servizi ICT"
+  },
+  "esclusione": {},
+  "scenari": {
+   "S0 attuale": {
+    "richieste": 54,
+    "max_doc": 30,
+    "mese_finale": 54,
+    "doc_rinviati": 0,
+    "cig_solo_elenco": 0,
+    "cig_rinviati": 0,
+    "miste": 0
+   },
+   "S1 (i) aggregazione": {
+    "richieste": 4,
+    "max_doc": 759,
+    "mese_finale": 4,
+    "doc_rinviati": 0,
+    "cig_solo_elenco": 0,
+    "cig_rinviati": 0,
+    "miste": 0
+   },
+   "S2 (ii) 15 giorni": {
+    "richieste": 54,
+    "max_doc": 30,
+    "mese_finale": 27,
+    "doc_rinviati": 0,
+    "cig_solo_elenco": 0,
+    "cig_rinviati": 0,
+    "miste": 0
+   },
+   "S2b (ii) 7 giorni": {
+    "richieste": 54,
+    "max_doc": 30,
+    "mese_finale": 13,
+    "doc_rinviati": 0,
+    "cig_solo_elenco": 0,
+    "cig_rinviati": 0,
+    "miste": 0
+   },
+   "S3 (i)+(ii)": {
+    "richieste": 7,
+    "max_doc": 303,
+    "mese_finale": 4,
+    "doc_rinviati": 0,
+    "cig_solo_elenco": 0,
+    "cig_rinviati": 0,
+    "miste": 0
+   },
+   "S4 (iii) tetto": {
+    "richieste": 4,
+    "max_doc": 30,
+    "mese_finale": 4,
+    "doc_rinviati": 1455,
+    "cig_solo_elenco": 0,
+    "cig_rinviati": 485,
+    "miste": 0
+   },
+   "S5 (iv) elenco": {
+    "richieste": 4,
+    "max_doc": 30,
+    "mese_finale": 4,
+    "doc_rinviati": 0,
+    "cig_solo_elenco": 485,
+    "cig_rinviati": 0,
+    "miste": 0
+   },
+   "S6 (ii)+(iii) 15 giorni e tetto": {
+    "richieste": 7,
+    "max_doc": 30,
+    "mese_finale": 4,
+    "doc_rinviati": 1386,
+    "cig_solo_elenco": 0,
+    "cig_rinviati": 462,
+    "miste": 0
+   },
+   "S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto": {
+    "richieste": 7,
+    "max_doc": 30,
+    "mese_finale": 4,
+    "doc_rinviati": 0,
+    "cig_solo_elenco": 472,
+    "cig_rinviati": 0,
+    "miste": 0
+   }
+  }
+ },
+ "ingressi": {
+  "config/rendiconti-soggetti.yaml": "d273698a1443fe597c7b79f46b720547946ef1ed2ed69b61385659d87f1665e0",
+  "config/ambito_soggettivo.yaml": "dcf9b8189e982f87020f937d4d5dbfe63eca09ac6a1576e881e2379751086e1d",
+  "dati/ambito-soggettivo/enti.csv": "040ac438c89881b39e2f9c36ca12cbc263626b2d975aeee8357193db98e1a36c",
+  "lavoro/inhouse/cig-cf.csv.gz": "1056ed9b76fac44cb5bc6ba6806257d22657a6761030cb98cb68e634579bc6a0",
+  "lavoro/imbuto/stati-finali.csv.gz": "5014261ba76861118dbbc7a70506685ec728bc62c4e7d10c9478f28631e0494d",
+  "lavoro/imbuto/ict.csv": "9604940172cd6f80b52617cf302fcaa7c7002fd06a1162ea93c782c9f8a2fd5c",
+  "lavoro/pvl/enti_sistemi.csv": "5ed5376852b0b3ae104e41cb8b3fc9950962a61f3e5b7f2f078e5f5d1a3e9d6f",
+  "esiti/pvl-link-cig/2026-11-04/stazione-appaltante.csv": "1d9c53795357d0040136c4644e5f75ab8961cb0f35e53ce776c93ae7601b4849",
+  "esiti/2026-12-07/accesso-civico/programmazione-mensile/enti.csv": "7297418e25cfe4fe1e87eacc14a401493a9b693ad45584c87047ab37289cca96",
+  "esiti/2026-12-07/accesso-civico/vincolo-4-mesi/riepilogo.json": "f81ce58327b07e68a7550d6e0c04a59be7a9fc62f896b55317c6c89639a1bb34",
+  "esiti/2026-12-07/accesso-civico/vincolo-4-mesi/esclusi.csv": "2edab725602c623a215e24d6216945eeb25db207e13d7a765695e29f2343e57f",
+  "esiti/2026-11-09/acquisizione/l4js-url-at.csv": "13c5a6481369a5d39c844de8016537c70f3a2750f3ef72e3dd461f62fbaa7f64"
+ }
+}

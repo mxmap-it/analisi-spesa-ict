@@ -14,7 +14,7 @@ Livelli, in ordine; si scende solo per chi non ha ancora una PEC [V]:
                    identica (solo [R]). Fonte: file IndicePA con sha256.
   L2 registro      INI-PEC e registro delle imprese: le ricerche pubbliche hanno un CAPTCHA (AGENTS.md § 3: non si
                    risolvono). Si archivia la pagina di ricerca come evidenza, una volta per giro; nessuna ricerca per ente.
-  L3 sito          sito istituzionale (indicepa-expand 0.5.1 `website`, oppure config/accesso-civico/pec-ricerca-web.yaml
+  L3 sito          sito istituzionale (indicepa-expand `website`, run 2026-12r2, oppure config/accesso-civico/pec-ricerca-web.yaml
                    `sito`): home e fino a MAX_PAGINE pagine dello stesso dominio scelte per etichetta (contatti, PEC,
                    chi siamo, note legali, Amministrazione/Società trasparente, accesso civico, privacy). robots.txt si
                    rispetta, salvo le sezioni Amministrazione trasparente (eccezione art. 9 c. 1 d.lgs. 33/2013,
@@ -74,7 +74,7 @@ OUT = R / f"esiti/{DATA}/accesso-civico/pec"
 TAB = R / "dati/accesso-civico/pec-enti.csv"
 WEB = R / "config/accesso-civico/pec-ricerca-web.yaml"
 CAMP = R / f"esiti/{DATA_CAMP}/accesso-civico/campagne"
-EXPAND = R / "dati/ingressi/indicepa-expand/2026-12r1"
+EXPAND = R / "dati/ingressi/indicepa-expand/2026-12r2"  # run dichiarato in config/accesso-civico/campagne-ict.yaml
 MAX_PAGINE = int(os.environ.get("MAX_PAGINE", "8"))
 LIMITE = int(os.environ.get("LIMITE", "0"))
 RIPASSA = os.environ.get("RIPASSA") == "1"

@@ -1,0 +1,350 @@
+{
+ "formato": "spesaict.rendiconto-soggetto/1",
+ "versione": "0.1",
+ "data": "2026-12-07",
+ "cf": "06382641006",
+ "slug": "rai",
+ "denominazione": "RAI - Radiotelevisione italiana S.p.A.",
+ "perche": "inclusa nell'accesso civico con rischio molto alto di diniego: TAR Lazio 7333/2021 e Consiglio di Stato 2655/2022 l'hanno trattata come «quotata» anche dopo il rimborso del titolo del 2015",
+ "ambito": {
+  "esito": "includere",
+  "tipo": "societa-controllo-pubblico",
+  "analisi_giuridica": {
+   "conclusione": "inclusa-rischio-alto",
+   "rischio_diniego": "molto alto",
+   "rendiconto": "/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/",
+   "nota": "unico titolo ante-2016 rimborsato il 28/5/2020, ma TAR Lazio 7333/2021 (istanza del 29/10/2020) e Cons. Stato 2655/2022 l'hanno trattata come quotata dopo il rimborso: precedente specifico contrario"
+  },
+  "livello": "R"
+ },
+ "cig_ict": 1172,
+ "importo_netto": 733880296,
+ "cig_fuori_misura": 1012,
+ "importo_fuori_misura": 497307326,
+ "per_anno": {
+  "2025": [
+   209,
+   93456994.03000002
+  ],
+  "2024": [
+   208,
+   95102590.19000004
+  ],
+  "2022": [
+   154,
+   137036454.01999998
+  ],
+  "2026": [
+   174,
+   146854351.37000003
+  ],
+  "2023": [
+   123,
+   95618436.80000001
+  ],
+  "2020": [
+   149,
+   105895181.14000003
+  ],
+  "2021": [
+   155,
+   59916288.54000001
+  ]
+ },
+ "per_stato": {
+  "fuori misura (padre di accordo quadro, contato negli attuativi)": [
+   1012,
+   497307325.5899994
+  ],
+  "ICT non cloud (escluso certo)": [
+   847,
+   472504759.64000016
+  ],
+  "incerto (residuo)": [
+   154,
+   104966880.71000004
+  ],
+  "incerto (marchio)": [
+   11,
+   34132334.519999996
+  ],
+  "datacenter o infrastruttura propria": [
+   150,
+   120793267.79000004
+  ],
+  "cloud (incluso certo)": [
+   10,
+   1483053.43
+  ]
+ },
+ "per_giurisdizione_cloud": {
+  "EXTRA-UE": [
+   7,
+   1096461.9100000001
+  ],
+  "IT": [
+   2,
+   250091.52
+  ],
+  "UE": [
+   1,
+   136500.0
+  ]
+ },
+ "per_provider": {
+  "Amazon Web Services": [
+   6,
+   880461.9100000001
+  ],
+  "Microsoft": [
+   1,
+   216000.0
+  ],
+  "TIM": [
+   1,
+   208091.52
+  ],
+  "SAP": [
+   1,
+   136500.0
+  ],
+  "Aruba": [
+   1,
+   42000.0
+  ]
+ },
+ "pvl": {
+  "cf_ente": "06382641006",
+  "ente": "RAI RADIOTELEVISIONE ITALIANA S.P.A.",
+  "cig": "22668",
+  "in_pvl": "2884",
+  "con_link": "2801",
+  "pct_in_pvl": "12.7",
+  "pct_link": "12.4",
+  "importo_mln": "3655.2",
+  "pct_importo_link": "27.2"
+ },
+ "at": {
+  "at_url_dichiarato": null,
+  "http": null,
+  "classe": null,
+  "esito_l4js": null
+ },
+ "aggiudicatari": [
+  [
+   "non indicato in BDNCP",
+   235,
+   183353533
+  ],
+  [
+   "MICROSOFT IRELAND OPERATIONS LIMITE",
+   1,
+   27105476
+  ],
+  [
+   "ICR IMPIANTI E COSTRUZIONI SRL",
+   2,
+   26613546
+  ],
+  [
+   "FASTWEB SPA",
+   43,
+   23947281
+  ],
+  [
+   "AVID TECHNOLOGY S.R.L.",
+   5,
+   21791788
+  ],
+  [
+   "TIM S.P.A.",
+   28,
+   21726093
+  ],
+  [
+   "MICROSOFT IRELAND OPERATION LIMITED",
+   1,
+   20396074
+  ],
+  [
+   "DGS S.P.A. ; LUTECH ADVANCED SOLUTIONS S.P.A. ; PUNTO COM - S.R.L.",
+   2,
+   14449750
+  ],
+  [
+   "ITALTEL S.P.A. ; MATICMIND S.P.A. ; SETEC SRL",
+   1,
+   13840400
+  ],
+  [
+   "HP ITALY S.R.L.",
+   95,
+   13238756
+  ],
+  [
+   "CONVERGE S.R.L.",
+   38,
+   10668133
+  ],
+  [
+   "DELOITTE CONSULTING S.R.L. SOCIETA' BENEFIT, OVVERO IN FORMA ABBREVIATA DELOITTE CONSULTING S.R.L. S.B. ; FINCONS S.P.A.",
+   2,
+   9825440
+  ],
+  [
+   "SINTEC MEDIA LTD",
+   2,
+   9603735
+  ],
+  [
+   "EUSTEMA S.P.A. ; NTT DATA ITALIA S.P.A.",
+   1,
+   9549040
+  ],
+  [
+   "DATLAS S.R.L. ; PLURIMA S.P.A.",
+   1,
+   9548949
+  ],
+  [
+   "CONSORZIO STABILE THREE FOR TECH GROUP SOCIETA' CONSORTILE A RESPONSABILITA' LIMITATA ; FASTWEB SPA ; LUTECH ADVANCED SOLUTIONS S.P.A.",
+   1,
+   9506896
+  ],
+  [
+   "ITALWARE - S.R.L.",
+   15,
+   9343363
+  ],
+  [
+   "S.A.P. ITALIA SISTEMI APPLICAZIONI PRODOTTI IN DATA PROCESSING S.P.A.",
+   5,
+   9000736
+  ],
+  [
+   "ENGINEERING - INGEGNERIA INFORMATICA - S.P.A. ; LUTECH ADVANCED SOLUTIONS S.P.A. ; LUTECH S.P.A.",
+   1,
+   8454747
+  ],
+  [
+   "LUTECH ADVANCED SOLUTIONS S.P.A.",
+   22,
+   7877731
+  ]
+ ],
+ "accesso_civico": {
+  "programmazione": {
+   "cf": "06382641006",
+   "codice_ipa": "",
+   "ente": "RAI - RADIOTELEVISIONE ITALIANA S.P.A.",
+   "categoria": "altre",
+   "richieste": "12",
+   "documenti": "270",
+   "mesi": "12",
+   "prima": "2027-01-11",
+   "ultima": "2027-12-07",
+   "campagne": "BD",
+   "campagna_singola": "B",
+   "cig_singolo": "BBB4FFEDFF",
+   "documento_singolo": "Ordinativo di fornitura o contratto attuativo, con gli allegati, relativi ai CIG BBB4FFEDFF (2026)"
+  },
+  "esclusione": {},
+  "scenari": {
+   "S0 attuale": {
+    "richieste": 12,
+    "max_doc": 30,
+    "mese_finale": 12,
+    "doc_rinviati": 0,
+    "cig_solo_elenco": 0,
+    "cig_rinviati": 0,
+    "miste": 0
+   },
+   "S1 (i) aggregazione": {
+    "richieste": 4,
+    "max_doc": 90,
+    "mese_finale": 4,
+    "doc_rinviati": 0,
+    "cig_solo_elenco": 0,
+    "cig_rinviati": 0,
+    "miste": 1
+   },
+   "S2 (ii) 15 giorni": {
+    "richieste": 12,
+    "max_doc": 30,
+    "mese_finale": 6,
+    "doc_rinviati": 0,
+    "cig_solo_elenco": 0,
+    "cig_rinviati": 0,
+    "miste": 0
+   },
+   "S2b (ii) 7 giorni": {
+    "richieste": 12,
+    "max_doc": 30,
+    "mese_finale": 3,
+    "doc_rinviati": 0,
+    "cig_solo_elenco": 0,
+    "cig_rinviati": 0,
+    "miste": 0
+   },
+   "S3 (i)+(ii)": {
+    "richieste": 7,
+    "max_doc": 45,
+    "mese_finale": 4,
+    "doc_rinviati": 0,
+    "cig_solo_elenco": 0,
+    "cig_rinviati": 0,
+    "miste": 1
+   },
+   "S4 (iii) tetto": {
+    "richieste": 4,
+    "max_doc": 30,
+    "mese_finale": 4,
+    "doc_rinviati": 188,
+    "cig_solo_elenco": 0,
+    "cig_rinviati": 63,
+    "miste": 0
+   },
+   "S5 (iv) elenco": {
+    "richieste": 4,
+    "max_doc": 30,
+    "mese_finale": 4,
+    "doc_rinviati": 0,
+    "cig_solo_elenco": 73,
+    "cig_rinviati": 0,
+    "miste": 0
+   },
+   "S6 (ii)+(iii) 15 giorni e tetto": {
+    "richieste": 7,
+    "max_doc": 30,
+    "mese_finale": 4,
+    "doc_rinviati": 123,
+    "cig_solo_elenco": 0,
+    "cig_rinviati": 41,
+    "miste": 0
+   },
+   "S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto": {
+    "richieste": 7,
+    "max_doc": 30,
+    "mese_finale": 4,
+    "doc_rinviati": 0,
+    "cig_solo_elenco": 51,
+    "cig_rinviati": 0,
+    "miste": 0
+   }
+  }
+ },
+ "ingressi": {
+  "config/rendiconti-soggetti.yaml": "d273698a1443fe597c7b79f46b720547946ef1ed2ed69b61385659d87f1665e0",
+  "config/ambito_soggettivo.yaml": "dcf9b8189e982f87020f937d4d5dbfe63eca09ac6a1576e881e2379751086e1d",
+  "dati/ambito-soggettivo/enti.csv": "040ac438c89881b39e2f9c36ca12cbc263626b2d975aeee8357193db98e1a36c",
+  "lavoro/inhouse/cig-cf.csv.gz": "1056ed9b76fac44cb5bc6ba6806257d22657a6761030cb98cb68e634579bc6a0",
+  "lavoro/imbuto/stati-finali.csv.gz": "5014261ba76861118dbbc7a70506685ec728bc62c4e7d10c9478f28631e0494d",
+  "lavoro/imbuto/ict.csv": "9604940172cd6f80b52617cf302fcaa7c7002fd06a1162ea93c782c9f8a2fd5c",
+  "lavoro/pvl/enti_sistemi.csv": "5ed5376852b0b3ae104e41cb8b3fc9950962a61f3e5b7f2f078e5f5d1a3e9d6f",
+  "esiti/pvl-link-cig/2026-11-04/stazione-appaltante.csv": "1d9c53795357d0040136c4644e5f75ab8961cb0f35e53ce776c93ae7601b4849",
+  "esiti/2026-12-07/accesso-civico/programmazione-mensile/enti.csv": "7297418e25cfe4fe1e87eacc14a401493a9b693ad45584c87047ab37289cca96",
+  "esiti/2026-12-07/accesso-civico/vincolo-4-mesi/riepilogo.json": "f81ce58327b07e68a7550d6e0c04a59be7a9fc62f896b55317c6c89639a1bb34",
+  "esiti/2026-12-07/accesso-civico/vincolo-4-mesi/esclusi.csv": "2edab725602c623a215e24d6216945eeb25db207e13d7a765695e29f2343e57f",
+  "esiti/2026-11-09/acquisizione/l4js-url-at.csv": "13c5a6481369a5d39c844de8016537c70f3a2750f3ef72e3dd461f62fbaa7f64"
+ }
+}

@@ -1,0 +1,12 @@
+cf,denominazione,esito_ambito,livello,fonte_ambito,expand,expand_motivo,expand_precedente,conflitto,cig,prevale
+00971670674,CONSORZIO DI BONIFICA NORD BACINO DEL TRONTO-TORDINO E VOMANO,includere,V,dati/ambito-soggettivo/enti.csv,escluso,minority_stake,escluso (minority_stake),1,1,ambito soggettivo
+01614640223,Dolomiti Energia Holding S.p.A.,escludere,R,dati/ambito-soggettivo/enti.csv,incluso,public_control_mef,incluso (public_control_mef),1,2,ambito soggettivo
+01932800228,SOCIETA' ELETTRICA TRENTINA PER LA DISTRIBUZIONE DI ENERGIA      ELETTRICA S.P.A. IN SIGLA  SET DISTRIBUZIONE S.P.A.,escludere,R,dati/ambito-soggettivo/enti.csv,incluso,public_control_mef,incluso (public_control_mef),1,1,ambito soggettivo
+04207001001,Ferservizi S.p.A.,includere,R,config/ambito_soggettivo.yaml (scheda),escluso,no_public_control_evidence,escluso (no_public_control_evidence),1,1,ambito soggettivo
+05129581004,Grandi Stazioni Rail S.p.A.,includere,V,config/ambito_soggettivo.yaml (scheda),escluso,no_public_control_evidence,escluso (no_public_control_evidence),1,6,ambito soggettivo
+05804521002,SACE S.p.A.,escludere,V,dati/ambito-soggettivo/enti.csv,incluso,public_control_mef,incluso (public_control_mef),1,3,ambito soggettivo
+06359501001,Ferrovie dello Stato Italiane S.p.A.,includere,V,config/ambito_soggettivo.yaml (scheda),escluso,listed_company,escluso (listed_company),1,1,ambito soggettivo
+06770620588,FS Engineering S.p.A. (già Italferr S.p.A.),includere,V,config/ambito_soggettivo.yaml (scheda),escluso,no_public_control_evidence,escluso (no_public_control_evidence),1,1,ambito soggettivo
+15032391003,FSTechnology S.p.A.,includere,V,config/ambito_soggettivo.yaml (scheda),escluso,no_public_control_evidence,escluso (no_public_control_evidence),1,8,ambito soggettivo
+94220470630,SEGRETARIATO REGIONALE DEL MINISTERO DEI BENI E ATTIVITA CULTURALI CAMPANIA,includere-ente-di-appartenenza,R,dati/ambito-soggettivo/enti.csv,escluso,undetermined_category,escluso (undetermined_category),1,1,ambito soggettivo
+97528810589,ISTITUTO CENTRALE PER GLI ARCHIVI,includere-ente-di-appartenenza,R,dati/ambito-soggettivo/enti.csv,escluso,no_public_control_evidence,escluso (no_public_control_evidence),1,7,ambito soggettivo

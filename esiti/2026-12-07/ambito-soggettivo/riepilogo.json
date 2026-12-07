@@ -1,0 +1,371 @@
+{
+ "strumento": "tools/verifiche/ambito_soggettivo.py 0.4",
+ "data": "2026-12-07",
+ "regole": "config/ambito_soggettivo.yaml 0.6 (proposta)",
+ "enti": 408,
+ "per_esito": {
+  "includere": {
+   "enti": 59,
+   "cig": 1072,
+   "importo": 802032517
+  },
+  "escludere": {
+   "enti": 43,
+   "cig": 353,
+   "importo": 381114060
+  },
+  "includere-ente-di-appartenenza": {
+   "enti": 9,
+   "cig": 85,
+   "importo": 180371635
+  },
+  "incerto": {
+   "enti": 203,
+   "cig": 512,
+   "importo": 130599271
+  },
+  "includere-pubblico-interesse": {
+   "enti": 94,
+   "cig": 359,
+   "importo": 109628635
+  }
+ },
+ "per_tipo": {
+  "societa-controllo-pubblico": {
+   "enti": 25,
+   "cig": 970,
+   "importo": 739172204
+  },
+  "societa-quotata-azioni": {
+   "enti": 13,
+   "cig": 184,
+   "importo": 206240811
+  },
+  "articolazione-pa": {
+   "enti": 9,
+   "cig": 85,
+   "importo": 180371635
+  },
+  "partecipata-da-quotata": {
+   "enti": 18,
+   "cig": 91,
+   "importo": 142946313
+  },
+  "non-determinato": {
+   "enti": 203,
+   "cig": 512,
+   "importo": 130599271
+  },
+  "ente-privato-pubblico-interesse": {
+   "enti": 84,
+   "cig": 273,
+   "importo": 95407705
+  },
+  "pa": {
+   "enti": 3,
+   "cig": 10,
+   "importo": 51993826
+  },
+  "societa-quotata-strumenti": {
+   "enti": 5,
+   "cig": 67,
+   "importo": 31231273
+  },
+  "partecipata-non-controllo": {
+   "enti": 10,
+   "cig": 86,
+   "importo": 14220930
+  },
+  "ente-pubblico-economico": {
+   "enti": 31,
+   "cig": 92,
+   "importo": 10866487
+  },
+  "cessato": {
+   "enti": 7,
+   "cig": 11,
+   "importo": 695663
+  }
+ },
+ "per_livello": {
+  "V": 47,
+  "R": 361
+ },
+ "da_riconsiderare": {
+  "includere": [
+   [
+    "05403151003",
+    "Trenitalia S.p.A.",
+    506
+   ],
+   [
+    "01585570581",
+    "Rete Ferroviaria Italiana S.p.A.",
+    86
+   ],
+   [
+    "15032391003",
+    "FSTechnology S.p.A.",
+    8
+   ],
+   [
+    "05678721001",
+    "Invitalia S.p.A. (Agenzia nazionale per l'attrazione degli investimenti e lo sviluppo d'impresa)",
+    58
+   ],
+   [
+    "06382641006",
+    "RAI - Radiotelevisione italiana S.p.A.",
+    90
+   ],
+   [
+    "97230720159",
+    "ATM - Azienda Trasporti Milanesi S.p.A.",
+    48
+   ],
+   [
+    "01742310152",
+    "MM S.p.A.",
+    36
+   ],
+   [
+    "05129581004",
+    "Grandi Stazioni Rail S.p.A.",
+    6
+   ],
+   [
+    "07791571008",
+    "Infratel Italia S.p.A.",
+    11
+   ],
+   [
+    "17628991006",
+    "Autostrade dello Stato S.p.A.",
+    7
+   ],
+   [
+    "07937540016",
+    "SMAT - Società Metropolitana Acque Torino S.p.A.",
+    25
+   ],
+   [
+    "13187590156",
+    "CAP Holding S.p.A.",
+    32
+   ],
+   [
+    "03341820276",
+    "Veritas S.p.A.",
+    20
+   ],
+   [
+    "03182161202",
+    "TPER S.p.A.",
+    4
+   ],
+   [
+    "08037790584",
+    "ISMEA - Istituto di servizi per il mercato agricolo alimentare",
+    13
+   ],
+   [
+    "97057290153",
+    "Consorzio di Bonifica Est Ticino Villoresi",
+    9
+   ],
+   [
+    "06473721006",
+    "Busitalia-Sita Nord S.r.l.",
+    8
+   ],
+   [
+    "00826040156",
+    "SEA - Società Esercizi Aeroportuali S.p.A.",
+    5
+   ],
+   [
+    "02829620307",
+    "CONSORZIO DI BONIFICA PIANURA FRIULANA",
+    8
+   ],
+   [
+    "80017830169",
+    "Consorzio di Bonifica della Media Pianura Bergamasca",
+    5
+   ],
+   [
+    "00215120239",
+    "AGSM AIM S.p.A. (oggi MAGIS S.p.A.)",
+    9
+   ],
+   [
+    "91149320359",
+    "Consorzio di Bonifica dell'Emilia Centrale",
+    5
+   ],
+   [
+    "93060620775",
+    "Consorzio di Bonifica della Basilicata",
+    5
+   ],
+   [
+    "92049990416",
+    "Consorzio di Bonifica Delle Marche",
+    3
+   ],
+   [
+    "80000030900",
+    "Consorzio di Bonifica della Nurra - Sassari",
+    1
+   ],
+   [
+    "04355020266",
+    "Consorzio di bonifica Piave",
+    4
+   ],
+   [
+    "01706580204",
+    "Consorzio di Bonifica Garda Chiese",
+    2
+   ],
+   [
+    "04207001001",
+    "Ferservizi S.p.A.",
+    1
+   ],
+   [
+    "06359501001",
+    "Ferrovie dello Stato Italiane S.p.A.",
+    1
+   ],
+   [
+    "91096830335",
+    "Consorzio di Bonifica di Piacenza",
+    3
+   ],
+   [
+    "01838280202",
+    "TEA - Territorio Energia Ambiente Mantova S.p.A.",
+    4
+   ],
+   [
+    "93076450381",
+    "Consorzio di Bonifica Pianura di Ferrara",
+    4
+   ],
+   [
+    "06432250485",
+    "Consorzio di Bonifica 3 Medio Valdarno",
+    3
+   ],
+   [
+    "80000710923",
+    "Consorzio di Bonifica della Sardegna Meridionale",
+    2
+   ],
+   [
+    "93030520295",
+    "CONSORZIO DI BONIFICA ADIGE PO",
+    3
+   ],
+   [
+    "02149060978",
+    "ESTRA S.p.A.",
+    2
+   ],
+   [
+    "90022600952",
+    "Consorzio di Bonifica dell'Oristanese",
+    3
+   ],
+   [
+    "06667530486",
+    "Busitalia Campania S.p.A.",
+    1
+   ],
+   [
+    "92071350398",
+    "Consorzio di Bonifica della Romagna",
+    2
+   ],
+   [
+    "03959000278",
+    "CONSORZIO DI BONIFICA VENETO ORIENTALE",
+    2
+   ],
+   [
+    "97113430793",
+    "CONSORZIO DI BONIFICA DELLA CALABRIA",
+    1
+   ],
+   [
+    "06770620588",
+    "FS Engineering S.p.A. (già Italferr S.p.A.)",
+    1
+   ],
+   [
+    "92025940344",
+    "Consorzio di Bonifica Parmense",
+    2
+   ],
+   [
+    "91017690396",
+    "Consorzio di Bonifica della Romagna Occidentale",
+    1
+   ],
+   [
+    "00971670674",
+    "CONSORZIO DI BONIFICA NORD BACINO DEL TRONTO-TORDINO E VOMANO",
+    1
+   ],
+   [
+    "80003530930",
+    "Consorzio di Bonifica Cellina Meduna",
+    1
+   ],
+   [
+    "04874020284",
+    "Busitalia Veneto S.p.A.",
+    1
+   ],
+   [
+    "91022300288",
+    "CONSORZIO DI BONIFICA ADIGE EUGANEO",
+    2
+   ],
+   [
+    "02199110020",
+    "Consorzio di Bonifica della Baraggia Biellese e Vercellese",
+    1
+   ],
+   [
+    "93216480231",
+    "Consorzio di Bonifica Veronese",
+    1
+   ]
+  ],
+  "includere-pubblico-interesse": {
+   "enti": 94,
+   "cig": 359
+  },
+  "includere-ente-di-appartenenza": {
+   "enti": 9,
+   "cig": 85
+  }
+ },
+ "identita_non_confermata": [
+  [
+   "00971670674",
+   "CONSORZIO DI BONIFICA NORD BACINO DEL TRONTO-TORDINO E VOMANO"
+  ]
+ ],
+ "ingressi": {
+  "esiti/2026-12-07/accesso-civico/campagne/scarti.csv": "9ec6e8531c1af960e61fb7a4017de61d35a9e9ee444867b793e9ec31c01c2a48",
+  "config/ambito_soggettivo.yaml": "dcf9b8189e982f87020f937d4d5dbfe63eca09ac6a1576e881e2379751086e1d",
+  "archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv": "c3c29c9d982879248e5f8dfa49b5cf6b63f6703e8839245ed017afe2dd278d2b",
+  "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/502ff370-1b2c-4310-94c7-f39ceb7500e3/resource/3ed63523-ff9c-41f6-a6fe-980f3d9e501f/download/amministrazioni.txt": "112159030856758f85f723bd67380c80613bd1b90f85eba9bee8d4082b1268b1"
+ },
+ "uscita": {
+  "dati/ambito-soggettivo/enti.csv": "040ac438c89881b39e2f9c36ca12cbc263626b2d975aeee8357193db98e1a36c"
+ }
+}

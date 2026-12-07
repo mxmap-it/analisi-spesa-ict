@@ -135,8 +135,9 @@ precedenza_cig: [cmp-ict-c-psn-progetti, cmp-ict-b-convenzioni-acquisti, cmp-ict
 
 # Perimetro dell'accesso civico (decisione di Fabio del 2/12/2026; art. 2-bis d.lgs. 33/2013).
 # Restano TUTTE le pubbliche amministrazioni e TUTTE le società in controllo pubblico (c. 2 lett. b, «in quanto
-# compatibile»), anche se fuori da IndicePA: analisi indicepa-expand (progetto visibilita-pa, run 0.5.1 del 2/12/2026,
-# copia con sha256 in dati/ingressi/indicepa-expand/2026-12r1/), censimento MEF delle partecipazioni 2023 (quota
+# compatibile»), anche se fuori da IndicePA: analisi indicepa-expand (progetto visibilita-pa, run 2026-12r2, metodo 0.5.2 del
+# 2/12/2026, lo stesso del rilascio «IndicePA arricchito 2026-12»; copia con sha256 in dati/ingressi/indicepa-expand/2026-12r2/;
+# dove l'analisi giuridica di config/ambito_soggettivo.yaml dà un esito diverso, prevale quella), censimento MEF delle partecipazioni 2023 (quota
 # pubblica a catena >= 50 % o controllo dichiarato), società ICT pubbliche di dati/inhouse (#82).
 # Articolazioni di enti (uffici, reparti) ed enti soppressi si riconducono all'ente di appartenenza o al successore.
 # Escono, ciascuna come scarto con motivo e voce R in report/metodo/richieste-e-raccomandazioni.yaml:
@@ -154,11 +155,12 @@ perimetro_foia:
   # dati/ambito-soggettivo/enti.csv. Tolti cf_esclusi (Hera: esclusa dal flag MEF «azioni quotate» e dalla sua scheda) e
   # inclusioni_manuali (ANCI, Infratel Italia, Autostrade dello Stato: ora verificate nelle schede, ambito soggettivo 0.3).
   indicepa_expand:
-    run: indicepa-expand-extension-2026-12r1
-    metodo: indicepa-expand-extension-0.5.1
+    run: indicepa-expand-extension-2026-12r2
+    metodo: indicepa-expand-extension-0.5.2
+    rilascio: indicepa-arricchito-2026-12   # https://github.com/mxmap-it/transparency-monitor/releases/tag/indicepa-arricchito-2026-12
     pagina: "https://visibilita.51-158-36-151.sslip.io/public/indicepa-expand/"
-    extension: dati/ingressi/indicepa-expand/2026-12r1/extension.csv.gz
-    non_incluse: dati/ingressi/indicepa-expand/2026-12r1/not-included.csv.gz
+    extension: dati/ingressi/indicepa-expand/2026-12r2/extension.csv.gz
+    non_incluse: dati/ingressi/indicepa-expand/2026-12r2/not-included.csv.gz
   societa_ict_pubbliche: dati/inhouse/societa-ict-pa.csv
   classi_controllo_pubblico: [in-house, controllata, controllo-pubblico-congiunto]
 

@@ -15,10 +15,16 @@ from pathlib import Path
 import yaml
 
 R = Path(__file__).resolve().parents[1]
-VERSIONE = "0.13"
+VERSIONE = "0.14"
 ACO = "https://hermescenter.github.io/accessociviconline/"
 MODELLO = ACO + "legale/modello-richiesta.html"
-REGISTRO = [("0.13", "3/12/2026", "correzione: la tabella delle esclusioni e quella delle lacune dei dati nella sezione "
+REGISTRO = [("0.14", "7/12/2026", "campagna E **definitiva**: la ricerca in rete L3-L4 sui CIG PNRR 1.1/1.2 mai cercati "
+             "(`tools/acquisizione/pnrr12.sh`, 2-4/12/2026) è finita; escono solo i CIG con un documento che cita il CIG; "
+             "indicepa-expand aggiornato al run 2026-12r2 (metodo 0.5.2, lo stesso del rilascio «IndicePA arricchito 2026-12»), con i "
+             "conflitti verso l'analisi dell'ambito soggettivo, che prevale (`tools/verifiche/conflitti_indicepa_expand.py`); "
+             "l'esito «escludere» dell'ambito soggettivo prevale anche quando le regole automatiche includerebbero; "
+             "campagne, programmazione mensile e vincolo dei 4 mesi ricalcolati; `campagne_accesso_civico_ict.py` 0.9 (#86)"),
+            ("0.13", "3/12/2026", "correzione: la tabella delle esclusioni e quella delle lacune dei dati nella sezione "
              "«Perimetro» contavano l'importo una volta per voce (società quotate 939,8 M€ invece di 233,9; l'iniziativa A di Hera "
              "contata 8 volte); ora ogni CIG conta una volta (per A ogni iniziativa), con la colonna dei CIG distinti; lo stesso CIG "
              "scartato sia in B sia in D (33 CIG) contava due volte anche negli esclusi del [vincolo dei 4 mesi](#vincolo-4-mesi) "
@@ -407,6 +413,47 @@ Esiti: `esiti/{data}/accesso-civico/vincolo-4-mesi/` con `riepilogo.json`, `scen
 """)
 
 
+def _ultimo(rel, data):
+    """Esito più recente fino a `data` (esiti/<giorno>/<rel>), o None."""
+    pp = sorted(p for p in R.glob(f"esiti/*/{rel}") if p.parts[-1 - len(Path(rel).parts)] <= data)
+    return json.loads(pp[-1].read_text(encoding="utf-8")) if pp else None
+
+
+def testo_e(rie, data):
+    ce = rie["campagne"]["cmp-ict-e-pnrr-residuo"]["conteggi"]
+    if ce.get("provvisorio"):
+        return (f"**Campagna E provvisoria.** I numeri di E contano tutti i {n(ce.get('candidati PNRR incerti senza L0-L6', 0))} CIG "
+                f"PNRR candidati (di cui {n(ce.get('CIG sotto la soglia minima di importo', 0))} sotto 5.000 €): la ricerca in rete "
+                "(`tools/acquisizione/pnrr12.sh`) li ridurrà; stato in `lavoro/pnrr12/STATO.md`.")
+    a = _ultimo("acquisizione/pnrr12-avanzamento.json", data) or {}
+    f6 = a.get("fase_6_l3_notte") or {}
+    gia = sum(v for k, v in ce.items() if k.startswith("già chiesto"))
+    return (f"**Campagna E definitiva** (ricerca in rete finita il 4/12/2026). Dei {n(ce.get('candidati PNRR incerti senza L0-L6', 0))} "
+            f"CIG PNRR candidati la ricerca L3-L4 ne ha provati {n(a.get('cig_provati', 0))} e trovati in una pagina "
+            f"{n(a.get('cig_trovati', 0))}, ma solo {n(ce.get('trovati dalla ricerca in rete (non chiesti)', 0))} hanno un documento "
+            f"che cita il CIG ed escono; degli altri {n(ce.get('CIG sotto la soglia minima di importo', 0))} sono sotto 5.000 € e "
+            f"{n(gia)} sono già chiesti in B, {n(rie['campagne']['cmp-ict-e-pnrr-residuo']['scarti']['unita'])} hanno un ente fuori dal "
+            f"perimetro o non identificato: restano in E {n(rie['campagne']['cmp-ict-e-pnrr-residuo']['cig'])} CIG "
+            f"({n(rie['campagne']['cmp-ict-e-pnrr-residuo']['richieste'])} richieste a {n(rie['campagne']['cmp-ict-e-pnrr-residuo']['enti'])} enti). La fase notturna "
+            f"sugli host AT esclusi da robots.txt (L3 notte) non è stata eseguita: riguarda {n(f6.get('cig_in_attesa', 0))} CIG, già "
+            f"provati in L4 sul loro ente. Residuo completo per L5 (ricerca con modello) e L6 (annotatori), che non partono senza "
+            f"decisione di Fabio: `dati/ingressi/pnrr12/residuo-l5l6.csv.gz`; misura in "
+            f"`esiti/{a.get('data', data)}/acquisizione/pnrr12-avanzamento.json`.")
+
+
+def testo_conflitti(data):
+    c = _ultimo("accesso-civico/conflitti-indicepa-expand.json", data)
+    if not c:
+        return "**Conflitti con indicepa-expand:** non ancora misurati."
+    tipi = "; ".join(f"{k}: {v}" for k, v in c["conflitti_per_tipo"].items())
+    return (f"**Conflitti fra l'ambito soggettivo e indicepa-expand ({c['run'].replace('indicepa-expand-extension-', 'run ')}).** Su {n(c['enti_ambito'])} enti "
+            f"classificati dall'analisi giuridica, {n(c['conflitti'])} hanno un esito diverso da indicepa-expand ({tipi}). Prevale "
+            "l'ambito soggettivo: le schede del Gruppo FS e i consorzi di bonifica entrano anche se indicepa-expand li esclude, "
+            "SACE, Dolomiti Energia e SET Distribuzione restano fuori anche se indicepa-expand li include. Elenco: "
+            f"`esiti/{data}/accesso-civico/conflitti-indicepa-expand.csv` (`tools/verifiche/conflitti_indicepa_expand.py`); "
+            "da segnalare a transparency-monitor come conflitto (nessuna modifica ai file altrui).")
+
+
 def main():
     data = sys.argv[1] if len(sys.argv) > 1 else dt.date.today().isoformat()
     rie = json.loads((R / f"esiti/{data}/accesso-civico/campagne/riepilogo.json").read_text(encoding="utf-8"))
@@ -549,7 +596,7 @@ Il collo di bottiglia non è la casella ma la **coda dei singoli enti** con molt
 L'accesso civico generalizzato vale per le pubbliche amministrazioni e, «in quanto compatibile», per le società in controllo pubblico (art. 2-bis c. 1 e c. 2 d.lgs. 33/2013); per società partecipate di minoranza e gestori di pubblici servizi solo per l'attività di pubblico interesse (c. 3); non per le società quotate. Gli enti si risolvono per codice fiscale in quest'ordine:
 
 1. **IndicePA** (mirror); «Gestori di pubblici servizi» e «Stazioni appaltanti» di IndicePA restano solo con una prova di controllo pubblico;
-2. **[indicepa-expand]({prog['perimetro_foia']['indicepa_expand']['pagina']})** (progetto visibilita-pa, metodo 0.5.1 del 2/12/2026, copia in `dati/ingressi/indicepa-expand/2026-12r1/`): stazioni appaltanti ANAC assenti da IndicePA che dovrebbero esserci (società in controllo pubblico per il censimento MEF, amministrazioni per categoria, enti pubblici economici); articolazioni ed enti soppressi si **riconducono all'ente di appartenenza o al successore**;
+2. **[indicepa-expand]({prog['perimetro_foia']['indicepa_expand']['pagina']})** (progetto visibilita-pa/transparency-monitor, run {prog['perimetro_foia']['indicepa_expand']['run'].replace('indicepa-expand-extension-', '')}, metodo {prog['perimetro_foia']['indicepa_expand']['metodo'].rsplit('-', 1)[-1]}, lo stesso del rilascio «IndicePA arricchito 2026-12»; copia in `{prog['perimetro_foia']['indicepa_expand']['extension'].rsplit('/', 1)[0]}/`; dove diverge dall'analisi giuridica dell'ambito soggettivo prevale quest'ultima): stazioni appaltanti ANAC assenti da IndicePA che dovrebbero esserci (società in controllo pubblico per il censimento MEF, amministrazioni per categoria, enti pubblici economici); articolazioni ed enti soppressi si **riconducono all'ente di appartenenza o al successore**;
 3. **censimento MEF delle partecipazioni 2023**: quota pubblica a catena ≥ {prog['perimetro_foia']['quota_pubblica_min']} % o controllo dichiarato (stessa regola delle [società ICT pubbliche](/rendiconti/societa-ict-pubbliche/));
 4. **nessuna inclusione o esclusione a mano** (correzione di Fabio del 2/12/2026): ANCI, Infratel Italia e Autostrade dello Stato, prima incluse a mano, ora passano per il punto 5 come ogni altro ente;
 
@@ -639,16 +686,19 @@ Elenco completo (una riga per ente, con codice IPA, dominio PEC e date stimate):
 3. **Giri allo stesso ente: superato dalla decisione di Fabio del 2/12/2026** (prima richiesta singola, poi una al mese: [programmazione](#programmazione-prima-richiesta-singola-poi-una-al-mese)). Prima la scelta era fra 7 e 37 giorni: per esempio {q['primi_15'][0]['ente'].strip()} ha {q['primi_15'][0]['richieste']} richieste ({q['primi_15'][0]['richieste_D']} in D, già con 10 CIG ciascuna): con 7 giorni l'ultima parte il {data_it(q['primi_15'][0]['ultimo_minimo'])}, aspettando ogni risposta il {data_it(q['primi_15'][0]['ultimo_prudente'])}.
 4. **Emittenti di obbligazioni: decide la verifica dei titoli (0.4).** Per decisione di Fabio del 2/12 una società è «quotata» solo se ha ancora in circolazione titoli emessi entro il 31/12/2015 (31/12/2021 per il comparto energetico) su un mercato regolamentato ([ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/) 0.2, con ISIN, date e prove). FS Italiane ha rimborsato nel 2020-2021 i titoli del 2013: entrano FS, Trenitalia ({n(506)} CIG), RFI ({n(86)}) e le altre società del gruppo; entrano anche RAI (titolo del 2015 rimborsato nel 2020), Invitalia (primo titolo nel 2017) e 10 società locali. Restano escluse CDP (titoli 2006 e 2013 fino al 2028-2029), SACE (perpetuo del 2015), Alto Garda Servizi, Alperia e Dolomiti Energia. **Rischio:** RAI e Veritas sono state trattate come quotate dal giudice o si dichiarano tali anche dopo il rimborso; il criterio è una lettura da sottoporre agli avvocati (R93). Le sole 53 richieste a Trenitalia (10 CIG ciascuna, una ogni 7 o 37 giorni) portano la fine stimata al {data_it(t.get('ultimo_minimo'))} / {data_it(t.get('ultimo_prudente'))}: proposta per Fabio, più CIG per richiesta o un canale concordato con Trenitalia. Infratel Italia e Autostrade dello Stato, prima escluse come «stazioni appaltanti» senza prova di controllo pubblico, entrano per il c. 2 lett. b verificato su fonti primarie (ambito soggettivo 0.3); ANCI resta fuori (c. 3). Herambiente, Iren Energia e Ireti entrano per «controllo congiunto per effetto di norme di legge» dichiarato nel censimento MEF, ma sono controllate da società quotate (Hera, Iren): da confermare con l'analisi dell'ambito soggettivo. Tutte le esclusioni sono registrate come problema (R93).
 5. **PEC ancora mancanti e PEC [R].** {n(pe['enti_con_pec_da_trovare'])} enti restano in calendario senza PEC; le PEC [R] (riferite: unità IndicePA scelta fra più unità con lo stesso codice fiscale, sito non confermato, atti di terzi) vanno controllate a mano prima dell'invio. Proposta per Fabio: per i residui, una consultazione a mano del registro delle imprese (visura) o una telefonata all'ente, registrata come voce `manuale`.
-6. **Campagna E provvisoria.** I numeri di E contano tutti i {n(rie['campagne']['cmp-ict-e-pnrr-residuo']['conteggi'].get('candidati PNRR incerti senza L0-L6', 0))} CIG PNRR candidati (di cui {n(rie['campagne']['cmp-ict-e-pnrr-residuo']['conteggi'].get('CIG sotto la soglia minima di importo', 0))} sotto 5.000 €): la ricerca in rete (`tools/acquisizione/pnrr12.sh`, avviata il 2/12) li ridurrà; stato in `lavoro/pnrr12/STATO.md`.
-7. **Ambito soggettivo applicato solo per «includere» [S].** L'analisi giuridica è una proposta: qui entrano soltanto gli enti che classifica «includere» (per esempio 30 consorzi di bonifica, ora per categoria giuridica con le fonti di legge, e ISMEA). Da confermare: ANPAL (soppressa dal 1/3/2024, funzioni al Ministero del lavoro) e il Consorzio industriale di Rieti (fuso nel Consorzio industriale del Lazio) sono «includere» ma andrebbero ricondotti al successore; Infratel si dichiara fuori dal d.lgs. 33/2013 dal 2017 come controllata di Invitalia (emittente di obbligazioni), ma Invitalia non ha mai emesso titoli quotati prima del 2016 (verifica 0.2): entrambe incluse; i «solo pubblico interesse» ({n(91)} enti) restano fuori finché non decidi se chiedere solo i contratti strumentali.
-8. **Testo e richiedente.** Richiedente: Associazione Hermes nella persona del legale rappresentante. Indirizzo pubblico dell'istanza da decidere (forse sotto hermescenter.org). La lista di 10 CIG per richiesta e il limite per tipo di documento sono stati portati nel modello di Accesso Civico Online.
+6. {testo_e(rie, data)}
+7. {testo_conflitti(data)}
+8. **Ambito soggettivo applicato solo per «includere» [S].** L'analisi giuridica è una proposta: qui entrano soltanto gli enti che classifica «includere» (per esempio 30 consorzi di bonifica, ora per categoria giuridica con le fonti di legge, e ISMEA). Da confermare: ANPAL (soppressa dal 1/3/2024, funzioni al Ministero del lavoro) e il Consorzio industriale di Rieti (fuso nel Consorzio industriale del Lazio) sono «includere» ma andrebbero ricondotti al successore; Infratel si dichiara fuori dal d.lgs. 33/2013 dal 2017 come controllata di Invitalia (emittente di obbligazioni), ma Invitalia non ha mai emesso titoli quotati prima del 2016 (verifica 0.2): entrambe incluse; i «solo pubblico interesse» ({n(91)} enti) restano fuori finché non decidi se chiedere solo i contratti strumentali.
+9. **Testo e richiedente.** Richiedente: Associazione Hermes nella persona del legale rappresentante. Indirizzo pubblico dell'istanza da decidere (forse sotto hermescenter.org). La lista di 10 CIG per richiesta e il limite per tipo di documento sono stati portati nel modello di Accesso Civico Online.
 
 ## Come si rifanno i numeri
 
 ```console
+.venv/bin/python tools/verifiche/pnrr12_avanzamento.py {data}                 # residuo PNRR della ricerca in rete (campagna E)
 nice .venv/bin/python tools/accesso_civico/pec_enti.py {data}                  # PEC degli enti che ne sono privi (rete; ripartibile)
 nice .venv/bin/python tools/verifiche/recapiti_pec.py {data}                  # recapiti: unità IndicePA, ente padre, successore, MX
 nice .venv/bin/python tools/verifiche/campagne_accesso_civico_ict.py {data}   # numeri, code, calendario
+python3 tools/verifiche/conflitti_indicepa_expand.py {data}                 # ambito soggettivo contro indicepa-expand
 nice .venv/bin/python tools/verifiche/programmazione_mensile_aco.py {data}     # prima singola, poi una al mese
 nice .venv/bin/python tools/verifiche/vincolo_4_mesi_aco.py {data}            # vincolo dei 4 mesi: situazione, scenari, criticità
 nice .venv/bin/python tools/verifiche/rendiconti_soggetti.py {data}                       # rendiconti automatici per soggetto
@@ -656,7 +706,7 @@ python3 tools/pagina_campagne_ict.py {data}                                    #
 .venv/bin/python tools/accesso_civico/campagna_aco.py --campagna cmp-ict-c-psn-progetti --sotto c1-centrali --solo-costruisci
 ```
 
-Ingressi con sha256 in `riepilogo.json`: elenco unico dei mancanti del 20/11/2026, stati finali dell'imbuto, tabella PNRR, documenti PSN già acquisiti, IndicePA, indicepa-expand (run 0.5.1), censimento MEF 2023, società ICT pubbliche e i file BDNCP del mirror (CIG derivati, {n(rie['bdncp']['righe'])} righe estratte). Il primo giro estrae i CIG derivati da BDNCP in streaming (circa 15 minuti), poi bastano pochi secondi.
+Ingressi con sha256 in `riepilogo.json`: elenco unico dei mancanti del 20/11/2026, stati finali dell'imbuto, tabella PNRR, documenti PSN già acquisiti, IndicePA, indicepa-expand (run {prog['perimetro_foia']['indicepa_expand']['run'].replace('indicepa-expand-extension-', '')}), censimento MEF 2023, società ICT pubbliche e i file BDNCP del mirror (CIG derivati, {n(rie['bdncp']['righe'])} righe estratte). Il primo giro estrae i CIG derivati da BDNCP in streaming (circa 15 minuti), poi bastano pochi secondi.
 
 ## Registro delle revisioni
 

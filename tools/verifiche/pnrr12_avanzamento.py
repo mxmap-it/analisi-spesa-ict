@@ -92,11 +92,16 @@ def main():
     fasi = {n: (D / p).exists() for n, p in FASI}
     finito = all(fasi.values())
     if finito: shutil.copyfile(D / "residuo.csv", D / "residuo-l5l6.csv")
+    # fase 6 (L3 notte, host AT esclusi da robots.txt, solo ORE_AT): CIG con link PVL senza riga L3; non blocca L3-L4
+    # perché quei CIG passano comunque da L4 sul loro ente (verifica del 7/12/2026: 40 su 40)
+    attesa6 = [c for c, r in ing.items() if r["link"] and c not in l3]
+    fase6 = {"finita": (D / "out/FINITO-at.txt").exists(), "cig_in_attesa": len(attesa6),
+             "cig_in_attesa_provati_l4": sum(1 for c in attesa6 if c in a_l4 and (ing[c]["cf"] in enti4 or c in l4))}
     rnd = lambda x: {k: round(v, 2) for k, v in x.items()}
     out = {"generato": time.strftime("%Y-%m-%dT%H:%M:%S"), "data": data, "ticket": "#86",
            "definizione": "CIG PNRR 1.1/1.2 (report/metodo/pnrr-contratti-v3.csv) incerti in stati-finali.csv.gz, fuori dalle "
                           "fonti B/C dell'elenco unico dei mancanti del 20/11/2026 (mai passati per L0-L6)",
-           "fasi_finite": fasi, "l3_l4_finito": finito,
+           "fasi_finite": fasi, "l3_l4_finito": finito, "fase_6_l3_notte": fase6,
            "cig_ingresso": tot["totale"]["cig"], "cig_provati": tot["totale"]["provati"], "cig_trovati": tot["totale"]["trovati"],
            "cig_con_documento_che_cita_cig": tot["totale"]["con_documento_che_cita_cig"],
            "residuo_cig": tot["totale"]["residuo"], "residuo_euro": round(tot["totale"]["euro_residuo"], 2),
@@ -120,6 +125,8 @@ def main():
              f"| **residuo** (campagna E) | {t['residuo']} | {t['euro_residuo']:,.0f} |", "",
              "Per misura: " + "; ".join(f"M{k}: {v['cig']} CIG, residuo {v['residuo']}" for k, v in sorted(tot.items()) if k != "totale"), "",
              "## Fasi", ""] + [f"- [{'x' if v else ' '}] {n}" for n, v in fasi.items()] + [
+             f"- [{'x' if fase6['finita'] else ' '}] L3 notte, host AT esclusi da robots.txt (fase 6, non blocca): "
+             f"{fase6['cig_in_attesa']} CIG in attesa, {fase6['cig_in_attesa_provati_l4']} già provati in L4",
              "", "## Livelli", ""] + [f"- {k}: {dict(v)}" for k, v in per_liv.items()] + [
              "", "## Residuo", "",
              f"- `lavoro/pnrr12/residuo.csv`: {t['residuo']} CIG senza documento che cita il CIG (compresi i non ancora provati), "

@@ -135,6 +135,24 @@ ingressi:
   data_file: '2026-11-09'
   copia: dati/ingressi/pnrr12/ocds-1.2.jsonl.gz
   sha256_copia: 9056c49510b7a824840c69d97cfb1f16f543cb799de0ceaeab04f07c7d16a055
+- percorso: lavoro/pnrr12/residuo-l5l6.csv
+  via: git
+  usato_da: tools/verifiche/campagne_accesso_civico_ict.py (campagna E definitiva), L5/L6
+  rigenera: 'tools/acquisizione/pnrr12.sh (L3-L4 dal vivo, finito il 4/12/2026) poi tools/verifiche/pnrr12_avanzamento.py: si conserva'
+  sha256: 199d4d39f5fffced6973e9899dedbf39820ca29f44d245c3a5affd5a2d186db9
+  byte: 2079771
+  data_file: '2026-12-07'
+  copia: dati/ingressi/pnrr12/residuo-l5l6.csv.gz
+  sha256_copia: 0055e3ba9bb0d5d3ccfd70b26e60e803d496024d8d6f2e49b2f004ca0bf38da5
+- percorso: lavoro/pnrr12/residuo.csv
+  via: git
+  usato_da: tools/verifiche/campagne_accesso_civico_ict.py (campagna E)
+  rigenera: 'tools/verifiche/pnrr12_avanzamento.py dai file di progresso di pnrr12.sh: si conserva'
+  sha256: 199d4d39f5fffced6973e9899dedbf39820ca29f44d245c3a5affd5a2d186db9
+  byte: 2079771
+  data_file: '2026-12-07'
+  copia: dati/ingressi/pnrr12/residuo.csv.gz
+  sha256_copia: 0055e3ba9bb0d5d3ccfd70b26e60e803d496024d8d6f2e49b2f004ca0bf38da5
 - percorso: lavoro/pvl/link_cig.csv
   via: archivio
   usato_da: tools/acquisizione/residuo_s6_ingresso.py, pvl_analisi.py

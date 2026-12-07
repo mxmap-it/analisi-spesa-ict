@@ -64,6 +64,11 @@ INGRESSI = {
     "lavoro/residuo-s6/l4-js/enti.jsonl": ("git", "tools/verifiche/l4js_url_at.py", "tools/acquisizione/at_cig_js.py (raccolta dal vivo): si conserva"),
     "lavoro/l190-campione/stato.jsonl": ("git", "tools/verifiche/l190_campione.py", "raccolta dal vivo dei dataset L. 190 (pagine in archivio): si conserva"),
     "lavoro/pnrr12/ocds-1.2.jsonl": ("git", "tools/verifiche/pnrr12_prodotto.py", "tools/verifiche/pnrr12_ocds.py dal mirror OCDS"),
+    "lavoro/pnrr12/residuo-l5l6.csv": ("git", "tools/verifiche/campagne_accesso_civico_ict.py (campagna E definitiva), L5/L6",
+                                       "tools/acquisizione/pnrr12.sh (L3-L4 dal vivo, finito il 4/12/2026) poi "
+                                       "tools/verifiche/pnrr12_avanzamento.py: si conserva"),
+    "lavoro/pnrr12/residuo.csv": ("git", "tools/verifiche/campagne_accesso_civico_ict.py (campagna E)",
+                                  "tools/verifiche/pnrr12_avanzamento.py dai file di progresso di pnrr12.sh: si conserva"),
     "lavoro/pvl/link_cig.csv": ("archivio", "tools/acquisizione/residuo_s6_ingresso.py, pvl_analisi.py",
                                 "tools/acquisizione/pvl_avvisi.py estrai (dalle pagine API PVL archiviate)"),
     "lavoro/attribuzione": ("archivio-tar", "lente_cieco5-7, regole_v4x_confronto (attribuzioni per anno)",

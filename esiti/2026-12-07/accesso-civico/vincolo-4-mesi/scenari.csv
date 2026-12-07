@@ -1,0 +1,10 @@
+nome,richieste,documenti,singole,elenco,miste,max_richieste_ente,max_documenti_richiesta,richieste_oltre_soglia_doc,max_documenti_30_giorni_ente,fine,mese_finale,enti_fuori,richieste_fuori,documenti_fuori,cig_rinviati,cig_coperti_solo_da_elenco,importo_oltre_soglia_coperto_in_dettaglio_pct,descrizione
+S0 attuale,20944,87561,8053,0,0,54,75,1,75,2031-05-20,54,475,1516,27745,0,0,100.0,"prima singola, poi una aggregata ogni 30 giorni, 10 CIG e 5 tipi per richiesta"
+S1 (i) aggregazione,19419,87561,8053,0,580,5,759,179,759,2027-05-11,5,1,1,151,0,0,100.0,"enti oltre soglia: più CIG per richiesta per stare in 4 richieste (per campagna o mescolando le campagne, la soluzione con la richiesta più leggera)"
+S2 (ii) 15 giorni,20944,87561,8053,0,0,54,75,1,111,2029-03-16,27,87,378,9314,0,0,100.0,"enti oltre soglia: una richiesta ogni 15 giorni, 10 CIG per richiesta"
+S2b (ii) 7 giorni,20944,87561,8053,0,0,54,75,1,154,2028-01-17,13,7,68,1857,0,0,100.0,"enti oltre soglia: una richiesta ogni 7 giorni (minimo della piattaforma), 10 CIG per richiesta"
+S3 (i)+(ii),20653,87561,8053,0,545,7,303,76,606,2027-04-18,4,0,0,0,0,0,100.0,enti oltre soglia: ogni 15 giorni e più CIG per richiesta per stare in 7 richieste (come S1)
+S4 (iii) tetto,19428,61926,8053,0,0,4,75,1,75,2027-04-18,4,475,0,25635,8405,0,71.8,enti oltre soglia: nei 4 mesi solo i contratti di importo maggiore che entrano in 3 richieste aggregate da 10 CIG; il resto in una fase 2 (fuori dal vincolo)
+S5 (iv) elenco,19428,57515,8053,475,0,4,75,1,75,2027-04-18,4,0,0,0,0,10301,66.5,"enti oltre soglia: singola, poi una richiesta «elenco» (3 documenti già esistenti), poi i contratti di importo maggiore in 2 richieste da 10 CIG"
+S6 (ii)+(iii) 15 giorni e tetto,20443,76433,8053,0,0,7,75,1,111,2027-04-18,4,123,0,11128,3687,0,97.7,"enti oltre soglia: ogni 15 giorni, i contratti di importo maggiore in 6 richieste da 10 CIG; il resto in una fase 2"
+"S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto",20708,74606,8053,475,0,7,75,1,111,2027-04-18,4,0,0,0,0,4745,96.7,"enti oltre soglia: ogni 15 giorni; singola, «elenco», poi i contratti di importo maggiore in 5 richieste da 10 CIG; gli altri CIG solo nell'elenco"

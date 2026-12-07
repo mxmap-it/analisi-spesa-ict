@@ -1,0 +1,40 @@
+{
+ "generato": "2026-12-07T07:59:16",
+ "ticket": "#86",
+ "run": "indicepa-expand-extension-2026-12r2",
+ "metodo": "indicepa-expand-extension-0.5.2",
+ "run_precedente": "dati/ingressi/indicepa-expand/2026-12r1",
+ "enti_ambito": 408,
+ "conflitti": 11,
+ "conflitti_per_tipo": {
+  "includere / expand escluso (minority_stake)": 1,
+  "escludere / expand incluso (public_control_mef)": 3,
+  "includere / expand escluso (no_public_control_evidence)": 4,
+  "includere / expand escluso (listed_company)": 1,
+  "includere-ente-di-appartenenza / expand escluso (undetermined_category)": 1,
+  "includere-ente-di-appartenenza / expand escluso (no_public_control_evidence)": 1
+ },
+ "cambi_dal_run_precedente": 0,
+ "incrocio": {
+  "escludere / assente": 19,
+  "escludere / escluso": 21,
+  "escludere / incluso": 3,
+  "incerto / assente": 163,
+  "incerto / escluso": 40,
+  "includere / assente": 49,
+  "includere / escluso": 6,
+  "includere / incluso": 2,
+  "includere / ricondotto": 2,
+  "includere-ente-di-appartenenza / assente": 7,
+  "includere-ente-di-appartenenza / escluso": 2,
+  "includere-pubblico-interesse / assente": 83,
+  "includere-pubblico-interesse / escluso": 11
+ },
+ "regola": "prevale l'ambito soggettivo del progetto (analisi giuridica); il conflitto si documenta",
+ "ingressi": {
+  "dati/ingressi/indicepa-expand/2026-12r2/extension.csv.gz": "9c20912c4c773195028f18e21103c2d0943ec0e8ca5a511a563eb5f14dceccf0",
+  "dati/ingressi/indicepa-expand/2026-12r2/not-included.csv.gz": "6409728708f4b3ed4db157110d3d6eeeeb75b883ead7d7ef1c067ceae7b09e41",
+  "dati/ambito-soggettivo/enti.csv": "040ac438c89881b39e2f9c36ca12cbc263626b2d975aeee8357193db98e1a36c",
+  "config/ambito_soggettivo.yaml": "dcf9b8189e982f87020f937d4d5dbfe63eca09ac6a1576e881e2379751086e1d"
+ }
+}

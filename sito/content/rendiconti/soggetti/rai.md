@@ -1,10 +1,10 @@
 ---
 title: "Rendiconto automatico: RAI - Radiotelevisione italiana S.p.A."
-date: 2026-12-03
+date: 2026-12-07
 description: "Rendiconto generato in automatico dai dati del progetto su RAI - Radiotelevisione italiana S.p.A. (codice fiscale 06382641006): ambito dell'accesso civico, contratti ICT in BDNCP e loro stato cloud, aggiudicatari, pubblicità su PVL e Amministrazione trasparente, posto nelle campagne. Prototipo 0.1, ripubblicato a ogni giro."
 ---
 
-**Rendiconto automatico, prototipo 0.1, dati al 3/12/2026** · ticket [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86) · generato da `tools/verifiche/rendiconti_soggetti.py`: **nessun testo scritto a mano** oltre al motivo della scheda in `config/rendiconti-soggetti.yaml`. Nessuna richiesta è stata inviata al soggetto.
+**Rendiconto automatico, prototipo 0.1, dati al 7/12/2026** · ticket [#86](https://github.com/mxmap-it/analisi-spesa-ict/issues/86) · generato da `tools/verifiche/rendiconti_soggetti.py`: **nessun testo scritto a mano** oltre al motivo della scheda in `config/rendiconti-soggetti.yaml`. Nessuna richiesta è stata inviata al soggetto.
 
 **Perché questo rendiconto.** inclusa nell'accesso civico con rischio molto alto di diniego: TAR Lazio 7333/2021 e Consiglio di Stato 2655/2022 l'hanno trattata come «quotata» anche dopo il rimborso del titolo del 2015. Quando l'accesso civico non si applica o rischia il diniego, ciò che si sa della spesa ICT del soggetto viene solo dai dati pubblici: qui sono raccolti tutti quelli che il progetto ha già.
 
@@ -120,10 +120,10 @@ Contratti (CIG) dal 2020 dell'universo ICT dell'[imbuto](/rendiconti/imbuto-dove
 ## 6. Come si rifà
 
 ```console
-nice .venv/bin/python tools/verifiche/rendiconti_soggetti.py 2026-12-03
+nice .venv/bin/python tools/verifiche/rendiconti_soggetti.py 2026-12-07
 ```
 
-Ingressi con sha256 in `esiti/2026-12-03/rendiconti-soggetti/rai.json`: `config/rendiconti-soggetti.yaml`, `config/ambito_soggettivo.yaml`, `dati/ambito-soggettivo/enti.csv`, `lavoro/inhouse/cig-cf.csv.gz`, `lavoro/imbuto/stati-finali.csv.gz`, `lavoro/imbuto/ict.csv`, `lavoro/pvl/enti_sistemi.csv`, `esiti/pvl-link-cig/2026-11-04/stazione-appaltante.csv`, `esiti/2026-12-03/accesso-civico/programmazione-mensile/enti.csv`, `esiti/2026-12-03/accesso-civico/vincolo-4-mesi/riepilogo.json`, `esiti/2026-12-03/accesso-civico/vincolo-4-mesi/esclusi.csv`, `esiti/2026-11-09/acquisizione/l4js-url-at.csv`.
+Ingressi con sha256 in `esiti/2026-12-07/rendiconti-soggetti/rai.json`: `config/rendiconti-soggetti.yaml`, `config/ambito_soggettivo.yaml`, `dati/ambito-soggettivo/enti.csv`, `lavoro/inhouse/cig-cf.csv.gz`, `lavoro/imbuto/stati-finali.csv.gz`, `lavoro/imbuto/ict.csv`, `lavoro/pvl/enti_sistemi.csv`, `esiti/pvl-link-cig/2026-11-04/stazione-appaltante.csv`, `esiti/2026-12-07/accesso-civico/programmazione-mensile/enti.csv`, `esiti/2026-12-07/accesso-civico/vincolo-4-mesi/riepilogo.json`, `esiti/2026-12-07/accesso-civico/vincolo-4-mesi/esclusi.csv`, `esiti/2026-11-09/acquisizione/l4js-url-at.csv`.
 
 ## Registro delle revisioni
 
