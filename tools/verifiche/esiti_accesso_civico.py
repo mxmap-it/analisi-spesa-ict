@@ -13,7 +13,8 @@ nell'imbuto (``lavoro/imbuto/stati-finali.csv.gz``). Per ogni CIG produce, per i
   (proposta dell'LLM sopra soglia, da rivedere);
 - valori diversi per lo stesso CIG e asse: «conflitto», l'asse resta incerto;
 - giurisdizione dal PRODOTTO (fornitore tecnologico), mai dal rivenditore né dal paese dei dati (metodo-cloud-provider.md);
-- CIG già certi con una proposta diversa: «discrepanza», da rivedere, mai uno spostamento.
+- CIG già certi con una proposta diversa: «discrepanza», da rivedere, mai uno spostamento; CIG assenti dagli stati
+  dell'imbuto: «cig-non-nell-imbuto».
 
 NON applica nulla all'imbuto ufficiale (decisione del 7/12/2026: finché non ci sono risposte vere). Calcola i KPI
 «del consumatore» degli schemi: euro di incerto risolti per asse e giurisdizione, CIG spostati per campagna.
@@ -40,7 +41,7 @@ R = Path(__file__).resolve().parents[2]
 SCHEMI = R / "config/accesso-civico/estrazione"
 ESEMPIO = SCHEMI / "esempio"
 STATI = R / "lavoro/imbuto/stati-finali.csv.gz"
-VERSIONE = "0.1"
+VERSIONE = "0.1.1"
 INCERTI = {"incerto-s6", "incerto-marchio"}
 ESCLUSI = {"ict-non-cloud", "escluso-non-ict", "fuori-misura", "dc-proprio", "inhouse-certo"}
 GIUR = {"IT", "UE", "EXTRA-UE"}
@@ -128,7 +129,9 @@ def decidi(attuale: str, ps: list[dict], *, certi: set[str]) -> tuple[str, str |
     if len(valori) > 1:
         return "conflitto", None
     (v,) = valori
-    if attuale in ("incerto", "assente"):
+    if attuale == "assente":
+        return "cig-non-nell-imbuto", v  # CIG fuori dall'universo dell'imbuto: si segnala, non si sposta
+    if attuale == "incerto":
         return f"spostamento:{v}", v
     return ("conferma", v) if attuale == v else ("discrepanza", v)
 
