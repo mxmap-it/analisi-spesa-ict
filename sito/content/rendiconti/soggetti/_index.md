@@ -9,5 +9,5 @@ description: "Per i soggetti che si sottraggono alla trasparenza (società esclu
 | soggetto | ambito dell'accesso civico | CIG ICT | M€ |
 |---|---|---|---|
 | [Trenitalia S.p.A.](/rendiconti/soggetti/trenitalia/) | inclusa nell'accesso civico, con rischio alto di diniego | 630 | 467,8 |
-| [RAI - Radiotelevisione italiana S.p.A.](/rendiconti/soggetti/rai/) | inclusa nell'accesso civico, con rischio alto di diniego | 1.172 | 733,9 |
+| [RAI - Radiotelevisione italiana S.p.A.](/rendiconti/soggetti/rai/) | inclusa nell'accesso civico, con rischio alto di diniego | 1.162 | 688,2 |
 | [Cassa depositi e prestiti S.p.A.](/rendiconti/soggetti/cassa-depositi-e-prestiti/) | esclusa dall'accesso civico | 892 | 597,5 |

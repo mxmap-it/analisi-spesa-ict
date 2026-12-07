@@ -28,7 +28,7 @@ Fonti della scheda: `tusp-art2` (d.lgs. 19 agosto 2016, n. 175 (TUSP), art. 2 c.
 
 ## 2. Contratti ICT in BDNCP e stato cloud [V]
 
-Contratti (CIG) dal 2020 dell'universo ICT dell'[imbuto](/rendiconti/imbuto-dove-siamo/) con il soggetto come stazione appaltante, negli stati che entrano nella misura della spesa ICT (cloud, datacenter propri, in-house, incerti, ICT non cloud): **1.172 CIG, 733,9 M€** di valore dei contratti al netto dei tetti degli accordi quadro (non è spesa pagata: in media il valore dei CIG è circa 3,5 volte il pagato annuo). Fuori dalla misura, non sommati: 1.012 CIG per 497,3 M€ (padri di accordo quadro, contati negli attuativi, anche non ICT, e contratti non ICT).
+Contratti (CIG) dal 2020 dell'universo ICT dell'[imbuto](/rendiconti/imbuto-dove-siamo/) con il soggetto come stazione appaltante, negli stati che entrano nella misura della spesa ICT (cloud, datacenter propri, in-house, incerti, ICT non cloud): **1.162 CIG, 688,2 M€** di valore dei contratti al netto dei tetti degli accordi quadro (non è spesa pagata: in media il valore dei CIG è circa 3,5 volte il pagato annuo). Fuori dalla misura, non sommati: 1.022 CIG per 543,0 M€ (padri di accordo quadro, contati negli attuativi, anche non ICT, e contratti non ICT).
 
 | anno | CIG | M€ |
 |---|---|---|
@@ -36,16 +36,17 @@ Contratti (CIG) dal 2020 dell'universo ICT dell'[imbuto](/rendiconti/imbuto-dove
 | 2021 | 155 | 59,9 |
 | 2022 | 154 | 137,0 |
 | 2023 | 123 | 95,6 |
-| 2024 | 208 | 95,1 |
-| 2025 | 209 | 93,5 |
-| 2026 | 174 | 146,9 |
+| 2024 | 202 | 59,3 |
+| 2025 | 206 | 85,7 |
+| 2026 | 173 | 144,7 |
 
 | stato nell'imbuto (tutti i CIG, anche fuori misura) | CIG | M€ |
 |---|---|---|
 | fuori misura (padre di accordo quadro, contato negli attuativi) | 1.012 | 497,3 |
-| ICT non cloud (escluso certo) | 847 | 472,5 |
+| ICT non cloud (escluso certo) | 853 | 472,5 |
 | datacenter o infrastruttura propria | 150 | 120,8 |
-| incerto (residuo) | 154 | 105,0 |
+| incerto (residuo) | 138 | 59,3 |
+| non ICT (escluso certo) | 10 | 45,7 |
 | incerto (marchio) | 11 | 34,1 |
 | cloud (incluso certo) | 10 | 1,5 |
 
@@ -70,7 +71,6 @@ Contratti (CIG) dal 2020 dell'universo ICT dell'[imbuto](/rendiconti/imbuto-dove
 | CIG | anno | oggetto | aggiudicatari | stato | M€ |
 |---|---|---|---|---|---|
 | B8E342BD19 | 2025 | EA MICROSOFT-RAI / EA MICROSOFT-RAI | MICROSOFT IRELAND OPERATIONS LIMITE | ICT non cloud (escluso certo) | 27,1 |
-| B1D2997E57 | 2024 | SI RINVIA A DESCRIZ. DEL BANDO E PAR. 5.1 DEL DISCIPL.IN RIF. LOTTO1-RM,SI È RI… | ICR IMPIANTI E COSTRUZIONI SRL | incerto (residuo) | 24,6 |
 | 9442875AF4 | 2022 | ACCORDO MICROSOFT ENTERPRISE AGREEMENT - EA / ACCORDO MICROSOFT ENTERPRISE AGRE… | MICROSOFT IRELAND OPERATION LIMITED | incerto (marchio) | 20,4 |
 | BB2480578E | 2026 | SERVIZI A PROGETTO PER LO SVILUPPO DEI SISTEMI INFORMATIVI RAI / SERVIZI A PROG… |  | incerto (residuo) | 20,0 |
 | A029172B51 | 2023 | PROCEDURA NEGOZIATA, AI SENSI DELL'ART. 76, COMMA 2, LETT. B), PUNTO 3 DEL D. L… | AVID TECHNOLOGY S.R.L. | ICT non cloud (escluso certo) | 17,5 |
@@ -84,6 +84,7 @@ Contratti (CIG) dal 2020 dell'universo ICT dell'[imbuto](/rendiconti/imbuto-dove
 | 9587069B9B | 2023 | SERVIZI DI PROGETTAZIONE, SVILUPPO E MANUTENZIONE EVOLUTIVA DI APPLICAZIONI E S… | EUSTEMA S.P.A. ; NTT DATA ITALIA S.P.A. | ICT non cloud (escluso certo) | 9,5 |
 | 928717426F | 2022 | SERVIZIO DI GESTIONE DOCUMENTALE / SERVIZIO DI GESTIONE DOCUMENTALE | DATLAS S.R.L. ; PLURIMA S.P.A. | ICT non cloud (escluso certo) | 9,5 |
 | 9555562B35 | 2022 | SERVIZIO DI GESTIONE E MONITORAGGIO DEI SERVIZI INFORMATIVI IT E MANUTENZIONE D… | CONSORZIO STABILE THREE FOR TECH GROUP SOCIETA' C… | datacenter o infrastruttura propria IT | 9,5 |
+| 84960580DC | 2020 | SERVIZI EVOLUTIVI, MANUTENZIONE E PRESIDIO SISTEMA ON AIR / SERVIZI EVOLUTIVI, … | SINTEC MEDIA LTD | ICT non cloud (escluso certo) | 9,3 |
 
 **Aggiudicatari per importo nella misura** (i primi 10, come scritti in BDNCP):
 
@@ -91,7 +92,6 @@ Contratti (CIG) dal 2020 dell'universo ICT dell'[imbuto](/rendiconti/imbuto-dove
 |---|---|---|
 | non indicato in BDNCP | 235 | 183,4 |
 | MICROSOFT IRELAND OPERATIONS LIMITE | 1 | 27,1 |
-| ICR IMPIANTI E COSTRUZIONI SRL | 2 | 26,6 |
 | FASTWEB SPA | 43 | 23,9 |
 | AVID TECHNOLOGY S.R.L. | 5 | 21,8 |
 | TIM S.P.A. | 28 | 21,7 |
@@ -99,6 +99,7 @@ Contratti (CIG) dal 2020 dell'universo ICT dell'[imbuto](/rendiconti/imbuto-dove
 | DGS S.P.A. ; LUTECH ADVANCED SOLUTIONS S.P.A. ; PUNTO COM - S.R.L. | 2 | 14,4 |
 | ITALTEL S.P.A. ; MATICMIND S.P.A. ; SETEC SRL | 1 | 13,8 |
 | HP ITALY S.R.L. | 95 | 13,2 |
+| CONVERGE S.R.L. | 38 | 10,7 |
 
 ## 3. Pubblicità degli atti [V]
 
@@ -107,8 +108,8 @@ Contratti (CIG) dal 2020 dell'universo ICT dell'[imbuto](/rendiconti/imbuto-dove
 
 ## 4. Accesso civico: posto nelle campagne
 
-- **Programmazione attuale** (prima richiesta singola, poi una al mese): 12 richieste, 270 documenti, campagne BD, dal 11/1/2027 al 7/12/2027 ([campagne](/progetto/campagne-accesso-civico-ict/)).
-- **Negli scenari del [vincolo dei 4 mesi](/progetto/campagne-accesso-civico-ict/#vincolo-4-mesi)** (richieste, documenti della richiesta più pesante, mese dell'ultima, CIG solo nell'elenco o rinviati): S0 attuale: 12 richieste, max 30 documenti, mese 12; S1 (i) aggregazione: 4 richieste, max 90 documenti, mese 4; S2 (ii) 15 giorni: 12 richieste, max 30 documenti, mese 6; S2b (ii) 7 giorni: 12 richieste, max 30 documenti, mese 3; S3 (i)+(ii): 7 richieste, max 45 documenti, mese 4; S4 (iii) tetto: 4 richieste, max 30 documenti, mese 4, 63 CIG rinviati; S5 (iv) elenco: 4 richieste, max 30 documenti, mese 4, 73 CIG solo nell'elenco; S6 (ii)+(iii) 15 giorni e tetto: 7 richieste, max 30 documenti, mese 4, 41 CIG rinviati; S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto: 7 richieste, max 30 documenti, mese 4, 51 CIG solo nell'elenco.
+- **Programmazione attuale** (prima richiesta singola, poi una al mese): 12 richieste, 264 documenti, campagne BD, dal 11/1/2027 al 7/12/2027 ([campagne](/progetto/campagne-accesso-civico-ict/)).
+- **Negli scenari del [vincolo dei 4 mesi](/progetto/campagne-accesso-civico-ict/#vincolo-4-mesi)** (richieste, documenti della richiesta più pesante, mese dell'ultima, CIG solo nell'elenco o rinviati): S0 attuale: 12 richieste, max 30 documenti, mese 12; S1 (i) aggregazione: 4 richieste, max 90 documenti, mese 4; S2 (ii) 15 giorni: 12 richieste, max 30 documenti, mese 6; S2b (ii) 7 giorni: 12 richieste, max 30 documenti, mese 3; S3 (i)+(ii): 7 richieste, max 45 documenti, mese 4; S4 (iii) tetto: 4 richieste, max 30 documenti, mese 4, 61 CIG rinviati; S5 (iv) elenco: 4 richieste, max 30 documenti, mese 4, 71 CIG solo nell'elenco; S6 (ii)+(iii) 15 giorni e tetto: 7 richieste, max 30 documenti, mese 4, 39 CIG rinviati; S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto: 7 richieste, max 30 documenti, mese 4, 49 CIG solo nell'elenco.
 
 ## 5. Limiti
 

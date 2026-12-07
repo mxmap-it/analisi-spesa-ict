@@ -4,6 +4,14 @@ Per chiunque riprenda il lavoro, umano o Claude. Si aggiorna a ogni avanzamento.
 
 **Ultimo aggiornamento:** 2026-12-07
 
+## 7/12/2026 — #86 campagna E definitiva, indicepa-expand 2026-12r2, #88 Abruzzo [V] (agente)
+
+- **PNRR 1.1/1.2 mai cercati (pnrr12.sh, finito il 4/12 10:07):** 8.301 CIG, 8.049 provati, 2.134 trovati in una pagina, **29 con documento che cita il CIG**; residuo 8.272 CIG / 129,6 M€ (`esiti/2026-12-07/acquisizione/pnrr12-avanzamento.json`; residuo congelato in `dati/ingressi/pnrr12/`, registro `config/ingressi-lavoro.yaml`). Fase 6 «L3 notte» **non eseguita** (il giro è finito fuori dall'orario 21-7): 40 CIG su host AT esclusi da robots.txt, tutti già provati in L4; ora misurata in `fase_6_l3_notte`. Per farla: `bash tools/acquisizione/pnrr12.sh` come mxmap.it fra le 21 e le 7 (aggiorna residuo e residuo-l5l6). L5/L6 sul residuo: decisione di Fabio.
+- **Campagna E definitiva:** 4.119 richieste a 4.102 enti, 5.177 CIG, 118,2 M€ (3.063 CIG sotto 5.000 €, 17 già in B, 15 con ente fuori perimetro). `campagne_accesso_civico_ict.py` 0.9: i CIG già chiesti restano a precedenza_cig (prima finivano fra i «trovati»).
+- **indicepa-expand 2026-12r2** (metodo 0.5.2, quello del rilascio IndicePA arricchito 2026-12) in `dati/ingressi/indicepa-expand/2026-12r2/` con sha256; `indicepa_expand.run` aggiornato in `campagne-ict.yaml`. `tools/verifiche/conflitti_indicepa_expand.py`: 11 conflitti con l'ambito soggettivo (8 dentro qui/fuori là: Gruppo FS, consorzio Tronto-Tordino-Vomano, 2 uffici MiC; 3 fuori qui/dentro là: SACE, Dolomiti Energia, SET), prevale l'ambito; nessun cambio di esito r1→r2 sui nostri enti. Da segnalare a transparency-monitor (conflitto, non modifica).
+- **Totali (con gli stati finali rigenerati dall'altro agente il 7/12):** 12.867 richieste a 8.040 enti (28.349 CIG), fine 15/1/2028 / 11/6/2030; programmazione mensile 20.907 PEC, fine 20/5/2031 (mese 54); vincolo dei 4 mesi: 474 enti, 1.510 richieste, 27.631 documenti fuori (S7/S5 da decidere). Pagina campagne 0.14, ambito soggettivo 0.7, mappa dell'imbuto 0.16, rendiconti per soggetto rigenerati.
+- **#88:** l.r. Abruzzo 45/2019 art. 1 c. 2 verificata sul BURA 167/2019 (pp. 34-35, OCR) → [V]. Basilicata l.r. 1/2017 resta [R]: regione.basilicata.it in timeout, testi del Consiglio solo via `/consiglio-api` (Disallow in robots.txt), assente dalla GU 3a serie 2017; proposta di raccomandazione in R93 (domanda_avvocati_consorzi).
+
 ## 7/12/2026 — #78 rendiconto del risultato parziale 1.0 (agente)
 
 - Tabella unica rieseguita (`IMBUTO_STATI_FINALI=lavoro/rendiconto-78/stati-finali.csv.gz python3 tools/verifiche/imbuto_spostamenti.py 2026-12-07`; L4 finito 977/977). Lo stato finale ufficiale `lavoro/imbuto/stati-finali.csv.gz` (21/11, usato dalle campagne) NON è stato sovrascritto: differisce per 114 CIG; congelarlo con `tools/ingressi_lavoro.py congela` al prossimo ricalcolo delle campagne.

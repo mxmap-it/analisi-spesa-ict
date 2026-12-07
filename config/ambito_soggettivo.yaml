@@ -7,8 +7,8 @@
 # Lo usa tools/verifiche/ambito_soggettivo.py, che produce dati/ambito-soggettivo/enti.csv dagli scarti delle campagne.
 # Pagina: sito/content/progetto/ambito-soggettivo-accesso-civico.md
 formato: spesaict.ambito-soggettivo/1
-versione: "0.6"
-data: 2026-12-02
+versione: "0.7"
+data: 2026-12-07
 stato: proposta   # diventa «approvata» solo con decisione di Fabio in DECISIONI.md
 # 0.2 (2/12/2026, decisione di Fabio): una società è «quotata» per strumenti diversi dalle azioni solo se ha ANCORA IN
 # CIRCOLAZIONE uno strumento emesso entro il termine della lett. p e quotato su un mercato regolamentato (criterio_quotate).
@@ -52,11 +52,11 @@ criterio_quotate:
 # ------------------------------------------------------------------ criterio per i consorzi di bonifica
 criterio_consorzi_bonifica:
   decisione: "Fabio, 2/12/2026: dentro per categoria giuridica"
-  regola: "art. 2-bis c. 2 lett. a d.lgs. 33/2013 (enti pubblici economici) secondo la Cassazione a Sezioni Unite (ord. 17489/2025, 1548/2017 e conformi [R]) e le leggi regionali che lo dicono (Lombardia, Friuli Venezia Giulia, Veneto, Toscana, Marche, Piemonte, Calabria, Sardegna dal 22/9/2026 [V]; Abruzzo [R])"
+  regola: "art. 2-bis c. 2 lett. a d.lgs. 33/2013 (enti pubblici economici) secondo la Cassazione a Sezioni Unite (ord. 17489/2025, 1548/2017 e conformi [R]) e le leggi regionali che lo dicono (Lombardia, Friuli Venezia Giulia, Veneto, Toscana, Marche, Piemonte, Calabria, Sardegna dal 22/9/2026, Abruzzo dal BURA 167/2019 [V])"
   persone_giuridiche_pubbliche: "Emilia-Romagna, Provincia di Bolzano, Lazio (rinvio all'art. 59 r.d. 215/1933), Sicilia (l.r. 45/1995 [R]) e Sardegna prima del 22/9/2026 dicono «persone giuridiche pubbliche» senza «economico»: lì la qualifica di ente pubblico economico poggia sulla giurisprudenza; in alternativa, se enti pubblici non economici, rientrerebbero comunque nel c. 1 (amministrazioni dell'art. 1 c. 2 d.lgs. 165/2001: Corte conti Sez. giur. Campania 1061/2018 [R]). In entrambi i casi dentro [S]; domanda per gli avvocati in R93 (domanda_avvocati_consorzi)"
   natura_pubblica: "persone giuridiche pubbliche per legge statale (art. 59 r.d. 215/1933, art. 862 c. 4 c.c.) [V]; Corte cost. 326/1998 [V]: «doppio volto», «soggetti pubblici titolari o partecipi di funzioni amministrative» (la Corte non li qualifica enti pubblici economici: l'espressione è solo nelle tesi delle parti); Corte cost. 160/2018 § 3.3 «enti pubblici, quali i consorzi di bonifica» [V]"
   identita: "il singolo consorzio si riconosce dal nome e si conferma col codice fiscale in IndicePA; se manca si segnala, non si esclude"
-  da_verificare: "Basilicata (legge non trovata) e Abruzzo (copia ANBI): siti ufficiali in timeout il 2/12/2026, #88"
+  da_verificare: "Basilicata (l.r. 1/2017, art. 11 c. 1 «ente pubblico economico a base associativa» riferito da un atto della Giunta [R]): regione.basilicata.it in timeout il 2/12 e il 7/12/2026, testi del Consiglio solo via /consiglio-api escluso da robots.txt, assente dalla GU 3a serie 2017; Abruzzo verificata il 7/12/2026 sul BURA, #88"
   livello: S
 
 
@@ -344,11 +344,11 @@ fonti:
     livello: V
   lr-abruzzo-45-2019-art1:
     titolo: "l.r. Abruzzo 45/2019, art. 1 c. 2: «i Consorzi di bonifica, quali enti pubblici economici a struttura associativa»"
-    url: "https://www.anbi.it/public/sezioni/2023-abruzzo-l-r-36-1996-l-r--45-2019-sito-pdf-20230405165212.pdf"
-    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-abruzzo-45-2019-art1-copia-anbi-20261202.pdf
-    sha256: 86c466207cbef823213ec601bfed3133d4cdeda517fcb2582448cc1645318526
-    livello: R
-    nota: "copia ANBI, non istituzionale (consiglio.regione.abruzzo.it in timeout il 2/12/2026): da verificare a mano sul sito ufficiale, #88"
+    url: "https://bura.regione.abruzzo.it/sites/bura.regione.abruzzo.it/archivio_bura/2019/Speciale_167_23_12.pdf"
+    prova: report/metodo/prove-ambito-soggettivo/consorzi-bonifica/lr-abruzzo-45-2019-art1-bura-167-2019-p34-35-20261207.pdf
+    sha256: 5ea14f7891986f2774b098f994810fa8c003b34a05ff5fdf57f141ce11028371
+    livello: V
+    nota: "BURA n. 167 Speciale del 23/12/2019, pp. 34-35 (pagine scansionate, testo OCR accanto; fascicolo intero in lavoro/consorzi-bonifica/, LAVORO-SHA256SUMS), scaricato il 7/12/2026 (#88). Prima: copia ANBI [R] (lr-abruzzo-45-2019-art1-copia-anbi-20261202.pdf, sha256 86c46620…), stesso testo; consiglio.regione.abruzzo.it ancora in timeout il 7/12/2026"
   lr-emilia-romagna-42-1984-art12:
     titolo: "l.r. Emilia-Romagna 42/1984, art. 12 c. 1: «I Consorzi di bonifica sono persone giuridiche pubbliche»"
     url: "https://demetra.regione.emilia-romagna.it/al/articolo?urn=er:assemblealegislativa:legge:1984;42"
@@ -392,11 +392,11 @@ fonti:
     livello: R
     nota: "proposta, non legge: approvazione da verificare"
   leggi-regionali-bonifica:
-    titolo: "leggi regionali sui consorzi di bonifica (una fonte per legge, sopra): «enti pubblici economici» in Lombardia, Friuli Venezia Giulia, Veneto, Toscana, Marche, Piemonte, Calabria, Sardegna (dal 22/9/2026) e Abruzzo [R]; «persone giuridiche pubbliche» senza «economico» in Emilia-Romagna, Lazio (rinvio all'art. 59 r.d. 215/1933), Provincia di Bolzano e Sardegna prima del 22/9/2026; Sicilia «persone giuridiche di diritto pubblico, che svolgono attività economica» [R]; Basilicata non trovata"
+    titolo: "leggi regionali sui consorzi di bonifica (una fonte per legge, sopra): «enti pubblici economici» in Lombardia, Friuli Venezia Giulia, Veneto, Toscana, Marche, Piemonte, Calabria, Sardegna (dal 22/9/2026) e Abruzzo [V]; «persone giuridiche pubbliche» senza «economico» in Emilia-Romagna, Lazio (rinvio all'art. 59 r.d. 215/1933), Provincia di Bolzano e Sardegna prima del 22/9/2026; Sicilia «persone giuridiche di diritto pubblico, che svolgono attività economica» [R]; Basilicata: testo istituzionale non raggiungibile (art. 11 c. 1 «ente pubblico economico a base associativa» [R], #88)"
     url: "report/metodo/prove-ambito-soggettivo/consorzi-bonifica/FONTI.tsv"
     prova: "report/metodo/prove-ambito-soggettivo/consorzi-bonifica/ (SHA256SUMS; fascicoli > 3 MB in lavoro/consorzi-bonifica/, LAVORO-SHA256SUMS)"
     livello: V
-    nota: "V salvo Abruzzo e Sicilia (copie non istituzionali) [R]; Basilicata e Abruzzo da verificare a mano sui siti ufficiali (in timeout il 2/12/2026): #88"
+    nota: "V salvo Sicilia (copia non istituzionale) [R]; Abruzzo verificata sul BURA il 7/12/2026; Basilicata da verificare a mano (regione.basilicata.it in timeout il 2/12 e il 7/12/2026, API del Consiglio esclusa da robots.txt): #88"
   fs-rfa-2025:
     titolo: "Gruppo FS Italiane, Report Integrato 2025 (bilancio consolidato al 31/12/2025), allegati «Area di consolidamento e partecipazioni del Gruppo»: elenco delle imprese controllate (consolidate con il metodo integrale, p. 319 del PDF) e delle joint venture, con sede, capitale, socio diretto e quota"
     url: "https://www.fsitaliane.it/content/dam/fsitaliane/Documents/investor-relations/relazioni-finanziarie/2026/22.05.2026_REPORT_INTEGRATO_FS2025.pdf"
