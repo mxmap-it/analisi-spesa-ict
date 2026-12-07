@@ -1,0 +1,309 @@
+{
+ "formato": "spesaict.dati-aperti-risultato/1",
+ "versione": "0.1",
+ "data": "2026-12-07",
+ "strumento": "tools/verifiche/dati_aperti_risultato.py",
+ "licenza": "CC-BY-SA-4.0",
+ "righe": 667303,
+ "ingressi": {
+  "lavoro/imbuto/stati-finali.csv.gz": "dc4d1de9690845aee17466f55da36a5ec9ecafdd0acf37dd0587534b950fa07e",
+  "lavoro/imbuto/ict.csv": "9604940172cd6f80b52617cf302fcaa7c7002fd06a1162ea93c782c9f8a2fd5c",
+  "lavoro/inhouse/cig-cf.csv.gz": "1056ed9b76fac44cb5bc6ba6806257d22657a6761030cb98cb68e634579bc6a0",
+  "esiti/2026-12-07/accesso-civico/campagne/richieste.csv.gz": "672570a7c8b78ed267db62c4c376337bce5b02c61b3640fe3be56195bbdf3766"
+ },
+ "per_asse": [
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "escluso-certo",
+   "cig": 121872,
+   "euro_netti": 33357111478.81
+  },
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "fuori-misura",
+   "cig": 129911,
+   "euro_netti": 415351300346.46
+  },
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "incerto",
+   "cig": 26402,
+   "euro_netti": 10271135608.36
+  },
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "incluso-certo",
+   "cig": 5865,
+   "euro_netti": 2406598431.47
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "escluso-certo",
+   "cig": 226757,
+   "euro_netti": 42246047969.94
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "fuori-misura",
+   "cig": 94062,
+   "euro_netti": 391696049480.15
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "incerto",
+   "cig": 48786,
+   "euro_netti": 10311522579.64
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "incluso-certo",
+   "cig": 13648,
+   "euro_netti": 3371358623.12
+  }
+ ],
+ "dettaglio": [
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "escluso-certo",
+   "categoria": "ict-non-cloud",
+   "asse_giurisdizione": "non-applicabile",
+   "giurisdizione": "",
+   "cig": 121265,
+   "euro_netti": 32802951404.15
+  },
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "escluso-certo",
+   "categoria": "non-ict",
+   "asse_giurisdizione": "non-applicabile",
+   "giurisdizione": "",
+   "cig": 607,
+   "euro_netti": 554160074.66
+  },
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "fuori-misura",
+   "categoria": "fuori-misura",
+   "asse_giurisdizione": "non-applicabile",
+   "giurisdizione": "",
+   "cig": 129911,
+   "euro_netti": 415351300346.46
+  },
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "incerto",
+   "categoria": "marchio-incerto",
+   "asse_giurisdizione": "marchio",
+   "giurisdizione": "EXTRA-UE",
+   "cig": 1501,
+   "euro_netti": 1534339422.13
+  },
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "incerto",
+   "categoria": "marchio-incerto",
+   "asse_giurisdizione": "marchio",
+   "giurisdizione": "IT",
+   "cig": 133,
+   "euro_netti": 78365364.25
+  },
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "incerto",
+   "categoria": "marchio-incerto",
+   "asse_giurisdizione": "marchio",
+   "giurisdizione": "UE",
+   "cig": 290,
+   "euro_netti": 164120536.61
+  },
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "incerto",
+   "categoria": "psn-incerto",
+   "asse_giurisdizione": "incerto",
+   "giurisdizione": "",
+   "cig": 235,
+   "euro_netti": 1027625316.87
+  },
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "incerto",
+   "categoria": "residuo-incerto",
+   "asse_giurisdizione": "incerto",
+   "giurisdizione": "",
+   "cig": 24243,
+   "euro_netti": 7466684968.5
+  },
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "incluso-certo",
+   "categoria": "cloud-esterno",
+   "asse_giurisdizione": "certo",
+   "giurisdizione": "EXTRA-UE",
+   "cig": 1253,
+   "euro_netti": 659147128.49
+  },
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "incluso-certo",
+   "categoria": "cloud-esterno",
+   "asse_giurisdizione": "certo",
+   "giurisdizione": "IT",
+   "cig": 258,
+   "euro_netti": 70507145.43
+  },
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "incluso-certo",
+   "categoria": "cloud-esterno",
+   "asse_giurisdizione": "certo",
+   "giurisdizione": "UE",
+   "cig": 40,
+   "euro_netti": 28974832.91
+  },
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "incluso-certo",
+   "categoria": "datacenter-ente",
+   "asse_giurisdizione": "certo",
+   "giurisdizione": "IT",
+   "cig": 4287,
+   "euro_netti": 1634071451.89
+  },
+  {
+   "periodo": "2020-2023",
+   "asse_cloud": "incluso-certo",
+   "categoria": "societa-ict-pubblica",
+   "asse_giurisdizione": "certo",
+   "giurisdizione": "IT",
+   "cig": 27,
+   "euro_netti": 13897872.75
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "escluso-certo",
+   "categoria": "ict-non-cloud",
+   "asse_giurisdizione": "non-applicabile",
+   "giurisdizione": "",
+   "cig": 224821,
+   "euro_netti": 40422274510.89
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "escluso-certo",
+   "categoria": "non-ict",
+   "asse_giurisdizione": "non-applicabile",
+   "giurisdizione": "",
+   "cig": 1936,
+   "euro_netti": 1823773459.05
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "fuori-misura",
+   "categoria": "fuori-misura",
+   "asse_giurisdizione": "non-applicabile",
+   "giurisdizione": "",
+   "cig": 94062,
+   "euro_netti": 391696049480.15
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "incerto",
+   "categoria": "marchio-incerto",
+   "asse_giurisdizione": "marchio",
+   "giurisdizione": "EXTRA-UE",
+   "cig": 1563,
+   "euro_netti": 1563727427.66
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "incerto",
+   "categoria": "marchio-incerto",
+   "asse_giurisdizione": "marchio",
+   "giurisdizione": "IT",
+   "cig": 36,
+   "euro_netti": 10150790.93
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "incerto",
+   "categoria": "marchio-incerto",
+   "asse_giurisdizione": "marchio",
+   "giurisdizione": "UE",
+   "cig": 166,
+   "euro_netti": 81391674.17
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "incerto",
+   "categoria": "psn-incerto",
+   "asse_giurisdizione": "incerto",
+   "giurisdizione": "",
+   "cig": 847,
+   "euro_netti": 3302240673.39
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "incerto",
+   "categoria": "residuo-incerto",
+   "asse_giurisdizione": "incerto",
+   "giurisdizione": "",
+   "cig": 46174,
+   "euro_netti": 5354012013.49
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "incluso-certo",
+   "categoria": "cloud-esterno",
+   "asse_giurisdizione": "certo",
+   "giurisdizione": "EXTRA-UE",
+   "cig": 4225,
+   "euro_netti": 964608679.16
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "incluso-certo",
+   "categoria": "cloud-esterno",
+   "asse_giurisdizione": "certo",
+   "giurisdizione": "IT",
+   "cig": 715,
+   "euro_netti": 83132630.27
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "incluso-certo",
+   "categoria": "cloud-esterno",
+   "asse_giurisdizione": "certo",
+   "giurisdizione": "UE",
+   "cig": 123,
+   "euro_netti": 239510195.31
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "incluso-certo",
+   "categoria": "cloud-esterno",
+   "asse_giurisdizione": "incerto",
+   "giurisdizione": "",
+   "cig": 5,
+   "euro_netti": 1610979.69
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "incluso-certo",
+   "categoria": "datacenter-ente",
+   "asse_giurisdizione": "certo",
+   "giurisdizione": "IT",
+   "cig": 7849,
+   "euro_netti": 1938879512.03
+  },
+  {
+   "periodo": "dal-2024",
+   "asse_cloud": "incluso-certo",
+   "categoria": "societa-ict-pubblica",
+   "asse_giurisdizione": "certo",
+   "giurisdizione": "IT",
+   "cig": 731,
+   "euro_netti": 143616626.66
+  }
+ ]
+}

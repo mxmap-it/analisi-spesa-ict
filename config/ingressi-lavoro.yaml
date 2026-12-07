@@ -47,13 +47,13 @@ ingressi:
   vista: archivio/mirror/_derivati/lavoro/imbuto/ict.csv
 - percorso: lavoro/imbuto/stati-finali.csv.gz
   via: git
-  usato_da: tools/verifiche/inhouse_vista.py e pagine del cloud in proprio
+  usato_da: 'stato finale UFFICIALE per CIG (#78): rendiconto del risultato parziale, campagne di accesso civico, dati aperti /dati/risultato-parziale/, inhouse_vista.py, cloud in proprio'
   rigenera: tools/verifiche/imbuto_spostamenti.py AAAA-MM-GG
-  sha256: 5014261ba76861118dbbc7a70506685ec728bc62c4e7d10c9478f28631e0494d
-  byte: 8591923
-  data_file: '2026-11-21'
+  sha256: dc4d1de9690845aee17466f55da36a5ec9ecafdd0acf37dd0587534b950fa07e
+  byte: 8593663
+  data_file: '2026-12-07'
   copia: dati/ingressi/imbuto/stati-finali.csv.gz.gz
-  sha256_copia: 4adc202378c9ff601ceef97c3a11bfc977a2bb28dca4803192fa2e5dfd6a6d8c
+  sha256_copia: b618cf68881b23ce644a9bbccda0017c1c2aa97db15f22ab3cc12eac0000e269
 - percorso: lavoro/inhouse/cig-cf.csv.gz
   via: git
   usato_da: tools/verifiche/datacenter_proprio.py, inhouse_vista.py (#82)
@@ -108,6 +108,15 @@ ingressi:
   data_file: '2026-11-07'
   blob: archivio/blobs/sha256/7f/03/7f039007291f3afb9758790cbf47dfd508f278eb356c568a3965cd74df40d8cd
   vista: archivio/mirror/_derivati/lavoro/residuo-s6/out/esiti.jsonl
+- percorso: lavoro/residuo-s6/ingresso.csv
+  via: git
+  usato_da: tools/accesso_civico/elenco_mancanti.py, tools/verifiche/incerti_fuori_elenco.py (#78)
+  rigenera: 'tools/acquisizione/residuo_s6_ingresso.py (6/11/2026, da ict.csv 0.3.1 e lotti della via 6): si conserva'
+  sha256: baca581f85f26667922d8b6418a6f8b97e3f8bf70ad2321512fc4c9023fedadc
+  byte: 7602102
+  data_file: '2026-11-06'
+  copia: dati/ingressi/residuo-s6/ingresso.csv.gz
+  sha256_copia: f441299707f9db262c12a6e8296ab671660c435de5f935bea3c346a5d099e528
 - percorso: lavoro/residuo-s6/l4-js/enti.jsonl
   via: git
   usato_da: tools/verifiche/l4js_url_at.py

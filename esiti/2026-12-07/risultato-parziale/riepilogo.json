@@ -2,9 +2,12 @@
  "data": "2026-12-07",
  "formato": "spesaict.risultato-parziale/1",
  "ingressi": {
+  "campagne_rendiconto_1_0": {
+   "file": "d9160921:esiti/2026-12-07/accesso-civico/campagne/richieste.csv.gz"
+  },
   "campagne_richieste": {
    "file": "esiti/2026-12-07/accesso-civico/campagne/richieste.csv.gz",
-   "sha256": "1ffa1feacd9d9f935facd85d90bf758bfc7c14a37c8384201622d671dd652b62"
+   "sha256": "672570a7c8b78ed267db62c4c376337bce5b02c61b3640fe3be56195bbdf3766"
   },
   "elenco_mancanti": {
    "file": "esiti/2026-11-20/accesso-civico/elenco-mancanti.csv.gz",
@@ -14,13 +17,21 @@
    "file": "lavoro/imbuto/ict.csv",
    "sha256": "9604940172cd6f80b52617cf302fcaa7c7002fd06a1162ea93c782c9f8a2fd5c"
   },
+  "incerti_fuori_elenco": {
+   "file": "esiti/2026-12-07/accesso-civico/incerti-fuori-elenco.csv.gz",
+   "sha256": "0a9ca4fea100f6f0499c81c62c15ec7433e9aca3cd43b9d6e932e88f5b44a870"
+  },
+  "scarti_campagne": {
+   "file": "esiti/2026-12-07/accesso-civico/campagne/scarti.csv",
+   "sha256": "a46860c6168e6fc87fae7e216336934f05572a53bffa4d20f972bbbdcb690063"
+  },
   "spostamenti": {
    "file": "esiti/2026-12-07/imbuto/spostamenti/riepilogo.json",
-   "sha256": "0cae4cd868f18bb9e05ebd5ab4619b4e5eef59c420f7c0dd3ef1e16025213465"
+   "sha256": "3d8cfea9a36dc0e007058dd737cf9c04c4132898a5aea1c68802de9dd022aa34"
   },
   "stati_finali": {
-   "file": "lavoro/rendiconto-78/stati-finali.csv.gz",
-   "sha256": "40765b3f49bc6a2f080e70ee7fcd9999690aad8907eacd51dae1becb36216d00"
+   "file": "lavoro/imbuto/stati-finali.csv.gz",
+   "sha256": "dc4d1de9690845aee17466f55da36a5ec9ecafdd0acf37dd0587534b950fa07e"
   }
  },
  "periodi": {
@@ -220,43 +231,47 @@
    },
    "incerti_fuori_campagna_perche": {
     "incerto-marchio": {
-     "da 40.000 euro, non in elenco mancanti (ricerca L0-L6 non fatta o atto trovato non ancora letto)": {
-      "cig": 1341,
-      "euro_netti": 1120355270.83
+     "2020-2023 da 40.000 euro: non chiesti (massimali e licenze non verificati)": {
+      "cig": 1336,
+      "euro_netti": 1105190063.22
      },
      "da 5.000 a 40.000 euro, non in elenco mancanti (coda G4: stimata a campione, non cercata CIG per CIG)": {
       "cig": 164,
       "euro_netti": 3013762.01
      },
-     "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)": {
-      "cig": 1,
-      "euro_netti": 3799572.48
+     "escluso dalle campagne per ambito soggettivo o recapito (scarti.csv)": {
+      "cig": 6,
+      "euro_netti": 18964780.09
      },
-     "sotto 5.000 euro": {
+     "sotto 5.000 euro (soglia delle campagne)": {
       "cig": 56,
       "euro_netti": 129677.04
      }
     },
     "incerto-s6": {
-     "da 40.000 euro, non in elenco mancanti (ricerca L0-L6 non fatta o atto trovato non ancora letto)": {
+     "2020-2023 da 40.000 euro: non chiesti (massimali e licenze non verificati)": {
       "cig": 967,
       "euro_netti": 4094103614.38
      },
+     "PNRR 1.1/1.2 non nella campagna E": {
+      "cig": 1,
+      "euro_netti": 6570.0
+     },
      "da 5.000 a 40.000 euro, non in elenco mancanti (coda G4: stimata a campione, non cercata CIG per CIG)": {
-      "cig": 3447,
-      "euro_netti": 60884738.98
+      "cig": 3431,
+      "euro_netti": 60541484.8
      },
-     "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)": {
-      "cig": 558,
-      "euro_netti": 157554823.4
+     "escluso dalle campagne per ambito soggettivo o recapito (scarti.csv)": {
+      "cig": 573,
+      "euro_netti": 157891507.58
      },
-     "sotto 5.000 euro": {
+     "sotto 5.000 euro (soglia delle campagne)": {
       "cig": 5050,
       "euro_netti": 12617207.37
      }
     },
     "psn": {
-     "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)": {
+     "escluso dalle campagne per ambito soggettivo o recapito (scarti.csv)": {
       "cig": 3,
       "euro_netti": 4337188.42
      }
@@ -320,7 +335,7 @@
    },
    "incerto_giurisdizione_ignota_euro": 8195259260.69,
    "residuo_s6_fuori_campagna_per_gruppo": {
-    "da 40.000 euro, non in elenco mancanti (ricerca L0-L6 non fatta o atto trovato non ancora letto)": {
+    "2020-2023 da 40.000 euro: non chiesti (massimali e licenze non verificati)": {
      "G1": {
       "cig": 122,
       "euro_netti": 3893892087.89
@@ -330,13 +345,19 @@
       "euro_netti": 200211526.49
      }
     },
-    "da 5.000 a 40.000 euro, non in elenco mancanti (coda G4: stimata a campione, non cercata CIG per CIG)": {
+    "PNRR 1.1/1.2 non nella campagna E": {
      "G4": {
-      "cig": 3447,
-      "euro_netti": 60884738.98
+      "cig": 1,
+      "euro_netti": 6570.0
      }
     },
-    "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)": {
+    "da 5.000 a 40.000 euro, non in elenco mancanti (coda G4: stimata a campione, non cercata CIG per CIG)": {
+     "G4": {
+      "cig": 3431,
+      "euro_netti": 60541484.8
+     }
+    },
+    "escluso dalle campagne per ambito soggettivo o recapito (scarti.csv)": {
      "G2": {
       "cig": 19,
       "euro_netti": 5361186.26
@@ -346,11 +367,11 @@
       "euro_netti": 152125797.14
      },
      "G4": {
-      "cig": 3,
-      "euro_netti": 67840.0
+      "cig": 18,
+      "euro_netti": 404524.18
      }
     },
-    "sotto 5.000 euro": {
+    "sotto 5.000 euro (soglia delle campagne)": {
      "G2": {
       "cig": 10,
       "euro_netti": 34358.0
@@ -398,24 +419,6 @@
   },
   "dal-2024": {
    "campagne_su_altri_stati": {
-    "escluso-non-ict": {
-     "B": {
-      "cig": 0,
-      "euro_netti": 0.0
-     },
-     "C": {
-      "cig": 0,
-      "euro_netti": 0.0
-     },
-     "D": {
-      "cig": 9,
-      "euro_netti": 52886.75
-     },
-     "E": {
-      "cig": 0,
-      "euro_netti": 0.0
-     }
-    },
     "fuori-misura": {
      "B": {
       "cig": 22,
@@ -444,8 +447,8 @@
       "euro_netti": 5578190.42
      },
      "D": {
-      "cig": 47,
-      "euro_netti": 275472.95
+      "cig": 0,
+      "euro_netti": 0.0
      },
      "E": {
       "cig": 0,
@@ -468,16 +471,16 @@
       "euro_netti": 0.0
      },
      "D": {
-      "cig": 1,
-      "euro_netti": 390173.37
+      "cig": 422,
+      "euro_netti": 478986903.21
      },
      "E": {
       "cig": 2,
       "euro_netti": 22054.2
      },
      "nessuna": {
-      "cig": 1214,
-      "euro_netti": 586680403.36
+      "cig": 793,
+      "euro_netti": 108083673.52
      }
     },
     "incerto-s6": {
@@ -494,16 +497,16 @@
       "euro_netti": 0.0
      },
      "D": {
-      "cig": 10101,
-      "euro_netti": 2439909796.42
+      "cig": 10672,
+      "euro_netti": 3648474029.27
      },
      "E": {
       "cig": 1168,
       "euro_netti": 46632744.06
      },
      "nessuna": {
-      "cig": 35168,
-      "euro_netti": 3734157250.98
+      "cig": 34289,
+      "euro_netti": 894497487.13
      }
     },
     "psn": {
@@ -572,71 +575,71 @@
    "forbice": {
     "EXTRA-UE": {
      "incerto_con_marchio": 1563727427.66,
-     "massimo": 12814999589.69,
+     "massimo": 11183904058.69,
      "minimo": 964608679.16
     },
     "IT": {
      "incerto_con_marchio": 10835525.94,
-     "massimo": 12463127777.77,
+     "massimo": 10832032246.77,
      "minimo": 2165628768.96
     },
     "UE": {
      "incerto_con_marchio": 81391674.17,
-     "massimo": 10607565352.35,
+     "massimo": 8976469821.35,
      "minimo": 239510195.31
     }
    },
    "ict_s3_s6_dopo_i_livelli": {
-    "cig": 287563,
-    "euro_netti": 55736251244.65
+    "cig": 287255,
+    "euro_netti": 54105155713.65
    },
    "incerti_fuori_campagna_perche": {
     "incerto-marchio": {
-     "da 40.000 euro, non in elenco mancanti (ricerca L0-L6 non fatta o atto trovato non ancora letto)": {
-      "cig": 474,
-      "euro_netti": 576500930.46
-     },
      "da 5.000 a 40.000 euro, non in elenco mancanti (coda G4: stimata a campione, non cercata CIG per CIG)": {
-      "cig": 638,
-      "euro_netti": 9908762.72
+      "cig": 635,
+      "euro_netti": 9845942.64
      },
-     "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)": {
-      "cig": 1,
-      "euro_netti": 44246.0
+     "escluso dalle campagne per ambito soggettivo o recapito (scarti.csv)": {
+      "cig": 57,
+      "euro_netti": 98011266.7
      },
-     "sotto 5.000 euro": {
+     "sotto 5.000 euro (soglia delle campagne)": {
       "cig": 101,
       "euro_netti": 226464.18
      }
     },
     "incerto-s6": {
-     "da 40.000 euro, non in elenco mancanti (ricerca L0-L6 non fatta o atto trovato non ancora letto)": {
-      "cig": 1255,
-      "euro_netti": 2993982757.27
+     "PNRR 1.1/1.2 non nella campagna E": {
+      "cig": 26,
+      "euro_netti": 2099570.33
+     },
+     "atto già trovato, da leggere (L4)": {
+      "cig": 323,
+      "euro_netti": 52202944.65
      },
      "da 5.000 a 40.000 euro, non in elenco mancanti (coda G4: stimata a campione, non cercata CIG per CIG)": {
-      "cig": 31089,
-      "euro_netti": 490292119.18
+      "cig": 31067,
+      "euro_netti": 489889629.18
      },
-     "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)": {
-      "cig": 575,
-      "euro_netti": 244466105.33
+     "escluso dalle campagne per ambito soggettivo o recapito (scarti.csv)": {
+      "cig": 624,
+      "euro_netti": 344889073.77
      },
-     "sotto 5.000 euro": {
+     "sotto 5.000 euro (soglia delle campagne)": {
       "cig": 2249,
       "euro_netti": 5416269.2
      }
     },
     "psn": {
-     "da 40.000 euro, non in elenco mancanti (ricerca L0-L6 non fatta o atto trovato non ancora letto)": {
+     "atto già trovato, da leggere (L4)": {
       "cig": 1,
       "euro_netti": 999000.0
      },
-     "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)": {
+     "escluso dalle campagne per ambito soggettivo o recapito (scarti.csv)": {
       "cig": 10,
       "euro_netti": 11342949.2
      },
-     "sotto 5.000 euro": {
+     "sotto 5.000 euro (soglia delle campagne)": {
       "cig": 3,
       "euro_netti": 10706.95
      }
@@ -675,8 +678,8 @@
       "euro_netti": 0.0
      },
      "ignota": {
-      "cig": 46479,
-      "euro_netti": 6984422809.48
+      "cig": 46171,
+      "euro_netti": 5353327278.48
      }
     },
     "psn": {
@@ -698,39 +701,45 @@
      }
     }
    },
-   "incerto_giurisdizione_ignota_euro": 10286663482.87,
+   "incerto_giurisdizione_ignota_euro": 8655567951.87,
    "residuo_s6_fuori_campagna_per_gruppo": {
-    "da 40.000 euro, non in elenco mancanti (ricerca L0-L6 non fatta o atto trovato non ancora letto)": {
-     "G1": {
-      "cig": 129,
-      "euro_netti": 1809654401.27
-     },
+    "PNRR 1.1/1.2 non nella campagna E": {
      "G3": {
-      "cig": 1126,
-      "euro_netti": 1184328356.0
+      "cig": 4,
+      "euro_netti": 1697080.33
+     },
+     "G4": {
+      "cig": 22,
+      "euro_netti": 402490.0
+     }
+    },
+    "atto già trovato, da leggere (L4)": {
+     "G3": {
+      "cig": 323,
+      "euro_netti": 52202944.65
      }
     },
     "da 5.000 a 40.000 euro, non in elenco mancanti (coda G4: stimata a campione, non cercata CIG per CIG)": {
      "G4": {
-      "cig": 31089,
-      "euro_netti": 490292119.18
+      "cig": 31067,
+      "euro_netti": 489889629.18
      }
     },
-    "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)": {
+    "escluso dalle campagne per ambito soggettivo o recapito (scarti.csv)": {
      "G1": {
-      "cig": 10,
-      "euro_netti": 158531832.14
+      "cig": 15,
+      "euro_netti": 215357027.36
      },
      "G3": {
-      "cig": 547,
-      "euro_netti": 85630901.69
+      "cig": 591,
+      "euro_netti": 129228674.91
      },
      "G4": {
       "cig": 18,
       "euro_netti": 303371.5
      }
     },
-    "sotto 5.000 euro": {
+    "sotto 5.000 euro (soglia delle campagne)": {
      "G4": {
       "cig": 2249,
       "euro_netti": 5416269.2
@@ -747,8 +756,8 @@
      "euro_netti": 1938879512.03
     },
     "escluso-non-ict": {
-     "cig": 1628,
-     "euro_netti": 192677928.05
+     "cig": 1936,
+     "euro_netti": 1823773459.05
     },
     "fuori-misura": {
      "cig": 94062,
@@ -763,8 +772,8 @@
      "euro_netti": 1655269892.76
     },
     "incerto-s6": {
-     "cig": 47329,
-     "euro_netti": 10287348217.88
+     "cig": 47021,
+     "euro_netti": 8656252686.88
     },
     "inhouse-certo": {
      "cig": 731,
@@ -773,6 +782,92 @@
    }
   }
  },
+ "spiegazione_1730_rendiconto_1_0": [
+  {
+   "campagna_oggi": "D",
+   "cig": 412,
+   "euro_netti": 1212200994.33,
+   "motivo": "letti dalla via 6 senza esito sull'asse cloud, atto non trovato"
+  },
+  {
+   "campagna_oggi": "-",
+   "cig": 298,
+   "euro_netti": 1201506722.33,
+   "motivo": "non ICT: tolti dalla regola di perimetro via 6 + CPV (config/perimetro_via6.yaml)"
+  },
+  {
+   "campagna_oggi": "D",
+   "cig": 421,
+   "euro_netti": 478596729.84,
+   "motivo": "marchio noto comprato fuori dalle convenzioni, mai cercato contratto per contratto"
+  },
+  {
+   "campagna_oggi": "D",
+   "cig": 90,
+   "euro_netti": 308549854.07,
+   "motivo": "via 6 «ICT non cloud» non controvalidata (revisione C1-C4)"
+  },
+  {
+   "campagna_oggi": "nessuna",
+   "cig": 53,
+   "euro_netti": 97904200.62,
+   "motivo": "marchio noto comprato fuori dalle convenzioni, mai cercato contratto per contratto"
+  },
+  {
+   "campagna_oggi": "nessuna",
+   "cig": 36,
+   "euro_netti": 91533485.09,
+   "motivo": "letti dalla via 6 senza esito sull'asse cloud, atto non trovato"
+  },
+  {
+   "campagna_oggi": "D",
+   "cig": 27,
+   "euro_netti": 89084200.43,
+   "motivo": "via 6 «non ICT» con CPV ICT o segnali cloud nel testo (la regola non si applica)"
+  },
+  {
+   "campagna_oggi": "nessuna",
+   "cig": 324,
+   "euro_netti": 53201944.65,
+   "motivo": "documento che cita il CIG già trovato (L0-L6): si legge, non si chiede"
+  },
+  {
+   "campagna_oggi": "D",
+   "cig": 47,
+   "euro_netti": 14815300.78,
+   "motivo": "entrati nel residuo dopo l'ingresso L0-L6 (imbuto 0.3.4)"
+  },
+  {
+   "campagna_oggi": "nessuna",
+   "cig": 5,
+   "euro_netti": 14118996.59,
+   "motivo": "via 6 «ICT non cloud» non controvalidata (revisione C1-C4)"
+  },
+  {
+   "campagna_oggi": "D",
+   "cig": 4,
+   "euro_netti": 5449327.59,
+   "motivo": "via 6 «cloud» non controvalidata"
+  },
+  {
+   "campagna_oggi": "nessuna",
+   "cig": 2,
+   "euro_netti": 2323643.38,
+   "motivo": "via 6 «non ICT» con CPV ICT o segnali cloud nel testo (la regola non si applica)"
+  },
+  {
+   "campagna_oggi": "nessuna",
+   "cig": 4,
+   "euro_netti": 1697080.33,
+   "motivo": "PNRR 1.1/1.2: residuo della campagna E (ricerca in rete prima)"
+  },
+  {
+   "campagna_oggi": "nessuna",
+   "cig": 7,
+   "euro_netti": 500207.7,
+   "motivo": "entrati nel residuo dopo l'ingresso L0-L6 (imbuto 0.3.4)"
+  }
+ ],
  "strumento": "tools/verifiche/risultato_parziale.py",
- "versione": "0.1"
+ "versione": "0.2"
 }

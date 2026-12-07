@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Risultato parziale per giurisdizione: certo, incerto, intervalli, cosa sblocca l'accesso civico (#78).
 
-Versione 0.1 (7/12/2026).
+Versione 0.1 (7/12/2026). 0.2 (7/12/2026, rendiconto 1.1): motivi per cui un incerto è fuori dalle campagne presi
+dagli esiti (scarti delle campagne, incerti fuori elenco di tools/verifiche/incerti_fuori_elenco.py, PNRR, periodo);
+spiegazione dei 1.730 CIG del rendiconto 1.0 (§ 6.3) rifatta dallo stato finale attuale e dalle campagne della 1.0
+(lette da git, commit d9160921); stato finale ufficiale lavoro/imbuto/stati-finali.csv.gz come ingresso predefinito.
 
 Perché: il rendiconto del risultato parziale (#78) deve dire quanta spesa ICT/cloud è attribuita con certezza
 a IT / UE / extra-UE, quanta resta incerta e con quale forbice, e quanto dell'incerto è coperto dalle campagne
@@ -27,12 +30,13 @@ import csv
 import glob
 import gzip
 import hashlib
+import io
 import json
 import os
 import sys
 from datetime import date
 
-VERSIONE = "0.1"
+VERSIONE = "0.2"
 R = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 GIORNO = sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat()
 SF = os.environ.get("IMBUTO_STATI_FINALI", os.path.join(R, "lavoro/imbuto/stati-finali.csv.gz"))
@@ -51,6 +55,21 @@ CAMP = os.environ.get("CAMPAGNE_RICHIESTE") or ultimo("esiti/*/accesso-civico/ca
 # Elenco unico dei documenti mancanti dopo L0-L6 (ingresso della campagna D): serve a dire perché un incerto non è in campagna.
 ELENCO = os.environ.get("ELENCO_MANCANTI") or ultimo("esiti/*/accesso-civico/elenco-mancanti.csv.gz")
 SOGLIA_CAMPAGNE = 5000  # importo minimo dei CIG nelle campagne (decisione di Fabio del 2/12/2026)
+FUORI = os.environ.get("INCERTI_FUORI_ELENCO") or ultimo("esiti/*/accesso-civico/incerti-fuori-elenco.csv.gz")
+SCARTI = os.path.join(os.path.dirname(CAMP), "scarti.csv") if CAMP else None
+PNRR = os.path.join(R, "report/metodo/pnrr-contratti-v3.csv")
+# Rendiconto 1.0: le campagne di allora (stesso percorso, commit d9160921) per spiegare i 1.730 CIG del § 6.3.
+COMMIT_10 = "d9160921"
+CAMP_10 = "esiti/2026-12-07/accesso-civico/campagne/richieste.csv.gz"
+NOME_MOTIVO = {
+    "via6-senza-esito": "letti dalla via 6 senza esito sull'asse cloud, atto non trovato",
+    "marchio-fuori-convenzioni": "marchio noto comprato fuori dalle convenzioni, mai cercato contratto per contratto",
+    "via6-proposta-ict-non-cloud": "via 6 «ICT non cloud» non controvalidata (revisione C1-C4)",
+    "via6-non-ict-non-applicato": "via 6 «non ICT» con CPV ICT o segnali cloud nel testo (la regola non si applica)",
+    "via6-proposta-cloud": "via 6 «cloud» non controvalidata",
+    "residuo-dopo-ingresso": "entrati nel residuo dopo l'ingresso L0-L6 (imbuto 0.3.4)",
+    "atto-trovato-da-leggere": "documento che cita il CIG già trovato (L0-L6): si legge, non si chiede",
+}
 LETTERA = {"cmp-ict-a-convenzioni-documenti": "A", "cmp-ict-b-convenzioni-acquisti": "B",
            "cmp-ict-c-psn-progetti": "C", "cmp-ict-d-contratti-incerti": "D", "cmp-ict-e-pnrr-residuo": "E"}
 CERTI = ("cloud-certo", "dc-proprio", "inhouse-certo")
@@ -107,15 +126,57 @@ if ELENCO:
                 elenco.add(r["cig"])
 
 
-def perche_fuori(cig, lordi):
-    """Perché un incerto non è in nessuna campagna (solo descrittivo)."""
+fuori_elenco = {}
+if FUORI:
+    with gzip.open(FUORI, "rt", encoding="utf-8", newline="") as f:
+        fuori_elenco = {r["cig"]: r["motivo"] for r in csv.DictReader(f)}
+scarti = {}
+if SCARTI and os.path.exists(SCARTI):
+    with open(SCARTI, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if len(r["unita"]) == 10 and r["unita"].isalnum():
+                scarti.setdefault(r["unita"], r["motivo"].split(":")[0].split("[")[0].strip())
+pnrr = set()
+if os.path.exists(PNRR):
+    with open(PNRR, encoding="utf-8", newline="") as f:
+        pnrr = {r["cig"] for r in csv.DictReader(f) if r["misura"] in ("1.1", "1.2")}
+
+
+def perche_fuori(cig, lordi, anno):
+    """Perché un incerto non è in nessuna campagna (dagli esiti, nell'ordine)."""
     if lordi < SOGLIA_CAMPAGNE:
-        return "sotto 5.000 euro"
+        return "sotto 5.000 euro (soglia delle campagne)"
+    if cig in scarti:
+        return "escluso dalle campagne per ambito soggettivo o recapito (scarti.csv)"
     if cig in elenco:
-        return "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)"
+        return "in elenco mancanti, non in campagna (regola della campagna)"
+    if cig in fuori_elenco:
+        m = fuori_elenco[cig]
+        return "atto già trovato, da leggere (L4)" if m == "atto-trovato-da-leggere" else f"fuori elenco ({m}), non in campagna"
+    if cig in pnrr:
+        return "PNRR 1.1/1.2 non nella campagna E"
     if lordi < 40000:
         return "da 5.000 a 40.000 euro, non in elenco mancanti (coda G4: stimata a campione, non cercata CIG per CIG)"
-    return "da 40.000 euro, non in elenco mancanti (ricerca L0-L6 non fatta o atto trovato non ancora letto)"
+    if int(anno or 0) < 2024:
+        return "2020-2023 da 40.000 euro: non chiesti (massimali e licenze non verificati)"
+    return "da 40.000 euro, dal 2024, non in elenco e non nella fonte F"
+
+
+def campagne_10():
+    """CIG nelle campagne del rendiconto 1.0 (git show COMMIT_10:CAMP_10); None se git non le ha."""
+    import subprocess
+    try:
+        b = subprocess.run(["git", "-C", R, "show", f"{COMMIT_10}:{CAMP_10}"], capture_output=True, check=True).stdout
+    except Exception:
+        return None
+    out = set()
+    for r in csv.DictReader(io.StringIO(gzip.decompress(b).decode("utf-8"))):
+        out |= set((r["cig"] or "").split())
+    return out
+
+
+C10 = campagne_10()
+SPIEGA = collections.defaultdict(lambda: [0, 0.0])
 
 
 # 3. Stato finale per CIG.
@@ -131,6 +192,21 @@ with gzip.open(SF, "rt", encoding="utf-8", newline="") as f:
     for r in csv.DictReader(f):
         st, per, e = r["stato"], periodo(r["anno"]), float(r["euro_netti"] or 0)
         add(per, "stato", st, e=e)
+        # I 1.730 del rendiconto 1.0: incerti allora (oggi incerti o tolti dalla regola PER), dal 2024, da 40.000 euro,
+        # fuori dall'elenco e dalle campagne della 1.0.
+        if (C10 is not None and per == "dal-2024" and (st in INCERTI or r["livello"] == "PER")
+                and float(r["euro_lordi"] or 0) >= 40000 and r["cig"] not in elenco and r["cig"] not in C10):
+            if r["livello"] == "PER":
+                k = "non ICT: tolti dalla regola di perimetro via 6 + CPV (config/perimetro_via6.yaml)"
+            elif r["cig"] in fuori_elenco:
+                k = NOME_MOTIVO.get(fuori_elenco[r["cig"]], fuori_elenco[r["cig"]])
+            elif r["cig"] in pnrr:
+                k = "PNRR 1.1/1.2: residuo della campagna E (ricerca in rete prima)"
+            else:
+                k = "altro"
+            ora = camp.get(r["cig"], "nessuna") if st in INCERTI else "-"
+            SPIEGA[(k, ora)][0] += 1
+            SPIEGA[(k, ora)][1] += e
         if st in CERTI:
             # datacenter dell'ente e in-house: IT per decisione di Fabio del 20/11/2026 (anche se la riga non lo scrive)
             g = giur(r["giurisdizione"]) or ("IT" if st in ("dc-proprio", "inhouse-certo") else "non determinata")
@@ -142,7 +218,7 @@ with gzip.open(SF, "rt", encoding="utf-8", newline="") as f:
             c = camp.get(r["cig"], "nessuna")
             add(per, "campagna", gruppo, c, e=e)
             if c == "nessuna":
-                motivo = perche_fuori(r["cig"], float(r["euro_lordi"] or 0))
+                motivo = perche_fuori(r["cig"], float(r["euro_lordi"] or 0), r["anno"])
                 add(per, "fuori-campagna", gruppo, motivo, e=e)
                 if gruppo == "incerto-s6":
                     add(per, "fuori-campagna-s6-gruppo", motivo, gruppo_s6.get(r["cig"], "?"), e=e)
@@ -170,7 +246,12 @@ ris = {"formato": "spesaict.risultato-parziale/1", "versione": VERSIONE, "data":
                     "ict": {"file": rel(ICT), "sha256": sha(ICT)},
                     "spostamenti": {"file": rel(SPOST), "sha256": sha(SPOST)} if SPOST else None,
                     "campagne_richieste": {"file": rel(CAMP), "sha256": sha(CAMP)} if CAMP else None,
-                    "elenco_mancanti": {"file": rel(ELENCO), "sha256": sha(ELENCO)} if ELENCO else None},
+                    "elenco_mancanti": {"file": rel(ELENCO), "sha256": sha(ELENCO)} if ELENCO else None,
+                    "incerti_fuori_elenco": {"file": rel(FUORI), "sha256": sha(FUORI)} if FUORI else None,
+                    "scarti_campagne": {"file": rel(SCARTI), "sha256": sha(SCARTI)} if SCARTI and os.path.exists(SCARTI) else None,
+                    "campagne_rendiconto_1_0": {"file": f"{COMMIT_10}:{CAMP_10}"} if C10 is not None else None},
+       "spiegazione_1730_rendiconto_1_0": [{"motivo": k[0], "campagna_oggi": k[1], "cig": v[0], "euro_netti": round(v[1], 2)}
+                                           for k, v in sorted(SPIEGA.items(), key=lambda x: -x[1][1])],
        "periodi": {}}
 for per in ("dal-2024", "2020-2023"):
     stati = {st: v(per, "stato", st) for st in sorted({k[2] for k in T if k[0] == per and k[1] == "stato"})}
@@ -216,7 +297,7 @@ L = [f"# Risultato parziale per giurisdizione — {GIORNO}", "",
      "| ingresso | file | sha256 |", "|---|---|---|"]
 for k, x in ris["ingressi"].items():
     if x:
-        L.append(f"| {k} | `{x['file']}` | `{x['sha256']}` |")
+        L.append(f"| {k} | `{x['file']}` | `{x.get('sha256', '(git)')}` |")
 for per, P in ris["periodi"].items():
     L += ["", f"## {per}", "", "| giurisdizione | certo (cloud esterno + datacenter dell'ente + in-house) | di cui cloud esterno | incerto con marchio di questa giurisdizione | massimo (tutto l'ignoto qui) |",
           "|---|---:|---:|---:|---:|"]
@@ -240,6 +321,10 @@ for per, P in ris["periodi"].items():
     for motivo, d in P["residuo_s6_fuori_campagna_per_gruppo"].items():
         for gr, x in d.items():
             L.append(f"| {motivo} | {gr} | {x['cig']} | {m(x['euro_netti'])} |")
+L += ["", "## I 1.730 CIG del rendiconto 1.0 (§ 6.3): perché erano fuori e dove sono oggi", "",
+      "| motivo | campagna oggi | CIG | M€ |", "|---|---|---:|---:|"]
+for x in ris["spiegazione_1730_rendiconto_1_0"]:
+    L.append(f"| {x['motivo']} | {x['campagna_oggi']} | {x['cig']} | {m(x['euro_netti'])} |")
 with open(os.path.join(OUT, "riepilogo.md"), "w", encoding="utf-8") as f:
     f.write("\n".join(L) + "\n")
 print("\n".join(L))

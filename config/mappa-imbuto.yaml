@@ -12,7 +12,7 @@
 #   bassa = sotto 0,1 miliardo, oppure qualità del dato già aggirata.
 # Stato: aperta | in-corso | mitigata | risolta | decisione-fabio
 
-versione: "0.17"
+versione: "0.18"
 aggiornato: 2026-12-07
 
 esiti:
@@ -272,12 +272,19 @@ livelli:
     uscita: "datacenter proprio (sovrano IT) per famiglia; servizi di datacenter e cloud affidati alle in-house"
     strumento: "tools/verifiche/datacenter_proprio.py, tools/verifiche/imbuto_spostamenti.py, tools/verifiche/inhouse_vista.py"
     deterministico: true
+  - id: PER
+    nome: "Regola di perimetro via 6 + CPV"
+    mezzo: "proposta «non ICT» della via 6 + nessun CPV nella lista bianca + testo senza segnali cloud (config/perimetro_via6.yaml)"
+    ingresso: "CIG letti dalla via 6 (G1, G3) su cui nessun altro livello ha deciso"
+    uscita: "non ICT (308 CIG dal 2024, 1,63 mld netti il 7/12; campione di 48: 46 non ICT, 2 ICT non cloud, 0 cloud)"
+    strumento: "tools/verifiche/perimetro_via6.py, tools/verifiche/imbuto_spostamenti.py 0.3.0"
+    deterministico: true
 
 mancanze:
   - id: M1
     titolo: "Atti non raggiungibili per il residuo incerto"
-    peso: "S6 dal 2024 dopo i livelli (tabella unica, 7/12): 47.329 CIG, 14,71 mld dichiarati (10,29 netti massimali, di cui PSN 3,30); prima 59.406 CIG / 16,37 mld. Le campagne B-E chiedono gli atti di 3,25 mld netti del residuo non PSN; 1.255 CIG da 40.000 € (2,99 mld) non sono né nell'elenco dei mancanti né in campagna (rendiconto del risultato parziale, #78)"
-    peso_mld: 14.71
+    peso: "S6 dal 2024 dopo i livelli (tabella unica 0.3.0, 7/12): 47.021 CIG, 12,84 mld dichiarati (8,66 netti massimali, di cui PSN 3,30); prima 59.406 CIG / 16,37 mld. La regola di perimetro via 6 + CPV (PER, #78) ha tolto 308 CIG non ICT (1,63 mld netti). Le campagne B-E chiedono gli atti di 4,46 mld netti del residuo; da 40.000 € in su, dal 2024, nessun incerto resta fuori senza motivo (rendiconto del risultato parziale 1.1, § 6.3)"
+    peso_mld: 12.84
     gravita: alta
     perche: "Senza l'atto non si sa quale prodotto si compra: il contratto resta incerto su entrambi gli assi."
     come: "Raffinamento a livelli (L2-L4) per togliere ciò che non è cloud; l'accesso civico massivo solo alla fine, dopo il rendiconto del risultato parziale (#78), sulla lista degli atti che restano mancanti. Strumento pronto e provato fino alla prova a secco, nessun invio (2/12/2026, #86). Decisione di Fabio del 2/12: campagne solo sulla spesa ICT. Decisioni di Fabio del 2/12 sera: fino a 10 CIG per richiesta, tutti i CIG da 5.000 €, tutte le società in controllo pubblico (anche fuori IndicePA, da indicepa-expand e MEF), esclusioni con motivo (R93), richiedente Associazione Hermes. Cinque campagne in preparazione (pagina «Campagne di accesso civico sulla spesa ICT», 0.2): A documenti delle convenzioni (18 richieste, 16 enti), C progetti PSN (502, 497), B acquisti con le convenzioni (983, 648), D contratti incerti (7.056, 4.788), E residuo PNRR dopo la ricerca in rete (definitiva il 7/12: la ricerca L3-L4 di tools/acquisizione/pnrr12.sh, finita il 4/12, ha provato 8.049 degli 8.301 CIG PNRR 1.1/1.2 mai cercati e trovato in una pagina 2.134, ma solo 29 hanno un documento che cita il CIG; restano 8.272 CIG / 129,6 M€ per L5-L6, di cui 5.177 da 5.000 € in E: 4.119 richieste a 4.102 enti). Campagne 0.9 del 7/12 (indicepa-expand 2026-12r2): 12.867 richieste a 8.040 enti; con la programmazione mensile 20.907 PEC, 474 enti oltre il vincolo dei 4 mesi (scenari S5/S7 da decidere). Progetto del 3/12 (#89): pipeline giornaliera che cerca ogni giorno i documenti dei contratti incerti nuovi (L0-L4, sezione AT da transparency-monitor) e manda il residuo a una campagna permanente di Accesso Civico Online (spec 19, proposta); nessun invio prima delle decisioni di Fabio."
@@ -379,7 +386,7 @@ mancanze:
     peso_mld: null
     gravita: media
     perche: "Da un clone pulito mancherebbero tre ingressi (lavoro/pvl/cig_link.csv, lavoro/convenzioni/attuativi.csv, pacchetti L3); ict.csv cambia ordine delle righe a ogni esecuzione e alcune somme in euro differiscono sotto il millesimo."
-    come: "Fatto il 19/11: ingressi nel registro config/ingressi-lavoro.yaml (attuativi, indice PVL e pacchetti L3 compressi in git in dati/ingressi/; cig_link.csv come blob sha256 nell'archivio, con ricetta per rigenerarlo), tools/ingressi_lavoro.py verifica|ripristina chiamato da ripetibilita.sh; imbuto.py scrive ict.csv ordinato per CIG (prova: i due ict.csv con ordine diverso danno lo stesso sha256 dopo l'ordinamento, esiti/2026-11-19/ripetibilita/ordina-ict.json); somme in euro della distribuzione in centesimi interi. Resta: rifare il test completo alla prossima versione dell'imbuto (il file di produzione si ordina alla prossima rigenerazione)."
+    come: "Fatto il 19/11: ingressi nel registro config/ingressi-lavoro.yaml (attuativi, indice PVL e pacchetti L3 compressi in git in dati/ingressi/; cig_link.csv come blob sha256 nell'archivio, con ricetta per rigenerarlo), tools/ingressi_lavoro.py verifica|ripristina chiamato da ripetibilita.sh; imbuto.py scrive ict.csv ordinato per CIG (prova: i due ict.csv con ordine diverso danno lo stesso sha256 dopo l'ordinamento, esiti/2026-11-19/ripetibilita/ordina-ict.json); somme in euro della distribuzione in centesimi interi. Resta: rifare il test completo alla prossima versione dell'imbuto (il file di produzione si ordina alla prossima rigenerazione). 7/12 (#78): prova da clone pulito della catena del risultato parziale (perimetro, tabella unica, fuori elenco, campagne, risultato, dati aperti), tools/verifiche/ripetibilita_risultato.sh, esito in esiti/2026-12-07/ripetibilita-risultato/; il passo a di ripetibilita.sh (ict.csv dal mirror) resta quello del 19/11."
     ticket: ["#71", "#78"]
     stato: mitigata
   - id: M13
@@ -402,6 +409,7 @@ mancanze:
     stato: decisione-fabio
 
 registro:
+  - {data: 2026-12-07, versione: "0.18", modifica: "Livello PER (regola di perimetro via 6 + CPV, #78): 308 CIG non ICT tolti dal residuo (1,63 mld netti); M1 aggiornata (residuo 8,66 mld netti, campagne B-E sul 4,46 mld del residuo); M12: prova da clone pulito del risultato parziale; grafico della giurisdizione dopo i livelli nella pagina dell'imbuto; stato finale ufficiale unico (lavoro/imbuto/stati-finali.csv.gz)."}
   - {data: 2026-12-07, versione: "0.17", modifica: "M1, M3, M10: numeri della tabella unica rieseguita il 7/12 (L4 finito, 977 CIG letti); rendiconto del risultato parziale 1.0 e punto nave del 7/12 (#78)."}
   - {data: 2026-12-07, versione: "0.16", modifica: "M1: ricerca in rete sui CIG PNRR 1.1/1.2 mai cercati finita (29 su 8.301 con documento che cita il CIG), campagna E definitiva (5.177 CIG, 4.119 richieste); campagne ricalcolate con indicepa-expand 2026-12r2 (#86). Nessun CIG cambia stato sui due assi: i documenti trovati vanno ancora classificati."}
   - {data: 2026-12-03, versione: "0.15", modifica: "M1: progetto della pipeline giornaliera e della campagna permanente di accesso civico (pagina 0.1, spec 19 di Accesso Civico Online, #89)."}
@@ -425,6 +433,7 @@ registro:
 # Registro della pagina «L'imbuto: come funziona e dove siamo» (sito/content/progetto/imbuto.md, generata dallo stesso script)
 pagina_imbuto:
   registro:
+    - {data: 2026-12-07, modifica: "grafico della giurisdizione DOPO i livelli (tutti i certi e solo cloud esterno), riga del datacenter dell'ente, livelli DC e PER nel testo (#78)"}
     - {data: 2026-11-03, modifica: "prima versione: imbuto 0.3, quota di sovranità 2024-2025 con forbice, precisione sul campione"}
     - {data: 2026-11-03, modifica: "licenze separate dal cloud; criteri di sovranità semplificati; imbuto 0.3.1 (PSN incerto)"}
     - {data: 2026-11-09, modifica: "criticità 9: denominatore BDAP dello Stato centrale (#67)"}

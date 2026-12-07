@@ -447,6 +447,42 @@ def svg_giurisdizione(n):
     return svg(W, y + 14, "".join(o), "Giurisdizione degli inclusi certi")
 
 
+def svg_giurisdizione_dopo(n):
+    """Giurisdizione dei certi DOPO i livelli (tabella unica, netti dei massimali): tutti i certi e solo il cloud esterno (#78)."""
+    gd = n.get("sp", {}).get("gdopo", {})
+    col = {"EXTRA-UE": "#b3261e", "UE": "#1f5fa8", "IT": "#2e7d32"}
+    nome = {"EXTRA-UE": "extra-UE", "UE": "UE", "IT": "Italia"}
+    tutti = collections.defaultdict(float); cloud = collections.defaultdict(float)
+    for (s_, g), x in gd.items():
+        g = g if g in col else ("IT" if s_ in ("dc-proprio", "inhouse-certo") else "")
+        if not g:   # giurisdizione non determinata: conta nel totale (percentuali come nel testo), non ha barra
+            tutti["nd"] += x
+            cloud["nd"] += x if s_ == "cloud-certo" else 0
+            continue
+        tutti[g] += x
+        if s_ == "cloud-certo":
+            cloud[g] += x
+    W = 1000
+    o = [testo(20, 24, "Giurisdizione del prodotto nei certi dal 2024, dopo i livelli di raffinamento (mld €, netti dei massimali)", 14, "bold")]
+    y = 44
+    for titolo, d in ((f"tutti i certi: {it(sum(tutti.values()), 2)} mld (cloud esterno, datacenter dell'ente, società ICT pubbliche)", tutti),
+                      (f"solo cloud esterno: {it(sum(cloud.values()), 2)} mld", cloud)):
+        tot = sum(d.values()) or 1
+        o.append(testo(20, y + 4, titolo, 13))
+        x = 20; y += 12
+        for g in ("EXTRA-UE", "UE", "IT"):
+            w = 960 * d.get(g, 0) / tot
+            if w > 0.5:
+                o.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="36" fill="{col[g]}"/>')
+                if w > 110:
+                    o.append(testo(x + 8, y + 24, f"{nome[g]} {it(100 * d.get(g, 0) / tot)} % ({it(d.get(g, 0), 2)})", 14, "bold", "#ffffff"))
+            x += w
+        o.append(testo(20, y + 54, " · ".join(f"{nome[g]} {it(d.get(g, 0), 2)} mld ({it(100 * d.get(g, 0) / tot, 1)} %)" for g in ("EXTRA-UE", "UE", "IT"))
+                       + (f" · non determinata {it(d['nd'], 3)} mld" if d.get("nd") else ""), 13))
+        y += 92
+    return svg(W, y - 30, "".join(o), "Giurisdizione dei certi dopo i livelli")
+
+
 def sezione_spostamenti(n):
     """Sezione «Dopo i livelli di raffinamento» dalla tabella unica degli spostamenti (#71)."""
     sp = n.get("sp")
@@ -456,6 +492,7 @@ def sezione_spostamenti(n):
     v = lambda d, k: d.get(k, (0, 0.0))
     righe = [("cloud-certo", "incluso certo: cloud"), ("inhouse-certo", "incluso certo: infrastruttura in-house"),
              ("incerto-marchio", "incerto: marchio o lotto noto, da attribuire"), ("incerto-s6", "incerto: residuo S6"),
+             ("dc-proprio", "incluso certo: datacenter dell'ente"),
              ("ict-non-cloud", "ICT non cloud"), ("escluso-non-ict", "tolto dall'ICT dai livelli (lavori, non ICT)")]
     t = ["| stato | CIG prima | CIG dopo | mld € prima | mld € dopo |", "|---|---:|---:|---:|---:|"]
     for k, nome in righe:
@@ -467,7 +504,7 @@ def sezione_spostamenti(n):
     inh = sum(x for (s_, g), x in gd.items() if s_ == "inhouse-certo")
     return f"""## Dopo i livelli di raffinamento: un contratto, un esito
 
-I livelli di raffinamento ([pagina](/progetto/raffinamento-imbuto/)) sono uniti in **una sola tabella per contratto** (`tools/verifiche/imbuto_spostamenti.py`, esito `{n["fonti"]["spostamenti"]}`). Ogni contratto conta una volta. Se due livelli lo spostano in modo diverso vince quello con la prova più forte: verifica sugli atti a mano, poi Claude Opus con gli atti (L4), via 6 controvalidata, Indice PA (B2), quadro economico (B1), Opus sul testo (L3), regole delle licenze, regole sul testo (L2). I contratti toccati sono **{it(sp["cig"])}**; quelli su cui due livelli non concordano sono {it(sp["dis"])}.
+I livelli di raffinamento ([pagina](/progetto/raffinamento-imbuto/)) sono uniti in **una sola tabella per contratto** (`tools/verifiche/imbuto_spostamenti.py`, esito `{n["fonti"]["spostamenti"]}`). Ogni contratto conta una volta. Se due livelli lo spostano in modo diverso vince quello con la prova più forte: verifica sugli atti a mano, poi Claude Opus con gli atti (L4), via 6 controvalidata, Indice PA (B2), quadro economico (B1), Opus sul testo (L3), regole delle licenze, regole sul testo (L2); poi il datacenter dell'ente (DC) e, solo dove nessun livello ha deciso, la regola di perimetro via 6 + CPV (PER, non ICT). I contratti toccati sono **{it(sp["cig"])}**; quelli su cui due livelli non concordano sono {it(sp["dis"])}.
 
 Dal 2024, **al netto dei massimali** di accordo quadro:
 
@@ -480,7 +517,9 @@ Che cosa vuol dire, in breve:
 
 **Giurisdizione del prodotto sul cloud certo dopo i livelli** (al netto dei massimali): extra-UE **{q("EXTRA-UE")} %**, UE **{q("UE")} %**, Italia **{q("IT")} %**. La quota italiana è bassa perché nel cloud certo pesano gli abbonamenti dei grandi produttori; l'infrastruttura in-house ({it(inh, 2)} mld, Italia) è contata a parte.
 
-Questa quota vale **sui certi**. Sul cloud complessivo non si misura ancora, perché l'incerto ({it(v(do, "incerto-marchio")[1] + v(do, "incerto-s6")[1], 1)} mld) vale molto più del certo. Per questo non pubblichiamo forbici calcolate su ipotesi. Le mancanze, con peso e gravità, sono nella [Mappa](/progetto/mappa-imbuto/#4-che-cosa-manca-quanto-pesa-come-lo-risolviamo).
+![Giurisdizione dei certi dopo i livelli](/img/mappa-imbuto/giurisdizione-dopo.svg)
+
+Questa quota vale **sui certi**. Sul cloud complessivo non si misura ancora, perché l'incerto ({it(v(do, "incerto-marchio")[1] + v(do, "incerto-s6")[1], 1)} mld) vale molto più del certo. Il [risultato parziale](/rendiconti/risultato-parziale/) pubblica la forbice come limite logico (minimo = certo, massimo = certo + tutto l'incerto), non come stima. Le mancanze, con peso e gravità, sono nella [Mappa](/progetto/mappa-imbuto/#4-che-cosa-manca-quanto-pesa-come-lo-risolviamo).
 """
 
 
@@ -541,7 +580,9 @@ L'in-house va letto con cautela, per due motivi:
 - **{it(aa["inhouse"][1] - n["b2"]["importo"] / 1e3, 2)} miliardi** stanno in pochi contratti con importo da verificare. Sono grandi affidamenti come Cloud Toscana e un impianto energetico di CINECA, da rivedere uno per uno.
 - **Il livello B** ha controllato chi vince gli altri {it(n["b2"]["importo"])} M€: solo **{it(n["b2"]["classi"].get("ipa", dict()).get("importo", 0))} M€** vanno a società pubbliche dell'Indice PA. Il resto va a privati e torna da attribuire ([rendiconto, § 2.9](/rendiconti/imbuto-dove-siamo/)).
 
-![Giurisdizione degli inclusi certi](/img/mappa-imbuto/giurisdizione.svg)
+![Giurisdizione degli inclusi certi prima dei livelli](/img/mappa-imbuto/giurisdizione.svg)
+
+Questo grafico è **prima** dei livelli di raffinamento (imbuto 0.3.4). Quello **dopo** i livelli è nella sezione [«Dopo i livelli di raffinamento»](#dopo-i-livelli-di-raffinamento-un-contratto-un-esito).
 
 La precisione di S3 e S4 è misurata su sei campioni a cieco annotati da Claude. Quella pesata in euro è circa il 99 % ([metodo](/progetto/metodo-cloud-provider/)). Il settimo campione si fa una sola volta, prima del rendiconto finale.
 
@@ -576,6 +617,7 @@ def main():
         (IMG / f"{nome}.svg").write_text(f(), encoding="utf-8")
     PAGINA.write_text(pagina(n), encoding="utf-8")
     (IMG / "giurisdizione.svg").write_text(svg_giurisdizione(n), encoding="utf-8")
+    (IMG / "giurisdizione-dopo.svg").write_text(svg_giurisdizione_dopo(n), encoding="utf-8")
     (R / "sito/content/progetto/imbuto.md").write_text(pagina_imbuto(n), encoding="utf-8")
     print("scritti", PAGINA.relative_to(R), "e", len(list(IMG.glob("*.svg"))), "grafici")
 

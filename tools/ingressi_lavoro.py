@@ -49,7 +49,7 @@ INGRESSI = {
     # ---- #81 (20/11/2026): ingressi critici dall'inventario config/fonti-verifiche.yaml
     "lavoro/imbuto/ict.csv": ("archivio", "circa 45 strumenti di tools/verifiche/ (imbuto 0.3.4, una riga per CIG ICT)",
                               "tools/analisi/imbuto.py (IMBUTO_OUT=lavoro/imbuto) dal mirror ANAC; la prova 0.3.4 lo rifà in tools/verifiche/ripetibilita.sh, passo a"),
-    "lavoro/imbuto/stati-finali.csv.gz": ("git", "tools/verifiche/inhouse_vista.py e pagine del cloud in proprio",
+    "lavoro/imbuto/stati-finali.csv.gz": ("git", "stato finale UFFICIALE per CIG (#78): rendiconto del risultato parziale, campagne di accesso civico, dati aperti /dati/risultato-parziale/, inhouse_vista.py, cloud in proprio",
                                           "tools/verifiche/imbuto_spostamenti.py AAAA-MM-GG"),
     "lavoro/inhouse/cig-cf.csv.gz": ("git", "tools/verifiche/datacenter_proprio.py, inhouse_vista.py (#82)",
                                      "tools/verifiche/inhouse_cf.py (da ict.csv, cig_completo e aggiudicatari del mirror)"),
@@ -61,6 +61,8 @@ INGRESSI = {
                                         "tools/trasparenza/censimento.py (raccolta dal vivo: non identica se rifatta, si conserva)"),
     "lavoro/residuo-s6/out/esiti.jsonl": ("archivio", "tools/verifiche/residuo_s6_*.py (livello L4)",
                                           "tools/acquisizione/residuo_s6.sh -> at_cig.py (raccolta dal vivo, pagine in archivio): si conserva"),
+    "lavoro/residuo-s6/ingresso.csv": ("git", "tools/accesso_civico/elenco_mancanti.py, tools/verifiche/incerti_fuori_elenco.py (#78)",
+                                       "tools/acquisizione/residuo_s6_ingresso.py (6/11/2026, da ict.csv 0.3.1 e lotti della via 6): si conserva"),
     "lavoro/residuo-s6/l4-js/enti.jsonl": ("git", "tools/verifiche/l4js_url_at.py", "tools/acquisizione/at_cig_js.py (raccolta dal vivo): si conserva"),
     "lavoro/l190-campione/stato.jsonl": ("git", "tools/verifiche/l190_campione.py", "raccolta dal vivo dei dataset L. 190 (pagine in archivio): si conserva"),
     "lavoro/pnrr12/ocds-1.2.jsonl": ("git", "tools/verifiche/pnrr12_prodotto.py", "tools/verifiche/pnrr12_ocds.py dal mirror OCDS"),
