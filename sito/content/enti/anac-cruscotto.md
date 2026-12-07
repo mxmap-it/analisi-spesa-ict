@@ -1,9 +1,9 @@
 ---
 title: "ANAC: cruscotto di disponibilità"
-date: 2026-12-06
-description: "Esito giornaliero delle metriche di non ricorrenza I1-I9 sui dati aperti ANAC e stato di ogni problema del registro. Ultima misura: 2026-12-06."
+date: 2026-12-07
+description: "Esito giornaliero delle metriche di non ricorrenza I1-I9 sui dati aperti ANAC e stato di ogni problema del registro. Ultima misura: 2026-12-07."
 ---
-Ogni mattina alle 06:40 la sonda misura dal vivo il portale `dati.anticorruzione.it`. **Ultima misura: 2026-12-06: 8 metriche violate su 9.** Quando ANAC corregge un problema la sua metrica passa a *rispettata*.
+Ogni mattina alle 06:40 la sonda misura dal vivo il portale `dati.anticorruzione.it`. **Ultima misura: 2026-12-07: 8 metriche violate su 9.** Quando ANAC corregge un problema la sua metrica passa a *rispettata*.
 
 Dati aperti: [anac-cruscotto.json](/dati/anac-cruscotto.json). Metodo: `tools/metriche_anac.py`, pagina generata da `tools/cruscotto_anac.py`.
 
@@ -11,17 +11,17 @@ Dati aperti: [anac-cruscotto.json](/dati/anac-cruscotto.json). Metodo: `tools/me
 
 | Metrica | Controllo | Ultimo esito | Giorni violata / misurati | Problemi |
 |---|---|---|---|---|
-| I1 | file OCDS del mese precedente pubblicato dopo il giorno 2 | **violata** | 37 / 41 | P02 |
-| I2 | endpoint dell'API REST OCDS raggiungibili e swagger valido | **violata** | 41 / 41 | P06 |
-| I3 | licenza del catalogo uguale a quella nel file OCDS | **violata** | 41 / 41 | P07 |
-| I4 | nessun mese OCDS con contenuto identico a un altro | **violata** | 41 / 41 | P01 |
-| I5 | nessun mese mancante nelle serie di delta | **violata** | 41 / 41 | P09 |
-| I6 | nessuna risorsa delta archiviata sparita dalla fonte | rispettata | 0 / 41 | P08 |
-| I7 | dimensione dichiarata entro il 5% di quella servita | **violata** | 41 / 41 | P11 |
-| I8 | nessuna risorsa elencata che risponda 404 | **violata** | 41 / 41 | P10 |
-| I9 | nessuna risposta 200 text/html al posto del file o dei suoi metadati, per HEAD e GET | **violata** | 41 / 41 | P12 |
+| I1 | file OCDS del mese precedente pubblicato dopo il giorno 2 | **violata** | 38 / 42 | P02 |
+| I2 | endpoint dell'API REST OCDS raggiungibili e swagger valido | **violata** | 42 / 42 | P06 |
+| I3 | licenza del catalogo uguale a quella nel file OCDS | **violata** | 42 / 42 | P07 |
+| I4 | nessun mese OCDS con contenuto identico a un altro | **violata** | 42 / 42 | P01 |
+| I5 | nessun mese mancante nelle serie di delta | **violata** | 42 / 42 | P09 |
+| I6 | nessuna risorsa delta archiviata sparita dalla fonte | rispettata | 0 / 42 | P08 |
+| I7 | dimensione dichiarata entro il 5% di quella servita | **violata** | 42 / 42 | P11 |
+| I8 | nessuna risorsa elencata che risponda 404 | **violata** | 42 / 42 | P10 |
+| I9 | nessuna risposta 200 text/html al posto del file o dei suoi metadati, per HEAD e GET | **violata** | 42 / 42 | P12 |
 
-Serie dal 2026-10-26 al 2026-12-06; un giorno senza file significa che la sonda non ha girato.
+Serie dal 2026-10-26 al 2026-12-07; un giorno senza file significa che la sonda non ha girato.
 
 ## Registro dei problemi
 
