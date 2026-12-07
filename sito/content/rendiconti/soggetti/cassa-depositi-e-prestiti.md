@@ -110,7 +110,7 @@ Contratti (CIG) dal 2020 dell'universo ICT dell'[imbuto](/rendiconti/imbuto-dove
 
 ## 4. Accesso civico: posto nelle campagne
 
-- **Nessuna richiesta:** 62 voci delle campagne (BD) escluse per «società quotata», 28,1 M€. L'esclusione è registrata come problema ([R93](/progetto/raccomandazioni/)); la via alternativa è l'accesso civico verso l'amministrazione vigilante o affidante, per i documenti che detiene.
+- **Nessuna richiesta:** 81 voci delle campagne (BD) escluse per «società quotata», 36,8 M€. L'esclusione è registrata come problema ([R93](/progetto/raccomandazioni/)); la via alternativa è l'accesso civico verso l'amministrazione vigilante o affidante, per i documenti che detiene.
 
 ## 5. Limiti
 

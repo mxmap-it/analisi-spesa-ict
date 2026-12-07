@@ -15,10 +15,15 @@ from pathlib import Path
 import yaml
 
 R = Path(__file__).resolve().parents[1]
-VERSIONE = "0.14"
+VERSIONE = "0.15"
 ACO = "https://hermescenter.github.io/accessociviconline/"
 MODELLO = ACO + "legale/modello-richiesta.html"
-REGISTRO = [("0.14", "7/12/2026", "campagna E **definitiva**: la ricerca in rete L3-L4 sui CIG PNRR 1.1/1.2 mai cercati "
+REGISTRO = [("0.15", "7/12/2026", "numeri riallineati alla campagna D 0.3 (#78: anche gli incerti da 40.000 € dal 2024 fuori "
+             "dall'elenco dei mancanti, fonte F; stato finale ufficiale `lavoro/imbuto/stati-finali.csv.gz`, tabella unica 0.3.0, "
+             "sha256 `dc4d1de9…`): da 12.867 richieste a 8.040 enti a **13.089 richieste a 8.068 enti** (D 7.438 richieste, 20.606 CIG); "
+             "programmazione mensile da 20.907 a **21.157 PEC** (87.345 → 90.348 documenti), fine invariata 20/5/2031; "
+             "vincolo dei 4 mesi: fuori 493 enti, 1.621 richieste, 30.112 documenti; rendiconti dei soggetti rigenerati (#86)"),
+            ("0.14", "7/12/2026", "campagna E **definitiva**: la ricerca in rete L3-L4 sui CIG PNRR 1.1/1.2 mai cercati "
              "(`tools/acquisizione/pnrr12.sh`, 2-4/12/2026) è finita; escono solo i CIG con un documento che cita il CIG; "
              "indicepa-expand aggiornato al run 2026-12r2 (metodo 0.5.2, lo stesso del rilascio «IndicePA arricchito 2026-12»), con i "
              "conflitti verso l'analisi dell'ambito soggettivo, che prevale (`tools/verifiche/conflitti_indicepa_expand.py`); "

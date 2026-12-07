@@ -1,12 +1,12 @@
 ---
 title: "Campagne di accesso civico sulla spesa ICT"
 date: 2026-12-07
-description: "Cinque campagne di accesso civico generalizzato, solo sulla spesa ICT: documenti mancanti delle convenzioni, acquisti fatti con le convenzioni, progetti PSN, contratti ICT incerti, residuo dei contratti PNRR cloud dopo la ricerca in rete. Obiettivi, documenti chiesti e non chiesti, richieste ed enti calcolati dai dati, calendario stimato. In preparazione: nessuna richiesta inviata. Versione 0.14."
+description: "Cinque campagne di accesso civico generalizzato, solo sulla spesa ICT: documenti mancanti delle convenzioni, acquisti fatti con le convenzioni, progetti PSN, contratti ICT incerti, residuo dei contratti PNRR cloud dopo la ricerca in rete. Obiettivi, documenti chiesti e non chiesti, richieste ed enti calcolati dai dati, calendario stimato. In preparazione: nessuna richiesta inviata. Versione 0.15."
 weight: 47
 gruppo: documenti
 ---
 
-**Stato: in preparazione, versione 0.14 (7/12/2026), #86 e #58.** Nessuna richiesta è stata inviata. Perimetro, testi, calendario e approvazione spettano a Fabio; per la sua decisione del 19/11/2026 le richieste partono solo dopo il rendiconto del risultato parziale (#78). Ciò che segue è una **proposta per Fabio**, con numeri calcolati dai dati.
+**Stato: in preparazione, versione 0.15 (7/12/2026), #86 e #58.** Nessuna richiesta è stata inviata. Perimetro, testi, calendario e approvazione spettano a Fabio; per la sua decisione del 19/11/2026 le richieste partono solo dopo il rendiconto del risultato parziale (#78). Ciò che segue è una **proposta per Fabio**, con numeri calcolati dai dati.
 
 **Decisioni di Fabio del 2/12/2026** ([DECISIONI.md](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/DECISIONI.md)):
 
@@ -40,13 +40,13 @@ Le campagne gireranno sull'istanza di [Accesso Civico Online](https://hermescent
 | | campagna | a quale domanda risponde | destinatari | richieste | enti | documenti chiesti | fine stimata (minimo / prudente) | priorità |
 |---|---|---|---|---|---|---|---|---|
 | **A** | [Convenzioni e accordi quadro ICT: documenti non pubblicati dalle centrali di committenza](#campagna-a) | Che cosa compra la PA con ciascun lotto | centrali di committenza (Consip, soggetti aggregatori regionali, Presidenza del Consiglio per il PSN) e stazioni appaltanti delle iniziative | 19 | 17 | 73 | 25/1/2027 / 1/3/2027 | 1 |
-| **C** | [Polo Strategico Nazionale: piani dei fabbisogni, progetti e contratti di utenza degli enti](#campagna-c) | Quale parte della spesa PSN è infrastruttura in Italia e quale è cloud degli hyperscaler | enti aderenti al PSN (anche con fondi PNRR Misura 1.1) | 511 | 506 | 2.044 | 2/2/2027 / 3/4/2027 | 1 |
+| **C** | [Polo Strategico Nazionale: piani dei fabbisogni, progetti e contratti di utenza degli enti](#campagna-c) | Quale parte della spesa PSN è infrastruttura in Italia e quale è cloud degli hyperscaler | enti aderenti al PSN (anche con fondi PNRR Misura 1.1) | 511 | 506 | 2.044 | 2/2/2027 / 7/4/2027 | 1 |
 | **B** | [Acquisti con le convenzioni cloud e licenze: ordinativi, piani dei fabbisogni, prodotti e quantità](#campagna-b) | Quanta parte di ciascun contratto derivato è cloud e di quale giurisdizione | enti aderenti (stazione appaltante dei CIG derivati in BDNCP) | 1.002 | 660 | 3.480 | 1/3/2027 / 31/3/2027 | 3 |
-| **D** | [Contratti ICT incerti: determine e contratti non trovati dopo i livelli L0-L6](#campagna-d) | Spostare contratti dal residuo incerto | stazioni appaltanti dei contratti incerti (priorità ai fondi PNRR Misure 1.1 e 1.2) | 7.216 | 4.839 | 21.648 | 15/1/2028 / 11/6/2030 | 4 |
+| **D** | [Contratti ICT incerti: determine e contratti non trovati dopo i livelli L0-L6](#campagna-d) | Spostare contratti dal residuo incerto | stazioni appaltanti dei contratti incerti (priorità ai fondi PNRR Misure 1.1 e 1.2) | 7.438 | 4.878 | 22.314 | 15/1/2028 / 11/6/2030 | 4 |
 | **E** | [PNRR 1.2 residuo dopo la ricerca: determine e contratti dei progetti PNRR cloud non trovati in rete](#campagna-e) | Quale servizio cloud e di quale giurisdizione è stato comprato con i fondi PNRR cloud, per spostare i contratti dal residuo incerto a escluso certo o incluso certo. | stazioni appaltanti dei contratti PNRR cloud incerti (Comuni, soprattutto) | 4.119 | 4.102 | 12.357 | 19/7/2027 / 1/11/2027 | 5 |
-| | **totale** | | | **12.867** | **8.040** | **39.602** | **15/1/2028 / 11/6/2030** | |
+| | **totale** | | | **13.089** | **8.068** | **40.268** | **15/1/2028 / 11/6/2030** | |
 
-Enti contati una volta sola nel totale: 8.040; 1.687 ricevono richieste da più di una campagna ([code per ente](#code-per-ente)). Un CIG chiesto da una campagna non torna nelle successive (C prima di B, B prima di D, D prima di E).
+Enti contati una volta sola nel totale: 8.068; 1.697 ricevono richieste da più di una campagna ([code per ente](#code-per-ente)). Un CIG chiesto da una campagna non torna nelle successive (C prima di B, B prima di D, D prima di E).
 
 ## Calendario stimato e limiti
 
@@ -61,12 +61,12 @@ Due scenari per i giri successivi allo stesso ente: **minimo** (7 giorni, la sol
 
 | scenario | richieste in calendario | primo invio | ultimo invio | settimane | giorni di invio |
 |---|---|---|---|---|---|
-| minimo | 12.867 | 11/1/2027 | 15/1/2028 | 53 | 145 |
-| prudente | 12.867 | 11/1/2027 | 11/6/2030 | 179 | 207 |
+| minimo | 13.089 | 11/1/2027 | 15/1/2028 | 53 | 146 |
+| prudente | 13.089 | 11/1/2027 | 11/6/2030 | 179 | 215 |
 
 Nello scenario prudente la fine dipende dai giri verso pochi enti (Trenitalia): l'ordine degli invii può spostarla di qualche settimana anche nella direzione opposta a quella attesa.
 
-Il collo di bottiglia non è la casella ma la **coda dei singoli enti** con molti contratti: un'azienda sanitaria con decine di CIG incerti riceve una richiesta a settimana per mesi. I domini PEC più carichi (solo informazione: nessun limite per dominio): pec.it (1.234), legalmail.it (1.104), pec.istruzione.it (622), pec.regione.lombardia.it (454), asmepec.it (417), postacert.toscana.it (391).
+Il collo di bottiglia non è la casella ma la **coda dei singoli enti** con molti contratti: un'azienda sanitaria con decine di CIG incerti riceve una richiesta a settimana per mesi. I domini PEC più carichi (solo informazione: nessun limite per dominio): pec.it (1.251), legalmail.it (1.121), pec.istruzione.it (624), pec.regione.lombardia.it (458), asmepec.it (418), postacert.toscana.it (393).
 
 ## Programmazione: prima richiesta singola, poi una al mese
 
@@ -84,7 +84,7 @@ Come si conta (scelte dichiarate, da confermare da Fabio):
 
 In Accesso Civico Online la sequenza si ottiene con una campagna di richieste singole per ogni campagna (`ict-<lettera>-singola`, limite `richiesta_singola`) e con le campagne dei giri (limite `prima_richiesta_singola`), tutte con `giorni_fra_richieste_per_ente` = 30 ([politica di invio](https://hermescenter.github.io/accessociviconline/limiti-di-invio.html), spec 04 CAM-R04c e CAM-R04d); `tools/accesso_civico/campagna_aco.py --campagna <id> --singola` prepara la prima.
 
-**Totale:** 8.040 enti, **20.907 PEC** (8.040 singole e 12.867 aggregate; prima erano 12.867), **87.345 documenti** (gli stessi di prima). Nessun ente riceve soltanto la richiesta singola: la prima richiesta di ogni ente chiedeva sempre più di un documento, quindi ogni ente ha almeno una richiesta aggregata dopo la singola.
+**Totale:** 8.068 enti, **21.157 PEC** (8.068 singole e 13.089 aggregate; prima erano 13.089), **90.348 documenti** (gli stessi di prima). Nessun ente riceve soltanto la richiesta singola: la prima richiesta di ogni ente chiedeva sempre più di un documento, quindi ogni ente ha almeno una richiesta aggregata dopo la singola.
 
 ### Enti per numero di richieste e di documenti
 
@@ -93,55 +93,55 @@ In Accesso Civico Online la sequenza si ottiene con una campagna di richieste si
 | richieste per ente | enti | % | richieste |
 |---|---|---|---|
 | 1 | 0 | 0,0 | 0 |
-| 2 | 5.620 | 69,9 | 11.240 |
-| 3 | 1.523 | 18,9 | 4.569 |
-| 4 | 423 | 5,3 | 1.692 |
-| 5 | 147 | 1,8 | 735 |
-| 6-10 | 282 | 3,5 | 1.998 |
-| 11-20 | 40 | 0,5 | 518 |
-| >20 | 5 | 0,1 | 155 |
-| **totale** | **8.040** | 100 | **20.907** |
+| 2 | 5.604 | 69,5 | 11.208 |
+| 3 | 1.528 | 18,9 | 4.584 |
+| 4 | 443 | 5,5 | 1.772 |
+| 5 | 148 | 1,8 | 740 |
+| 6-10 | 290 | 3,6 | 2.056 |
+| 11-20 | 49 | 0,6 | 621 |
+| >20 | 6 | 0,1 | 176 |
+| **totale** | **8.068** | 100 | **21.157** |
 
-Percentili delle richieste per ente: mediana 2, 75° 3, 90° 4, 95° 5, 99° 9, massimo 54 (media 2,6). Istogramma completo (richieste: enti): 2: 5.620, 3: 1.523, 4: 423, 5: 147, 6: 118, 7: 86, 8: 36, 9: 20, 10: 22, 11: 9, 12: 18, 13: 4, 14: 1, 15: 2, 16: 1, 17: 1, 18: 3, 20: 1, 21: 1, 24: 1, 27: 1, 29: 1, 54: 1.
+Percentili delle richieste per ente: mediana 2, 75° 3, 90° 4, 95° 5, 99° 9, massimo 54 (media 2,6). Istogramma completo (richieste: enti): 2: 5.604, 3: 1.528, 4: 443, 5: 148, 6: 111, 7: 102, 8: 35, 9: 24, 10: 18, 11: 15, 12: 17, 13: 9, 14: 1, 15: 1, 16: 1, 17: 2, 18: 2, 20: 1, 21: 2, 24: 1, 27: 1, 29: 1, 54: 1.
 
 ![Enti per numero di documenti](/img/programmazione-mensile/enti-per-documenti.svg)
 
 | documenti per ente | enti | % | documenti |
 |---|---|---|---|
 | 1 | 0 | 0,0 | 0 |
-| 2-5 | 4.616 | 57,4 | 13.891 |
-| 6-10 | 2.070 | 25,7 | 14.196 |
-| 11-20 | 611 | 7,6 | 8.801 |
-| 21-50 | 424 | 5,3 | 13.101 |
-| 51-100 | 202 | 2,5 | 14.004 |
-| >100 | 117 | 1,5 | 23.352 |
-| **totale** | **8.040** | 100 | **87.345** |
+| 2-5 | 4.603 | 57,1 | 13.852 |
+| 6-10 | 2.092 | 25,9 | 14.355 |
+| 11-20 | 605 | 7,5 | 8.664 |
+| 21-50 | 441 | 5,5 | 13.751 |
+| 51-100 | 204 | 2,5 | 14.408 |
+| >100 | 123 | 1,5 | 25.318 |
+| **totale** | **8.068** | 100 | **90.348** |
 
-Percentili dei documenti per ente: mediana 3, 75° 6, 90° 18, 95° 40, 99° 123, massimo 1.519 (media 10,9).
+Percentili dei documenti per ente: mediana 3, 75° 6, 90° 18, 95° 42, 99° 134, massimo 1.519 (media 11,2).
 
 **Per categoria di ente:**
 
 | categoria | enti | richieste | documenti | 2 | 3 | 4 | 5 | 6-10 | 11-20 | >20 | mediana / 90° / max richieste | mediana / 90° / max documenti |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| comuni | 5.879 | 14.006 | 36.461 | 4.259 | 1.231 | 270 | 61 | 55 | 3 | 0 | 2 / 3 / 16 | 3 / 12 / 327 |
-| sanità | 218 | 1.350 | 15.555 | 7 | 19 | 34 | 35 | 114 | 6 | 3 | 6 / 9 / 29 | 57 / 111 / 709 |
-| regioni | 92 | 389 | 3.466 | 29 | 17 | 20 | 8 | 14 | 4 | 0 | 3 / 9 / 12 | 16 / 124 / 209 |
-| centrali | 124 | 648 | 6.986 | 25 | 26 | 14 | 11 | 38 | 9 | 1 | 4 / 9 / 21 | 26 / 152 / 536 |
-| università e ricerca | 716 | 1.618 | 6.411 | 634 | 46 | 13 | 8 | 13 | 2 | 0 | 2 / 3 / 13 | 3 / 9 / 264 |
-| società | 650 | 1.887 | 11.484 | 407 | 124 | 52 | 18 | 39 | 10 | 0 | 2 / 5 / 18 | 6 / 38 / 399 |
-| altro | 361 | 1.009 | 6.982 | 259 | 60 | 20 | 6 | 9 | 6 | 1 | 2 / 4 / 54 | 6 / 27 / 1.519 |
+| comuni | 5.888 | 14.068 | 36.809 | 4.251 | 1.235 | 277 | 64 | 58 | 3 | 0 | 2 / 3 / 17 | 3 / 12 / 369 |
+| sanità | 218 | 1.376 | 15.981 | 7 | 18 | 33 | 32 | 118 | 7 | 3 | 6 / 9 / 29 | 58 / 121 / 730 |
+| regioni | 92 | 408 | 3.832 | 27 | 16 | 19 | 8 | 14 | 8 | 0 | 4 / 9 / 12 | 16 / 136 / 227 |
+| centrali | 124 | 674 | 7.466 | 22 | 25 | 18 | 9 | 38 | 10 | 2 | 4 / 10 / 21 | 30 / 162 / 542 |
+| università e ricerca | 718 | 1.627 | 6.537 | 636 | 44 | 14 | 8 | 14 | 2 | 0 | 2 / 3 / 13 | 3 / 9 / 273 |
+| società | 664 | 1.961 | 12.369 | 407 | 130 | 55 | 21 | 41 | 10 | 0 | 2 / 5 / 18 | 6 / 39 / 405 |
+| altro | 364 | 1.043 | 7.354 | 254 | 60 | 27 | 6 | 7 | 9 | 1 | 2 / 4 / 54 | 6 / 30 / 1.519 |
 
 **Per campagna** (richieste e documenti di quella campagna nella sequenza di ogni ente, richiesta singola compresa; la colonna «1» conta gli enti con una sola richiesta di quella campagna):
 
 | campagna | enti | singole | aggregate | documenti | 1 | 2 | 3 | 4 | 5 | 6-10 | >10 | prima PEC | ultima PEC | fine precedente (minimo / prudente) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **A** | 17 | 17 | 19 | 255 | 0 | 16 | 0 | 1 | 0 | 0 | 0 | 11/1/2027 | **11/4/2027** | 25/1/2027 / 1/3/2027 |
-| **C** | 506 | 494 | 511 | 3.844 | 10 | 494 | 1 | 1 | 0 | 0 | 0 | 11/1/2027 | **11/5/2027** | 2/2/2027 / 3/4/2027 |
+| **C** | 506 | 494 | 511 | 3.844 | 10 | 494 | 1 | 1 | 0 | 0 | 0 | 11/1/2027 | **11/5/2027** | 2/2/2027 / 7/4/2027 |
 | **B** | 660 | 361 | 1.002 | 8.900 | 136 | 390 | 95 | 33 | 6 | 0 | 0 | 11/1/2027 | **8/9/2027** | 1/3/2027 / 31/3/2027 |
-| **D** | 4.839 | 4.053 | 7.216 | 58.815 | 247 | 3.418 | 892 | 164 | 62 | 44 | 12 | 11/1/2027 | **20/5/2031** | 15/1/2028 / 11/6/2030 |
-| **E** | 4.102 | 3.115 | 4.119 | 15.531 | 980 | 3.118 | 2 | 1 | 0 | 1 | 0 | 12/1/2027 | **30/4/2029** | 19/7/2027 / 1/11/2027 |
+| **D** | 4.878 | 4.089 | 7.438 | 61.818 | 230 | 3.403 | 916 | 198 | 58 | 59 | 14 | 11/1/2027 | **20/5/2031** | 15/1/2028 / 11/6/2030 |
+| **E** | 4.102 | 3.107 | 4.119 | 15.531 | 988 | 3.110 | 2 | 1 | 0 | 1 | 0 | 12/1/2027 | **30/4/2029** | 19/7/2027 / 1/11/2027 |
 
-La richiesta singola cade nella campagna più prioritaria dell'ente: D 4.053, E 3.115, C 494, B 361, A 17 enti (lettere della campagna).
+La richiesta singola cade nella campagna più prioritaria dell'ente: D 4.089, E 3.107, C 494, B 361, A 17 enti (lettere della campagna).
 
 ### Calendario per mese
 
@@ -149,33 +149,33 @@ La richiesta singola cade nella campagna più prioritaria dell'ente: D 4.053, E 
 
 | mese | dal | al | enti che ricevono una PEC | PEC inviate | di cui singole | documenti richiesti | prime richieste partite (cumulate) |
 |---|---|---|---|---|---|---|---|
-| 1 | 11/1/2027 | 9/2/2027 | 8.040 | 8.040 | 8.040 | 8.040 | 8.040 |
-| 2 | 10/2/2027 | 11/3/2027 | 8.040 | 8.040 | 0 | 26.661 | 8.040 |
-| 3 | 12/3/2027 | 10/4/2027 | 2.420 | 2.420 | 0 | 16.059 | 8.040 |
-| 4 | 11/4/2027 | 10/5/2027 | 897 | 897 | 0 | 8.954 | 8.040 |
-| 5 | 11/5/2027 | 9/6/2027 | 474 | 474 | 0 | 6.634 | 8.040 |
-| 6 | 10/6/2027 | 9/7/2027 | 327 | 327 | 0 | 5.415 | 8.040 |
-| 7 | 10/7/2027 | 8/8/2027 | 209 | 209 | 0 | 3.833 | 8.040 |
-| 8 | 9/8/2027 | 7/9/2027 | 123 | 123 | 0 | 2.468 | 8.040 |
-| 9 | 8/9/2027 | 7/10/2027 | 87 | 87 | 0 | 1.895 | 8.040 |
-| 10 | 8/10/2027 | 6/11/2027 | 67 | 67 | 0 | 1.581 | 8.040 |
-| 11 | 7/11/2027 | 6/12/2027 | 45 | 45 | 0 | 1.152 | 8.040 |
-| 12 | 7/12/2027 | 5/1/2028 | 36 | 36 | 0 | 795 | 8.040 |
-| 13-54 | 6/1/2028 | 18/6/2031 | da 18 a 1 al mese | 142 | 0 | 3.858 | 8.040 |
+| 1 | 11/1/2027 | 9/2/2027 | 8.068 | 8.068 | 8.068 | 8.068 | 8.068 |
+| 2 | 10/2/2027 | 11/3/2027 | 8.068 | 8.068 | 0 | 26.672 | 8.068 |
+| 3 | 12/3/2027 | 10/4/2027 | 2.464 | 2.464 | 0 | 16.245 | 8.068 |
+| 4 | 11/4/2027 | 10/5/2027 | 936 | 936 | 0 | 9.251 | 8.068 |
+| 5 | 11/5/2027 | 9/6/2027 | 493 | 493 | 0 | 6.997 | 8.068 |
+| 6 | 10/6/2027 | 9/7/2027 | 345 | 345 | 0 | 5.991 | 8.068 |
+| 7 | 10/7/2027 | 8/8/2027 | 234 | 234 | 0 | 4.175 | 8.068 |
+| 8 | 9/8/2027 | 7/9/2027 | 132 | 132 | 0 | 2.714 | 8.068 |
+| 9 | 8/9/2027 | 7/10/2027 | 97 | 97 | 0 | 2.162 | 8.068 |
+| 10 | 8/10/2027 | 6/11/2027 | 73 | 73 | 0 | 1.704 | 8.068 |
+| 11 | 7/11/2027 | 6/12/2027 | 55 | 55 | 0 | 1.338 | 8.068 |
+| 12 | 7/12/2027 | 5/1/2028 | 40 | 40 | 0 | 897 | 8.068 |
+| 13-54 | 6/1/2028 | 18/6/2031 | da 23 a 1 al mese | 152 | 0 | 4.134 | 8.068 |
 
 Ogni ente riceve al massimo una PEC per mese, quindi «enti» e «PEC» coincidono. Dal mese 13 restano solo gli enti della coda lunga (dettaglio mese per mese in `riepilogo.json`, chiave `per_mese`).
 
-**Caselle e mese delle prime richieste.** Decisione di Fabio del 2/12/2026 (D-27 di Accesso Civico Online): niente casella Legalmail Massiva (450 € + IVA l'anno, troppo costosa); **più caselle PEC economiche**, anche di gestori diversi, con i limiti di ciascuna **misurati** dalla taratura di Accesso Civico Online (ogni casella parte da 2 invii al minuto, 20 all'ora e 50 al giorno e cresce del 25 % dopo ogni giorno «provato», con invii almeno all'80 % del limite, fino al tetto; nella stima il giorno provato si conta sul pool; al primo segnale del gestore torna all'ultimo valore sicuro), più **1 casella di ricezione** che non invia e resta il domicilio per le risposte, e invii distribuiti nelle **24 ore** dei giorni utili. Il tetto a regime è una **stima** [S]: 200 invii al giorno, il limite pubblicato di Postecertifica Base. Nello scenario base (3 caselle di invio) tutte le 8.040 prime richieste partono **entro il mese 1** (giorno più carico: 600 PEC il 26/1/2027, contro un tetto di 600). Il numero di caselle non cambia la fine: la decide la coda degli enti con più richieste. Scenari (stesse richieste e regole, cambiano solo caselle e limiti; `scenari_casella` nel programma):
+**Caselle e mese delle prime richieste.** Decisione di Fabio del 2/12/2026 (D-27 di Accesso Civico Online): niente casella Legalmail Massiva (450 € + IVA l'anno, troppo costosa); **più caselle PEC economiche**, anche di gestori diversi, con i limiti di ciascuna **misurati** dalla taratura di Accesso Civico Online (ogni casella parte da 2 invii al minuto, 20 all'ora e 50 al giorno e cresce del 25 % dopo ogni giorno «provato», con invii almeno all'80 % del limite, fino al tetto; nella stima il giorno provato si conta sul pool; al primo segnale del gestore torna all'ultimo valore sicuro), più **1 casella di ricezione** che non invia e resta il domicilio per le risposte, e invii distribuiti nelle **24 ore** dei giorni utili. Il tetto a regime è una **stima** [S]: 200 invii al giorno, il limite pubblicato di Postecertifica Base. Nello scenario base (3 caselle di invio) tutte le 8.068 prime richieste partono **entro il mese 1** (giorno più carico: 600 PEC il 26/1/2027, contro un tetto di 600). Il numero di caselle non cambia la fine: la decide la coda degli enti con più richieste. Scenari (stesse richieste e regole, cambiano solo caselle e limiti; `scenari_casella` nel programma):
 
 | scenario | invii al giorno all'avvio | invii al giorno a regime | PEC nel mese 1 | giorno più carico | tutte le prime partite entro il mese | ultima prima richiesta | fine |
 |---|---|---|---|---|---|---|---|
-| 2 caselle di invio, taratura da 50/giorno | 100 | 400 | 8.040 | 400 | 1 | 4/2/2027 | 20/5/2031 (mese 54) |
-| 2 caselle di invio, a regime (200/giorno) | 400 | 400 | 8.040 | 400 | 1 | 3/2/2027 | 20/5/2031 (mese 54) |
-| 3 caselle di invio, taratura da 50/giorno | 150 | 600 | 8.040 | 600 | 1 | 1/2/2027 | 20/5/2031 (mese 54) |
-| 3 caselle di invio, a regime (200/giorno) | 600 | 600 | 8.040 | 600 | 1 | 31/1/2027 | 20/5/2031 (mese 54) |
-| 5 caselle di invio, taratura da 50/giorno | 250 | 1.000 | 8.040 | 1.000 | 1 | 29/1/2027 | 20/5/2031 (mese 54) |
-| 5 caselle di invio, a regime (200/giorno) | 1.000 | 1.000 | 8.040 | 1.000 | 1 | 29/1/2027 | 20/5/2031 (mese 54) |
-| riferimento 0.8: 1 casella Legalmail Massiva (30/1000/5000), finestra 9-12 | 3.000 | 3.000 | 8.040 | 1.000 | 1 | 29/1/2027 | 20/5/2031 (mese 54) |
+| 2 caselle di invio, taratura da 50/giorno | 100 | 400 | 8.068 | 400 | 1 | 4/2/2027 | 20/5/2031 (mese 54) |
+| 2 caselle di invio, a regime (200/giorno) | 400 | 400 | 8.068 | 400 | 1 | 3/2/2027 | 20/5/2031 (mese 54) |
+| 3 caselle di invio, taratura da 50/giorno | 150 | 600 | 8.068 | 600 | 1 | 1/2/2027 | 20/5/2031 (mese 54) |
+| 3 caselle di invio, a regime (200/giorno) | 600 | 600 | 8.068 | 600 | 1 | 31/1/2027 | 20/5/2031 (mese 54) |
+| 5 caselle di invio, taratura da 50/giorno | 250 | 1.000 | 8.068 | 1.000 | 1 | 29/1/2027 | 20/5/2031 (mese 54) |
+| 5 caselle di invio, a regime (200/giorno) | 1.000 | 1.000 | 8.068 | 1.000 | 1 | 29/1/2027 | 20/5/2031 (mese 54) |
+| riferimento 0.8: 1 casella Legalmail Massiva (30/1000/5000), finestra 9-12 | 3.000 | 3.000 | 8.068 | 1.000 | 1 | 29/1/2027 | 20/5/2031 (mese 54) |
 
 Ogni scenario conta 1 casella di ricezione in più, che non invia. «All'avvio» è la capacità del primo giorno con la taratura (50 per casella); «a regime» il tetto dopo la taratura. La riga di riferimento è la proposta della 0.10 (una casella Legalmail Massiva, finestra 9-12), scartata da Fabio per il costo. **Rischi noti dalle condizioni dei gestori**, registrati come informazione nella decisione D-27 di Accesso Civico Online: alcune caselle ordinarie vietano l'uso da software (Poste/Postel «senza l'uso di software automatici», Legalmail ordinaria «programmi software automatizzati»), Aruba vieta di aggirare i limiti con più account, e una sospensione del gestore blocca anche la ricezione: per questo la casella di ricezione è separata e una casella sospesa esce dal pool con un avviso. Dettaglio, fonti e copie con sha256 nell'[analisi di Accesso Civico Online](https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html) (0.2). Quali gestori comprare resta una decisione di Fabio.
 
@@ -184,35 +184,35 @@ Ogni scenario conta 1 casella di ricezione in più, che non invia. «All'avvio»
 | ente | categoria | campagne | richieste | documenti | mesi | prima PEC | ultima PEC |
 |---|---|---|---|---|---|---|---|
 | Trenitalia S.p.A. | altro | AD | 54 | 1.519 | 54 | 11/1/2027 | 20/5/2031 |
-| Azienda Sanitaria dell'Alto Adige - Suedtiroler Sanitaetsbetrieb | sanità | BCDE | 29 | 709 | 29 | 11/1/2027 | 30/4/2029 |
+| Azienda Sanitaria dell'Alto Adige - Suedtiroler Sanitaetsbetrieb | sanità | BCDE | 29 | 730 | 29 | 11/1/2027 | 30/4/2029 |
 | Asst Fatebenefratelli Sacco | sanità | BCDE | 27 | 645 | 27 | 11/1/2027 | 1/3/2029 |
-| Azienda Tutela della Salute Liguria | sanità | BCD | 24 | 575 | 24 | 11/1/2027 | 1/12/2028 |
-| Consiglio Nazionale delle Ricerche - CNR | centrali | BD | 21 | 536 | 21 | 11/1/2027 | 2/9/2028 |
-| Arma dei Carabinieri | centrali | BCD | 20 | 445 | 20 | 11/1/2027 | 3/8/2028 |
-| STATO MAGGIORE ESERCITO UFFICIO GENERALE DEL CENTRO DI RESPONSABILITA' AMMINISTRATIVA "ESERCITO ITALIANO " | altro | BD | 18 | 422 | 18 | 11/1/2027 | 4/6/2028 |
-| Lepida Scpa | società | BDE | 18 | 399 | 18 | 11/1/2027 | 4/6/2028 |
-| Ministero della Difesa | centrali | BCD | 18 | 392 | 18 | 11/1/2027 | 4/6/2028 |
+| Azienda Tutela della Salute Liguria | sanità | BCD | 24 | 581 | 24 | 11/1/2027 | 1/12/2028 |
+| Consiglio Nazionale delle Ricerche - CNR | centrali | BD | 21 | 542 | 21 | 11/1/2027 | 2/9/2028 |
+| Arma dei Carabinieri | centrali | BCD | 21 | 463 | 21 | 11/1/2027 | 2/9/2028 |
+| STATO MAGGIORE ESERCITO UFFICIO GENERALE DEL CENTRO DI RESPONSABILITA' AMMINISTRATIVA "ESERCITO ITALIANO " | altro | BD | 20 | 464 | 20 | 11/1/2027 | 3/8/2028 |
+| Ministero della Difesa | centrali | BCD | 18 | 428 | 18 | 11/1/2027 | 4/6/2028 |
+| Lepida Scpa | società | BDE | 18 | 405 | 18 | 11/1/2027 | 4/6/2028 |
 | Azienda Ospedaliero Universitaria Consorziale Policlinico di Bari | sanità | CD | 17 | 415 | 17 | 11/1/2027 | 5/5/2028 |
-| ROMA CAPITALE | comuni | BCD | 16 | 327 | 16 | 11/1/2027 | 5/4/2028 |
-| ACI Informatica | società | BD | 15 | 329 | 15 | 11/1/2027 | 6/3/2028 |
-| Comune di Milano | comuni | BCD | 15 | 254 | 15 | 11/1/2027 | 6/3/2028 |
-| MINISTERO INTERNO-DIP.VIGILI FUOCO,SOCC.PUBBL.E DIFESA CIVILE | altro | BCD | 14 | 252 | 14 | 11/1/2027 | 5/2/2028 |
-| Consip Spa | società | ABCD | 13 | 276 | 13 | 11/1/2027 | 6/1/2028 |
-| Universita' degli Studi di Padova | università e ricerca | BD | 13 | 264 | 13 | 11/1/2027 | 6/1/2028 |
-| Universita' degli Studi di Napoli Federico II | università e ricerca | BD | 13 | 259 | 13 | 11/1/2027 | 6/1/2028 |
-| Liguria Digitale Spa | società | BCD | 13 | 238 | 13 | 11/1/2027 | 6/1/2028 |
-| RAI - RADIOTELEVISIONE ITALIANA S.P.A. | altro | BD | 12 | 264 | 12 | 11/1/2027 | 7/12/2027 |
-| Guardia di Finanza | centrali | BD | 12 | 259 | 12 | 11/1/2027 | 7/12/2027 |
+| ROMA CAPITALE | comuni | BCD | 17 | 369 | 17 | 11/1/2027 | 5/5/2028 |
+| ACI Informatica | società | BD | 16 | 341 | 16 | 11/1/2027 | 5/4/2028 |
+| Comune di Milano | comuni | BCD | 15 | 272 | 15 | 11/1/2027 | 6/3/2028 |
+| MINISTERO INTERNO-DIP.VIGILI FUOCO,SOCC.PUBBL.E DIFESA CIVILE | altro | BCD | 14 | 267 | 14 | 11/1/2027 | 5/2/2028 |
+| RAI - RADIOTELEVISIONE ITALIANA S.P.A. | altro | BD | 13 | 291 | 13 | 11/1/2027 | 6/1/2028 |
+| Consip Spa | società | ABCD | 13 | 279 | 13 | 11/1/2027 | 6/1/2028 |
+| Anas Spa | società | ABCD | 13 | 275 | 13 | 11/1/2027 | 6/1/2028 |
+| Universita' degli Studi di Padova | università e ricerca | BD | 13 | 273 | 13 | 11/1/2027 | 6/1/2028 |
+| Universita' degli Studi di Napoli Federico II | università e ricerca | BD | 13 | 268 | 13 | 11/1/2027 | 6/1/2028 |
+| Istituto Poligrafico e Zecca dello Stato S.P.A. | società | BD | 13 | 259 | 13 | 11/1/2027 | 6/1/2028 |
 
 ### Fine stimata e confronto
 
 | programmazione | PEC | fine stimata |
 |---|---|---|
-| precedente, giri allo stesso ente dopo 7 giorni (minimo) | 12.867 | 15/1/2028 |
-| precedente, giri dopo 37 giorni (prudente) | 12.867 | 11/6/2030 |
-| **prima singola, poi una al mese** | **20.907** | **20/5/2031** (mese 54) |
+| precedente, giri allo stesso ente dopo 7 giorni (minimo) | 13.089 | 15/1/2028 |
+| precedente, giri dopo 37 giorni (prudente) | 13.089 | 11/6/2030 |
+| **prima singola, poi una al mese** | **21.157** | **20/5/2031** (mese 54) |
 
-La fine la decide un solo ente: Trenitalia S.p.A. con 54 richieste (1.519 documenti) riceve l'ultima il 20/5/2031. Senza i 5 enti con più di 20 richieste il programma finirebbe molto prima: il 99 % degli enti ha al massimo 9 richieste, cioè 9 mesi. Proposta per Fabio, già nei dubbi sotto: per gli enti della coda lunga più CIG per richiesta o un canale concordato con l'ente.
+La fine la decide un solo ente: Trenitalia S.p.A. con 54 richieste (1.519 documenti) riceve l'ultima il 20/5/2031. Senza i 6 enti con più di 20 richieste il programma finirebbe molto prima: il 99 % degli enti ha al massimo 9 richieste, cioè 9 mesi. Proposta per Fabio, già nei dubbi sotto: per gli enti della coda lunga più CIG per richiesta o un canale concordato con l'ente.
 
 Esiti: [CSV per ente](/dati/accesso-civico/programmazione-mensile-enti.csv) (cf, denominazione, categoria, richieste, documenti, mesi, data della prima e dell'ultima richiesta, campagne, documento della richiesta singola); in git `esiti/2026-12-07/accesso-civico/programmazione-mensile/` con `riepilogo.json`, `enti.csv`, `richieste.csv.gz` (una riga per PEC con mese, data, campagna, CIG e testo dei documenti) e i grafici. Si rifà con `nice .venv/bin/python tools/verifiche/programmazione_mensile_aco.py 2026-12-07`.
 
@@ -228,67 +228,67 @@ Con la regola «prima singola, poi una aggregata ogni 30 giorni» un ente riceve
 
 | | totale | entro il mese 4 | **oltre il mese 4** | % oltre |
 |---|---|---|---|---|
-| enti | 8.040 | 7.566 | **474** | 5,9 |
-| richieste (PEC) | 20.907 | 19.397 | **1.510** | 7,2 |
-| documenti | 87.345 | 59.714 | **27.631** | 31,6 |
+| enti | 8.068 | 7.575 | **493** | 6,1 |
+| richieste (PEC) | 21.157 | 19.536 | **1.621** | 7,7 |
+| documenti | 90.348 | 60.236 | **30.112** | 33,3 |
 
-Gli enti oltre soglia sono 474: pochi enti, ma con 3.406 richieste, 41.792 documenti (47,8 % del totale) e 16.045,8 M€ di CIG su 18.755,8 (85,6 %). Ultimo invio con la regola attuale: **20/5/2031, mese 54**. Per categoria: sanità 158, comuni 119, società 67, centrali 59, regioni 26, università e ricerca 23, altro 22.
+Gli enti oltre soglia sono 493: pochi enti, ma con 3.593 richieste, 44.591 documenti (49,4 % del totale) e 18.384,8 M€ di CIG su 21.363,6 (86,1 %). Ultimo invio con la regola attuale: **20/5/2031, mese 54**. Per categoria: sanità 160, comuni 125, società 72, centrali 59, regioni 30, università e ricerca 24, altro 23.
 
 | mese | dal | al | enti | PEC | documenti |
 |---|---|---|---|---|---|
-| 1 | 11/1/2027 | 9/2/2027 | 8.040 | 8.040 | 8.040 |
-| 2 | 10/2/2027 | 11/3/2027 | 8.040 | 8.040 | 26.661 |
-| 3 | 12/3/2027 | 10/4/2027 | 2.420 | 2.420 | 16.059 |
-| 4 | 11/4/2027 | 10/5/2027 | 897 | 897 | 8.954 |
-| 5 | 11/5/2027 | 9/6/2027 | 474 | 474 | 6.634 |
-| 6 | 10/6/2027 | 9/7/2027 | 327 | 327 | 5.415 |
-| 7-54 | 10/7/2027 | 18/6/2031 | da 209 a 1 al mese | 709 | 15.582 |
+| 1 | 11/1/2027 | 9/2/2027 | 8.068 | 8.068 | 8.068 |
+| 2 | 10/2/2027 | 11/3/2027 | 8.068 | 8.068 | 26.672 |
+| 3 | 12/3/2027 | 10/4/2027 | 2.464 | 2.464 | 16.245 |
+| 4 | 11/4/2027 | 10/5/2027 | 936 | 936 | 9.251 |
+| 5 | 11/5/2027 | 9/6/2027 | 493 | 493 | 6.997 |
+| 6 | 10/6/2027 | 9/7/2027 | 345 | 345 | 5.991 |
+| 7-54 | 10/7/2027 | 18/6/2031 | da 234 a 1 al mese | 783 | 17.124 |
 
 | categoria | enti | richieste | documenti | enti oltre il mese 4 | richieste oltre | documenti oltre |
 |---|---|---|---|---|---|---|
-| sanità | 218 | 1.350 | 15.555 | 158 | 511 | 9.339 |
-| centrali | 124 | 648 | 6.986 | 59 | 228 | 4.220 |
-| società | 650 | 1.887 | 11.484 | 67 | 225 | 4.072 |
-| altro | 361 | 1.009 | 6.982 | 22 | 143 | 3.494 |
-| comuni | 5.879 | 14.006 | 36.461 | 119 | 239 | 3.315 |
-| regioni | 92 | 389 | 3.466 | 26 | 96 | 1.679 |
-| università e ricerca | 716 | 1.618 | 6.411 | 23 | 68 | 1.512 |
+| sanità | 218 | 1.376 | 15.981 | 160 | 536 | 9.831 |
+| centrali | 124 | 674 | 7.466 | 59 | 247 | 4.703 |
+| società | 664 | 1.961 | 12.369 | 72 | 249 | 4.657 |
+| altro | 364 | 1.043 | 7.354 | 23 | 155 | 3.767 |
+| comuni | 5.888 | 14.068 | 36.809 | 125 | 253 | 3.483 |
+| regioni | 92 | 408 | 3.832 | 30 | 110 | 2.042 |
+| università e ricerca | 718 | 1.627 | 6.537 | 24 | 71 | 1.629 |
 
-Il carico non è uniforme: la sanità ha 158 enti oltre soglia su 218. Istogramma delle richieste per ente (richieste: enti): 2: 5.620, 3: 1.523, 4: 423, 5: 147, 6: 118, 7: 86, 8: 36, 9: 20, 10: 22, 11: 9, 12: 18, 13: 4, 14: 1, 15: 2, 16: 1, 17: 1, 18: 3, 20: 1, 21: 1, 24: 1, 27: 1, 29: 1, 54: 1.
+Il carico non è uniforme: la sanità ha 160 enti oltre soglia su 218. Istogramma delle richieste per ente (richieste: enti): 2: 5.604, 3: 1.528, 4: 443, 5: 148, 6: 111, 7: 102, 8: 35, 9: 24, 10: 18, 11: 15, 12: 17, 13: 9, 14: 1, 15: 1, 16: 1, 17: 2, 18: 2, 20: 1, 21: 2, 24: 1, 27: 1, 29: 1, 54: 1.
 
 ### Scenari che rispettano i 4 mesi
 
-Ogni scenario cambia la regola **solo per gli enti oltre soglia**; gli altri 7.566 enti restano come oggi (singola, poi una al mese). Tutti gli scenari sono simulati con le stesse caselle, la taratura e la rampa. **Carico per richiesta [S]:** documenti × 5-15 minuti (trovare l'atto, valutare omissis e limiti dell'art. 5-bis, inviare): ipotesi nostra, non misurata. La [Circolare FOIA 2/2017](https://docs.italia.it/italia/funzione-pubblica/foia-circolare2-docs/) (§ 7 lett. d, letta sul testo archiviato, sha256 `3795d479…`) [V] chiede di valutare la ragionevolezza con l'attività di elaborazione, le risorse «da quantificare in rapporto al numero di ore di lavoro per unità di personale» e la rilevanza dell'interesse; ammette il diniego solo per un onere che comprometta il buon andamento, dopo aver proposto al richiedente di ridefinire la domanda, e consente di valutare **l'impatto cumulativo** di più domande dello stesso soggetto in un periodo limitato. Riferimento per «richiesta leggera»: 50 documenti, il massimo per richiesta già deciso da Fabio (10 CIG per 5 tipi).
+Ogni scenario cambia la regola **solo per gli enti oltre soglia**; gli altri 7.575 enti restano come oggi (singola, poi una al mese). Tutti gli scenari sono simulati con le stesse caselle, la taratura e la rampa. **Carico per richiesta [S]:** documenti × 5-15 minuti (trovare l'atto, valutare omissis e limiti dell'art. 5-bis, inviare): ipotesi nostra, non misurata. La [Circolare FOIA 2/2017](https://docs.italia.it/italia/funzione-pubblica/foia-circolare2-docs/) (§ 7 lett. d, letta sul testo archiviato, sha256 `3795d479…`) [V] chiede di valutare la ragionevolezza con l'attività di elaborazione, le risorse «da quantificare in rapporto al numero di ore di lavoro per unità di personale» e la rilevanza dell'interesse; ammette il diniego solo per un onere che comprometta il buon andamento, dopo aver proposto al richiedente di ridefinire la domanda, e consente di valutare **l'impatto cumulativo** di più domande dello stesso soggetto in un periodo limitato. Riferimento per «richiesta leggera»: 50 documenti, il massimo per richiesta già deciso da Fabio (10 CIG per 5 tipi).
 
 | scenario | regola per gli enti oltre soglia | richieste | documenti chiesti uno per uno | max richieste per ente | richiesta più pesante (documenti, ore [S]) | richieste oltre 50 documenti | max documenti in 30 giorni per ente | mese dell'ultimo invio | enti oltre il mese 4 o rinviati | documenti oltre o rinviati | importo degli enti oltre soglia chiesto nel dettaglio |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **S0 attuale** | prima singola, poi una aggregata ogni 30 giorni, 10 CIG e 5 tipi per richiesta | 20.907 | 87.345 | 54 | 75 (6,2-18,8 h; Consip Spa) | 1 | 75 | 54 | 474 | 27.631 | 100,0 % |
-| **S1 (i) aggregazione** | enti oltre soglia: più CIG per richiesta per stare in 4 richieste (per campagna o mescolando le campagne, la soluzione con la richiesta più leggera) | 19.388 | 87.345 | 5 | 759 (63,2-189,8 h; Trenitalia S.p.A.) | 179 | 759 | 5 | 1 | 151 | 100,0 % |
-| **S2 (ii) 15 giorni** | enti oltre soglia: una richiesta ogni 15 giorni, 10 CIG per richiesta | 20.907 | 87.345 | 54 | 75 (6,2-18,8 h; Consip Spa) | 1 | 111 | 27 | 87 | 9.281 | 100,0 % |
-| **S2b (ii) 7 giorni** | enti oltre soglia: una richiesta ogni 7 giorni (minimo della piattaforma), 10 CIG per richiesta | 20.907 | 87.345 | 54 | 75 (6,2-18,8 h; Consip Spa) | 1 | 154 | 13 | 6 | 1.854 | 100,0 % |
-| **S3 (i)+(ii)** | enti oltre soglia: ogni 15 giorni e più CIG per richiesta per stare in 7 richieste (come S1) | 20.620 | 87.345 | 7 | 303 (25,2-75,8 h; Trenitalia S.p.A.) | 76 | 606 | 4 | 0 | 0 | 100,0 % |
-| **S4 (iii) tetto** | enti oltre soglia: nei 4 mesi solo i contratti di importo maggiore che entrano in 3 richieste aggregate da 10 CIG; il resto in una fase 2 (fuori dal vincolo) | 19.397 | 61.824 | 4 | 75 (6,2-18,8 h; Consip Spa) | 1 | 75 | 4 | 474 | 25.521 | 71,0 % |
-| **S5 (iv) elenco** | enti oltre soglia: singola, poi una richiesta «elenco» (3 documenti già esistenti), poi i contratti di importo maggiore in 2 richieste da 10 CIG | 19.397 | 57.391 | 4 | 75 (6,2-18,8 h; Consip Spa) | 1 | 75 | 4 | 0 | 0 | 65,6 % |
-| **S6 (ii)+(iii) 15 giorni e tetto** | enti oltre soglia: ogni 15 giorni, i contratti di importo maggiore in 6 richieste da 10 CIG; il resto in una fase 2 | 20.407 | 76.256 | 7 | 75 (6,2-18,8 h; Consip Spa) | 1 | 111 | 4 | 123 | 11.089 | 97,7 % |
-| **S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto** | enti oltre soglia: ogni 15 giorni; singola, «elenco», poi i contratti di importo maggiore in 5 richieste da 10 CIG; gli altri CIG solo nell'elenco | 20.672 | 74.441 | 7 | 75 (6,2-18,8 h; Consip Spa) | 1 | 111 | 4 | 0 | 0 | 96,7 % |
+| **S0 attuale** | prima singola, poi una aggregata ogni 30 giorni, 10 CIG e 5 tipi per richiesta | 21.157 | 90.348 | 54 | 75 (6,2-18,8 h; Consip Spa) | 1 | 75 | 54 | 493 | 30.112 | 100,0 % |
+| **S1 (i) aggregazione** | enti oltre soglia: più CIG per richiesta per stare in 4 richieste (per campagna o mescolando le campagne, la soluzione con la richiesta più leggera) | 19.527 | 90.348 | 5 | 759 (63,2-189,8 h; Trenitalia S.p.A.) | 197 | 759 | 5 | 1 | 154 | 100,0 % |
+| **S2 (ii) 15 giorni** | enti oltre soglia: una richiesta ogni 15 giorni, 10 CIG per richiesta | 21.157 | 90.348 | 54 | 75 (6,2-18,8 h; Consip Spa) | 1 | 111 | 27 | 97 | 10.235 | 100,0 % |
+| **S2b (ii) 7 giorni** | enti oltre soglia: una richiesta ogni 7 giorni (minimo della piattaforma), 10 CIG per richiesta | 21.157 | 90.348 | 54 | 75 (6,2-18,8 h; Consip Spa) | 1 | 160 | 13 | 7 | 1.923 | 100,0 % |
+| **S3 (i)+(ii)** | enti oltre soglia: ogni 15 giorni e più CIG per richiesta per stare in 7 richieste (come S1) | 20.812 | 90.348 | 7 | 303 (25,2-75,8 h; Trenitalia S.p.A.) | 87 | 606 | 4 | 0 | 0 | 100,0 % |
+| **S4 (iii) tetto** | enti oltre soglia: nei 4 mesi solo i contratti di importo maggiore che entrano in 3 richieste aggregate da 10 CIG; il resto in una fase 2 (fuori dal vincolo) | 19.536 | 62.655 | 4 | 75 (6,2-18,8 h; Consip Spa) | 1 | 75 | 4 | 493 | 27.693 | 73,0 % |
+| **S5 (iv) elenco** | enti oltre soglia: singola, poi una richiesta «elenco» (3 documenti già esistenti), poi i contratti di importo maggiore in 2 richieste da 10 CIG | 19.536 | 58.052 | 4 | 75 (6,2-18,8 h; Consip Spa) | 1 | 75 | 4 | 0 | 0 | 66,7 % |
+| **S6 (ii)+(iii) 15 giorni e tetto** | enti oltre soglia: ogni 15 giorni, i contratti di importo maggiore in 6 richieste da 10 CIG; il resto in una fase 2 | 20.608 | 78.314 | 7 | 75 (6,2-18,8 h; Consip Spa) | 1 | 111 | 4 | 132 | 12.034 | 97,7 % |
+| **S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto** | enti oltre soglia: ogni 15 giorni; singola, «elenco», poi i contratti di importo maggiore in 5 richieste da 10 CIG; gli altri CIG solo nell'elenco | 20.867 | 76.123 | 7 | 75 (6,2-18,8 h; Consip Spa) | 1 | 111 | 4 | 0 | 0 | 96,5 % |
 
 La richiesta da 75 documenti di Consip Spa è della campagna A (documenti per iniziativa, non per CIG) e resta uguale in tutti gli scenari. «Elenco» = una richiesta di **3 documenti che l'ente già detiene** e che elencano i suoi contratti e servizi cloud: piano triennale ICT o piano di migrazione al cloud, inventario dei servizi cloud in uso, registro dei contratti o tabelle dell'art. 1 c. 32 l. 190/2012; i CIG «solo nell'elenco» non hanno una richiesta di documenti propria.
 
 **Pro e contro** (i numeri sono quelli della tabella):
 
 - **S0 attuale.** Pro: carico leggero e prevedibile: una richiesta al mese, al massimo 50 documenti (10 CIG per 5 tipi). Contro: non rispetta il vincolo: gli enti con più di 4 richieste finiscono oltre il mese 4, l'ultimo al mese 54.
-- **S1 (i) aggregazione.** Pro: tutto chiesto nel dettaglio, poche richieste per ente. Contro: richieste enormi (fino a 759 documenti, 63,2-189,8 ore di lavoro [S]); 179 richieste oltre 50 documenti: rischio concreto di diniego per manifesta irragionevolezza o di invito a ridefinire l'oggetto (Circolare 2/2017 § 7 lett. d); 582 richieste mescolano campagne, cosa che Accesso Civico Online non prevede (una richiesta, una campagna); il raggruppamento per anno o per tipo di documento cambia la forma, non il carico.
-- **S2 (ii) 15 giorni.** Pro: richieste leggere come oggi; motivazione: gli enti con molti contratti hanno uffici acquisti più grandi [S]. Contro: non basta: 87 enti restano oltre il mese 4 (fine al mese 27); fino a 111 documenti in 30 giorni per ente, e la Circolare 2/2017 consente all'ente di valutare l'impatto cumulativo di più domande dello stesso richiedente.
-- **S2b (ii) 7 giorni.** Pro: richieste leggere; usa il minimo della piattaforma (7 giorni). Contro: non basta: 6 enti oltre il mese 4 (fine al mese 13); una richiesta a settimana per mesi, fino a 154 documenti in 30 giorni: impatto cumulativo alto.
-- **S3 (i)+(ii).** Pro: rispetta il vincolo chiedendo tutto (0 enti fuori). Contro: richieste fino a 303 documenti, 76 oltre 50, fino a 606 documenti in 30 giorni per ente; 544 richieste miste.
-- **S4 (iii) tetto.** Pro: richieste leggere, entro il mese 4; resta il 71,0 % dell'importo degli enti oltre soglia. Contro: non rispetta il vincolo: 8.367 CIG di 474 enti rinviati a una fase 2 (1.510 richieste).
-- **S5 (iv) elenco.** Pro: rispetta il vincolo con 4 richieste al massimo per ente e richieste leggere; nel dettaglio il 65,6 % dell'importo degli enti oltre soglia. Contro: 10.269 CIG coperti solo dall'«elenco»: se l'ente risponde che i documenti chiesti non esistono, per quei CIG non si ottiene nulla; l'accesso generalizzato riguarda documenti e dati detenuti, l'ente non è tenuto a elaborarne di nuovi [R: Linee guida ANAC 1309/2016 § 4.2, da verificare].
-- **S6 (ii)+(iii) 15 giorni e tetto.** Pro: richieste leggere, entro il mese 4; nel dettaglio il 97,7 % dell'importo degli enti oltre soglia. Contro: non rispetta il vincolo: 3.674 CIG di 123 enti rinviati a una fase 2.
-- **S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto.** Pro: rispetta il vincolo (0 enti fuori), richieste leggere, al massimo 7 per ente; nel dettaglio il 96,7 % dell'importo degli enti oltre soglia; l'elenco copre gli altri 4.727 CIG. Contro: due richieste al mese agli enti oltre soglia (fino a 111 documenti in 30 giorni): impatto cumulativo da motivare; stessi limiti dell'«elenco» di S5.
+- **S1 (i) aggregazione.** Pro: tutto chiesto nel dettaglio, poche richieste per ente. Contro: richieste enormi (fino a 759 documenti, 63,2-189,8 ore di lavoro [S]); 197 richieste oltre 50 documenti: rischio concreto di diniego per manifesta irragionevolezza o di invito a ridefinire l'oggetto (Circolare 2/2017 § 7 lett. d); 593 richieste mescolano campagne, cosa che Accesso Civico Online non prevede (una richiesta, una campagna); il raggruppamento per anno o per tipo di documento cambia la forma, non il carico.
+- **S2 (ii) 15 giorni.** Pro: richieste leggere come oggi; motivazione: gli enti con molti contratti hanno uffici acquisti più grandi [S]. Contro: non basta: 97 enti restano oltre il mese 4 (fine al mese 27); fino a 111 documenti in 30 giorni per ente, e la Circolare 2/2017 consente all'ente di valutare l'impatto cumulativo di più domande dello stesso richiedente.
+- **S2b (ii) 7 giorni.** Pro: richieste leggere; usa il minimo della piattaforma (7 giorni). Contro: non basta: 7 enti oltre il mese 4 (fine al mese 13); una richiesta a settimana per mesi, fino a 160 documenti in 30 giorni: impatto cumulativo alto.
+- **S3 (i)+(ii).** Pro: rispetta il vincolo chiedendo tutto (0 enti fuori). Contro: richieste fino a 303 documenti, 87 oltre 50, fino a 606 documenti in 30 giorni per ente; 553 richieste miste.
+- **S4 (iii) tetto.** Pro: richieste leggere, entro il mese 4; resta il 73,0 % dell'importo degli enti oltre soglia. Contro: non rispetta il vincolo: 9.078 CIG di 493 enti rinviati a una fase 2 (1.621 richieste).
+- **S5 (iv) elenco.** Pro: rispetta il vincolo con 4 richieste al massimo per ente e richieste leggere; nel dettaglio il 66,7 % dell'importo degli enti oltre soglia. Contro: 11.047 CIG coperti solo dall'«elenco»: se l'ente risponde che i documenti chiesti non esistono, per quei CIG non si ottiene nulla; l'accesso generalizzato riguarda documenti e dati detenuti, l'ente non è tenuto a elaborarne di nuovi [R: Linee guida ANAC 1309/2016 § 4.2, da verificare].
+- **S6 (ii)+(iii) 15 giorni e tetto.** Pro: richieste leggere, entro il mese 4; nel dettaglio il 97,7 % dell'importo degli enti oltre soglia. Contro: non rispetta il vincolo: 3.985 CIG di 132 enti rinviati a una fase 2.
+- **S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto.** Pro: rispetta il vincolo (0 enti fuori), richieste leggere, al massimo 7 per ente; nel dettaglio il 96,5 % dell'importo degli enti oltre soglia; l'elenco copre gli altri 5.183 CIG. Contro: due richieste al mese agli enti oltre soglia (fino a 111 documenti in 30 giorni): impatto cumulativo da motivare; stessi limiti dell'«elenco» di S5.
 
-**Rispettano il vincolo** (nessun ente oltre il mese 4 né rinviato): S3, S5, S7; di questi senza richieste più pesanti di oggi: S5, S7. **Non lo rispettano:** S1 (1 enti), S2 (87 enti), S2b (6 enti), S4 (474 enti), S6 (123 enti).
+**Rispettano il vincolo** (nessun ente oltre il mese 4 né rinviato): S3, S5, S7; di questi senza richieste più pesanti di oggi: S5, S7. **Non lo rispettano:** S1 (1 enti), S2 (97 enti), S2b (7 enti), S4 (493 enti), S6 (132 enti).
 
-**Proposta per Fabio: S7** (intervallo di 15 giorni, richiesta «elenco» e contratti di importo maggiore nel dettaglio, solo per gli enti oltre soglia): tutto parte entro il mese 4, ogni ente riceve al massimo 7 richieste da al massimo 50 documenti (salvo la richiesta A di Consip), e nel dettaglio resta il 96,7 % dell'importo degli enti oltre soglia. L'alternativa più prudente sul carico è **S5** (stesso schema con l'intervallo di 30 giorni: al massimo 4 richieste, una al mese, ma nel dettaglio solo il 65,6 %). S3 rispetta il vincolo solo con richieste da centinaia di documenti. La scelta per gli enti anomali resta a Fabio, caso per caso (sotto).
+**Proposta per Fabio: S7** (intervallo di 15 giorni, richiesta «elenco» e contratti di importo maggiore nel dettaglio, solo per gli enti oltre soglia): tutto parte entro il mese 4, ogni ente riceve al massimo 7 richieste da al massimo 50 documenti (salvo la richiesta A di Consip), e nel dettaglio resta il 96,5 % dell'importo degli enti oltre soglia. L'alternativa più prudente sul carico è **S5** (stesso schema con l'intervallo di 30 giorni: al massimo 4 richieste, una al mese, ma nel dettaglio solo il 66,7 %). S3 rispetta il vincolo solo con richieste da centinaia di documenti. La scelta per gli enti anomali resta a Fabio, caso per caso (sotto).
 
 Esempio concreto (Trenitalia, 505 CIG): oggi 54 richieste fino al mese 54; con S7 7 richieste in 4 mesi (singola, elenco, 5 da 10 CIG con i contratti più grandi) e 472 CIG solo nell'elenco; con S1 4 richieste, ma una da 759 documenti.
 
@@ -303,25 +303,25 @@ Per ogni gruppo: i dati e una **proposta per Fabio** di strategia (analisi appos
 | ente | categoria | campagne | CIG | M€ | richieste oggi | documenti | ultimo mese oggi | S7: richieste | S7: CIG nel dettaglio | S7: CIG solo nell'elenco |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Trenitalia S.p.A. | altro | AD | 505 | 382,0 | 54 | 1.519 | 54 | 7 | 33 | 472 |
-| Azienda Sanitaria dell'Alto Adige - Suedtiroler Sanitaetsbetrieb | sanità | BCDE | 234 | 74,2 | 29 | 709 | 29 | 7 | 20 | 214 |
+| Azienda Sanitaria dell'Alto Adige - Suedtiroler Sanitaetsbetrieb | sanità | BCDE | 241 | 101,5 | 29 | 730 | 29 | 7 | 23 | 218 |
 | Asst Fatebenefratelli Sacco | sanità | BCDE | 214 | 55,4 | 27 | 645 | 27 | 7 | 28 | 186 |
-| Azienda Tutela della Salute Liguria | sanità | BCD | 189 | 65,6 | 24 | 575 | 24 | 7 | 31 | 158 |
-| Consiglio Nazionale delle Ricerche - CNR | centrali | BD | 178 | 46,5 | 21 | 536 | 21 | 7 | 43 | 135 |
-| Arma dei Carabinieri | centrali | BCD | 145 | 129,6 | 20 | 445 | 20 | 7 | 28 | 117 |
-| STATO MAGGIORE ESERCITO UFFICIO GENERALE DEL CENTRO DI RESPONSABILITA' AMMINISTRATIVA "ESERCITO ITALIANO " | altro | BD | 140 | 29,8 | 18 | 422 | 18 | 7 | 42 | 98 |
-| Lepida Scpa | società | BDE | 133 | 12,2 | 18 | 399 | 18 | 7 | 35 | 98 |
-| Ministero della Difesa | centrali | BCD | 128 | 222,1 | 18 | 392 | 18 | 7 | 14 | 114 |
+| Azienda Tutela della Salute Liguria | sanità | BCD | 191 | 67,0 | 24 | 581 | 24 | 7 | 31 | 160 |
+| Consiglio Nazionale delle Ricerche - CNR | centrali | BD | 180 | 48,3 | 21 | 542 | 21 | 7 | 44 | 136 |
+| Arma dei Carabinieri | centrali | BCD | 151 | 147,7 | 21 | 463 | 21 | 7 | 24 | 127 |
+| STATO MAGGIORE ESERCITO UFFICIO GENERALE DEL CENTRO DI RESPONSABILITA' AMMINISTRATIVA "ESERCITO ITALIANO " | altro | BD | 154 | 43,7 | 20 | 464 | 20 | 7 | 48 | 106 |
+| Ministero della Difesa | centrali | BCD | 140 | 248,6 | 18 | 428 | 18 | 7 | 20 | 120 |
+| Lepida Scpa | società | BDE | 135 | 13,8 | 18 | 405 | 18 | 7 | 35 | 100 |
 | Azienda Ospedaliero Universitaria Consorziale Policlinico di Bari | sanità | CD | 138 | 20,0 | 17 | 415 | 17 | 7 | 48 | 90 |
-| ROMA CAPITALE | comuni | BCD | 104 | 75,8 | 16 | 327 | 16 | 7 | 21 | 83 |
-| ACI Informatica | società | BD | 109 | 40,9 | 15 | 329 | 15 | 7 | 26 | 83 |
-| Comune di Milano | comuni | BCD | 80 | 88,6 | 15 | 254 | 15 | 7 | 19 | 61 |
-| MINISTERO INTERNO-DIP.VIGILI FUOCO,SOCC.PUBBL.E DIFESA CIVILE | altro | BCD | 81 | 109,8 | 14 | 252 | 14 | 7 | 23 | 58 |
-| Consip Spa | società | ABCD | 48 | 3.307,7 | 13 | 276 | 13 | 7 | 12 | 36 |
-| Universita' degli Studi di Padova | università e ricerca | BD | 87 | 9,9 | 13 | 264 | 13 | 7 | 26 | 61 |
-| Universita' degli Studi di Napoli Federico II | università e ricerca | BD | 86 | 12,8 | 13 | 259 | 13 | 7 | 34 | 52 |
-| Liguria Digitale Spa | società | BCD | 74 | 22,2 | 13 | 238 | 13 | 7 | 28 | 46 |
-| RAI - RADIOTELEVISIONE ITALIANA S.P.A. | altro | BD | 88 | 31,9 | 12 | 264 | 12 | 7 | 39 | 49 |
-| Guardia di Finanza | centrali | BD | 86 | 15,6 | 12 | 259 | 12 | 7 | 27 | 59 |
+| ROMA CAPITALE | comuni | BCD | 118 | 113,8 | 17 | 369 | 17 | 7 | 28 | 90 |
+| ACI Informatica | società | BD | 113 | 44,8 | 16 | 341 | 16 | 7 | 27 | 86 |
+| Comune di Milano | comuni | BCD | 86 | 94,7 | 15 | 272 | 15 | 7 | 21 | 65 |
+| MINISTERO INTERNO-DIP.VIGILI FUOCO,SOCC.PUBBL.E DIFESA CIVILE | altro | BCD | 86 | 111,7 | 14 | 267 | 14 | 7 | 24 | 62 |
+| RAI - RADIOTELEVISIONE ITALIANA S.P.A. | altro | BD | 97 | 67,2 | 13 | 291 | 13 | 7 | 44 | 53 |
+| Consip Spa | società | ABCD | 49 | 3.310,3 | 13 | 279 | 13 | 7 | 13 | 36 |
+| Anas Spa | società | ABCD | 86 | 159,6 | 13 | 275 | 13 | 7 | 32 | 54 |
+| Universita' degli Studi di Padova | università e ricerca | BD | 90 | 12,0 | 13 | 273 | 13 | 7 | 29 | 61 |
+| Universita' degli Studi di Napoli Federico II | università e ricerca | BD | 89 | 13,1 | 13 | 268 | 13 | 7 | 35 | 54 |
+| Istituto Poligrafico e Zecca dello Stato S.P.A. | società | BD | 86 | 98,7 | 13 | 259 | 13 | 7 | 37 | 49 |
 
 **Proposta:** S7 per tutti; per le aziende sanitarie (6 dei primi 20, quasi tutti CIG incerti della campagna D) un'**analisi apposita** prima dell'invio: molti CIG incerti di un'azienda sanitaria sono rinnovi o lotti della stessa gara, e una richiesta per gara al posto che per CIG riduce il carico; per Consip la campagna A resta a sé (centrale di committenza, documenti per iniziativa).
 
@@ -330,74 +330,74 @@ Per ogni gruppo: i dati e una **proposta per Fabio** di strategia (analisi appos
 | società | conclusione | rischio di diniego | CIG nelle campagne | M€ | richieste oggi | documenti |
 |---|---|---|---|---|---|---|
 | Trenitalia S.p.A. | inclusa-rischio-alto | alto | 505 | 382,0 | 54 | 1.519 |
-| ANAS S.p.A. | inclusa-rischio-alto | alto | 64 | 127,5 | 12 | 209 |
-| Rete Ferroviaria Italiana S.p.A. | inclusa-rischio-alto | alto | 85 | 106,6 | 12 | 256 |
-| FSTechnology S.p.A. | inclusa-rischio-alto | alto | 8 | 51,5 | 4 | 24 |
-| RAI - Radiotelevisione italiana S.p.A. | inclusa-rischio-alto | molto alto | 88 | 31,9 | 12 | 264 |
+| ANAS S.p.A. | inclusa-rischio-alto | alto | 86 | 159,6 | 13 | 275 |
+| Rete Ferroviaria Italiana S.p.A. | inclusa-rischio-alto | alto | 96 | 120,0 | 12 | 289 |
+| RAI - Radiotelevisione italiana S.p.A. | inclusa-rischio-alto | molto alto | 97 | 67,2 | 13 | 291 |
+| FSTechnology S.p.A. | inclusa-rischio-alto | alto | 9 | 63,8 | 4 | 27 |
 | Grandi Stazioni Rail S.p.A. | inclusa-rischio-alto | alto | 6 | 18,3 | 4 | 18 |
+| TEA - Territorio Energia Ambiente Mantova S.p.A. | inclusa-rischio-alto | alto | 6 | 16,0 | 3 | 18 |
 | Veritas S.p.A. | inclusa-rischio-alto | alto | 20 | 8,4 | 6 | 60 |
+| SEA - Società Esercizi Aeroportuali S.p.A. | inclusa-rischio-alto | alto | 6 | 5,8 | 4 | 18 |
 | Busitalia-Sita Nord S.r.l. | inclusa-rischio-alto | alto | 8 | 1,2 | 3 | 24 |
-| SEA - Società Esercizi Aeroportuali S.p.A. | inclusa-rischio-alto | alto | 5 | 0,9 | 3 | 15 |
-| AGSM AIM S.p.A. (oggi MAGIS S.p.A.) | inclusa-rischio-alto | alto | 9 | 0,7 | 3 | 27 |
-| Ferservizi S.p.A. | inclusa-rischio-alto | alto | 1 | 0,4 | 2 | 3 |
+| Ferservizi S.p.A. | inclusa-rischio-alto | alto | 2 | 1,1 | 2 | 6 |
+| AGSM AIM S.p.A. (oggi MAGIS S.p.A.) | inclusa-rischio-alto | alto | 10 | 0,8 | 3 | 30 |
 | Ferrovie dello Stato Italiane S.p.A. | inclusa-rischio-alto | alto | 1 | 0,4 | 2 | 3 |
-| TEA - Territorio Energia Ambiente Mantova S.p.A. | inclusa-rischio-alto | alto | 4 | 0,3 | 2 | 12 |
 | ESTRA S.p.A. | inclusa-rischio-alto | alto | 2 | 0,2 | 3 | 6 |
 | Busitalia Campania S.p.A. | inclusa-rischio-alto | alto | 1 | 0,1 | 2 | 3 |
 | FS Engineering S.p.A. (già Italferr S.p.A.) | inclusa-rischio-alto | alto | 1 | 0,1 | 2 | 3 |
 | Busitalia Veneto S.p.A. | inclusa-rischio-alto | alto | 1 | 0,1 | 2 | 3 |
-| Invitalia S.p.A. (Agenzia nazionale per l'attrazione degli investimenti e lo sviluppo d'impresa) | inclusa | medio | 58 | 41,1 | 11 | 180 |
-| ATM - Azienda Trasporti Milanesi S.p.A. | inclusa | basso | 48 | 25,8 | 10 | 146 |
-| MM S.p.A. | inclusa | basso | 36 | 22,5 | 7 | 108 |
+| Invitalia S.p.A. (Agenzia nazionale per l'attrazione degli investimenti e lo sviluppo d'impresa) | inclusa | medio | 60 | 41,4 | 11 | 186 |
+| ATM - Azienda Trasporti Milanesi S.p.A. | inclusa | basso | 57 | 29,7 | 11 | 173 |
+| MM S.p.A. | inclusa | basso | 38 | 22,6 | 7 | 114 |
+| CAP Holding S.p.A. | inclusa | basso | 38 | 16,7 | 7 | 114 |
 | Infratel Italia S.p.A. | inclusa | medio | 11 | 13,8 | 5 | 34 |
+| SMAT - Società Metropolitana Acque Torino S.p.A. | inclusa | basso | 29 | 9,7 | 7 | 87 |
 | Autostrade dello Stato S.p.A. | inclusa | basso | 7 | 9,5 | 3 | 26 |
-| SMAT - Società Metropolitana Acque Torino S.p.A. | inclusa | basso | 24 | 9,2 | 5 | 72 |
-| CAP Holding S.p.A. | inclusa | basso | 32 | 9,0 | 7 | 96 |
 | TPER S.p.A. | inclusa | basso | 4 | 3,2 | 5 | 12 |
-| Trenord S.r.l. | esclusa | – | 20 voci escluse | 1,5 | – | – |
-| Cassa depositi e prestiti S.p.A. | esclusa | – | 62 voci escluse | 28,1 | – | – |
-| Associazione nazionale dei Comuni italiani (ANCI) | esclusa | – | 9 voci escluse | 46,1 | – | – |
+| Trenord S.r.l. | esclusa | – | 23 voci escluse | 22,7 | – | – |
+| Cassa depositi e prestiti S.p.A. | esclusa | – | 81 voci escluse | 36,8 | – | – |
+| Associazione nazionale dei Comuni italiani (ANCI) | esclusa | – | 11 voci escluse | 46,1 | – | – |
 | SACE S.p.A. | esclusa | – | 3 voci escluse | 0,9 | – | – |
 | Alto Garda Servizi S.p.A. | esclusa | – | 2 voci escluse | 1,7 | – | – |
 | Alperia S.p.A. | esclusa | – | 3 voci escluse | 0,5 | – | – |
 | Dolomiti Energia Holding S.p.A. | esclusa | – | 2 voci escluse | 0,1 | – | – |
-| Aeroporti di Roma S.p.A. | esclusa | – | 36 voci escluse | 8,3 | – | – |
+| Aeroporti di Roma S.p.A. | esclusa | – | 39 voci escluse | 10,5 | – | – |
 
 **Proposta:** per le «inclusa con rischio alto» (Gruppo FS, ANAS, Veritas, SEA, AGSM AIM, TEA, ESTRA) la sequenza normale con le basi in subordine già nel blocco «Ambito di applicazione»; per la **RAI** (rischio molto alto: precedente specifico) solo la richiesta singola come prova, e le altre solo se non c'è diniego per ambito; per tutte un **rendiconto automatico** ([RAI](/rendiconti/soggetti/rai/), [Trenitalia](/rendiconti/soggetti/trenitalia/)). Le escluse (CDP, SACE, Alperia, Dolomiti Energia, Alto Garda Servizi, Trenord, Aeroporti di Roma) non ricevono richieste: rendiconto automatico ([CDP](/rendiconti/soggetti/cassa-depositi-e-prestiti/)).
 
-**4. Esclusi dall'accesso civico** (scarti delle campagne, 201 enti; lacune dei dati a parte):
+**4. Esclusi dall'accesso civico** (scarti delle campagne, 207 enti; lacune dei dati a parte):
 
 | motivo | enti | voci | M€ |
 |---|---|---|---|
-| società quotata | 19 | 278 | 233,9 |
-| nessuna prova di controllo pubblico | 37 | 189 | 163,7 |
-| stazione appaltante di IndicePA senza prova di controllo pubblico | 38 | 142 | 70,3 |
-| gestore di pubblici servizi senza prova di controllo pubblico | 75 | 232 | 45,9 |
-| partecipazione pubblica di minoranza | 13 | 57 | 10,2 |
+| società quotata | 19 | 319 | 269,4 |
+| nessuna prova di controllo pubblico | 37 | 202 | 193,9 |
+| stazione appaltante di IndicePA senza prova di controllo pubblico | 41 | 159 | 100,2 |
+| gestore di pubblici servizi senza prova di controllo pubblico | 77 | 242 | 64,6 |
+| partecipazione pubblica di minoranza | 14 | 62 | 12,1 |
 | natura giuridica non determinabile | 10 | 15 | 1,7 |
-| ente cessato senza successore | 7 | 11 | 0,7 |
+| ente cessato senza successore | 7 | 12 | 0,8 |
 | ente di diritto privato senza controllo pubblico | 2 | 2 | 0,3 |
 
 | i 12 esclusi di importo maggiore | motivo | campagne | voci | M€ |
 |---|---|---|---|---|
+| HERA S.P.A. | società quotata | AD | 67 | 122,5 |
 | E-DISTRIBUZIONE SPA | nessuna prova di controllo pubblico | D | 8 | 120,7 |
-| HERA S.P.A. | società quotata | AD | 62 | 111,3 |
-| Associazione Nazionale Dei Comuni Italiani | stazione appaltante di IndicePA senza prova di controllo pubblico | BD | 9 | 46,1 |
-| ENAV S.P.A. | società quotata | BD | 46 | 36,4 |
-| 'CASSA DEPOSITI E PRESTITI SOCIETA' PER AZIONI'                  (DENOMINATA ANCHE : 'CDP S.P.A.) | società quotata | BD | 62 | 28,1 |
-| POSTE ITALIANE - SOCIETA' PER AZIONI | società quotata | D | 30 | 27,6 |
-| MILANO SERRAVALLE - MILANO TANGENZIALI S.P.A. | nessuna prova di controllo pubblico | BD | 45 | 12,3 |
-| TERNA-RETE ELETTRICA NAZIONALE SOCIETA' PER AZIONI | nessuna prova di controllo pubblico | D | 24 | 12,2 |
-| 'AEROPORTI DI ROMA S.P.A'  IN FORMA ABBREVIATA 'ADR S.P.A' | società quotata | D | 36 | 8,3 |
-| SAGAT SPA | gestore di pubblici servizi senza prova di controllo pubblico | D | 7 | 8,1 |
-| Enel Italia SPA | gestore di pubblici servizi senza prova di controllo pubblico | D | 7 | 7,6 |
-| ACEA S.P.A. | società quotata | B | 4 | 6,6 |
+| ENAV S.P.A. | società quotata | BD | 53 | 46,2 |
+| Associazione Nazionale Dei Comuni Italiani | stazione appaltante di IndicePA senza prova di controllo pubblico | BD | 11 | 46,1 |
+| 'CASSA DEPOSITI E PRESTITI SOCIETA' PER AZIONI'                  (DENOMINATA ANCHE : 'CDP S.P.A.) | società quotata | BD | 81 | 36,8 |
+| POSTE ITALIANE - SOCIETA' PER AZIONI | società quotata | D | 31 | 29,6 |
+| Fondimpresa | stazione appaltante di IndicePA senza prova di controllo pubblico | D | 9 | 26,5 |
+| TRENORD S.R.L. | nessuna prova di controllo pubblico | D | 23 | 22,7 |
+| TERNA-RETE ELETTRICA NAZIONALE SOCIETA' PER AZIONI | nessuna prova di controllo pubblico | D | 26 | 18,8 |
+| MILANO SERRAVALLE - MILANO TANGENZIALI S.P.A. | nessuna prova di controllo pubblico | BD | 47 | 13,3 |
+| Sistemi Salerno - Servizi Idrici S.p.A. | gestore di pubblici servizi senza prova di controllo pubblico | D | 4 | 10,5 |
+| 'AEROPORTI DI ROMA S.P.A'  IN FORMA ABBREVIATA 'ADR S.P.A' | società quotata | D | 39 | 10,5 |
 
 Per le voci della campagna A l'importo è il valore dell'iniziativa (convenzione o accordo quadro, contato una volta), non la spesa dell'ente: per Hera è quasi tutto di un'iniziativa A. In tutte le tabelle degli esclusi (qui e nella sezione «Perimetro») l'importo conta una volta per CIG, anche se il CIG è scartato in più campagne, e una volta per iniziativa A; «voci» conta invece le voci scartate.
 
 **Proposta:** quotate e controllate di quotate (Hera, ENAV, CDP, Poste, Aeroporti di Roma, ENI, IREN, ACEA…): **rendiconto automatico** e, dove la spesa passa per una convenzione o un accordo quadro, accesso civico verso la centrale di committenza o l'amministrazione vigilante; «nessuna prova di controllo pubblico» e «gestore senza prova»: **analisi apposita dell'ambito soggettivo**, perché fra gli esclusi ci sono anomalie evidenti (per esempio l'Archivio centrale dello Stato, istituto del Ministero della cultura [S], da ricondurre all'ente di appartenenza; Croce Rossa Italiana, da classificare); ogni esclusione resta registrata (R93). Elenco completo: `esiti/2026-12-07/accesso-civico/vincolo-4-mesi/esclusi.csv`.
 
-**5. Enti ancora senza PEC:** 35 enti, 79 richieste. I primi per importo: CONINET SOCIETA' PER AZIONI IN BREVE CONINET S.P.A. (9 CIG, 263,1 M€); GRANDI STAZIONI RAIL S.P.A. (6 CIG, 18,3 M€); CONSORTIUM GARR GEST.AMPLIAM.RETE RICERCA (20 CIG, 9,6 M€); UNI.CO.G.E. SRL (1 CIG, 2,8 M€); HERAMBIENTE S.P.A. (10 CIG, 2,6 M€); ACI EDITORE S.R.L. (4 CIG, 0,6 M€); ARTE - AZIENDA REGIONALE TERRITORIALE PER L'EDILIZIA (1 CIG, 0,4 M€); TEMPI AGENZIA S.R.L. (2 CIG, 0,4 M€). **Proposta:** domicilio digitale dal registro delle imprese consultato a mano (INI-PEC chiede un CAPTCHA, che non risolviamo) e registrato come voce `manuale`; in mancanza, la richiesta all'email ordinaria è valida (art. 65 CAD, Circolare 2/2017) ma senza ricevuta di consegna. Elenco: `esiti/2026-12-07/accesso-civico/vincolo-4-mesi/senza-pec.csv`.
+**5. Enti ancora senza PEC:** 41 enti, 91 richieste. I primi per importo: CONINET SOCIETA' PER AZIONI IN BREVE CONINET S.P.A. (9 CIG, 263,1 M€); GRANDI STAZIONI RAIL S.P.A. (6 CIG, 18,3 M€); UNI.CO.G.E. SRL (3 CIG, 13,7 M€); M.O.F. S.C.P.A. - SOCIETA' CONSORTILE PER LA GESTIONE DEL CENTRO AGROALIMENTARE ALL'INGROSSO DI FONDI (2 CIG, 12,1 M€); CONSORTIUM GARR GEST.AMPLIAM.RETE RICERCA (20 CIG, 9,6 M€); IRFIS - FINANZIARIA PER LO SVILUPPO DELLA SICILIA S.P.A (1 CIG, 6,8 M€); FONDO DI ASSISTENZA PER IL PERSONALE DELLA POLIZIA DI STATO (1 CIG, 3,1 M€); HERAMBIENTE S.P.A. (10 CIG, 2,6 M€). **Proposta:** domicilio digitale dal registro delle imprese consultato a mano (INI-PEC chiede un CAPTCHA, che non risolviamo) e registrato come voce `manuale`; in mancanza, la richiesta all'email ordinaria è valida (art. 65 CAD, Circolare 2/2017) ma senza ricevuta di consegna. Elenco: `esiti/2026-12-07/accesso-civico/vincolo-4-mesi/senza-pec.csv`.
 
 ### Proposta: rendiconti automatici per soggetto
 
@@ -572,22 +572,23 @@ Nota: Proposta: partire con B dopo la risposta di Consip alla campagna A (ordina
 - i CIG PNRR 1.1/1.2 incerti che non sono passati per L0-L6 non si chiedono qui: prima la ricerca in rete, poi il residuo nella campagna E
 - perimetro dell'accesso civico del programma (perimetro_foia): restano tutte le PA e tutte le società in controllo pubblico, anche fuori da IndicePA (indicepa-expand, MEF 2023); escono con motivo quotate, partecipate di minoranza, gestori e stazioni appaltanti senza prova di controllo pubblico
 - solo CIG da 5.000 € (importo_min_cig del programma, decisione di Fabio del 2/12/2026)
+- dal 7/12/2026 (#78, 0.3): anche i CIG incerti dal 2024 da 40.000 € in su che non sono nell'elenco unico né PNRR 1.1/1.2 (fonte F, tools/verifiche/incerti_fuori_elenco.py): letti dalla via 6 senza esito o con proposta non controvalidata, marchio incerto fuori dalle convenzioni, residuo entrato dopo l'ingresso L0-L6. Restano fuori quelli con un documento che cita il CIG già archiviato (si legge, non si chiede) e il 2020-2023 (massimali e licenze non verificati)
 
-Conteggi: non più incerto in stati-finali 5.434; già chiesto in cmp-ict-c-psn-progetti 940; già chiesto in cmp-ict-b-convenzioni-acquisti 861; CIG sotto la soglia minima di importo 154; pnrr incerti senza L0-L6 (campagna E) 8.282.
+Conteggi: non più incerto in stati-finali 5.434; già chiesto in cmp-ict-c-psn-progetti 940; già chiesto in cmp-ict-b-convenzioni-acquisti 1.311; CIG sotto la soglia minima di importo 154; pnrr incerti senza L0-L6 (campagna E) 8.282.
 
-Fuori calendario (scarti): 1.147 CIG di 327 enti, nessuna prova di controllo pubblico 177; società quotata 240; cf non in IndicePA né in indicepa-expand 303; partecipazione pubblica di minoranza 55; gestore di pubblici servizi senza prova di controllo pubblico 227; stazione appaltante di IndicePA senza prova di controllo pubblico 121; natura giuridica non determinabile 13; ente di diritto privato senza controllo pubblico 2; ente cessato senza successore 8; senza codice fiscale 1 (fuori da IndicePA (indicepa-expand) [ambito soggettivo: escludere] 41; art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: escludere] 204; [ambito soggettivo: incerto] 222; [ambito soggettivo: escludere] 31; fuori da IndicePA (indicepa-expand) [ambito soggettivo: incerto] 129; art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse] 29; Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse] 212; Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: incerto] 118; art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: escludere] 26; Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: escludere] 15; [ambito soggettivo: includere-pubblico-interesse] 50; art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: includere-pubblico-interesse] 36; Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse] 3; fuori da IndicePA (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse] 20; art. 2-bis c. 3 (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse] 2; indicepa-expand [ambito soggettivo: escludere] 8).
+Fuori calendario (scarti): 1.250 CIG di 336 enti, nessuna prova di controllo pubblico 190; società quotata 281; cf non in IndicePA né in indicepa-expand 319; partecipazione pubblica di minoranza 60; gestore di pubblici servizi senza prova di controllo pubblico 237; stazione appaltante di IndicePA senza prova di controllo pubblico 138; natura giuridica non determinabile 13; ente di diritto privato senza controllo pubblico 2; ente cessato senza successore 9; senza codice fiscale 1 (fuori da IndicePA (indicepa-expand) [ambito soggettivo: escludere] 43; art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: escludere] 242; [ambito soggettivo: incerto] 230; [ambito soggettivo: escludere] 37; fuori da IndicePA (indicepa-expand) [ambito soggettivo: incerto] 137; art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse] 32; Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse] 218; Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: incerto] 129; art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: escludere] 27; Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: escludere] 16; [ambito soggettivo: includere-pubblico-interesse] 50; art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: includere-pubblico-interesse] 39; Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse] 5; fuori da IndicePA (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse] 23; art. 2-bis c. 3 (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse] 2; indicepa-expand [ambito soggettivo: escludere] 9; Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) 3; Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) 4; art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) 1).
 
 ### Sotto-campagne
 
 | sotto-campagna | priorità | richieste | enti | CIG | importo dei CIG, M€ | giri al massimo | per categoria di ente (richieste) |
 |---|---|---|---|---|---|---|---|
 | `d1-pnrr-cloud` Fondi PNRR cloud (Misure 1.1 e 1.2) | 1 | 1.507 | 1.506 | 1.723 | 213,6 | 2 | comuni 1463, sanita 29, societa-pubbliche 7, istruzione-ricerca 5, altre 1, centrali 1, regioni 1 |
-| `d2-oltre-1m` Importo da 1 M€ | 2 | 259 | 251 | 528 | 5.678,9 | 3 | sanita 76, societa-pubbliche 54, centrali 36, comuni 36, altre 24, regioni 19, istruzione-ricerca 14 |
-| `d3-140k-1m` Importo da 140.000 € a 1 M€ (sopra la soglia dell'affidamento diretto di servizi) | 3 | 1.114 | 980 | 3.846 | 1.214,2 | 15 | comuni 325, sanita 232, societa-pubbliche 214, altre 127, centrali 87, istruzione-ricerca 71, regioni 58 |
-| `d4-5k-140k` Importo da 5.000 a 140.000 € (tutti, niente campione: decisione di Fabio del 2/12/2026) | 4 | 4.336 | 3.866 | 13.508 | 1.014,0 | 34 | comuni 2123, societa-pubbliche 652, istruzione-ricerca 530, altre 390, sanita 347, centrali 190, regioni 104 |
-| **totale** | | **7.216** | **4.839** | | **8.120,7** | | |
+| `d2-oltre-1m` Importo da 1 M€ | 2 | 379 | 361 | 924 | 8.052,1 | 3 | sanita 94, societa-pubbliche 77, comuni 65, centrali 53, altre 41, regioni 33, istruzione-ricerca 16 |
+| `d3-140k-1m` Importo da 140.000 € a 1 M€ (sopra la soglia dell'affidamento diretto di servizi) | 3 | 1.178 | 1.024 | 4.192 | 1.427,3 | 15 | comuni 340, societa-pubbliche 239, sanita 236, altre 137, centrali 90, istruzione-ricerca 74, regioni 62 |
+| `d4-5k-140k` Importo da 5.000 a 140.000 € (tutti, niente campione: decisione di Fabio del 2/12/2026) | 4 | 4.374 | 3.886 | 13.767 | 1.035,5 | 34 | comuni 2132, societa-pubbliche 664, istruzione-ricerca 532, altre 394, sanita 351, centrali 196, regioni 105 |
+| **totale** | | **7.438** | **4.878** | | **10.728,5** | | |
 
-Richieste per anno dei CIG (una richiesta può coprire più anni): 2020 924, 2021 1.195, 2022 1.546, 2023 2.874, 2024 2.499, 2025 2.364, 2026 1.771.
+Richieste per anno dei CIG (una richiesta può coprire più anni): 2020 936, 2021 1.205, 2022 1.555, 2023 2.883, 2024 2.707, 2025 2.540, 2026 1.934.
 
 Gli importi sono quelli lordi dei CIG in BDNCP: alcuni sono massimali o importi da verificare (per esempio un CIG da 2,2 miliardi di «servizi di demand e PMO»), quindi la colonna in euro serve a ordinare, non a misurare.
 
@@ -650,26 +651,26 @@ L'accesso civico generalizzato vale per le pubbliche amministrazioni e, «in qua
 
 5. **[analisi dell'ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/)** (0.6; criterio dell'art. 2-bis verificato su fonte primaria; emittenti di obbligazioni secondo la verifica dei titoli; esiti per società dal [rendiconto](/rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/), da revisione legale): degli enti scartati dalle regole automatiche entrano quelli che l'analisi classifica «includere» o «includere-ente-di-appartenenza» (ente-pubblico-economico 30, societa-controllo-pubblico 24, articolazione-pa 9, pa 1 enti: soprattutto consorzi di bonifica, enti pubblici economici dell'art. 2-bis c. 2 lett. a per legge, e le società non più «quotate»: gruppo FS (controllate con catena provata nel bilancio consolidato FS), RAI, Invitalia, società locali (Gruppo FS, RAI, Veritas, SEA, AGSM AIM, TEA ed ESTRA con rischio alto di diniego), e gli uffici con codice fiscale proprio verso l'ufficio che detiene gli atti; gli altri esiti («solo attività di pubblico interesse», «incerto») restano scarti, con l'esito annotato nel motivo in `scarti.csv`.
 
-Enti con almeno una richiesta, per base: IndicePA 7.295, IndicePA, gestore o stazione appaltante in controllo pubblico 433, fuori IndicePA, indicepa-expand public_control_mef 110, ambito soggettivo: includere 64, ricondotto all'ente di appartenenza o al successore 52, fuori IndicePA, indicepa-expand public_administration_category 45, fuori IndicePA e indicepa-expand, controllo pubblico MEF 2023 35, fuori IndicePA, indicepa-expand public_economic_entity_category 4, fuori IndicePA e indicepa-expand, società ICT pubblica 2. Enti che non sono semplici voci di IndicePA (società in controllo pubblico, enti ricondotti, enti fuori da IndicePA): **748** (elenco in `enti-fuori-indicepa-o-societa.csv`); la PEC di 195 enti viene dalla [ricerca delle PEC](#pec-degli-enti-che-ne-sono-privi) (L3-sito [V] 73, L1-indicepa [V] 51, L4-ricerca-web [V] 22, L3-sito [R] 17, L4-ricerca-web [R] 8, recapito successore [R] 6, recapito aoo [V] 5, L1-indicepa [R] 4, recapito aoo [R] 3, recapito ente [R] 3, recapito ente_padre [R] 2, recapito ente [V] 1); per **35** la **PEC manca ancora** (44 richieste).
+Enti con almeno una richiesta, per base: IndicePA 7.308, IndicePA, gestore o stazione appaltante in controllo pubblico 442, fuori IndicePA, indicepa-expand public_control_mef 112, ambito soggettivo: includere 64, ricondotto all'ente di appartenenza o al successore 52, fuori IndicePA, indicepa-expand public_administration_category 46, fuori IndicePA e indicepa-expand, controllo pubblico MEF 2023 38, fuori IndicePA, indicepa-expand public_economic_entity_category 4, fuori IndicePA e indicepa-expand, società ICT pubblica 2. Enti che non sono semplici voci di IndicePA (società in controllo pubblico, enti ricondotti, enti fuori da IndicePA): **763** (elenco in `enti-fuori-indicepa-o-societa.csv`); la PEC di 195 enti viene dalla [ricerca delle PEC](#pec-degli-enti-che-ne-sono-privi) (L3-sito [V] 73, L1-indicepa [V] 51, L4-ricerca-web [V] 22, L3-sito [R] 17, L4-ricerca-web [R] 8, recapito successore [R] 6, recapito aoo [V] 5, L1-indicepa [R] 4, recapito aoo [R] 3, recapito ente [R] 3, recapito ente_padre [R] 2, recapito ente [V] 1); per **41** la **PEC manca ancora** (50 richieste).
 
 **Esclusioni (accesso civico non applicabile)**, ciascuna registrata come problema (R93 in [raccomandazioni](/progetto/raccomandazioni/)):
 
 | motivo | voci | CIG distinti (A: iniziative) | enti | importo, M€ (una volta per CIG o iniziativa) |
 |---|---|---|---|---|
-| società quotata | 278 | 263 | 19 | 233,9 |
-| gestore di pubblici servizi senza prova di controllo pubblico | 232 | 227 | 75 | 45,9 |
-| nessuna prova di controllo pubblico | 189 | 184 | 37 | 163,7 |
-| stazione appaltante di IndicePA senza prova di controllo pubblico | 142 | 137 | 38 | 70,3 |
-| partecipazione pubblica di minoranza | 57 | 56 | 13 | 10,2 |
+| società quotata | 319 | 293 | 19 | 269,4 |
+| gestore di pubblici servizi senza prova di controllo pubblico | 242 | 237 | 77 | 64,6 |
+| nessuna prova di controllo pubblico | 202 | 196 | 37 | 193,9 |
+| stazione appaltante di IndicePA senza prova di controllo pubblico | 159 | 150 | 41 | 100,2 |
+| partecipazione pubblica di minoranza | 62 | 61 | 14 | 12,1 |
 | natura giuridica non determinabile | 15 | 15 | 10 | 1,7 |
-| ente cessato senza successore | 11 | 11 | 7 | 0,7 |
+| ente cessato senza successore | 12 | 12 | 7 | 0,8 |
 | ente di diritto privato senza controllo pubblico | 2 | 2 | 2 | 0,3 |
 
 **Lacune dei dati** (non esclusioni: l'ente esiste ma non si sa dove scrivere):
 
 | motivo | voci | CIG distinti (A: iniziative) | enti | importo, M€ (una volta per CIG o iniziativa) |
 |---|---|---|---|---|
-| cf non in IndicePA né in indicepa-expand | 327 | 319 | 138 | 86,6 |
+| cf non in IndicePA né in indicepa-expand | 343 | 334 | 140 | 116,2 |
 | senza codice fiscale | 2 | 1 | 1 | 0,0 |
 
 ## PEC degli enti che ne sono privi
@@ -733,7 +734,7 @@ Gli uffici «includere-ente-di-appartenenza» dell'ambito soggettivo (articolazi
 
 ## Code per ente
 
-8.040 enti; richieste per ente: >10: 36, 4-10: 438, 2-3: 1.946, 1: 5.620. Enti in più campagne per combinazione: DE 884, BD 289, BCD 257, CD 131, BDE 40, CDE 32, BCDE 21, ABCD 10, BC 8, CE 6, BE 3, AD 2, ABD 2, ABCDE 1, ACD 1.
+8.068 enti; richieste per ente: >10: 40, 4-10: 453, 2-3: 1.971, 1: 5.604. Enti in più campagne per combinazione: DE 892, BD 290, BCD 258, CD 131, BDE 40, CDE 32, BCDE 21, ABCD 10, BC 7, CE 6, AD 3, BE 3, ABD 2, ABCDE 1, ACD 1.
 
 | ente | campagne | richieste | A | B | C | D | E | ultimo invio (minimo) | ultimo invio (prudente) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -741,15 +742,15 @@ Gli uffici «includere-ente-di-appartenenza» dell'ambito soggettivo (articolazi
 | Azienda Sanitaria dell'Alto Adige - Suedtiroler Sanitaetsbetrieb | BCDE | 28 | 0 | 1 | 1 | 24 | 2 | 19/7/2027 | 10/6/2028 |
 | Asst Fatebenefratelli Sacco | BCDE | 26 | 0 | 2 | 1 | 22 | 1 | 5/7/2027 | 4/4/2028 |
 | Azienda Tutela della Salute Liguria | BCD | 23 | 0 | 2 | 1 | 20 | 0 | 15/6/2027 | 22/1/2028 |
+| Arma dei Carabinieri | BCD | 20 | 0 | 4 | 1 | 15 | 0 | 24/5/2027 | 5/3/2028 |
 | Consiglio Nazionale delle Ricerche - CNR | BD | 20 | 0 | 1 | 0 | 19 | 0 | 29/5/2027 | 25/4/2028 |
-| Arma dei Carabinieri | BCD | 19 | 0 | 4 | 1 | 14 | 0 | 17/5/2027 | 27/2/2028 |
+| STATO MAGGIORE ESERCITO UFFICIO GENERALE DEL CENTRO DI RESPONSABILITA' AMMINISTRATIVA "ESERCITO ITALIANO " | BD | 19 | 0 | 3 | 0 | 16 | 0 | 18/5/2027 | 15/1/2028 |
 | Ministero della Difesa | BCD | 17 | 0 | 3 | 1 | 13 | 0 | 3/5/2027 | 15/12/2027 |
-| STATO MAGGIORE ESERCITO UFFICIO GENERALE DEL CENTRO DI RESPONSABILITA' AMMINISTRATIVA "ESERCITO ITALIANO " | BD | 17 | 0 | 3 | 0 | 14 | 0 | 4/5/2027 | 9/12/2027 |
 | Lepida Scpa | BDE | 17 | 0 | 1 | 0 | 8 | 8 | 3/5/2027 | 1/11/2027 |
+| ROMA CAPITALE | BCD | 16 | 0 | 4 | 1 | 11 | 0 | 26/4/2027 | 20/7/2027 |
 | Azienda Ospedaliero Universitaria Consorziale Policlinico di Bari | CD | 16 | 0 | 0 | 1 | 15 | 0 | 26/4/2027 | 24/11/2027 |
-| ROMA CAPITALE | BCD | 15 | 0 | 4 | 1 | 10 | 0 | 19/4/2027 | 20/7/2027 |
+| ACI Informatica | BD | 15 | 0 | 3 | 0 | 12 | 0 | 19/4/2027 | 19/8/2027 |
 | Comune di Milano | BCD | 14 | 0 | 5 | 1 | 8 | 0 | 12/4/2027 | 27/7/2027 |
-| ACI Informatica | BD | 14 | 0 | 3 | 0 | 11 | 0 | 12/4/2027 | 19/8/2027 |
 | MINISTERO INTERNO-DIP.VIGILI FUOCO,SOCC.PUBBL.E DIFESA CIVILE | BCD | 13 | 0 | 3 | 1 | 9 | 0 | 6/4/2027 | 21/7/2027 |
 | Consip Spa | ABCD | 12 | 3 | 4 | 1 | 4 | 0 | 29/3/2027 | 21/4/2027 |
 
@@ -758,10 +759,10 @@ Elenco completo (una riga per ente, con codice IPA, dominio PEC e date stimate):
 ## Proposte e dubbi per Fabio
 
 1. **Ordine (da decidere più avanti).** Proposta: A e C per prime (A tocca le centrali di committenza; C il valore PSN di cui non si conosce il servizio), B dopo la risposta di Consip ad A (se Consip consegna ordinativi e transato per marchio, molte richieste B diventano inutili), poi D, ed E a ricerca in rete finita.
-2. **Limite per dominio PEC: deciso (Fabio, 2/12/2026), nessun limite.** Fine stimata 15/1/2028 (minimo) / 11/6/2030 (prudente). Il ritmo dipende dalla rampa e dalla casella del richiedente (decisione D-27: 3 caselle economiche di invio, tetto a regime 200 al giorno ciascuna [S], con la taratura all'avvio; [limiti dei gestori PEC](https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html)). Gestore più carico: pec.it riceve 1.234 richieste in tutto, distribuite nel calendario.
+2. **Limite per dominio PEC: deciso (Fabio, 2/12/2026), nessun limite.** Fine stimata 15/1/2028 (minimo) / 11/6/2030 (prudente). Il ritmo dipende dalla rampa e dalla casella del richiedente (decisione D-27: 3 caselle economiche di invio, tetto a regime 200 al giorno ciascuna [S], con la taratura all'avvio; [limiti dei gestori PEC](https://hermescenter.github.io/accessociviconline/analisi/limiti-gestori-pec.html)). Gestore più carico: pec.it riceve 1.251 richieste in tutto, distribuite nel calendario.
 3. **Giri allo stesso ente: superato dalla decisione di Fabio del 2/12/2026** (prima richiesta singola, poi una al mese: [programmazione](#programmazione-prima-richiesta-singola-poi-una-al-mese)). Prima la scelta era fra 7 e 37 giorni: per esempio Trenitalia S.p.A. ha 53 richieste (52 in D, già con 10 CIG ciascuna): con 7 giorni l'ultima parte il 15/1/2028, aspettando ogni risposta il 11/6/2030.
 4. **Emittenti di obbligazioni: decide la verifica dei titoli (0.4).** Per decisione di Fabio del 2/12 una società è «quotata» solo se ha ancora in circolazione titoli emessi entro il 31/12/2015 (31/12/2021 per il comparto energetico) su un mercato regolamentato ([ambito soggettivo](/progetto/ambito-soggettivo-accesso-civico/) 0.2, con ISIN, date e prove). FS Italiane ha rimborsato nel 2020-2021 i titoli del 2013: entrano FS, Trenitalia (506 CIG), RFI (86) e le altre società del gruppo; entrano anche RAI (titolo del 2015 rimborsato nel 2020), Invitalia (primo titolo nel 2017) e 10 società locali. Restano escluse CDP (titoli 2006 e 2013 fino al 2028-2029), SACE (perpetuo del 2015), Alto Garda Servizi, Alperia e Dolomiti Energia. **Rischio:** RAI e Veritas sono state trattate come quotate dal giudice o si dichiarano tali anche dopo il rimborso; il criterio è una lettura da sottoporre agli avvocati (R93). Le sole 53 richieste a Trenitalia (10 CIG ciascuna, una ogni 7 o 37 giorni) portano la fine stimata al 15/1/2028 / 11/6/2030: proposta per Fabio, più CIG per richiesta o un canale concordato con Trenitalia. Infratel Italia e Autostrade dello Stato, prima escluse come «stazioni appaltanti» senza prova di controllo pubblico, entrano per il c. 2 lett. b verificato su fonti primarie (ambito soggettivo 0.3); ANCI resta fuori (c. 3). Herambiente, Iren Energia e Ireti entrano per «controllo congiunto per effetto di norme di legge» dichiarato nel censimento MEF, ma sono controllate da società quotate (Hera, Iren): da confermare con l'analisi dell'ambito soggettivo. Tutte le esclusioni sono registrate come problema (R93).
-5. **PEC ancora mancanti e PEC [R].** 35 enti restano in calendario senza PEC; le PEC [R] (riferite: unità IndicePA scelta fra più unità con lo stesso codice fiscale, sito non confermato, atti di terzi) vanno controllate a mano prima dell'invio. Proposta per Fabio: per i residui, una consultazione a mano del registro delle imprese (visura) o una telefonata all'ente, registrata come voce `manuale`.
+5. **PEC ancora mancanti e PEC [R].** 41 enti restano in calendario senza PEC; le PEC [R] (riferite: unità IndicePA scelta fra più unità con lo stesso codice fiscale, sito non confermato, atti di terzi) vanno controllate a mano prima dell'invio. Proposta per Fabio: per i residui, una consultazione a mano del registro delle imprese (visura) o una telefonata all'ente, registrata come voce `manuale`.
 6. **Campagna E definitiva** (ricerca in rete finita il 4/12/2026). Dei 8.301 CIG PNRR candidati la ricerca L3-L4 ne ha provati 8.049 e trovati in una pagina 2.134, ma solo 29 hanno un documento che cita il CIG ed escono; degli altri 3.063 sono sotto 5.000 € e 17 sono già chiesti in B, 15 hanno un ente fuori dal perimetro o non identificato: restano in E 5.177 CIG (4.119 richieste a 4.102 enti). La fase notturna sugli host AT esclusi da robots.txt (L3 notte) non è stata eseguita: riguarda 40 CIG, già provati in L4 sul loro ente. Residuo completo per L5 (ricerca con modello) e L6 (annotatori), che non partono senza decisione di Fabio: `dati/ingressi/pnrr12/residuo-l5l6.csv.gz`; misura in `esiti/2026-12-07/acquisizione/pnrr12-avanzamento.json`.
 7. **Conflitti fra l'ambito soggettivo e indicepa-expand (run 2026-12r2).** Su 408 enti classificati dall'analisi giuridica, 11 hanno un esito diverso da indicepa-expand (includere / expand escluso (minority_stake): 1; escludere / expand incluso (public_control_mef): 3; includere / expand escluso (no_public_control_evidence): 4; includere / expand escluso (listed_company): 1; includere-ente-di-appartenenza / expand escluso (undetermined_category): 1; includere-ente-di-appartenenza / expand escluso (no_public_control_evidence): 1). Prevale l'ambito soggettivo: le schede del Gruppo FS e i consorzi di bonifica entrano anche se indicepa-expand li esclude, SACE, Dolomiti Energia e SET Distribuzione restano fuori anche se indicepa-expand li include. Elenco: `esiti/2026-12-07/accesso-civico/conflitti-indicepa-expand.csv` (`tools/verifiche/conflitti_indicepa_expand.py`); da segnalare a transparency-monitor come conflitto (nessuna modifica ai file altrui).
 8. **Ambito soggettivo applicato solo per «includere» [S].** L'analisi giuridica è una proposta: qui entrano soltanto gli enti che classifica «includere» (per esempio 30 consorzi di bonifica, ora per categoria giuridica con le fonti di legge, e ISMEA). Da confermare: ANPAL (soppressa dal 1/3/2024, funzioni al Ministero del lavoro) e il Consorzio industriale di Rieti (fuso nel Consorzio industriale del Lazio) sono «includere» ma andrebbero ricondotti al successore; Infratel si dichiara fuori dal d.lgs. 33/2013 dal 2017 come controllata di Invitalia (emittente di obbligazioni), ma Invitalia non ha mai emesso titoli quotati prima del 2016 (verifica 0.2): entrambe incluse; i «solo pubblico interesse» (91 enti) restano fuori finché non decidi se chiedere solo i contratti strumentali.
@@ -788,6 +789,7 @@ Ingressi con sha256 in `riepilogo.json`: elenco unico dei mancanti del 20/11/202
 
 | versione | data | modifica |
 |---|---|---|
+| 0.15 | 7/12/2026 | numeri riallineati alla campagna D 0.3 (#78: anche gli incerti da 40.000 € dal 2024 fuori dall'elenco dei mancanti, fonte F; stato finale ufficiale `lavoro/imbuto/stati-finali.csv.gz`, tabella unica 0.3.0, sha256 `dc4d1de9…`): da 12.867 richieste a 8.040 enti a **13.089 richieste a 8.068 enti** (D 7.438 richieste, 20.606 CIG); programmazione mensile da 20.907 a **21.157 PEC** (87.345 → 90.348 documenti), fine invariata 20/5/2031; vincolo dei 4 mesi: fuori 493 enti, 1.621 richieste, 30.112 documenti; rendiconti dei soggetti rigenerati (#86) |
 | 0.14 | 7/12/2026 | campagna E **definitiva**: la ricerca in rete L3-L4 sui CIG PNRR 1.1/1.2 mai cercati (`tools/acquisizione/pnrr12.sh`, 2-4/12/2026) è finita; escono solo i CIG con un documento che cita il CIG; indicepa-expand aggiornato al run 2026-12r2 (metodo 0.5.2, lo stesso del rilascio «IndicePA arricchito 2026-12»), con i conflitti verso l'analisi dell'ambito soggettivo, che prevale (`tools/verifiche/conflitti_indicepa_expand.py`); l'esito «escludere» dell'ambito soggettivo prevale anche quando le regole automatiche includerebbero; campagne, programmazione mensile e vincolo dei 4 mesi ricalcolati; `campagne_accesso_civico_ict.py` 0.9 (#86) |
 | 0.13 | 3/12/2026 | correzione: la tabella delle esclusioni e quella delle lacune dei dati nella sezione «Perimetro» contavano l'importo una volta per voce (società quotate 939,8 M€ invece di 233,9; l'iniziativa A di Hera contata 8 volte); ora ogni CIG conta una volta (per A ogni iniziativa), con la colonna dei CIG distinti; lo stesso CIG scartato sia in B sia in D (33 CIG) contava due volte anche negli esclusi del [vincolo dei 4 mesi](#vincolo-4-mesi) (quotate da 236,7 a 233,9 M€) e nel [rendiconto di CDP](/rendiconti/soggetti/cassa-depositi-e-prestiti/) (da 29,9 a 28,1 M€); `campagne_accesso_civico_ict.py` 0.8, `vincolo_4_mesi_aco.py` 0.2 (#86) |
 | 0.12 | 3/12/2026 | decisioni di Fabio del 3/12/2026: invio 7 giorni su 7 nelle 24 ore (festivi, vigilie e agosto solo come opzioni), 1 casella di sola ricezione + 3 caselle di invio di gestori diversi con la taratura a ritmo costante, **vincolo: tutto inviato entro 4 mesi**; calendario e programmazione ricalcolati (7/7); nuova sezione [vincolo dei 4 mesi](#vincolo-4-mesi) con la situazione attuale, otto scenari (aggregazione, intervallo più corto, tetto per importo, richiesta «elenco» e combinazioni), criticità per gruppo e proposta dei [rendiconti automatici per soggetto](/rendiconti/soggetti/) (prototipi Trenitalia, RAI, CDP); `vincolo_4_mesi_aco.py` 0.1, `programmazione_mensile_aco.py` 0.4, `campagne_accesso_civico_ict.py` 0.7 (#86) |
