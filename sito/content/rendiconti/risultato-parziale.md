@@ -264,7 +264,7 @@ L4 (489 file in `report/metodo/llm/raffinamento-l4/esiti/`), via 6 e le verifich
   - ripristina gli ingressi dal registro, con verifica degli sha256;
   - rifà i sei passi del § 8.1 e confronta lo sha256 di ogni uscita con quello pubblicato.
   
-  **Esito del 7/12/2026:** tutte le **20 uscite sono identiche byte per byte** (stesso sha256), in circa 4 minuti e mezzo: stato finale, tabella unica, regola PER, fonte F, richieste e scarti delle campagne, riepilogo e grafico del risultato, i cinque file dei dati aperti e la loro pagina. Tutti gli ingressi ripristinati hanno lo sha256 del registro. `lavoro/cig_completo` (11 GB) non serve a questa catena e non si rigenera.
+  **Esito del 7/12/2026:** tutti i **18 file confrontati sono identici byte per byte** (stesso sha256), in circa 5 minuti, al commit d7d90157: stato finale, tabella unica, regola PER, fonte F, richieste e scarti delle campagne, riepilogo e grafico del risultato, i cinque file dei dati aperti e la loro pagina. Tutti gli ingressi ripristinati hanno lo sha256 del registro. `lavoro/cig_completo` (11 GB) non serve a questa catena e non si rigenera.
 - **Ripetibilità dell'imbuto fino a `ict.csv`** [V]: il 19/11 tutti i passi deterministici dal mirror ANAC sono stati rifatti da zero in 69 minuti. Dei 22 file:
   - 14 sono identici byte per byte;
   - 3 sono uguali con le righe in ordine diverso;

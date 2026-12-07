@@ -1,4 +1,4 @@
-prova di ripetibilità del risultato parziale da clone pulito, 2026-12-07T08:27:46+01:00, commit b51e9a92, esiti del 2026-12-07
+prova di ripetibilità del risultato parziale da clone pulito, 2026-12-07T08:33:39+01:00, commit d7d90157, esiti del 2026-12-07
 == 2. ingressi di lavoro/ dal registro
 ripristinato lavoro/pvl/cig_link.csv
 ripristinato lavoro/pvl/indice.jsonl
@@ -24,7 +24,7 @@ ripristinato lavoro/cig_delta
 ripristinato lavoro/bdap-pagine
 ripristinato lavoro/ted-v2/pagine
 ripristinato lavoro/mirror-completamento
-MANCA lavoro/cig_completo -> rigenerare: tools/anac_integrita.py (estrae i CSV dagli zip del mirror ANAC): 11 GB, si rigenera e si confronta con le impronte
+non serve a questa catena: lavoro/cig_completo -> rigenerare: tools/anac_integrita.py (estrae i CSV dagli zip del mirror ANAC): 11 GB, si rigenera e si confronta con le impronte
 ingresso lavoro/imbuto/ict.csv 9604940172cd6f80…
 ingresso lavoro/inhouse/cig-cf.csv.gz 1056ed9b76fac44c…
 ingresso lavoro/residuo-s6/ingresso.csv baca581f85f26667…
@@ -47,4 +47,4 @@ identico  sito/static/dati/risultato-parziale/riepilogo.json  495f386a9a2d6e02�
 identico  sito/static/dati/risultato-parziale/LICENZA.txt  9e62715e71a8c883…
 identico  sito/static/dati/risultato-parziale/SHA256SUMS  6332b65496a37dd2…
 identico  sito/content/dati/risultato-parziale.md  533783b2997fd099…
-fine 2026-12-07T08:32:09+01:00
+fine 2026-12-07T08:38:39+01:00
