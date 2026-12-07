@@ -1,6 +1,6 @@
 # Tabella unica degli spostamenti — 2026-12-07
 
-Strumento `tools/verifiche/imbuto_spostamenti.py` 0.2.0. Spostamenti proposti 14.810, CIG toccati 14.547 (fuori dall'imbuto: 0).
+Strumento `tools/verifiche/imbuto_spostamenti.py` 0.3.0. Spostamenti proposti 15.200, CIG toccati 14.855 (fuori dall'imbuto: 0).
 
 Lo strato S1 (non ICT per CPV e testo) non è in `ict.csv` e non è contato qui: «escluso certo, non ICT» conta solo i CIG che i livelli tolgono dall'ICT.
 
@@ -9,13 +9,13 @@ Lo strato S1 (non ICT per CPV e testo) non è in `ict.csv` e non è contato qui:
 | stato | CIG prima | CIG dopo | mld lordi prima | mld lordi dopo | mld netti tetti prima | mld netti tetti dopo |
 |---|---:|---:|---:|---:|---:|---:|
 | fuori misura (S0 padre AQ, S2 sotto soglia) | 94.061 | 94.062 | 391,70 | 391,70 | 391,70 | 391,70 |
-| escluso certo, non ICT | 0 | 1.628 | 0,00 | 0,19 | 0,00 | 0,19 |
+| escluso certo, non ICT | 0 | 1.936 | 0,00 | 2,06 | 0,00 | 1,82 |
 | ICT non cloud | 220.525 | 224.821 | 90,76 | 91,51 | 40,01 | 40,42 |
 | incluso certo: cloud | 4.556 | 5.068 | 1,21 | 1,42 | 1,09 | 1,29 |
 | incluso certo: infrastruttura in-house | 816 | 731 | 0,66 | 0,14 | 0,42 | 0,14 |
 | incluso certo: cloud in proprio (datacenter dell'ente) | 0 | 7.849 | 0,00 | 2,09 | 0,00 | 1,94 |
 | incerto: marchio o lotto noto, da attribuire | 3.889 | 1.765 | 5,37 | 3,95 | 2,85 | 1,66 |
-| incerto: residuo S6 | 59.406 | 47.329 | 16,37 | 14,71 | 11,70 | 10,29 |
+| incerto: residuo S6 | 59.406 | 47.021 | 16,37 | 12,84 | 11,70 | 8,66 |
 
 ## Flussi netti dal 2024 (livello decisivo)
 
@@ -34,6 +34,7 @@ Lo strato S1 (non ICT per CPV e testo) non è in `ict.csv` e non è contato qui:
 | incerto-s6 | escluso-non-ict | B1 | 839 | 109,8 |
 | incerto-s6 | escluso-non-ict | L3 | 297 | 53,3 |
 | incerto-s6 | escluso-non-ict | L4 | 75 | 9,6 |
+| incerto-s6 | escluso-non-ict | PER | 308 | 1.631,1 |
 | incerto-s6 | ict-non-cloud | L2 | 6895 | 466,0 |
 | incerto-s6 | ict-non-cloud | L3 | 2255 | 112,2 |
 | incerto-s6 | ict-non-cloud | L4 | 500 | 106,0 |
@@ -69,9 +70,11 @@ Lo strato S1 (non ICT per CPV e testo) non è in `ict.csv` e non è contato qui:
 
 ## Disaccordi fra livelli
 
-- dal-2024: B1:escluso-non-ict vs L2:ict-non-cloud — 67 CIG
+- dal-2024: B1:escluso-non-ict vs L2:ict-non-cloud — 66 CIG
+- dal-2024: B1:escluso-non-ict vs L2:ict-non-cloud vs PER:escluso-non-ict — 1 CIG
 - dal-2024: B1:escluso-non-ict vs L3:ict-non-cloud — 1 CIG
 - dal-2024: B1:escluso-non-ict vs L4:ict-non-cloud — 14 CIG
 - dal-2024: B2:incerto-marchio vs MAN:cloud-certo — 164 CIG
 - dal-2024: B2:incerto-marchio vs MAN:dc-proprio — 1 CIG
 - dal-2024: B2:incerto-marchio vs MAN:fuori-misura — 1 CIG
+- dal-2024: L2:ict-non-cloud vs PER:escluso-non-ict — 44 CIG

@@ -1,0 +1,34 @@
+{
+ "formato": "spesaict.perimetro-via6/1",
+ "versione": "0.1",
+ "regola": "perimetro-via6-0.1 (2026-12-07)",
+ "data": "2026-12-07",
+ "strumento": "tools/verifiche/perimetro_via6.py",
+ "ingressi": {
+  "via6": {
+   "file": "report/metodo/llm/imbuto-g1g3/verificati.jsonl",
+   "sha256": "9ddb5487b6ba1af3c855ddc8481dc6a066427dd45d5f934f04b9f2aa9d88630c"
+  },
+  "ict": {
+   "file": "lavoro/imbuto/ict.csv",
+   "sha256": "9604940172cd6f80b52617cf302fcaa7c7002fd06a1162ea93c782c9f8a2fd5c"
+  },
+  "config": {
+   "file": "config/perimetro_via6.yaml",
+   "sha256": "5eae35376bbba17ed31f7e577926ebc46fb18fa2efc437629a35226498d8f85f"
+  }
+ },
+ "proposte_via6_non_ict": 429,
+ "conta": {
+  "esce": 390,
+  "segnale nel testo": 39
+ },
+ "escono_per_periodo_e_strato": [
+  {
+   "periodo": "dal-2024",
+   "strato": "S6-residuo",
+   "cig": 390,
+   "euro_lordi": 2002493673.66
+  }
+ ]
+}

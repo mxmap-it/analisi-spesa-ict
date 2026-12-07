@@ -1,5 +1,5 @@
 {
- "versione": "0.2.0",
+ "versione": "0.3.0",
  "data": "2026-12-07",
  "strumento": "tools/verifiche/imbuto_spostamenti.py",
  "ingressi": {
@@ -30,6 +30,10 @@
   "DC": {
    "file": "esiti/2026-11-20/imbuto/datacenter/datacenter-cig.csv.gz",
    "sha256": "6773f03cd5bb20a2b907ea3f0f818a30199993d178e4fb3cec96b95013e09cc3"
+  },
+  "PER": {
+   "file": "esiti/2026-12-07/imbuto/perimetro-via6/perimetro-cig.csv",
+   "sha256": "7e0eafe9ca2b885d6879db7cc58f0ac88f52120e06f15f627e1dff95f234c7d0"
   },
   "L4": {
    "cartella": "report/metodo/llm/raffinamento-l4/esiti",
@@ -74,6 +78,10 @@
   {
    "livello": "L2",
    "descrizione": "regole sul testo (stampanti, consumabili, cablaggio)"
+  },
+  {
+   "livello": "PER",
+   "descrizione": "regola di perimetro: via 6 «non ICT» + CPV fuori dalla lista bianca + testo senza segnali cloud (config/perimetro_via6.yaml)"
   }
  ],
  "stati": {
@@ -86,8 +94,8 @@
   "incerto-marchio": "incerto: marchio o lotto noto, da attribuire",
   "incerto-s6": "incerto: residuo S6"
  },
- "spostamenti_proposti": 14810,
- "cig_toccati": 14547,
+ "spostamenti_proposti": 15200,
+ "cig_toccati": 14855,
  "cig_non_in_imbuto": 0,
  "cig_non_in_imbuto_esempi": [],
  "prima": [
@@ -296,9 +304,9 @@
     "dal-2024",
     "escluso-non-ict"
    ],
-   "cig": 1628,
-   "euro_lordi": 192677928.05,
-   "euro_netti_tetti": 192677928.05
+   "cig": 1936,
+   "euro_lordi": 2056737231.85,
+   "euro_netti_tetti": 1823773459.06
   },
   {
    "chiave": [
@@ -332,9 +340,9 @@
     "dal-2024",
     "incerto-s6"
    ],
-   "cig": 47329,
-   "euro_lordi": 14707360297.56,
-   "euro_netti_tetti": 10287348217.89
+   "cig": 47021,
+   "euro_lordi": 12843300993.77,
+   "euro_netti_tetti": 8656252686.89
   },
   {
    "chiave": [
@@ -798,6 +806,17 @@
    "chiave": [
     "dal-2024",
     "incerto-s6",
+    "escluso-non-ict",
+    "PER"
+   ],
+   "cig": 308,
+   "euro_lordi": 1864059303.8,
+   "euro_netti_tetti": 1631095531.01
+  },
+  {
+   "chiave": [
+    "dal-2024",
+    "incerto-s6",
     "ict-non-cloud",
     "L2"
    ],
@@ -1206,6 +1225,17 @@
   {
    "chiave": [
     "dal-2024",
+    "PER",
+    "incerto-s6",
+    "escluso-non-ict"
+   ],
+   "cig": 390,
+   "euro_lordi": 2002493673.66,
+   "euro_netti_tetti": 1769529900.87
+  },
+  {
+   "chiave": [
+    "dal-2024",
     "V6R",
     "incerto-s6",
     "cloud-certo"
@@ -1232,7 +1262,14 @@
     "dal-2024",
     "B1:escluso-non-ict vs L2:ict-non-cloud"
    ],
-   "cig": 67
+   "cig": 66
+  },
+  {
+   "chiave": [
+    "dal-2024",
+    "B1:escluso-non-ict vs L2:ict-non-cloud vs PER:escluso-non-ict"
+   ],
+   "cig": 1
   },
   {
    "chiave": [
@@ -1268,6 +1305,16 @@
     "B2:incerto-marchio vs MAN:fuori-misura"
    ],
    "cig": 1
+  },
+  {
+   "chiave": [
+    "dal-2024",
+    "L2:ict-non-cloud vs PER:escluso-non-ict"
+   ],
+   "cig": 44
   }
- ]
+ ],
+ "controllo_livelli_forti_su_PER": {
+  "nessun livello forte": 390
+ }
 }

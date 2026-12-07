@@ -51,33 +51,33 @@
   "definizione_oltre_soglia": "enti con più di 4 richieste nella sequenza attuale (non entrano nei 4 mesi con 30 giorni)"
  },
  "controllo_ricostruzione": {
-  "richieste_programmazione_mensile": 20944,
-  "richieste_ricostruite": 20944,
-  "documenti_programmazione_mensile": 87561,
-  "documenti_ricostruiti": 87561
+  "richieste_programmazione_mensile": 20907,
+  "richieste_ricostruite": 20907,
+  "documenti_programmazione_mensile": 87345,
+  "documenti_ricostruiti": 87345
  },
  "attuale": {
-  "enti": 8053,
-  "richieste": 20944,
-  "documenti": 87561,
-  "cig": 28421,
-  "importo": 19177730516,
+  "enti": 8040,
+  "richieste": 20907,
+  "documenti": 87345,
+  "cig": 28349,
+  "importo": 18755825716,
   "fine": "2031-05-20",
   "mese_finale": 54,
-  "enti_fuori": 475,
-  "richieste_fuori": 1516,
-  "documenti_fuori": 27745,
-  "enti_oltre_soglia": 475,
-  "richieste_enti_oltre_soglia": 3416,
-  "documenti_enti_oltre_soglia": 41919,
-  "importo_enti_oltre_soglia": 16468302583,
+  "enti_fuori": 474,
+  "richieste_fuori": 1510,
+  "documenti_fuori": 27631,
+  "enti_oltre_soglia": 474,
+  "richieste_enti_oltre_soglia": 3406,
+  "documenti_enti_oltre_soglia": 41792,
+  "importo_enti_oltre_soglia": 16045795011,
   "istogramma_richieste_per_ente": {
-   "2": 5628,
-   "3": 1528,
-   "4": 422,
-   "5": 145,
-   "6": 120,
-   "7": 87,
+   "2": 5620,
+   "3": 1523,
+   "4": 423,
+   "5": 147,
+   "6": 118,
+   "7": 86,
    "8": 36,
    "9": 20,
    "10": 22,
@@ -88,8 +88,7 @@
    "15": 2,
    "16": 1,
    "17": 1,
-   "18": 2,
-   "19": 1,
+   "18": 3,
    "20": 1,
    "21": 1,
    "24": 1,
@@ -102,25 +101,25 @@
     "mese": 1,
     "dal": "2027-01-11",
     "al": "2027-02-09",
-    "enti": 8053,
-    "pec": 8053,
-    "documenti": 8053
+    "enti": 8040,
+    "pec": 8040,
+    "documenti": 8040
    },
    {
     "mese": 2,
     "dal": "2027-02-10",
     "al": "2027-03-11",
-    "enti": 8053,
-    "pec": 8053,
-    "documenti": 26705
+    "enti": 8040,
+    "pec": 8040,
+    "documenti": 26661
    },
    {
     "mese": 3,
     "dal": "2027-03-12",
     "al": "2027-04-10",
-    "enti": 2425,
-    "pec": 2425,
-    "documenti": 16119
+    "enti": 2420,
+    "pec": 2420,
+    "documenti": 16059
    },
    {
     "mese": 4,
@@ -128,31 +127,31 @@
     "al": "2027-05-10",
     "enti": 897,
     "pec": 897,
-    "documenti": 8939
+    "documenti": 8954
    },
    {
     "mese": 5,
     "dal": "2027-05-11",
     "al": "2027-06-09",
-    "enti": 475,
-    "pec": 475,
-    "documenti": 6679
+    "enti": 474,
+    "pec": 474,
+    "documenti": 6634
    },
    {
     "mese": 6,
     "dal": "2027-06-10",
     "al": "2027-07-09",
-    "enti": 330,
-    "pec": 330,
-    "documenti": 5427
+    "enti": 327,
+    "pec": 327,
+    "documenti": 5415
    },
    {
     "mese": 7,
     "dal": "2027-07-10",
     "al": "2027-08-08",
-    "enti": 210,
-    "pec": 210,
-    "documenti": 3851
+    "enti": 209,
+    "pec": 209,
+    "documenti": 3833
    },
    {
     "mese": 8,
@@ -160,7 +159,7 @@
     "al": "2027-09-07",
     "enti": 123,
     "pec": 123,
-    "documenti": 2474
+    "documenti": 2468
    },
    {
     "mese": 9,
@@ -168,7 +167,7 @@
     "al": "2027-10-07",
     "enti": 87,
     "pec": 87,
-    "documenti": 1898
+    "documenti": 1895
    },
    {
     "mese": 10,
@@ -176,7 +175,7 @@
     "al": "2027-11-06",
     "enti": 67,
     "pec": 67,
-    "documenti": 1584
+    "documenti": 1581
    },
    {
     "mese": 11,
@@ -192,7 +191,7 @@
     "al": "2028-01-05",
     "enti": 36,
     "pec": 36,
-    "documenti": 807
+    "documenti": 795
    },
    {
     "mese": 13,
@@ -200,7 +199,7 @@
     "al": "2028-02-04",
     "enti": 18,
     "pec": 18,
-    "documenti": 450
+    "documenti": 438
    },
    {
     "mese": 14,
@@ -246,9 +245,9 @@
     "mese": 19,
     "dal": "2028-07-04",
     "al": "2028-08-02",
-    "enti": 7,
-    "pec": 7,
-    "documenti": 183
+    "enti": 6,
+    "pec": 6,
+    "documenti": 180
    },
    {
     "mese": 20,
@@ -533,66 +532,66 @@
   ],
   "per_categoria": {
    "altro": {
-    "enti": 362,
-    "richieste": 1013,
-    "documenti": 7003,
+    "enti": 361,
+    "richieste": 1009,
+    "documenti": 6982,
     "enti_fuori": 22,
-    "richieste_fuori": 145,
-    "documenti_fuori": 3512
+    "richieste_fuori": 143,
+    "documenti_fuori": 3494
    },
    "centrali": {
     "enti": 124,
     "richieste": 648,
-    "documenti": 7013,
+    "documenti": 6986,
     "enti_fuori": 59,
     "richieste_fuori": 228,
-    "documenti_fuori": 4229
+    "documenti_fuori": 4220
    },
    "comuni": {
-    "enti": 5885,
-    "richieste": 14023,
-    "documenti": 36524,
+    "enti": 5879,
+    "richieste": 14006,
+    "documenti": 36461,
     "enti_fuori": 119,
     "richieste_fuori": 239,
-    "documenti_fuori": 3318
+    "documenti_fuori": 3315
    },
    "università e ricerca": {
-    "enti": 721,
-    "richieste": 1629,
-    "documenti": 6459,
+    "enti": 716,
+    "richieste": 1618,
+    "documenti": 6411,
     "enti_fuori": 23,
-    "richieste_fuori": 69,
-    "documenti_fuori": 1536
+    "richieste_fuori": 68,
+    "documenti_fuori": 1512
    },
    "regioni": {
     "enti": 92,
     "richieste": 389,
-    "documenti": 3469,
+    "documenti": 3466,
     "enti_fuori": 26,
     "richieste_fuori": 96,
-    "documenti_fuori": 1682
+    "documenti_fuori": 1679
    },
    "sanità": {
     "enti": 218,
-    "richieste": 1352,
-    "documenti": 15576,
+    "richieste": 1350,
+    "documenti": 15555,
     "enti_fuori": 158,
-    "richieste_fuori": 513,
-    "documenti_fuori": 9384
+    "richieste_fuori": 511,
+    "documenti_fuori": 9339
    },
    "società": {
-    "enti": 651,
-    "richieste": 1890,
-    "documenti": 11517,
-    "enti_fuori": 68,
-    "richieste_fuori": 226,
-    "documenti_fuori": 4084
+    "enti": 650,
+    "richieste": 1887,
+    "documenti": 11484,
+    "enti_fuori": 67,
+    "richieste_fuori": 225,
+    "documenti_fuori": 4072
    }
   },
   "oltre_soglia_per_categoria": {
    "comuni": 119,
    "sanità": 158,
-   "società": 68,
+   "società": 67,
    "università e ricerca": 23,
    "regioni": 26,
    "centrali": 59,
@@ -604,9 +603,9 @@
    "nome": "S0 attuale",
    "descrizione": "prima singola, poi una aggregata ogni 30 giorni, 10 CIG e 5 tipi per richiesta",
    "nota": "",
-   "richieste": 20944,
-   "documenti": 87561,
-   "singole": 8053,
+   "richieste": 20907,
+   "documenti": 87345,
+   "singole": 8040,
    "elenco": 0,
    "miste": 0,
    "max_richieste_ente": 54,
@@ -621,9 +620,9 @@
    "max_documenti_30_giorni_ente": 75,
    "fine": "2031-05-20",
    "mese_finale": 54,
-   "enti_fuori": 475,
-   "richieste_fuori": 1516,
-   "documenti_fuori": 27745,
+   "enti_fuori": 474,
+   "richieste_fuori": 1510,
+   "documenti_fuori": 27631,
    "documenti_rinviati": 0,
    "cig_rinviati": 0,
    "richieste_fase_2": 0,
@@ -634,13 +633,13 @@
     "pec": 600
    },
    "pec_mese": {
-    "1": 8053,
-    "2": 8053,
-    "3": 2425,
+    "1": 8040,
+    "2": 8040,
+    "3": 2420,
     "4": 897,
-    "5": 475,
-    "6": 330,
-    "7": 210,
+    "5": 474,
+    "6": 327,
+    "7": 209,
     "8": 123,
     "9": 87,
     "10": 67,
@@ -652,11 +651,11 @@
    "nome": "S1 (i) aggregazione",
    "descrizione": "enti oltre soglia: più CIG per richiesta per stare in 4 richieste (per campagna o mescolando le campagne, la soluzione con la richiesta più leggera)",
    "nota": "richieste che mescolano campagne: in Accesso Civico Online una richiesta appartiene a una sola campagna (CAM-R03), servirebbe una campagna «mista» per ente",
-   "richieste": 19419,
-   "documenti": 87561,
-   "singole": 8053,
+   "richieste": 19388,
+   "documenti": 87345,
+   "singole": 8040,
    "elenco": 0,
-   "miste": 580,
+   "miste": 582,
    "max_richieste_ente": 5,
    "max_documenti_richiesta": 759,
    "ente_richiesta_piu_pesante": "Trenitalia S.p.A.",
@@ -682,9 +681,9 @@
     "pec": 600
    },
    "pec_mese": {
-    "1": 8053,
-    "2": 8053,
-    "3": 2425,
+    "1": 8040,
+    "2": 8040,
+    "3": 2420,
     "4": 887,
     "5": 1
    }
@@ -693,9 +692,9 @@
    "nome": "S2 (ii) 15 giorni",
    "descrizione": "enti oltre soglia: una richiesta ogni 15 giorni, 10 CIG per richiesta",
    "nota": "",
-   "richieste": 20944,
-   "documenti": 87561,
-   "singole": 8053,
+   "richieste": 20907,
+   "documenti": 87345,
+   "singole": 8040,
    "elenco": 0,
    "miste": 0,
    "max_richieste_ente": 54,
@@ -711,8 +710,8 @@
    "fine": "2029-03-16",
    "mese_finale": 27,
    "enti_fuori": 87,
-   "richieste_fuori": 378,
-   "documenti_fuori": 9314,
+   "richieste_fuori": 377,
+   "documenti_fuori": 9281,
    "documenti_rinviati": 0,
    "cig_rinviati": 0,
    "richieste_fase_2": 0,
@@ -723,16 +722,16 @@
     "pec": 600
    },
    "pec_mese": {
-    "1": 8528,
-    "2": 8528,
-    "3": 2755,
+    "1": 8514,
+    "2": 8514,
+    "3": 2747,
     "4": 755,
     "5": 154,
     "6": 81,
     "7": 32,
     "8": 24,
     "9": 19,
-    "10": 13,
+    "10": 12,
     "11": 9,
     "12": 8
    }
@@ -741,9 +740,9 @@
    "nome": "S2b (ii) 7 giorni",
    "descrizione": "enti oltre soglia: una richiesta ogni 7 giorni (minimo della piattaforma), 10 CIG per richiesta",
    "nota": "",
-   "richieste": 20944,
-   "documenti": 87561,
-   "singole": 8053,
+   "richieste": 20907,
+   "documenti": 87345,
+   "singole": 8040,
    "elenco": 0,
    "miste": 0,
    "max_richieste_ente": 54,
@@ -758,9 +757,9 @@
    "max_documenti_30_giorni_ente": 154,
    "fine": "2028-01-17",
    "mese_finale": 13,
-   "enti_fuori": 7,
-   "richieste_fuori": 68,
-   "documenti_fuori": 1857,
+   "enti_fuori": 6,
+   "richieste_fuori": 67,
+   "documenti_fuori": 1854,
    "documenti_rinviati": 0,
    "cig_rinviati": 0,
    "richieste_fase_2": 0,
@@ -771,11 +770,11 @@
     "pec": 600
    },
    "pec_mese": {
-    "1": 9735,
-    "2": 8546,
-    "3": 2116,
-    "4": 479,
-    "5": 22,
+    "1": 9719,
+    "2": 8529,
+    "3": 2112,
+    "4": 480,
+    "5": 21,
     "6": 14,
     "7": 8,
     "8": 5,
@@ -789,11 +788,11 @@
    "nome": "S3 (i)+(ii)",
    "descrizione": "enti oltre soglia: ogni 15 giorni e più CIG per richiesta per stare in 7 richieste (come S1)",
    "nota": "richieste che mescolano campagne: in Accesso Civico Online una richiesta appartiene a una sola campagna (CAM-R03), servirebbe una campagna «mista» per ente",
-   "richieste": 20653,
-   "documenti": 87561,
-   "singole": 8053,
+   "richieste": 20620,
+   "documenti": 87345,
+   "singole": 8040,
    "elenco": 0,
-   "miste": 545,
+   "miste": 544,
    "max_richieste_ente": 7,
    "max_documenti_richiesta": 303,
    "ente_richiesta_piu_pesante": "Trenitalia S.p.A.",
@@ -819,19 +818,19 @@
     "pec": 600
    },
    "pec_mese": {
-    "1": 8528,
-    "2": 8528,
-    "3": 2866,
-    "4": 731
+    "1": 8514,
+    "2": 8514,
+    "3": 2860,
+    "4": 732
    }
   },
   {
    "nome": "S4 (iii) tetto",
    "descrizione": "enti oltre soglia: nei 4 mesi solo i contratti di importo maggiore che entrano in 3 richieste aggregate da 10 CIG; il resto in una fase 2 (fuori dal vincolo)",
    "nota": "",
-   "richieste": 19428,
-   "documenti": 61926,
-   "singole": 8053,
+   "richieste": 19397,
+   "documenti": 61824,
+   "singole": 8040,
    "elenco": 0,
    "miste": 0,
    "max_richieste_ente": 4,
@@ -846,22 +845,22 @@
    "max_documenti_30_giorni_ente": 75,
    "fine": "2027-04-18",
    "mese_finale": 4,
-   "enti_fuori": 475,
+   "enti_fuori": 474,
    "richieste_fuori": 0,
-   "documenti_fuori": 25635,
-   "documenti_rinviati": 25635,
-   "cig_rinviati": 8405,
-   "richieste_fase_2": 1516,
+   "documenti_fuori": 25521,
+   "documenti_rinviati": 25521,
+   "cig_rinviati": 8367,
+   "richieste_fase_2": 1510,
    "cig_coperti_solo_da_elenco": 0,
-   "importo_oltre_soglia_coperto_in_dettaglio_pct": 71.8,
+   "importo_oltre_soglia_coperto_in_dettaglio_pct": 71.0,
    "giorno_piu_carico": {
     "data": "2027-01-27",
     "pec": 600
    },
    "pec_mese": {
-    "1": 8053,
-    "2": 8053,
-    "3": 2425,
+    "1": 8040,
+    "2": 8040,
+    "3": 2420,
     "4": 897
    }
   },
@@ -869,10 +868,10 @@
    "nome": "S5 (iv) elenco",
    "descrizione": "enti oltre soglia: singola, poi una richiesta «elenco» (3 documenti già esistenti), poi i contratti di importo maggiore in 2 richieste da 10 CIG",
    "nota": "",
-   "richieste": 19428,
-   "documenti": 57515,
-   "singole": 8053,
-   "elenco": 475,
+   "richieste": 19397,
+   "documenti": 57391,
+   "singole": 8040,
+   "elenco": 474,
    "miste": 0,
    "max_richieste_ente": 4,
    "max_documenti_richiesta": 75,
@@ -892,16 +891,16 @@
    "documenti_rinviati": 0,
    "cig_rinviati": 0,
    "richieste_fase_2": 0,
-   "cig_coperti_solo_da_elenco": 10301,
-   "importo_oltre_soglia_coperto_in_dettaglio_pct": 66.5,
+   "cig_coperti_solo_da_elenco": 10269,
+   "importo_oltre_soglia_coperto_in_dettaglio_pct": 65.6,
    "giorno_piu_carico": {
     "data": "2027-01-27",
     "pec": 600
    },
    "pec_mese": {
-    "1": 8053,
-    "2": 8053,
-    "3": 2425,
+    "1": 8040,
+    "2": 8040,
+    "3": 2420,
     "4": 897
    }
   },
@@ -909,9 +908,9 @@
    "nome": "S6 (ii)+(iii) 15 giorni e tetto",
    "descrizione": "enti oltre soglia: ogni 15 giorni, i contratti di importo maggiore in 6 richieste da 10 CIG; il resto in una fase 2",
    "nota": "",
-   "richieste": 20443,
-   "documenti": 76433,
-   "singole": 8053,
+   "richieste": 20407,
+   "documenti": 76256,
+   "singole": 8040,
    "elenco": 0,
    "miste": 0,
    "max_richieste_ente": 7,
@@ -928,10 +927,10 @@
    "mese_finale": 4,
    "enti_fuori": 123,
    "richieste_fuori": 0,
-   "documenti_fuori": 11128,
-   "documenti_rinviati": 11128,
-   "cig_rinviati": 3687,
-   "richieste_fase_2": 501,
+   "documenti_fuori": 11089,
+   "documenti_rinviati": 11089,
+   "cig_rinviati": 3674,
+   "richieste_fase_2": 500,
    "cig_coperti_solo_da_elenco": 0,
    "importo_oltre_soglia_coperto_in_dettaglio_pct": 97.7,
    "giorno_piu_carico": {
@@ -939,9 +938,9 @@
     "pec": 600
    },
    "pec_mese": {
-    "1": 8528,
-    "2": 8528,
-    "3": 2755,
+    "1": 8514,
+    "2": 8514,
+    "3": 2747,
     "4": 632
    }
   },
@@ -949,10 +948,10 @@
    "nome": "S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto",
    "descrizione": "enti oltre soglia: ogni 15 giorni; singola, «elenco», poi i contratti di importo maggiore in 5 richieste da 10 CIG; gli altri CIG solo nell'elenco",
    "nota": "",
-   "richieste": 20708,
-   "documenti": 74606,
-   "singole": 8053,
-   "elenco": 475,
+   "richieste": 20672,
+   "documenti": 74441,
+   "singole": 8040,
+   "elenco": 474,
    "miste": 0,
    "max_richieste_ente": 7,
    "max_documenti_richiesta": 75,
@@ -972,17 +971,17 @@
    "documenti_rinviati": 0,
    "cig_rinviati": 0,
    "richieste_fase_2": 0,
-   "cig_coperti_solo_da_elenco": 4745,
+   "cig_coperti_solo_da_elenco": 4727,
    "importo_oltre_soglia_coperto_in_dettaglio_pct": 96.7,
    "giorno_piu_carico": {
     "data": "2027-01-26",
     "pec": 600
    },
    "pec_mese": {
-    "1": 8528,
-    "2": 8528,
-    "3": 2900,
-    "4": 752
+    "1": 8514,
+    "2": 8514,
+    "3": 2894,
+    "4": 750
    }
   }
  ],
@@ -1662,17 +1661,17 @@
     "ente": "STATO MAGGIORE ESERCITO UFFICIO GENERALE DEL CENTRO DI RESPONSABILITA' AMMINISTRATIVA \"ESERCITO ITALIANO \"",
     "categoria": "altre",
     "campagne": "BD",
-    "cig": 141,
-    "importo": 29818971,
-    "richieste": 19,
-    "documenti": 425,
-    "mese_finale": 19,
+    "cig": 140,
+    "importo": 29813924,
+    "richieste": 18,
+    "documenti": 422,
+    "mese_finale": 18,
     "oltre_soglia": true,
     "esiti": {
      "S0 attuale": {
-      "richieste": 19,
+      "richieste": 18,
       "max_doc": 30,
-      "mese_finale": 19,
+      "mese_finale": 18,
       "doc_rinviati": 0,
       "cig_solo_elenco": 0,
       "cig_rinviati": 0,
@@ -1688,18 +1687,18 @@
       "miste": 1
      },
      "S2 (ii) 15 giorni": {
-      "richieste": 19,
+      "richieste": 18,
       "max_doc": 30,
-      "mese_finale": 10,
+      "mese_finale": 9,
       "doc_rinviati": 0,
       "cig_solo_elenco": 0,
       "cig_rinviati": 0,
       "miste": 0
      },
      "S2b (ii) 7 giorni": {
-      "richieste": 19,
+      "richieste": 18,
       "max_doc": 30,
-      "mese_finale": 5,
+      "mese_finale": 4,
       "doc_rinviati": 0,
       "cig_solo_elenco": 0,
       "cig_rinviati": 0,
@@ -1718,9 +1717,9 @@
       "richieste": 4,
       "max_doc": 30,
       "mese_finale": 4,
-      "doc_rinviati": 359,
+      "doc_rinviati": 356,
       "cig_solo_elenco": 0,
-      "cig_rinviati": 119,
+      "cig_rinviati": 118,
       "miste": 0
      },
      "S5 (iv) elenco": {
@@ -1728,7 +1727,7 @@
       "max_doc": 23,
       "mese_finale": 4,
       "doc_rinviati": 0,
-      "cig_solo_elenco": 129,
+      "cig_solo_elenco": 128,
       "cig_rinviati": 0,
       "miste": 0
      },
@@ -1736,9 +1735,9 @@
       "richieste": 7,
       "max_doc": 30,
       "mese_finale": 4,
-      "doc_rinviati": 295,
+      "doc_rinviati": 292,
       "cig_solo_elenco": 0,
-      "cig_rinviati": 98,
+      "cig_rinviati": 97,
       "miste": 0
      },
      "S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto": {
@@ -1746,7 +1745,7 @@
       "max_doc": 30,
       "mese_finale": 4,
       "doc_rinviati": 0,
-      "cig_solo_elenco": 99,
+      "cig_solo_elenco": 98,
       "cig_rinviati": 0,
       "miste": 0
      }
@@ -2517,10 +2516,10 @@
     "ente": "Universita' degli Studi di Padova",
     "categoria": "istruzione-ricerca",
     "campagne": "BD",
-    "cig": 89,
-    "importo": 9864166,
+    "cig": 87,
+    "importo": 9851585,
     "richieste": 13,
-    "documenti": 270,
+    "documenti": 264,
     "mese_finale": 13,
     "oltre_soglia": true,
     "esiti": {
@@ -2535,7 +2534,7 @@
      },
      "S1 (i) aggregazione": {
       "richieste": 4,
-      "max_doc": 92,
+      "max_doc": 89,
       "mese_finale": 4,
       "doc_rinviati": 0,
       "cig_solo_elenco": 0,
@@ -2573,9 +2572,9 @@
       "richieste": 4,
       "max_doc": 30,
       "mese_finale": 4,
-      "doc_rinviati": 225,
+      "doc_rinviati": 219,
       "cig_solo_elenco": 0,
-      "cig_rinviati": 75,
+      "cig_rinviati": 73,
       "miste": 0
      },
      "S5 (iv) elenco": {
@@ -2583,7 +2582,7 @@
       "max_doc": 30,
       "mese_finale": 4,
       "doc_rinviati": 0,
-      "cig_solo_elenco": 78,
+      "cig_solo_elenco": 76,
       "cig_rinviati": 0,
       "miste": 0
      },
@@ -2591,9 +2590,9 @@
       "richieste": 7,
       "max_doc": 30,
       "mese_finale": 4,
-      "doc_rinviati": 159,
+      "doc_rinviati": 153,
       "cig_solo_elenco": 0,
-      "cig_rinviati": 53,
+      "cig_rinviati": 51,
       "miste": 0
      },
      "S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto": {
@@ -2601,7 +2600,7 @@
       "max_doc": 30,
       "mese_finale": 4,
       "doc_rinviati": 0,
-      "cig_solo_elenco": 63,
+      "cig_solo_elenco": 61,
       "cig_rinviati": 0,
       "miste": 0
      }
@@ -2612,10 +2611,10 @@
     "ente": "Universita' degli Studi di Napoli Federico II",
     "categoria": "istruzione-ricerca",
     "campagne": "BD",
-    "cig": 88,
-    "importo": 12839388,
+    "cig": 86,
+    "importo": 12827128,
     "richieste": 13,
-    "documenti": 265,
+    "documenti": 259,
     "mese_finale": 13,
     "oltre_soglia": true,
     "esiti": {
@@ -2630,7 +2629,7 @@
      },
      "S1 (i) aggregazione": {
       "richieste": 4,
-      "max_doc": 90,
+      "max_doc": 87,
       "mese_finale": 4,
       "doc_rinviati": 0,
       "cig_solo_elenco": 0,
@@ -2668,9 +2667,9 @@
       "richieste": 4,
       "max_doc": 30,
       "mese_finale": 4,
-      "doc_rinviati": 201,
+      "doc_rinviati": 195,
       "cig_solo_elenco": 0,
-      "cig_rinviati": 67,
+      "cig_rinviati": 65,
       "miste": 0
      },
      "S5 (iv) elenco": {
@@ -2678,7 +2677,7 @@
       "max_doc": 30,
       "mese_finale": 4,
       "doc_rinviati": 0,
-      "cig_solo_elenco": 77,
+      "cig_solo_elenco": 75,
       "cig_rinviati": 0,
       "miste": 0
      },
@@ -2686,9 +2685,9 @@
       "richieste": 7,
       "max_doc": 30,
       "mese_finale": 4,
-      "doc_rinviati": 132,
+      "doc_rinviati": 126,
       "cig_solo_elenco": 0,
-      "cig_rinviati": 44,
+      "cig_rinviati": 42,
       "miste": 0
      },
      "S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto": {
@@ -2696,7 +2695,7 @@
       "max_doc": 30,
       "mese_finale": 4,
       "doc_rinviati": 0,
-      "cig_solo_elenco": 54,
+      "cig_solo_elenco": 52,
       "cig_rinviati": 0,
       "miste": 0
      }
@@ -2802,10 +2801,10 @@
     "ente": "RAI - RADIOTELEVISIONE ITALIANA S.P.A.",
     "categoria": "altre",
     "campagne": "BD",
-    "cig": 90,
-    "importo": 31894405,
+    "cig": 88,
+    "importo": 31883624,
     "richieste": 12,
-    "documenti": 270,
+    "documenti": 264,
     "mese_finale": 12,
     "oltre_soglia": true,
     "esiti": {
@@ -2858,9 +2857,9 @@
       "richieste": 4,
       "max_doc": 30,
       "mese_finale": 4,
-      "doc_rinviati": 188,
+      "doc_rinviati": 182,
       "cig_solo_elenco": 0,
-      "cig_rinviati": 63,
+      "cig_rinviati": 61,
       "miste": 0
      },
      "S5 (iv) elenco": {
@@ -2868,7 +2867,7 @@
       "max_doc": 30,
       "mese_finale": 4,
       "doc_rinviati": 0,
-      "cig_solo_elenco": 73,
+      "cig_solo_elenco": 71,
       "cig_rinviati": 0,
       "miste": 0
      },
@@ -2876,9 +2875,9 @@
       "richieste": 7,
       "max_doc": 30,
       "mese_finale": 4,
-      "doc_rinviati": 123,
+      "doc_rinviati": 117,
       "cig_solo_elenco": 0,
-      "cig_rinviati": 41,
+      "cig_rinviati": 39,
       "miste": 0
      },
      "S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto": {
@@ -2886,7 +2885,7 @@
       "max_doc": 30,
       "mese_finale": 4,
       "doc_rinviati": 0,
-      "cig_solo_elenco": 51,
+      "cig_solo_elenco": 49,
       "cig_rinviati": 0,
       "miste": 0
      }
@@ -2897,10 +2896,10 @@
     "ente": "Guardia di Finanza",
     "categoria": "centrali",
     "campagne": "BD",
-    "cig": 87,
-    "importo": 15629040,
+    "cig": 86,
+    "importo": 15623990,
     "richieste": 12,
-    "documenti": 262,
+    "documenti": 259,
     "mese_finale": 12,
     "oltre_soglia": true,
     "esiti": {
@@ -2953,9 +2952,9 @@
       "richieste": 4,
       "max_doc": 30,
       "mese_finale": 4,
-      "doc_rinviati": 219,
+      "doc_rinviati": 216,
       "cig_solo_elenco": 0,
-      "cig_rinviati": 73,
+      "cig_rinviati": 72,
       "miste": 0
      },
      "S5 (iv) elenco": {
@@ -2963,7 +2962,7 @@
       "max_doc": 30,
       "mese_finale": 4,
       "doc_rinviati": 0,
-      "cig_solo_elenco": 74,
+      "cig_solo_elenco": 73,
       "cig_rinviati": 0,
       "miste": 0
      },
@@ -2971,9 +2970,9 @@
       "richieste": 7,
       "max_doc": 30,
       "mese_finale": 4,
-      "doc_rinviati": 150,
+      "doc_rinviati": 147,
       "cig_solo_elenco": 0,
-      "cig_rinviati": 50,
+      "cig_rinviati": 49,
       "miste": 0
      },
      "S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto": {
@@ -2981,7 +2980,7 @@
       "max_doc": 30,
       "mese_finale": 4,
       "doc_rinviati": 0,
-      "cig_solo_elenco": 60,
+      "cig_solo_elenco": 59,
       "cig_rinviati": 0,
       "miste": 0
      }
@@ -3110,10 +3109,10 @@
     "ente": "Rete Ferroviaria Italiana",
     "categoria": "altre",
     "campagne": "CD",
-    "cig": 86,
-    "importo": 106589342,
+    "cig": 85,
+    "importo": 106583942,
     "richieste": 12,
-    "documenti": 259,
+    "documenti": 256,
     "mese_finale": 12,
     "oltre_soglia": true,
     "esiti": {
@@ -3166,9 +3165,9 @@
       "richieste": 4,
       "max_doc": 30,
       "mese_finale": 4,
-      "doc_rinviati": 216,
+      "doc_rinviati": 213,
       "cig_solo_elenco": 0,
-      "cig_rinviati": 72,
+      "cig_rinviati": 71,
       "miste": 0
      },
      "S5 (iv) elenco": {
@@ -3176,7 +3175,7 @@
       "max_doc": 9,
       "mese_finale": 4,
       "doc_rinviati": 0,
-      "cig_solo_elenco": 82,
+      "cig_solo_elenco": 81,
       "cig_rinviati": 0,
       "miste": 0
      },
@@ -3184,9 +3183,9 @@
       "richieste": 7,
       "max_doc": 30,
       "mese_finale": 4,
-      "doc_rinviati": 126,
+      "doc_rinviati": 123,
       "cig_solo_elenco": 0,
-      "cig_rinviati": 42,
+      "cig_rinviati": 41,
       "miste": 0
      },
      "S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto": {
@@ -3194,7 +3193,7 @@
       "max_doc": 30,
       "mese_finale": 4,
       "doc_rinviati": 0,
-      "cig_solo_elenco": 52,
+      "cig_solo_elenco": 51,
       "cig_rinviati": 0,
       "miste": 0
      }
@@ -3348,10 +3347,10 @@
     "ente": "RAI - RADIOTELEVISIONE ITALIANA S.P.A.",
     "categoria": "altre",
     "campagne": "BD",
-    "cig": 90,
-    "importo": 31894405,
+    "cig": 88,
+    "importo": 31883624,
     "richieste": 12,
-    "documenti": 270,
+    "documenti": 264,
     "mese_finale": 12,
     "oltre_soglia": true,
     "esiti": {
@@ -3404,9 +3403,9 @@
       "richieste": 4,
       "max_doc": 30,
       "mese_finale": 4,
-      "doc_rinviati": 188,
+      "doc_rinviati": 182,
       "cig_solo_elenco": 0,
-      "cig_rinviati": 63,
+      "cig_rinviati": 61,
       "miste": 0
      },
      "S5 (iv) elenco": {
@@ -3414,7 +3413,7 @@
       "max_doc": 30,
       "mese_finale": 4,
       "doc_rinviati": 0,
-      "cig_solo_elenco": 73,
+      "cig_solo_elenco": 71,
       "cig_rinviati": 0,
       "miste": 0
      },
@@ -3422,9 +3421,9 @@
       "richieste": 7,
       "max_doc": 30,
       "mese_finale": 4,
-      "doc_rinviati": 123,
+      "doc_rinviati": 117,
       "cig_solo_elenco": 0,
-      "cig_rinviati": 41,
+      "cig_rinviati": 39,
       "miste": 0
      },
      "S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto": {
@@ -3432,7 +3431,7 @@
       "max_doc": 30,
       "mese_finale": 4,
       "doc_rinviati": 0,
-      "cig_solo_elenco": 51,
+      "cig_solo_elenco": 49,
       "cig_rinviati": 0,
       "miste": 0
      }
@@ -4019,17 +4018,17 @@
     "ente": "SOCIETA' METROPOLITANA ACQUE TORINO S.P.A.                       IN ALTERNATIVA SMA TORINO S.P.A. OVVERO SMAT S.P.A.",
     "categoria": "altre",
     "campagne": "BD",
-    "cig": 25,
-    "importo": 9225609,
-    "richieste": 6,
-    "documenti": 75,
-    "mese_finale": 6,
+    "cig": 24,
+    "importo": 9220209,
+    "richieste": 5,
+    "documenti": 72,
+    "mese_finale": 5,
     "oltre_soglia": true,
     "esiti": {
      "S0 attuale": {
-      "richieste": 6,
+      "richieste": 5,
       "max_doc": 30,
-      "mese_finale": 6,
+      "mese_finale": 5,
       "doc_rinviati": 0,
       "cig_solo_elenco": 0,
       "cig_rinviati": 0,
@@ -4037,7 +4036,7 @@
      },
      "S1 (i) aggregazione": {
       "richieste": 4,
-      "max_doc": 27,
+      "max_doc": 24,
       "mese_finale": 4,
       "doc_rinviati": 0,
       "cig_solo_elenco": 0,
@@ -4045,7 +4044,7 @@
       "miste": 1
      },
      "S2 (ii) 15 giorni": {
-      "richieste": 6,
+      "richieste": 5,
       "max_doc": 30,
       "mese_finale": 3,
       "doc_rinviati": 0,
@@ -4054,7 +4053,7 @@
       "miste": 0
      },
      "S2b (ii) 7 giorni": {
-      "richieste": 6,
+      "richieste": 5,
       "max_doc": 30,
       "mese_finale": 2,
       "doc_rinviati": 0,
@@ -4063,9 +4062,9 @@
       "miste": 0
      },
      "S3 (i)+(ii)": {
-      "richieste": 6,
-      "max_doc": 15,
-      "mese_finale": 3,
+      "richieste": 7,
+      "max_doc": 12,
+      "mese_finale": 4,
       "doc_rinviati": 0,
       "cig_solo_elenco": 0,
       "cig_rinviati": 0,
@@ -4075,9 +4074,9 @@
       "richieste": 4,
       "max_doc": 27,
       "mese_finale": 4,
-      "doc_rinviati": 33,
+      "doc_rinviati": 30,
       "cig_solo_elenco": 0,
-      "cig_rinviati": 11,
+      "cig_rinviati": 10,
       "miste": 0
      },
      "S5 (iv) elenco": {
@@ -4085,12 +4084,12 @@
       "max_doc": 8,
       "mese_finale": 4,
       "doc_rinviati": 0,
-      "cig_solo_elenco": 20,
+      "cig_solo_elenco": 19,
       "cig_rinviati": 0,
       "miste": 0
      },
      "S6 (ii)+(iii) 15 giorni e tetto": {
-      "richieste": 6,
+      "richieste": 5,
       "max_doc": 30,
       "mese_finale": 3,
       "doc_rinviati": 0,
@@ -4099,9 +4098,9 @@
       "miste": 0
      },
      "S7 (ii)+(iii)+(iv) 15 giorni, elenco e tetto": {
-      "richieste": 7,
+      "richieste": 6,
       "max_doc": 30,
-      "mese_finale": 4,
+      "mese_finale": 3,
       "doc_rinviati": 0,
       "cig_solo_elenco": 0,
       "cig_rinviati": 0,
@@ -4567,13 +4566,13 @@
    },
    "società quotata": {
     "enti": 19,
-    "voci": 279,
-    "importo": 233873736
+    "voci": 278,
+    "importo": 233867236
    },
    "stazione appaltante di IndicePA senza prova di controllo pubblico": {
     "enti": 38,
-    "voci": 143,
-    "importo": 70315356
+    "voci": 142,
+    "importo": 70309876
    },
    "gestore di pubblici servizi senza prova di controllo pubblico": {
     "enti": 75,
@@ -4582,8 +4581,8 @@
    },
    "partecipazione pubblica di minoranza": {
     "enti": 13,
-    "voci": 58,
-    "importo": 10199667
+    "voci": 57,
+    "importo": 10193667
    },
    "natura giuridica non determinabile": {
     "enti": 10,
@@ -4630,8 +4629,8 @@
     "cf": "97016000586",
     "ente": "ENAV S.P.A.",
     "motivo": "società quotata",
-    "voci": 47,
-    "importo": 36425049,
+    "voci": 46,
+    "importo": 36418549,
     "campagne": "BD"
    },
    {
@@ -4822,8 +4821,8 @@
     "cf": "00237090162",
     "ente": "S.A.C.B.O. S.P.A.",
     "motivo": "partecipazione pubblica di minoranza",
-    "voci": 14,
-    "importo": 1598305,
+    "voci": 13,
+    "importo": 1592305,
     "campagne": "D"
    },
    {
@@ -5255,12 +5254,12 @@
   "dati/inhouse/societa-ict-pa.csv": "b7b6417f88207b658f575d4136e4c2bd8e09599a001881e354c093490096a2c3",
   "dati/accesso-civico/pec-enti.csv": "dde2eb27b2cfa5dc43d56b185bc07da8ede023c858e628aa0b351cecc7e0c899",
   "config/accesso-civico/recapiti-pec.csv": "7d4831f6352919748f439de42d841a71522b23cdeb6143bf9497b6eaf134d28b",
-  "config/ambito_soggettivo.yaml": "dcf9b8189e982f87020f937d4d5dbfe63eca09ac6a1576e881e2379751086e1d",
-  "dati/ambito-soggettivo/enti.csv": "040ac438c89881b39e2f9c36ca12cbc263626b2d975aeee8357193db98e1a36c",
+  "config/ambito_soggettivo.yaml": "4698e16c2be7c51db5e9c11a71b0d5da0ee65b792b88d84a3a69e66191735f3d",
+  "dati/ambito-soggettivo/enti.csv": "86c0973cf95a4fd2a82da6efdbce9df38da9b6785031325111d7c822484a2e8d",
   "archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv": "c3c29c9d982879248e5f8dfa49b5cf6b63f6703e8839245ed017afe2dd278d2b",
   "esiti/2026-11-20/accesso-civico/elenco-mancanti.csv.gz": "d8065b7cbeec120e458db15f72264ace7b708ae5c93ba240627ea85f8400a754",
   "report/metodo/pnrr-contratti-v3.csv": "fdd44ebc425f53395e671cc67c5a934287e8df502e86f6480361de7dacfc1b20",
-  "lavoro/imbuto/stati-finali.csv.gz": "5014261ba76861118dbbc7a70506685ec728bc62c4e7d10c9478f28631e0494d",
+  "lavoro/imbuto/stati-finali.csv.gz": "dc4d1de9690845aee17466f55da36a5ec9ecafdd0acf37dd0587534b950fa07e",
   "lavoro/imbuto/ict.csv": "9604940172cd6f80b52617cf302fcaa7c7002fd06a1162ea93c782c9f8a2fd5c",
   "report/convenzioni/psn-database/documenti-psn.csv": "e6e8705d46bcb44cbe7d5fca206385ec2eca5eba740426d258a05d59dc310bc4",
   "lavoro/pnrr12/residuo.csv": "199d4d39f5fffced6973e9899dedbf39820ca29f44d245c3a5affd5a2d186db9"

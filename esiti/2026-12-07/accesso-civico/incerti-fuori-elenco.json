@@ -1,0 +1,70 @@
+{
+ "formato": "spesaict.incerti-fuori-elenco/1",
+ "versione": "0.1",
+ "data": "2026-12-07",
+ "strumento": "tools/verifiche/incerti_fuori_elenco.py",
+ "regola": "incerti dal 2024, importo lordo >= 40000, assenti dall'elenco (fonti B-residuo-imbuto, C-via6-c1), non PNRR 1.1/1.2",
+ "ingressi": {
+  "lavoro/imbuto/stati-finali.csv.gz": "dc4d1de9690845aee17466f55da36a5ec9ecafdd0acf37dd0587534b950fa07e",
+  "lavoro/imbuto/ict.csv": "9604940172cd6f80b52617cf302fcaa7c7002fd06a1162ea93c782c9f8a2fd5c",
+  "esiti/2026-11-20/accesso-civico/elenco-mancanti.csv.gz": "d8065b7cbeec120e458db15f72264ace7b708ae5c93ba240627ea85f8400a754",
+  "report/metodo/pnrr-contratti-v3.csv": "fdd44ebc425f53395e671cc67c5a934287e8df502e86f6480361de7dacfc1b20",
+  "report/metodo/llm/imbuto-g1g3/verificati.jsonl": "9ddb5487b6ba1af3c855ddc8481dc6a066427dd45d5f934f04b9f2aa9d88630c",
+  "lavoro/residuo-s6/ingresso.csv": "baca581f85f26667922d8b6418a6f8b97e3f8bf70ad2321512fc4c9023fedadc",
+  "esiti/2026-11-20/imbuto/residuo-s6-per-66.csv": "109dfbec3ed39a630786eeef7527590e8b82491ffd5b5afc2cd452e27b6614ac",
+  "lavoro/inhouse/cig-cf.csv.gz": "1056ed9b76fac44cb5bc6ba6806257d22657a6761030cb98cb68e634579bc6a0",
+  "esiti/2026-12-07/imbuto/perimetro-via6/scartati.csv": "df64a3ec2670e4e91cd143706a27e4e43e14a97ca728111df32664f91827771f"
+ },
+ "cig": 1882,
+ "per_motivo": [
+  {
+   "motivo": "via6-senza-esito",
+   "campagna_d": "si",
+   "cig": 457,
+   "euro_lordi": 2151570614.05,
+   "euro_netti": 2050561090.05
+  },
+  {
+   "motivo": "marchio-fuori-convenzioni",
+   "campagna_d": "si",
+   "cig": 915,
+   "euro_lordi": 3414945831.26,
+   "euro_netti": 1119448283.26
+  },
+  {
+   "motivo": "via6-proposta-ict-non-cloud",
+   "campagna_d": "si",
+   "cig": 95,
+   "euro_lordi": 322668850.66,
+   "euro_netti": 322668850.66
+  },
+  {
+   "motivo": "via6-non-ict-non-applicato",
+   "campagna_d": "si",
+   "cig": 29,
+   "euro_lordi": 91407843.81,
+   "euro_netti": 91407843.81
+  },
+  {
+   "motivo": "atto-trovato-da-leggere",
+   "campagna_d": "no",
+   "cig": 328,
+   "euro_lordi": 67292652.9,
+   "euro_netti": 67292652.9
+  },
+  {
+   "motivo": "residuo-dopo-ingresso",
+   "campagna_d": "si",
+   "cig": 54,
+   "euro_lordi": 15315508.48,
+   "euro_netti": 15315508.48
+  },
+  {
+   "motivo": "via6-proposta-cloud",
+   "campagna_d": "si",
+   "cig": 4,
+   "euro_lordi": 5449327.59,
+   "euro_netti": 5449327.59
+  }
+ ]
+}

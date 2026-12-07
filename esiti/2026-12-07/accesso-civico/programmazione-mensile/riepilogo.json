@@ -48,13 +48,13 @@
   "definizione_documento": "un tipo di documento per un contratto (CIG); per A, per un'iniziativa"
  },
  "totale": {
-  "enti": 8053,
-  "richieste": 20944,
-  "documenti": 87561,
-  "singole": 8053,
-  "aggregate": 12891,
-  "richieste_programmazione_precedente": 12891,
-  "documenti_programmazione_precedente": 87561,
+  "enti": 8040,
+  "richieste": 20907,
+  "documenti": 87345,
+  "singole": 8040,
+  "aggregate": 12867,
+  "richieste_programmazione_precedente": 12867,
+  "documenti_programmazione_precedente": 87345,
   "enti_con_primo_giro_singolo_gia_prima": 0,
   "fuori_calendario": 0,
   "primo": "2027-01-11",
@@ -67,12 +67,12 @@
   }
  },
  "istogramma_richieste_per_ente": {
-  "2": 5628,
-  "3": 1528,
-  "4": 422,
-  "5": 145,
-  "6": 120,
-  "7": 87,
+  "2": 5620,
+  "3": 1523,
+  "4": 423,
+  "5": 147,
+  "6": 118,
+  "7": 86,
   "8": 36,
   "9": 20,
   "10": 22,
@@ -83,8 +83,7 @@
   "15": 2,
   "16": 1,
   "17": 1,
-  "18": 2,
-  "19": 1,
+  "18": 3,
   "20": 1,
   "21": 1,
   "24": 1,
@@ -93,9 +92,9 @@
   "54": 1
  },
  "distribuzione": {
-  "enti": 8053,
-  "richieste": 20944,
-  "documenti": 87561,
+  "enti": 8040,
+  "richieste": 20907,
+  "documenti": 87345,
   "per_richieste": {
    "1": {
     "enti": 0,
@@ -103,34 +102,34 @@
     "richieste": 0
    },
    "2": {
-    "enti": 5628,
+    "enti": 5620,
     "pct": 69.9,
-    "richieste": 11256
+    "richieste": 11240
    },
    "3": {
-    "enti": 1528,
-    "pct": 19.0,
-    "richieste": 4584
+    "enti": 1523,
+    "pct": 18.9,
+    "richieste": 4569
    },
    "4": {
-    "enti": 422,
-    "pct": 5.2,
-    "richieste": 1688
+    "enti": 423,
+    "pct": 5.3,
+    "richieste": 1692
    },
    "5": {
-    "enti": 145,
+    "enti": 147,
     "pct": 1.8,
-    "richieste": 725
+    "richieste": 735
    },
    "6-10": {
-    "enti": 285,
+    "enti": 282,
     "pct": 3.5,
-    "richieste": 2017
+    "richieste": 1998
    },
    "11-20": {
     "enti": 40,
     "pct": 0.5,
-    "richieste": 519
+    "richieste": 518
    },
    ">20": {
     "enti": 5,
@@ -145,34 +144,34 @@
     "documenti": 0
    },
    "2-5": {
-    "enti": 4624,
+    "enti": 4616,
     "pct": 57.4,
-    "documenti": 13915
+    "documenti": 13891
    },
    "6-10": {
-    "enti": 2072,
+    "enti": 2070,
     "pct": 25.7,
-    "documenti": 14217
+    "documenti": 14196
    },
    "11-20": {
-    "enti": 614,
+    "enti": 611,
     "pct": 7.6,
-    "documenti": 8846
+    "documenti": 8801
    },
    "21-50": {
-    "enti": 423,
+    "enti": 424,
     "pct": 5.3,
-    "documenti": 13085
+    "documenti": 13101
    },
    "51-100": {
-    "enti": 203,
+    "enti": 202,
     "pct": 2.5,
-    "documenti": 14104
+    "documenti": 14004
    },
    ">100": {
     "enti": 117,
     "pct": 1.5,
-    "documenti": 23394
+    "documenti": 23352
    }
   },
   "percentili_richieste": {
@@ -190,15 +189,15 @@
    "p90": 18,
    "p95": 40,
    "p99": 123,
-   "media": 10.87,
+   "media": 10.86,
    "max": 1519
   }
  },
  "per_categoria": {
   "comuni": {
-   "enti": 5885,
-   "richieste": 14023,
-   "documenti": 36524,
+   "enti": 5879,
+   "richieste": 14006,
+   "documenti": 36461,
    "per_richieste": {
     "1": {
      "enti": 0,
@@ -206,14 +205,14 @@
      "richieste": 0
     },
     "2": {
-     "enti": 4260,
+     "enti": 4259,
      "pct": 72.4,
-     "richieste": 8520
+     "richieste": 8518
     },
     "3": {
-     "enti": 1236,
-     "pct": 21.0,
-     "richieste": 3708
+     "enti": 1231,
+     "pct": 20.9,
+     "richieste": 3693
     },
     "4": {
      "enti": 270,
@@ -248,24 +247,24 @@
      "documenti": 0
     },
     "2-5": {
-     "enti": 3587,
+     "enti": 3586,
      "pct": 61.0,
-     "documenti": 10782
+     "documenti": 10779
     },
     "6-10": {
-     "enti": 1687,
+     "enti": 1685,
      "pct": 28.7,
-     "documenti": 11528
+     "documenti": 11513
     },
     "11-20": {
-     "enti": 410,
-     "pct": 7.0,
-     "documenti": 5824
+     "enti": 407,
+     "pct": 6.9,
+     "documenti": 5782
     },
     "21-50": {
      "enti": 162,
      "pct": 2.8,
-     "documenti": 4772
+     "documenti": 4769
     },
     "51-100": {
      "enti": 29,
@@ -293,14 +292,14 @@
     "p90": 12,
     "p95": 16,
     "p99": 42,
-    "media": 6.21,
+    "media": 6.2,
     "max": 327
    }
   },
   "sanità": {
    "enti": 218,
-   "richieste": 1352,
-   "documenti": 15576,
+   "richieste": 1350,
+   "documenti": 15555,
    "per_richieste": {
     "1": {
      "enti": 0,
@@ -323,14 +322,14 @@
      "richieste": 136
     },
     "5": {
-     "enti": 34,
-     "pct": 15.6,
-     "richieste": 170
+     "enti": 35,
+     "pct": 16.1,
+     "richieste": 175
     },
     "6-10": {
-     "enti": 115,
-     "pct": 52.8,
-     "richieste": 819
+     "enti": 114,
+     "pct": 52.3,
+     "richieste": 812
     },
     "11-20": {
      "enti": 6,
@@ -367,17 +366,17 @@
     "21-50": {
      "enti": 60,
      "pct": 27.5,
-     "documenti": 2079
+     "documenti": 2076
     },
     "51-100": {
      "enti": 100,
      "pct": 45.9,
-     "documenti": 7061
+     "documenti": 7046
     },
     ">100": {
      "enti": 31,
      "pct": 14.2,
-     "documenti": 6102
+     "documenti": 6099
     }
    },
    "percentili_richieste": {
@@ -386,7 +385,7 @@
     "p90": 9,
     "p95": 10,
     "p99": 24,
-    "media": 6.2,
+    "media": 6.19,
     "max": 29
    },
    "percentili_documenti": {
@@ -395,14 +394,14 @@
     "p90": 111,
     "p95": 154,
     "p99": 575,
-    "media": 71.45,
+    "media": 71.35,
     "max": 709
    }
   },
   "regioni": {
    "enti": 92,
    "richieste": 389,
-   "documenti": 3469,
+   "documenti": 3466,
    "per_richieste": {
     "1": {
      "enti": 0,
@@ -464,7 +463,7 @@
     "11-20": {
      "enti": 22,
      "pct": 23.9,
-     "documenti": 337
+     "documenti": 334
     },
     "21-50": {
      "enti": 22,
@@ -497,14 +496,14 @@
     "p90": 124,
     "p95": 175,
     "p99": 209,
-    "media": 37.71,
+    "media": 37.67,
     "max": 209
    }
   },
   "centrali": {
    "enti": 124,
    "richieste": 648,
-   "documenti": 7013,
+   "documenti": 6986,
    "per_richieste": {
     "1": {
      "enti": 0,
@@ -569,19 +568,19 @@
      "documenti": 256
     },
     "21-50": {
-     "enti": 32,
-     "pct": 25.8,
-     "documenti": 1091
+     "enti": 33,
+     "pct": 26.6,
+     "documenti": 1140
     },
     "51-100": {
-     "enti": 21,
-     "pct": 16.9,
-     "documenti": 1498
+     "enti": 20,
+     "pct": 16.1,
+     "documenti": 1425
     },
     ">100": {
      "enti": 19,
      "pct": 15.3,
-     "documenti": 3993
+     "documenti": 3990
     }
    },
    "percentili_richieste": {
@@ -599,14 +598,14 @@
     "p90": 152,
     "p95": 215,
     "p99": 445,
-    "media": 56.56,
+    "media": 56.34,
     "max": 536
    }
   },
   "università e ricerca": {
-   "enti": 721,
-   "richieste": 1629,
-   "documenti": 6459,
+   "enti": 716,
+   "richieste": 1618,
+   "documenti": 6411,
    "per_richieste": {
     "1": {
      "enti": 0,
@@ -614,9 +613,9 @@
      "richieste": 0
     },
     "2": {
-     "enti": 639,
-     "pct": 88.6,
-     "richieste": 1278
+     "enti": 634,
+     "pct": 88.5,
+     "richieste": 1268
     },
     "3": {
      "enti": 46,
@@ -629,14 +628,14 @@
      "richieste": 52
     },
     "5": {
-     "enti": 7,
-     "pct": 1.0,
-     "richieste": 35
+     "enti": 8,
+     "pct": 1.1,
+     "richieste": 40
     },
     "6-10": {
-     "enti": 14,
-     "pct": 1.9,
-     "richieste": 100
+     "enti": 13,
+     "pct": 1.8,
+     "richieste": 94
     },
     "11-20": {
      "enti": 2,
@@ -656,9 +655,9 @@
      "documenti": 0
     },
     "2-5": {
-     "enti": 580,
-     "pct": 80.4,
-     "documenti": 1741
+     "enti": 575,
+     "pct": 80.3,
+     "documenti": 1726
     },
     "6-10": {
      "enti": 74,
@@ -673,24 +672,24 @@
     "21-50": {
      "enti": 25,
      "pct": 3.5,
-     "documenti": 831
+     "documenti": 828
     },
     "51-100": {
      "enti": 15,
      "pct": 2.1,
-     "documenti": 1094
+     "documenti": 1085
     },
     ">100": {
      "enti": 14,
-     "pct": 1.9,
-     "documenti": 2125
+     "pct": 2.0,
+     "documenti": 2104
     }
    },
    "percentili_richieste": {
     "p50": 2,
     "p75": 2,
     "p90": 3,
-    "p95": 3,
+    "p95": 4,
     "p99": 7,
     "media": 2.26,
     "max": 13
@@ -701,14 +700,14 @@
     "p90": 9,
     "p95": 42,
     "p99": 126,
-    "media": 8.96,
-    "max": 270
+    "media": 8.95,
+    "max": 264
    }
   },
   "società": {
-   "enti": 651,
-   "richieste": 1890,
-   "documenti": 11517,
+   "enti": 650,
+   "richieste": 1887,
+   "documenti": 11484,
    "per_richieste": {
     "1": {
      "enti": 0,
@@ -716,24 +715,24 @@
      "richieste": 0
     },
     "2": {
-     "enti": 408,
-     "pct": 62.7,
-     "richieste": 816
+     "enti": 407,
+     "pct": 62.6,
+     "richieste": 814
     },
     "3": {
      "enti": 124,
-     "pct": 19.0,
+     "pct": 19.1,
      "richieste": 372
     },
     "4": {
-     "enti": 51,
-     "pct": 7.8,
-     "richieste": 204
+     "enti": 52,
+     "pct": 8.0,
+     "richieste": 208
     },
     "5": {
-     "enti": 19,
-     "pct": 2.9,
-     "richieste": 95
+     "enti": 18,
+     "pct": 2.8,
+     "richieste": 90
     },
     "6-10": {
      "enti": 39,
@@ -758,14 +757,14 @@
      "documenti": 0
     },
     "2-5": {
-     "enti": 238,
-     "pct": 36.6,
-     "documenti": 720
+     "enti": 237,
+     "pct": 36.5,
+     "documenti": 717
     },
     "6-10": {
      "enti": 195,
      "pct": 30.0,
-     "documenti": 1362
+     "documenti": 1356
     },
     "11-20": {
      "enti": 85,
@@ -775,7 +774,7 @@
     "21-50": {
      "enti": 85,
      "pct": 13.1,
-     "documenti": 2508
+     "documenti": 2484
     },
     "51-100": {
      "enti": 28,
@@ -803,14 +802,14 @@
     "p90": 38,
     "p95": 65,
     "p99": 209,
-    "media": 17.69,
+    "media": 17.67,
     "max": 399
    }
   },
   "altro": {
-   "enti": 362,
-   "richieste": 1013,
-   "documenti": 7003,
+   "enti": 361,
+   "richieste": 1009,
+   "documenti": 6982,
    "per_richieste": {
     "1": {
      "enti": 0,
@@ -818,9 +817,9 @@
      "richieste": 0
     },
     "2": {
-     "enti": 260,
-     "pct": 71.8,
-     "richieste": 520
+     "enti": 259,
+     "pct": 71.7,
+     "richieste": 518
     },
     "3": {
      "enti": 60,
@@ -833,19 +832,19 @@
      "richieste": 80
     },
     "5": {
-     "enti": 5,
-     "pct": 1.4,
-     "richieste": 25
+     "enti": 6,
+     "pct": 1.7,
+     "richieste": 30
     },
     "6-10": {
-     "enti": 10,
-     "pct": 2.8,
-     "richieste": 75
+     "enti": 9,
+     "pct": 2.5,
+     "richieste": 69
     },
     "11-20": {
      "enti": 6,
      "pct": 1.7,
-     "richieste": 79
+     "richieste": 78
     },
     ">20": {
      "enti": 1,
@@ -860,9 +859,9 @@
      "documenti": 0
     },
     "2-5": {
-     "enti": 177,
-     "pct": 48.9,
-     "documenti": 540
+     "enti": 176,
+     "pct": 48.8,
+     "documenti": 537
     },
     "6-10": {
      "enti": 85,
@@ -882,12 +881,12 @@
     "51-100": {
      "enti": 5,
      "pct": 1.4,
-     "documenti": 366
+     "documenti": 363
     },
     ">100": {
      "enti": 11,
      "pct": 3.0,
-     "documenti": 3730
+     "documenti": 3715
     }
    },
    "percentili_richieste": {
@@ -904,8 +903,8 @@
     "p75": 12,
     "p90": 27,
     "p95": 39,
-    "p99": 259,
-    "media": 19.35,
+    "p99": 256,
+    "media": 19.34,
     "max": 1519
    }
   }
@@ -1251,44 +1250,44 @@
    "richieste_precedenti": 1002
   },
   "cmp-ict-d-contratti-incerti": {
-   "enti": 4855,
-   "richieste": 11309,
-   "documenti": 59031,
+   "enti": 4839,
+   "richieste": 11269,
+   "documenti": 58815,
    "per_richieste": {
     "1": {
-     "enti": 246,
+     "enti": 247,
      "pct": 5.1,
-     "richieste": 246
+     "richieste": 247
     },
     "2": {
-     "enti": 3433,
-     "pct": 70.7,
-     "richieste": 6866
+     "enti": 3418,
+     "pct": 70.6,
+     "richieste": 6836
     },
     "3": {
-     "enti": 891,
+     "enti": 892,
      "pct": 18.4,
-     "richieste": 2673
+     "richieste": 2676
     },
     "4": {
-     "enti": 167,
+     "enti": 164,
      "pct": 3.4,
-     "richieste": 668
+     "richieste": 656
     },
     "5": {
-     "enti": 61,
+     "enti": 62,
      "pct": 1.3,
-     "richieste": 305
+     "richieste": 310
     },
     "6-10": {
-     "enti": 45,
+     "enti": 44,
      "pct": 0.9,
-     "richieste": 324
+     "richieste": 318
     },
     "11-20": {
      "enti": 9,
      "pct": 0.2,
-     "richieste": 129
+     "richieste": 128
     },
     ">20": {
      "enti": 3,
@@ -1303,34 +1302,34 @@
      "documenti": 0
     },
     "2-5": {
-     "enti": 2570,
+     "enti": 2558,
      "pct": 52.9,
-     "documenti": 7710
+     "documenti": 7674
     },
     "6-10": {
-     "enti": 1257,
+     "enti": 1255,
      "pct": 25.9,
-     "documenti": 8700
+     "documenti": 8676
     },
     "11-20": {
-     "enti": 428,
+     "enti": 427,
      "pct": 8.8,
-     "documenti": 6138
+     "documenti": 6114
     },
     "21-50": {
-     "enti": 396,
+     "enti": 397,
      "pct": 8.2,
-     "documenti": 12210
+     "documenti": 12255
     },
     "51-100": {
-     "enti": 129,
-     "pct": 2.7,
-     "documenti": 8982
+     "enti": 127,
+     "pct": 2.6,
+     "documenti": 8844
     },
     ">100": {
      "enti": 75,
      "pct": 1.5,
-     "documenti": 15291
+     "documenti": 15252
     }
    },
    "percentili_richieste": {
@@ -1348,12 +1347,12 @@
     "p90": 24,
     "p95": 45,
     "p99": 117,
-    "media": 12.16,
+    "media": 12.15,
     "max": 1515
    },
    "lettera": "D",
-   "singole": 4069,
-   "aggregate": 7240,
+   "singole": 4053,
+   "aggregate": 7216,
    "prima": "2027-01-11",
    "ultima": "2031-05-20",
    "ultima_mese": 54,
@@ -1361,22 +1360,22 @@
     "minimo": "2028-01-15",
     "prudente": "2030-06-11"
    },
-   "richieste_precedenti": 7240
+   "richieste_precedenti": 7216
   },
   "cmp-ict-e-pnrr-residuo": {
    "enti": 4102,
-   "richieste": 7231,
+   "richieste": 7234,
    "documenti": 15531,
    "per_richieste": {
     "1": {
-     "enti": 983,
-     "pct": 24.0,
-     "richieste": 983
+     "enti": 980,
+     "pct": 23.9,
+     "richieste": 980
     },
     "2": {
-     "enti": 3115,
-     "pct": 75.9,
-     "richieste": 6230
+     "enti": 3118,
+     "pct": 76.0,
+     "richieste": 6236
     },
     "3": {
      "enti": 2,
@@ -1465,7 +1464,7 @@
     "max": 216
    },
    "lettera": "E",
-   "singole": 3112,
+   "singole": 3115,
    "aggregate": 4119,
    "prima": "2027-01-12",
    "ultima": "2029-04-30",
@@ -1481,42 +1480,42 @@
   "A": 17,
   "C": 494,
   "B": 361,
-  "D": 4069,
-  "E": 3112
+  "D": 4053,
+  "E": 3115
  },
  "per_mese": [
   {
    "mese": 1,
    "dal": "2027-01-11",
    "al": "2027-02-09",
-   "enti": 8053,
-   "pec": 8053,
-   "documenti": 8053,
-   "singole": 8053,
+   "enti": 8040,
+   "pec": 8040,
+   "documenti": 8040,
+   "singole": 8040,
    "aggregate": 0,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 2,
    "dal": "2027-02-10",
    "al": "2027-03-11",
-   "enti": 8053,
-   "pec": 8053,
-   "documenti": 26705,
+   "enti": 8040,
+   "pec": 8040,
+   "documenti": 26661,
    "singole": 0,
-   "aggregate": 8053,
-   "prime_richieste_cumulate": 8053
+   "aggregate": 8040,
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 3,
    "dal": "2027-03-12",
    "al": "2027-04-10",
-   "enti": 2425,
-   "pec": 2425,
-   "documenti": 16119,
+   "enti": 2420,
+   "pec": 2420,
+   "documenti": 16059,
    "singole": 0,
-   "aggregate": 2425,
-   "prime_richieste_cumulate": 8053
+   "aggregate": 2420,
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 4,
@@ -1524,43 +1523,43 @@
    "al": "2027-05-10",
    "enti": 897,
    "pec": 897,
-   "documenti": 8939,
+   "documenti": 8954,
    "singole": 0,
    "aggregate": 897,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 5,
    "dal": "2027-05-11",
    "al": "2027-06-09",
-   "enti": 475,
-   "pec": 475,
-   "documenti": 6679,
+   "enti": 474,
+   "pec": 474,
+   "documenti": 6634,
    "singole": 0,
-   "aggregate": 475,
-   "prime_richieste_cumulate": 8053
+   "aggregate": 474,
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 6,
    "dal": "2027-06-10",
    "al": "2027-07-09",
-   "enti": 330,
-   "pec": 330,
-   "documenti": 5427,
+   "enti": 327,
+   "pec": 327,
+   "documenti": 5415,
    "singole": 0,
-   "aggregate": 330,
-   "prime_richieste_cumulate": 8053
+   "aggregate": 327,
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 7,
    "dal": "2027-07-10",
    "al": "2027-08-08",
-   "enti": 210,
-   "pec": 210,
-   "documenti": 3851,
+   "enti": 209,
+   "pec": 209,
+   "documenti": 3833,
    "singole": 0,
-   "aggregate": 210,
-   "prime_richieste_cumulate": 8053
+   "aggregate": 209,
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 8,
@@ -1568,10 +1567,10 @@
    "al": "2027-09-07",
    "enti": 123,
    "pec": 123,
-   "documenti": 2474,
+   "documenti": 2468,
    "singole": 0,
    "aggregate": 123,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 9,
@@ -1579,10 +1578,10 @@
    "al": "2027-10-07",
    "enti": 87,
    "pec": 87,
-   "documenti": 1898,
+   "documenti": 1895,
    "singole": 0,
    "aggregate": 87,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 10,
@@ -1590,10 +1589,10 @@
    "al": "2027-11-06",
    "enti": 67,
    "pec": 67,
-   "documenti": 1584,
+   "documenti": 1581,
    "singole": 0,
    "aggregate": 67,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 11,
@@ -1604,7 +1603,7 @@
    "documenti": 1152,
    "singole": 0,
    "aggregate": 45,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 12,
@@ -1612,10 +1611,10 @@
    "al": "2028-01-05",
    "enti": 36,
    "pec": 36,
-   "documenti": 807,
+   "documenti": 795,
    "singole": 0,
    "aggregate": 36,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 13,
@@ -1623,10 +1622,10 @@
    "al": "2028-02-04",
    "enti": 18,
    "pec": 18,
-   "documenti": 450,
+   "documenti": 438,
    "singole": 0,
    "aggregate": 18,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 14,
@@ -1637,7 +1636,7 @@
    "documenti": 381,
    "singole": 0,
    "aggregate": 14,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 15,
@@ -1648,7 +1647,7 @@
    "documenti": 348,
    "singole": 0,
    "aggregate": 13,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 16,
@@ -1659,7 +1658,7 @@
    "documenti": 309,
    "singole": 0,
    "aggregate": 11,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 17,
@@ -1670,7 +1669,7 @@
    "documenti": 282,
    "singole": 0,
    "aggregate": 10,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 18,
@@ -1681,18 +1680,18 @@
    "documenti": 246,
    "singole": 0,
    "aggregate": 9,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 19,
    "dal": "2028-07-04",
    "al": "2028-08-02",
-   "enti": 7,
-   "pec": 7,
-   "documenti": 183,
+   "enti": 6,
+   "pec": 6,
+   "documenti": 180,
    "singole": 0,
-   "aggregate": 7,
-   "prime_richieste_cumulate": 8053
+   "aggregate": 6,
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 20,
@@ -1703,7 +1702,7 @@
    "documenti": 144,
    "singole": 0,
    "aggregate": 6,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 21,
@@ -1714,7 +1713,7 @@
    "documenti": 144,
    "singole": 0,
    "aggregate": 5,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 22,
@@ -1725,7 +1724,7 @@
    "documenti": 120,
    "singole": 0,
    "aggregate": 4,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 23,
@@ -1736,7 +1735,7 @@
    "documenti": 120,
    "singole": 0,
    "aggregate": 4,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 24,
@@ -1747,7 +1746,7 @@
    "documenti": 114,
    "singole": 0,
    "aggregate": 4,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 25,
@@ -1758,7 +1757,7 @@
    "documenti": 90,
    "singole": 0,
    "aggregate": 3,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 26,
@@ -1769,7 +1768,7 @@
    "documenti": 78,
    "singole": 0,
    "aggregate": 3,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 27,
@@ -1780,7 +1779,7 @@
    "documenti": 60,
    "singole": 0,
    "aggregate": 3,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 28,
@@ -1791,7 +1790,7 @@
    "documenti": 33,
    "singole": 0,
    "aggregate": 2,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 29,
@@ -1802,7 +1801,7 @@
    "documenti": 33,
    "singole": 0,
    "aggregate": 2,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 30,
@@ -1813,7 +1812,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 31,
@@ -1824,7 +1823,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 32,
@@ -1835,7 +1834,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 33,
@@ -1846,7 +1845,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 34,
@@ -1857,7 +1856,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 35,
@@ -1868,7 +1867,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 36,
@@ -1879,7 +1878,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 37,
@@ -1890,7 +1889,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 38,
@@ -1901,7 +1900,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 39,
@@ -1912,7 +1911,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 40,
@@ -1923,7 +1922,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 41,
@@ -1934,7 +1933,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 42,
@@ -1945,7 +1944,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 43,
@@ -1956,7 +1955,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 44,
@@ -1967,7 +1966,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 45,
@@ -1978,7 +1977,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 46,
@@ -1989,7 +1988,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 47,
@@ -2000,7 +1999,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 48,
@@ -2011,7 +2010,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 49,
@@ -2022,7 +2021,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 50,
@@ -2033,7 +2032,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 51,
@@ -2044,7 +2043,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 52,
@@ -2055,7 +2054,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 53,
@@ -2066,7 +2065,7 @@
    "documenti": 30,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   },
   {
    "mese": 54,
@@ -2077,15 +2076,15 @@
    "documenti": 18,
    "singole": 0,
    "aggregate": 1,
-   "prime_richieste_cumulate": 8053
+   "prime_richieste_cumulate": 8040
   }
  ],
  "caselle": {
   "giorni_di_invio_mese_1": 30,
-  "prime_richieste": 8053,
+  "prime_richieste": 8040,
   "caselle_senza_rampa": 2,
   "caselle_con_rampa": 2,
-  "max_prime_nel_mese_1_con_rampa": 8053,
+  "max_prime_nel_mese_1_con_rampa": 8040,
   "nota": "con la rampa 50/200/500 per campagna di Accesso Civico Online"
  },
  "tetto_giorno_casella": 200,
@@ -2116,8 +2115,8 @@
    },
    "capacita_iniziale_totale": 100,
    "pec_prima_settimana": 1182,
-   "pec_mese_1": 8053,
-   "prime_nel_mese_1": 8053,
+   "pec_mese_1": 8040,
+   "prime_nel_mese_1": 8040,
    "mese_in_cui_partono_tutte_le_prime": 1,
    "ultima_prima": "2027-02-04",
    "fine": "2031-05-20",
@@ -2142,8 +2141,8 @@
    "taratura": null,
    "capacita_iniziale_totale": 400,
    "pec_prima_settimana": 1417,
-   "pec_mese_1": 8053,
-   "prime_nel_mese_1": 8053,
+   "pec_mese_1": 8040,
+   "prime_nel_mese_1": 8040,
    "mese_in_cui_partono_tutte_le_prime": 1,
    "ultima_prima": "2027-02-03",
    "fine": "2031-05-20",
@@ -2172,8 +2171,8 @@
    },
    "capacita_iniziale_totale": 150,
    "pec_prima_settimana": 1339,
-   "pec_mese_1": 8053,
-   "prime_nel_mese_1": 8053,
+   "pec_mese_1": 8040,
+   "prime_nel_mese_1": 8040,
    "mese_in_cui_partono_tutte_le_prime": 1,
    "ultima_prima": "2027-02-01",
    "fine": "2031-05-20",
@@ -2198,8 +2197,8 @@
    "taratura": null,
    "capacita_iniziale_totale": 600,
    "pec_prima_settimana": 1417,
-   "pec_mese_1": 8053,
-   "prime_nel_mese_1": 8053,
+   "pec_mese_1": 8040,
+   "prime_nel_mese_1": 8040,
    "mese_in_cui_partono_tutte_le_prime": 1,
    "ultima_prima": "2027-01-31",
    "fine": "2031-05-20",
@@ -2228,8 +2227,8 @@
    },
    "capacita_iniziale_totale": 250,
    "pec_prima_settimana": 1417,
-   "pec_mese_1": 8053,
-   "prime_nel_mese_1": 8053,
+   "pec_mese_1": 8040,
+   "prime_nel_mese_1": 8040,
    "mese_in_cui_partono_tutte_le_prime": 1,
    "ultima_prima": "2027-01-29",
    "fine": "2031-05-20",
@@ -2254,8 +2253,8 @@
    "taratura": null,
    "capacita_iniziale_totale": 1000,
    "pec_prima_settimana": 1417,
-   "pec_mese_1": 8053,
-   "prime_nel_mese_1": 8053,
+   "pec_mese_1": 8040,
+   "prime_nel_mese_1": 8040,
    "mese_in_cui_partono_tutte_le_prime": 1,
    "ultima_prima": "2027-01-29",
    "fine": "2031-05-20",
@@ -2280,8 +2279,8 @@
    "taratura": null,
    "capacita_iniziale_totale": 3000,
    "pec_prima_settimana": 1417,
-   "pec_mese_1": 8053,
-   "prime_nel_mese_1": 8053,
+   "pec_mese_1": 8040,
+   "prime_nel_mese_1": 8040,
    "mese_in_cui_partono_tutte_le_prime": 1,
    "ultima_prima": "2027-01-29",
    "fine": "2031-05-20",
@@ -2354,11 +2353,11 @@
    "ente": "STATO MAGGIORE ESERCITO UFFICIO GENERALE DEL CENTRO DI RESPONSABILITA' AMMINISTRATIVA \"ESERCITO ITALIANO \"",
    "categoria": "altre",
    "campagne": "BD",
-   "richieste": 19,
-   "documenti": 425,
-   "mesi": 19,
+   "richieste": 18,
+   "documenti": 422,
+   "mesi": 18,
    "prima": "2027-01-11",
-   "ultima": "2028-07-04"
+   "ultima": "2028-06-04"
   },
   {
    "ente": "Lepida Scpa",
@@ -2445,7 +2444,7 @@
    "categoria": "istruzione-ricerca",
    "campagne": "BD",
    "richieste": 13,
-   "documenti": 270,
+   "documenti": 264,
    "mesi": 13,
    "prima": "2027-01-11",
    "ultima": "2028-01-06"
@@ -2455,7 +2454,7 @@
    "categoria": "istruzione-ricerca",
    "campagne": "BD",
    "richieste": 13,
-   "documenti": 265,
+   "documenti": 259,
    "mesi": 13,
    "prima": "2027-01-11",
    "ultima": "2028-01-06"
@@ -2475,7 +2474,7 @@
    "categoria": "altre",
    "campagne": "BD",
    "richieste": 12,
-   "documenti": 270,
+   "documenti": 264,
    "mesi": 12,
    "prima": "2027-01-11",
    "ultima": "2027-12-07"
@@ -2485,7 +2484,7 @@
    "categoria": "centrali",
    "campagne": "BD",
    "richieste": 12,
-   "documenti": 262,
+   "documenti": 259,
    "mesi": 12,
    "prima": "2027-01-11",
    "ultima": "2027-12-07"
@@ -2504,12 +2503,12 @@
   "dati/inhouse/societa-ict-pa.csv": "b7b6417f88207b658f575d4136e4c2bd8e09599a001881e354c093490096a2c3",
   "dati/accesso-civico/pec-enti.csv": "dde2eb27b2cfa5dc43d56b185bc07da8ede023c858e628aa0b351cecc7e0c899",
   "config/accesso-civico/recapiti-pec.csv": "7d4831f6352919748f439de42d841a71522b23cdeb6143bf9497b6eaf134d28b",
-  "config/ambito_soggettivo.yaml": "dcf9b8189e982f87020f937d4d5dbfe63eca09ac6a1576e881e2379751086e1d",
-  "dati/ambito-soggettivo/enti.csv": "040ac438c89881b39e2f9c36ca12cbc263626b2d975aeee8357193db98e1a36c",
+  "config/ambito_soggettivo.yaml": "4698e16c2be7c51db5e9c11a71b0d5da0ee65b792b88d84a3a69e66191735f3d",
+  "dati/ambito-soggettivo/enti.csv": "86c0973cf95a4fd2a82da6efdbce9df38da9b6785031325111d7c822484a2e8d",
   "archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv": "c3c29c9d982879248e5f8dfa49b5cf6b63f6703e8839245ed017afe2dd278d2b",
   "esiti/2026-11-20/accesso-civico/elenco-mancanti.csv.gz": "d8065b7cbeec120e458db15f72264ace7b708ae5c93ba240627ea85f8400a754",
   "report/metodo/pnrr-contratti-v3.csv": "fdd44ebc425f53395e671cc67c5a934287e8df502e86f6480361de7dacfc1b20",
-  "lavoro/imbuto/stati-finali.csv.gz": "5014261ba76861118dbbc7a70506685ec728bc62c4e7d10c9478f28631e0494d",
+  "lavoro/imbuto/stati-finali.csv.gz": "dc4d1de9690845aee17466f55da36a5ec9ecafdd0acf37dd0587534b950fa07e",
   "lavoro/imbuto/ict.csv": "9604940172cd6f80b52617cf302fcaa7c7002fd06a1162ea93c782c9f8a2fd5c",
   "report/convenzioni/psn-database/documenti-psn.csv": "e6e8705d46bcb44cbe7d5fca206385ec2eca5eba740426d258a05d59dc310bc4",
   "lavoro/pnrr12/residuo.csv": "199d4d39f5fffced6973e9899dedbf39820ca29f44d245c3a5affd5a2d186db9"

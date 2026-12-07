@@ -1,7 +1,7 @@
 {
  "strumento": "tools/verifiche/ambito_soggettivo.py 0.4",
  "data": "2026-12-07",
- "regole": "config/ambito_soggettivo.yaml 0.6 (proposta)",
+ "regole": "config/ambito_soggettivo.yaml 0.7 (proposta)",
  "enti": 408,
  "per_esito": {
   "includere": {
@@ -11,8 +11,8 @@
   },
   "escludere": {
    "enti": 43,
-   "cig": 353,
-   "importo": 381114060
+   "cig": 351,
+   "importo": 381101560
   },
   "includere-ente-di-appartenenza": {
    "enti": 9,
@@ -21,8 +21,8 @@
   },
   "incerto": {
    "enti": 203,
-   "cig": 512,
-   "importo": 130599271
+   "cig": 505,
+   "importo": 122512878
   },
   "includere-pubblico-interesse": {
    "enti": 94,
@@ -38,8 +38,8 @@
   },
   "societa-quotata-azioni": {
    "enti": 13,
-   "cig": 184,
-   "importo": 206240811
+   "cig": 183,
+   "importo": 206234311
   },
   "articolazione-pa": {
    "enti": 9,
@@ -48,13 +48,13 @@
   },
   "partecipata-da-quotata": {
    "enti": 18,
-   "cig": 91,
-   "importo": 142946313
+   "cig": 90,
+   "importo": 142940313
   },
   "non-determinato": {
    "enti": 203,
-   "cig": 512,
-   "importo": 130599271
+   "cig": 505,
+   "importo": 122512878
   },
   "ente-privato-pubblico-interesse": {
    "enti": 84,
@@ -360,12 +360,12 @@
   ]
  ],
  "ingressi": {
-  "esiti/2026-12-07/accesso-civico/campagne/scarti.csv": "9ec6e8531c1af960e61fb7a4017de61d35a9e9ee444867b793e9ec31c01c2a48",
-  "config/ambito_soggettivo.yaml": "dcf9b8189e982f87020f937d4d5dbfe63eca09ac6a1576e881e2379751086e1d",
+  "esiti/2026-12-07/accesso-civico/campagne/scarti.csv": "a53f3c2de7f02783a6aa18cbba31a1a643e46b1d5189f168481d5bcb24bb7f0f",
+  "config/ambito_soggettivo.yaml": "4698e16c2be7c51db5e9c11a71b0d5da0ee65b792b88d84a3a69e66191735f3d",
   "archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv": "c3c29c9d982879248e5f8dfa49b5cf6b63f6703e8839245ed017afe2dd278d2b",
   "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/502ff370-1b2c-4310-94c7-f39ceb7500e3/resource/3ed63523-ff9c-41f6-a6fe-980f3d9e501f/download/amministrazioni.txt": "112159030856758f85f723bd67380c80613bd1b90f85eba9bee8d4082b1268b1"
  },
  "uscita": {
-  "dati/ambito-soggettivo/enti.csv": "040ac438c89881b39e2f9c36ca12cbc263626b2d975aeee8357193db98e1a36c"
+  "dati/ambito-soggettivo/enti.csv": "86c0973cf95a4fd2a82da6efdbce9df38da9b6785031325111d7c822484a2e8d"
  }
 }

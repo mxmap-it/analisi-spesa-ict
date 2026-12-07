@@ -861,13 +861,13 @@
    }
   },
   "cmp-ict-d-contratti-incerti": {
-   "richieste": 7240,
-   "enti": 4855,
-   "documenti": 21720,
-   "cig": 19677,
-   "voci_o_cig": 19677,
+   "richieste": 7216,
+   "enti": 4839,
+   "documenti": 21648,
+   "cig": 19605,
+   "voci_o_cig": 19605,
    "iniziative": 0,
-   "importo": 8542642217,
+   "importo": 8120737417,
    "giri_max": 34,
    "fuori_calendario": 0,
    "primo_minimo": "2027-01-11",
@@ -877,28 +877,28 @@
    "primo_prudente": "2027-01-11",
    "ultimo_prudente": "2030-06-11",
    "settimane_prudente": 179,
-   "giorni_invio_prudente": 206,
+   "giorni_invio_prudente": 205,
    "titolo": "Contratti ICT incerti: determine e contratti non trovati dopo i livelli L0-L6",
    "lettera": "D",
    "priorita": 4,
    "conteggi": {
-    "non più incerto in stati-finali": 5314,
+    "non più incerto in stati-finali": 5434,
     "già chiesto in cmp-ict-c-psn-progetti": 940,
     "già chiesto in cmp-ict-b-convenzioni-acquisti": 861,
-    "CIG sotto la soglia minima di importo": 193,
+    "CIG sotto la soglia minima di importo": 154,
     "pnrr incerti senza L0-L6 (campagna E)": 8282
    },
    "scarti": {
-    "unita": 1156,
+    "unita": 1147,
     "enti": 327,
-    "importo": 421590414,
+    "importo": 413491521,
     "per_motivo": {
      "nessuna prova di controllo pubblico": 177,
-     "società quotata": 241,
-     "cf non in IndicePA né in indicepa-expand": 309,
-     "partecipazione pubblica di minoranza": 56,
+     "società quotata": 240,
+     "cf non in IndicePA né in indicepa-expand": 303,
+     "partecipazione pubblica di minoranza": 55,
      "gestore di pubblici servizi senza prova di controllo pubblico": 227,
-     "stazione appaltante di IndicePA senza prova di controllo pubblico": 122,
+     "stazione appaltante di IndicePA senza prova di controllo pubblico": 121,
      "natura giuridica non determinabile": 13,
      "ente di diritto privato senza controllo pubblico": 2,
      "ente cessato senza successore": 8,
@@ -906,14 +906,14 @@
     },
     "per_tipologia_esclusa": {
      "fuori da IndicePA (indicepa-expand) [ambito soggettivo: escludere]": 41,
-     "art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: escludere]": 205,
-     "[ambito soggettivo: incerto]": 228,
+     "art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: escludere]": 204,
+     "[ambito soggettivo: incerto]": 222,
      "[ambito soggettivo: escludere]": 31,
      "fuori da IndicePA (indicepa-expand) [ambito soggettivo: incerto]": 129,
      "art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: includere-pubblico-interesse]": 29,
      "Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: includere-pubblico-interesse]": 212,
-     "Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: incerto]": 119,
-     "art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: escludere]": 27,
+     "Stazioni Appaltanti (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: incerto]": 118,
+     "art. 2-bis c. 3, solo attività di pubblico interesse (indicepa-expand) [ambito soggettivo: escludere]": 26,
      "Gestori di Pubblici Servizi (art. 2-bis c. 3, solo attività di pubblico interesse) [ambito soggettivo: escludere]": 15,
      "[ambito soggettivo: includere-pubblico-interesse]": 50,
      "art. 2-bis c. 2 lett. b (MEF 2023, emittente di strumenti quotati) [ambito soggettivo: includere-pubblico-interesse]": 36,
@@ -1004,13 +1004,13 @@
      }
     },
     "d2-oltre-1m": {
-     "richieste": 261,
-     "enti": 253,
-     "documenti": 783,
-     "cig": 537,
-     "voci_o_cig": 537,
+     "richieste": 259,
+     "enti": 251,
+     "documenti": 777,
+     "cig": 528,
+     "voci_o_cig": 528,
      "iniziative": 0,
-     "importo": 6100458155,
+     "importo": 5678922710,
      "giri_max": 3,
      "fuori_calendario": 0,
      "primo_minimo": "2027-01-23",
@@ -1033,8 +1033,8 @@
       "centrali": {
        "richieste": 36,
        "enti": 35,
-       "cig": 89,
-       "importo": 893714141
+       "cig": 83,
+       "importo": 495666661
       },
       "comuni": {
        "richieste": 36,
@@ -1055,30 +1055,30 @@
        "importo": 176405020
       },
       "sanita": {
-       "richieste": 77,
-       "enti": 74,
-       "cig": 149,
-       "importo": 823413881
+       "richieste": 76,
+       "enti": 73,
+       "cig": 148,
+       "importo": 812725325
       },
       "societa-pubbliche": {
-       "richieste": 55,
-       "enti": 53,
-       "cig": 111,
-       "importo": 3562362723
+       "richieste": 54,
+       "enti": 52,
+       "cig": 109,
+       "importo": 3549563314
       }
      },
      "per_fascia": {
       "1000000-5000000": 188,
-      "5000000+": 73
+      "5000000+": 71
      },
      "per_anno_cig": {
       "2020": 55,
       "2021": 78,
       "2022": 85,
       "2023": 94,
-      "2024": 41,
-      "2025": 20,
-      "2026": 17
+      "2024": 40,
+      "2025": 19,
+      "2026": 15
      }
     },
     "d3-140k-1m": {
@@ -1161,13 +1161,13 @@
      }
     },
     "d4-5k-140k": {
-     "richieste": 4358,
-     "enti": 3884,
-     "documenti": 13074,
-     "cig": 13571,
-     "voci_o_cig": 13571,
+     "richieste": 4336,
+     "enti": 3866,
+     "documenti": 13008,
+     "cig": 13508,
+     "voci_o_cig": 13508,
      "iniziative": 0,
-     "importo": 1014393542,
+     "importo": 1014024186,
      "giri_max": 34,
      "fuori_calendario": 0,
      "primo_minimo": "2027-01-25",
@@ -1177,67 +1177,67 @@
      "primo_prudente": "2027-01-25",
      "ultimo_prudente": "2030-06-11",
      "settimane_prudente": 177,
-     "giorni_invio_prudente": 176,
+     "giorni_invio_prudente": 175,
      "titolo": "Importo da 5.000 a 140.000 € (tutti, niente campione: decisione di Fabio del 2/12/2026)",
      "priorita": 4,
      "per_categoria": {
       "altre": {
-       "richieste": 393,
-       "enti": 324,
-       "cig": 1454,
-       "importo": 102581871
+       "richieste": 390,
+       "enti": 323,
+       "cig": 1447,
+       "importo": 102544564
       },
       "centrali": {
        "richieste": 190,
        "enti": 109,
-       "cig": 1256,
-       "importo": 101462713
+       "cig": 1253,
+       "importo": 101444323
       },
       "comuni": {
-       "richieste": 2134,
-       "enti": 2086,
-       "cig": 4376,
-       "importo": 309299686
+       "richieste": 2123,
+       "enti": 2075,
+       "cig": 4355,
+       "importo": 309172419
       },
       "istruzione-ricerca": {
-       "richieste": 536,
-       "enti": 460,
-       "cig": 1545,
-       "importo": 114238039
+       "richieste": 530,
+       "enti": 455,
+       "cig": 1529,
+       "importo": 114141894
       },
       "regioni": {
        "richieste": 104,
        "enti": 87,
-       "cig": 475,
-       "importo": 38674228
+       "cig": 474,
+       "importo": 38668684
       },
       "sanita": {
-       "richieste": 348,
+       "richieste": 347,
        "enti": 214,
-       "cig": 2435,
-       "importo": 189707781
+       "cig": 2429,
+       "importo": 189674799
       },
       "societa-pubbliche": {
-       "richieste": 653,
-       "enti": 604,
-       "cig": 2030,
-       "importo": 158429223
+       "richieste": 652,
+       "enti": 603,
+       "cig": 2021,
+       "importo": 158377503
       }
      },
      "per_fascia": {
-      "40000-140000": 2245,
-      "140000-1000000": 1612,
-      "0-40000": 354,
+      "40000-140000": 2244,
+      "140000-1000000": 1611,
+      "0-40000": 334,
       "1000000-5000000": 147
      },
      "per_anno_cig": {
       "2020": 529,
       "2021": 773,
       "2022": 923,
-      "2023": 1298,
-      "2024": 1982,
-      "2025": 1805,
-      "2026": 1494
+      "2023": 1297,
+      "2024": 1966,
+      "2025": 1799,
+      "2026": 1486
      }
     }
    }
@@ -1421,13 +1421,13 @@
   }
  },
  "totale": {
-  "richieste": 12891,
-  "enti": 8053,
-  "documenti": 39674,
-  "cig": 28421,
-  "voci_o_cig": 28866,
+  "richieste": 12867,
+  "enti": 8040,
+  "documenti": 39602,
+  "cig": 28349,
+  "voci_o_cig": 28794,
   "iniziative": 85,
-  "importo": 73875045488,
+  "importo": 73453140688,
   "giri_max": 34,
   "fuori_calendario": 0,
   "primo_minimo": "2027-01-11",
@@ -1437,7 +1437,7 @@
   "primo_prudente": "2027-01-11",
   "ultimo_prudente": "2030-06-11",
   "settimane_prudente": 179,
-  "giorni_invio_prudente": 208,
+  "giorni_invio_prudente": 207,
   "giorni_lavorativi_minimo": 370,
   "giorni_lavorativi_prudente": 1248
  },
@@ -1454,12 +1454,12 @@
   "dati/inhouse/societa-ict-pa.csv": "b7b6417f88207b658f575d4136e4c2bd8e09599a001881e354c093490096a2c3",
   "dati/accesso-civico/pec-enti.csv": "dde2eb27b2cfa5dc43d56b185bc07da8ede023c858e628aa0b351cecc7e0c899",
   "config/accesso-civico/recapiti-pec.csv": "7d4831f6352919748f439de42d841a71522b23cdeb6143bf9497b6eaf134d28b",
-  "config/ambito_soggettivo.yaml": "dcf9b8189e982f87020f937d4d5dbfe63eca09ac6a1576e881e2379751086e1d",
+  "config/ambito_soggettivo.yaml": "4698e16c2be7c51db5e9c11a71b0d5da0ee65b792b88d84a3a69e66191735f3d",
   "dati/ambito-soggettivo/enti.csv": "040ac438c89881b39e2f9c36ca12cbc263626b2d975aeee8357193db98e1a36c",
   "archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv": "c3c29c9d982879248e5f8dfa49b5cf6b63f6703e8839245ed017afe2dd278d2b",
   "esiti/2026-11-20/accesso-civico/elenco-mancanti.csv.gz": "d8065b7cbeec120e458db15f72264ace7b708ae5c93ba240627ea85f8400a754",
   "report/metodo/pnrr-contratti-v3.csv": "fdd44ebc425f53395e671cc67c5a934287e8df502e86f6480361de7dacfc1b20",
-  "lavoro/imbuto/stati-finali.csv.gz": "5014261ba76861118dbbc7a70506685ec728bc62c4e7d10c9478f28631e0494d",
+  "lavoro/imbuto/stati-finali.csv.gz": "dc4d1de9690845aee17466f55da36a5ec9ecafdd0acf37dd0587534b950fa07e",
   "lavoro/imbuto/ict.csv": "9604940172cd6f80b52617cf302fcaa7c7002fd06a1162ea93c782c9f8a2fd5c",
   "report/convenzioni/psn-database/documenti-psn.csv": "e6e8705d46bcb44cbe7d5fca206385ec2eca5eba740426d258a05d59dc310bc4",
   "lavoro/pnrr12/residuo.csv": "199d4d39f5fffced6973e9899dedbf39820ca29f44d245c3a5affd5a2d186db9"
@@ -1870,8 +1870,8 @@
   ]
  },
  "code_per_ente": {
-  "enti": 8053,
-  "enti_in_piu_campagne": 1690,
+  "enti": 8040,
+  "enti_in_piu_campagne": 1687,
   "per_combinazione": {
    "AD": 2,
    "BCDE": 21,
@@ -1884,16 +1884,16 @@
    "ABD": 2,
    "CDE": 32,
    "ACD": 1,
-   "DE": 887,
+   "DE": 884,
    "BC": 8,
    "BE": 3,
    "CE": 6
   },
   "distribuzione_richieste_per_ente": {
    ">10": 36,
-   "4-10": 439,
-   "2-3": 1950,
-   "1": 5628
+   "4-10": 438,
+   "2-3": 1946,
+   "1": 5620
   },
   "primi_15": [
    {
@@ -1969,18 +1969,6 @@
     "ultimo_prudente": "2028-02-27"
    },
    {
-    "ente": "STATO MAGGIORE ESERCITO UFFICIO GENERALE DEL CENTRO DI RESPONSABILITA' AMMINISTRATIVA \"ESERCITO ITALIANO \"",
-    "campagne": "BD",
-    "richieste": 18,
-    "richieste_A": 0,
-    "richieste_B": 3,
-    "richieste_C": 0,
-    "richieste_D": 15,
-    "richieste_E": 0,
-    "ultimo_minimo": "2027-05-11",
-    "ultimo_prudente": "2028-01-15"
-   },
-   {
     "ente": "Ministero della Difesa",
     "campagne": "BCD",
     "richieste": 17,
@@ -1991,6 +1979,18 @@
     "richieste_E": 0,
     "ultimo_minimo": "2027-05-03",
     "ultimo_prudente": "2027-12-15"
+   },
+   {
+    "ente": "STATO MAGGIORE ESERCITO UFFICIO GENERALE DEL CENTRO DI RESPONSABILITA' AMMINISTRATIVA \"ESERCITO ITALIANO \"",
+    "campagne": "BD",
+    "richieste": 17,
+    "richieste_A": 0,
+    "richieste_B": 3,
+    "richieste_C": 0,
+    "richieste_D": 14,
+    "richieste_E": 0,
+    "ultimo_minimo": "2027-05-04",
+    "ultimo_prudente": "2027-12-09"
    },
    {
     "ente": "Lepida Scpa",
@@ -2081,15 +2081,15 @@
  "domini_pec_piu_carichi": [
   [
    "pec.it",
-   1235
+   1234
   ],
   [
    "legalmail.it",
-   1105
+   1104
   ],
   [
    "pec.istruzione.it",
-   627
+   622
   ],
   [
    "pec.regione.lombardia.it",
@@ -2097,11 +2097,11 @@
   ],
   [
    "asmepec.it",
-   418
+   417
   ],
   [
    "postacert.toscana.it",
-   392
+   391
   ],
   [
    "pecveneto.it",
@@ -2113,22 +2113,22 @@
   ],
   [
    "pec.rupar.puglia.it",
-   279
+   278
   ],
   [
    "cert.ip-veneto.net",
-   176
+   175
   ]
  ],
  "scarti_totali": {
-  "unita": 1264,
+  "unita": 1255,
   "per_motivo": {
-   "società quotata": 279,
-   "stazione appaltante di IndicePA senza prova di controllo pubblico": 143,
-   "cf non in IndicePA né in indicepa-expand": 333,
+   "società quotata": 278,
+   "stazione appaltante di IndicePA senza prova di controllo pubblico": 142,
+   "cf non in IndicePA né in indicepa-expand": 327,
    "gestore di pubblici servizi senza prova di controllo pubblico": 232,
    "nessuna prova di controllo pubblico": 189,
-   "partecipazione pubblica di minoranza": 58,
+   "partecipazione pubblica di minoranza": 57,
    "senza codice fiscale": 2,
    "natura giuridica non determinabile": 15,
    "ente di diritto privato senza controllo pubblico": 2,
@@ -2138,10 +2138,10 @@
  "perimetro": {
   "esclusioni_foia": {
    "società quotata": {
-    "unita": 279,
-    "cig": 264,
+    "unita": 278,
+    "cig": 263,
     "enti": 19,
-    "importo": 233873736
+    "importo": 233867236
    },
    "gestore di pubblici servizi senza prova di controllo pubblico": {
     "unita": 232,
@@ -2156,16 +2156,16 @@
     "importo": 163670761
    },
    "stazione appaltante di IndicePA senza prova di controllo pubblico": {
-    "unita": 143,
-    "cig": 138,
+    "unita": 142,
+    "cig": 137,
     "enti": 38,
-    "importo": 70315355
+    "importo": 70309875
    },
    "partecipazione pubblica di minoranza": {
-    "unita": 58,
-    "cig": 57,
+    "unita": 57,
+    "cig": 56,
     "enti": 13,
-    "importo": 10199667
+    "importo": 10193667
    },
    "natura giuridica non determinabile": {
     "unita": 15,
@@ -2188,10 +2188,10 @@
   },
   "lacune_dei_dati": {
    "cf non in IndicePA né in indicepa-expand": {
-    "unita": 333,
-    "cig": 325,
+    "unita": 327,
+    "cig": 319,
     "enti": 138,
-    "importo": 94698319
+    "importo": 86617405
    },
    "senza codice fiscale": {
     "unita": 2,
@@ -2201,15 +2201,15 @@
    }
   },
   "enti_per_via": {
-   "IndicePA": 7354,
-   "IndicePA, gestore o stazione appaltante in controllo pubblico": 435,
+   "IndicePA": 7343,
+   "IndicePA, gestore o stazione appaltante in controllo pubblico": 434,
    "ricondotto all'ente di appartenenza o successore: office_of_ipa_entity": 128,
    "indicepa-expand incluso: public_control_mef": 110,
-   "ricondotto all'ente di appartenenza o successore: office_of_autonomous_entity": 71,
+   "ricondotto all'ente di appartenenza o successore: office_of_autonomous_entity": 69,
    "indicepa-expand incluso: public_administration_category": 49,
    "ricondotto all'ente di appartenenza o successore: merged_into_ipa_entity": 47,
    "controllo pubblico MEF, fuori da IndicePA e da indicepa-expand": 37,
-   "ambito soggettivo: includere (ente-pubblico-economico)": 31,
+   "ambito soggettivo: includere (ente-pubblico-economico)": 30,
    "ambito soggettivo: includere (societa-controllo-pubblico)": 24,
    "ambito soggettivo: includere-ente-di-appartenenza (articolazione-pa)": 9,
    "indicepa-expand incluso: public_economic_entity_category": 4,
@@ -2218,10 +2218,10 @@
    "ambito soggettivo: includere (pa)": 1
   },
   "enti_in_richiesta_per_base": {
-   "IndicePA": 7306,
-   "IndicePA, gestore o stazione appaltante in controllo pubblico": 434,
+   "IndicePA": 7295,
+   "IndicePA, gestore o stazione appaltante in controllo pubblico": 433,
    "fuori IndicePA, indicepa-expand public_control_mef": 110,
-   "ambito soggettivo: includere": 65,
+   "ambito soggettivo: includere": 64,
    "ricondotto all'ente di appartenenza o al successore": 52,
    "fuori IndicePA, indicepa-expand public_administration_category": 45,
    "fuori IndicePA e indicepa-expand, controllo pubblico MEF 2023": 35,
@@ -2244,7 +2244,7 @@
    "recapito ente_padre [R]": 2,
    "recapito ente [V]": 1
   },
-  "richieste_con_pec_da_tabella": 371,
-  "enti_societa_o_fuori_indicepa": 750
+  "richieste_con_pec_da_tabella": 369,
+  "enti_societa_o_fuori_indicepa": 748
  }
 }
