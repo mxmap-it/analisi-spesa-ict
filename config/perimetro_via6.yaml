@@ -1,0 +1,33 @@
+# Regola di perimetro «via 6 + CPV» (#78, 7/12/2026): toglie dal residuo incerto i contratti che NON sono ICT.
+#
+# Perché: dei 1.730 CIG incerti da 40.000 € in su dal 2024 che non erano né nell'elenco dei mancanti né in una campagna
+# (rendiconto del risultato parziale 1.0, § 6.3), 340 per 1,41 mld erano proposte della via 6 «non ICT» mai applicate:
+# la revisione C1-C4 (tools/verifiche/imbuto_via6_revisione.py) controvalida solo le proposte S5 (ICT non cloud) e CC
+# (cloud), non quelle S1 (non ICT). Esempi: impianti termici dell'ASP di Catanzaro (B22A58B285), autobus ibridi della
+# Regione Calabria (BB57EC9F45), welfare aziendale. Erano nel residuo S6 solo perché il testo ha una parola ICT
+# (RX_ICT di tools/analisi/imbuto.py: «software», «sistema», «sw», «connettività»).
+# Decisione: Fabio, istruzione del 7/12/2026 su #78 («correggi le regole di perimetro/esclusione documentate in config
+# con fonte e rimisura»).
+#
+# Regola (TUTTE le condizioni, due vie indipendenti che concordano, AGENTS § 3):
+#   1. via 6 (Claude con ricerca degli atti, report/metodo/llm/imbuto-g1g3/verificati.jsonl, già passata per le regole
+#      deterministiche di tools/llm/verifica_imbuto.py): asse A «escluso-certo» con ict = n;
+#   2. CPV: NESSUNA riga del CIG in lavoro/imbuto/ict.csv ha un CPV della lista bianca ICT (config/perimetro_cpv.yaml,
+#      Reg. (CE) 213/2008): cpv_ict = 0 su tutte le righe. È il dato dichiarato dalla stazione appaltante;
+#   3. il testo del CIG non contiene segnali di cloud o infrastruttura (testo_vieta sotto): se li ha, resta incerto.
+# Se una sola condizione manca il CIG resta dov'è (incerto o altro stato). Livello «PER» della tabella unica
+# (tools/verifiche/imbuto_spostamenti.py 0.3.0), ULTIMO per priorità: decide solo dove nessun altro livello ha deciso
+# (per esempio L2 «consumabili» resta ICT non cloud). La concordanza con L4 e con le verifiche manuali sugli
+# stessi CIG si misura a ogni esecuzione (riepilogo.json, «controllo_livelli_forti»).
+versione: "perimetro-via6-0.1 (2026-12-07)"
+fonte_via6: report/metodo/llm/imbuto-g1g3/verificati.jsonl
+fonte_cpv: config/perimetro_cpv.yaml
+via6: {asse_a: escluso-certo, ict: "n"}
+# Segnali di cloud o infrastruttura nel testo: con uno di questi il CIG non esce (prudenza sull'asse cloud).
+# «housing» da solo non conta: nei testi del residuo è quasi sempre edilizia sociale («housing sociale/temporaneo/
+# universitario», «housing first», 120 CIG il 7/12); conta «housing informatico» o «housing di apparati/server/sistemi»
+# (e «hosting»).
+testo_vieta: '(?i)\b(cloud|saas|iaas|paas|data ?cent(er|re)|hosting|housing (informatic|di (apparati|server|sistemi))|server|virtualizz|backup|disaster recovery|storage|conservazione (digitale|sostitutiva)|software as a service|piattaforma (digitale|informatica|software)|sistema informativo)'
+# Verifica a campione (7/12/2026, prima dell'applicazione): tutti i 18 CIG da 20 M€ in su + 30 estratti con
+# sha256(cig + "20261207"), 48 CIG, testo ANAC letto uno per uno: 46 non ICT, 2 ICT non cloud (materiale di consumo
+# per PC e stampanti), 0 cloud. Esito in esiti/2026-12-07/imbuto/perimetro-via6/campione-verifica.csv.

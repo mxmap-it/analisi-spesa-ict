@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Tabella unica degli spostamenti per CIG fra i livelli di raffinamento dell'imbuto (#71, #78).
 
-Versione 0.1 (19/11/2026).
+Versione 0.1 (19/11/2026). 0.3.0 (7/12/2026, #78): livello PER (regola di perimetro via 6 + CPV,
+config/perimetro_via6.yaml, tools/verifiche/perimetro_via6.py), ultimo per priorità: decide solo dove nessun altro
+livello ha deciso; controllo dei livelli forti sui suoi CIG.
 
 Perché: ogni livello di raffinamento (L2 regole, B1-B2 dataset BDNCP, L3 Opus sul testo,
 L4 Opus con gli atti, revisione della via 6, regole delle licenze, verifiche manuali) produce
@@ -34,7 +36,7 @@ from datetime import date
 
 import yaml
 
-VERSIONE = "0.2.0"
+VERSIONE = "0.3.0"
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GIORNO = sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat()
 ICT = os.environ.get("IMBUTO_ICT", os.path.join(R, "lavoro/imbuto/ict.csv"))
@@ -68,6 +70,8 @@ INGRESSI = {
     "L4": p("report/metodo/llm/raffinamento-l4/esiti"),
     # DC: datacenter propri («cloud in proprio», #52), regole di tools/verifiche/datacenter_proprio.py.
     "DC": ultimo("esiti/*/imbuto/datacenter/datacenter-cig.csv.gz"),
+    # PER: regola di perimetro via 6 + CPV (non ICT finiti nel residuo, #78), tools/verifiche/perimetro_via6.py.
+    "PER": ultimo("esiti/*/imbuto/perimetro-via6/perimetro-cig.csv"),
 }
 # Stato per CIG dopo i livelli, per le viste a valle (società in-house): dato di lavoro, non in git.
 STATI_FINALI = os.environ.get("IMBUTO_STATI_FINALI", os.path.join(R, "lavoro/imbuto/stati-finali.csv.gz"))
@@ -94,13 +98,14 @@ NOMI = {
     "incerto-s6": "incerto: residuo S6",
 }
 # Ordine di forza della prova: vince il primo. Le verifiche manuali (MAN) leggono gli atti uno per uno.
-PRIORITA = ["MAN", "L4", "V6R", "B2", "B1", "L3", "LIC", "L2"]
+PRIORITA = ["MAN", "L4", "V6R", "B2", "B1", "L3", "LIC", "L2", "PER"]
 DESCR = {
     "MAN": "verifica manuale sugli atti (un contratto alla volta)",
     "L4": "Claude Opus con gli atti di gara (fonte primaria)",
     "V6R": "via 6 con revisione C1-C4 controvalidata",
     "B2": "in-house: aggiudicatario confrontato con l'Indice PA (BDNCP)",
     "B1": "quadro economico BDNCP: lavori >= 80 %",
+    "PER": "regola di perimetro: via 6 «non ICT» + CPV fuori dalla lista bianca + testo senza segnali cloud (config/perimetro_via6.yaml)",
     "L3": "Claude Opus sul testo, solo certezza alta",
     "LIC": "regole delle licenze (rendiconto imbuto § 4.5)",
     "L2": "regole sul testo (stampanti, consumabili, cablaggio)",
@@ -183,6 +188,10 @@ def raccogli():
         else:
             continue
         add(x["cig"], "V6R", a, f"via 6 controvalidata: {e.get('servizio','')}", "dati/classificazioni/imbuto-revisione.jsonl", e.get("giurisdizione"))
+    # PER: non ICT per regola di perimetro (due vie concordi: via 6 e CPV dichiarato).
+    if INGRESSI["PER"]:
+        for r in csv.DictReader(apri(INGRESSI["PER"])):
+            add(r["cig"], "PER", r["a"], r["motivo"], os.path.relpath(INGRESSI["PER"], R))
     # L4: incluso-certo cloud, escluso-certo (ICT o non ICT); «incerto» non sposta.
     for f in sorted(glob.glob(os.path.join(INGRESSI["L4"], "*.jsonl"))):
         for l in open(f, encoding="utf-8"):
@@ -318,6 +327,15 @@ def main():
         for x in sorted(finale):
             w.writerow(x)
 
+    # Controllo della regola PER con i livelli più forti che hanno letto gli atti sugli stessi CIG (L4, MAN, V6R).
+    ctl = collections.Counter()
+    for c, mv in per_cig.items():
+        if any(m["livello"] == "PER" for m in mv):
+            forti = [m for m in mv if m["livello"] in ("MAN", "L4", "V6R")]
+            for m in forti:
+                ctl[f"{m['livello']}: {'concorde' if m['a'] == 'escluso-non-ict' else 'discorde -> ' + m['a']}"] += 1
+            if not forti:
+                ctl["nessun livello forte"] += 1
     conv = lambda d: [{"chiave": list(k), "cig": v[0], "euro_lordi": round(v[1], 2), "euro_netti_tetti": round(v[2], 2)} for k, v in sorted(d.items())]
     T = {
         "versione": VERSIONE, "data": GIORNO, "strumento": "tools/verifiche/imbuto_spostamenti.py",
@@ -332,6 +350,7 @@ def main():
         "giurisdizione_prima": conv(giur_prima), "giurisdizione_dopo": conv(giur_dopo),
         "flussi_netti": conv({k: v for k, v in flussi.items() if v[0]}), "datacenter_per_famiglia": conv(dc_fam), "effetto_per_livello_lordo_doppioni": conv(marg),
         "disaccordi": [{"chiave": list(k), "cig": v} for k, v in sorted(conflitti.items())],
+        "controllo_livelli_forti_su_PER": dict(sorted(ctl.items())),
     }
     json.dump(T, open(os.path.join(OUT, "riepilogo.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     scrivi_md(T)

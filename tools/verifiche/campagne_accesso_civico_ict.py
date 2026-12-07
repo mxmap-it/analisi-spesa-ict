@@ -654,7 +654,19 @@ def costruisci_d(camp, prog, ipa, gia, ingressi):
     ingressi[cs["pnrr"]] = sha(pp)
     pnrr = {r["cig"]: r["misura"] for r in csv.DictReader(open(pp, encoding="utf-8")) if r["misura"] in ("1.1", "1.2")}
     conta, scarti, unita, visti = collections.Counter(), [], collections.defaultdict(list), set()
-    for r in csv.DictReader(gzip.open(p, "rt", encoding="utf-8")):
+
+    def righe_d():
+        """Elenco unico (fonti B/C) e, dal 7/12/2026 (#78), gli ingressi aggiuntivi: incerti da 40.000 € dal 2024 fuori
+        dall'elenco (tools/verifiche/incerti_fuori_elenco.py), solo le righe con campagna_d = si."""
+        yield from csv.DictReader(gzip.open(p, "rt", encoding="utf-8"))
+        for ag in cs.get("ingressi_aggiuntivi") or []:
+            pa = R / ag
+            ingressi[ag] = sha(pa)
+            for r in csv.DictReader(gzip.open(pa, "rt", encoding="utf-8")):
+                if r.get("campagna_d", "si") == "si":
+                    yield r
+
+    for r in righe_d():
         if r["fonte"] not in cs["fonti_elenco"] or not r["cig"]:
             continue
         c = r["cig"]

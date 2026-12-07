@@ -1,7 +1,7 @@
 # Campagna D: documenti dei contratti ICT incerti dell'imbuto (#86, #58, #73). PROPOSTA, nessun invio.
 formato: spesaict.accesso-civico-campagna/1
 id: cmp-ict-d-contratti-incerti
-versione: "0.2"
+versione: "0.3"
 lettera: D
 titolo: "Contratti ICT incerti: determine e contratti non trovati dopo i livelli L0-L6"
 scopo: >-
@@ -18,7 +18,7 @@ richiedente_id: null
 perimetro:
   enti: "Stazioni appaltanti dei CIG (cf_amministrazione_appaltante), solo Pubbliche Amministrazioni in IndicePA"
   documenti: "Determina di affidamento o adesione e contratto o ordinativo, con gli allegati che descrivono beni e servizi"
-  periodo: "CIG 2020-2026 dell'elenco unico del 20/11/2026"
+  periodo: "CIG 2020-2026 dell'elenco unico del 20/11/2026; dal 7/12/2026 anche CIG dal 2024 da 40.000 € fuori dall'elenco (fonte F)"
 criteri:
   - "voci delle fonti B (residuo imbuto) e C (via 6 ferma a C1) dell'elenco unico dei mancanti del 20/11/2026: CIG già passati per L0-L6 senza documento che citi il CIG"
   - "solo CIG ancora incerti in lavoro/imbuto/stati-finali.csv.gz (incerto-s6, incerto-marchio)"
@@ -27,10 +27,13 @@ criteri:
   - "i CIG PNRR 1.1/1.2 incerti che non sono passati per L0-L6 non si chiedono qui: prima la ricerca in rete, poi il residuo nella campagna E"
   - "perimetro dell'accesso civico del programma (perimetro_foia): restano tutte le PA e tutte le società in controllo pubblico, anche fuori da IndicePA (indicepa-expand, MEF 2023); escono con motivo quotate, partecipate di minoranza, gestori e stazioni appaltanti senza prova di controllo pubblico"
   - "solo CIG da 5.000 € (importo_min_cig del programma, decisione di Fabio del 2/12/2026)"
+  - "dal 7/12/2026 (#78, 0.3): anche i CIG incerti dal 2024 da 40.000 € in su che non sono nell'elenco unico né PNRR 1.1/1.2 (fonte F, tools/verifiche/incerti_fuori_elenco.py): letti dalla via 6 senza esito o con proposta non controvalidata, marchio incerto fuori dalle convenzioni, residuo entrato dopo l'ingresso L0-L6. Restano fuori quelli con un documento che cita il CIG già archiviato (si legge, non si chiede) e il 2020-2023 (massimali e licenze non verificati)"
 costruzione:
   sorgente: imbuto-incerti
   ingresso: esiti/2026-11-20/accesso-civico/elenco-mancanti.csv.gz
-  fonti_elenco: [B-residuo-imbuto, C-via6-c1]
+  fonti_elenco: [B-residuo-imbuto, C-via6-c1, F-incerti-fuori-elenco]
+  # 0.3 (#78): incerti da 40.000 € dal 2024 fuori dall'elenco, con motivo; entrano solo le righe campagna_d = si
+  ingressi_aggiuntivi: [esiti/2026-12-07/accesso-civico/incerti-fuori-elenco.csv.gz]
   stati_incerti: [incerto-s6, incerto-marchio]
   pnrr: report/metodo/pnrr-contratti-v3.csv
   cig_per_richiesta: 10
