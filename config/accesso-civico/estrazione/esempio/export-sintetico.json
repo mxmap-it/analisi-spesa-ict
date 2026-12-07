@@ -1,0 +1,459 @@
+{
+ "sintetico": true,
+ "nota": "Esportazione SINTETICA nel formato aco.estrazione-export/1 di Accesso Civico Online (spec 20): nessuna risposta reale. Serve a provare tools/verifiche/esiti_accesso_civico.py.",
+ "campagna": "varie",
+ "formato": "aco.estrazione-export/1",
+ "estrazioni": [
+  {
+   "id": 1,
+   "formato": "aco.estrazione-export/1",
+   "stato": "confermata",
+   "proposta_id": null,
+   "schema": "cmp-ict-c",
+   "schema_versione": 1,
+   "schema_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "campagna": "ict-c-c1-g1",
+   "pratica": "ACO-SINT-0001",
+   "ente": {
+    "codice_ipa": "c_sint",
+    "codice_fiscale": "00000000000",
+    "categoria_ipa": "L6"
+   },
+   "contratti": [
+    {
+     "cig": "SINT0000C1",
+     "anno": 2025
+    }
+   ],
+   "messaggio_id": 1,
+   "ricevuto_il": "2027-03-10T09:00:00+00:00",
+   "tipo_risposta": "documenti",
+   "risposta_applicata": true,
+   "documento": {
+    "id": "D1",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+    "nome": "progetto-piano.pdf",
+    "che_documento": "progetto_fabbisogni"
+   },
+   "pertinente": true,
+   "valori": [
+    {
+     "campo": "servizio_psn",
+     "valore": "Secure Public Cloud Azure",
+     "valore_grezzo": "Secure Public Cloud Azure",
+     "riga": 1,
+     "cig": "SINT0000C1",
+     "citazione": "servizio_psn: Secure Public Cloud Azure",
+     "confidenza": 0.9,
+     "valido": true,
+     "consumatore": {
+      "campo": "psn.servizio",
+      "asse": "prodotto",
+      "valore": "Secure Public Cloud Azure"
+     }
+    },
+    {
+     "campo": "tipologia_psn",
+     "valore": "secure_public_cloud",
+     "valore_grezzo": "secure_public_cloud",
+     "riga": 1,
+     "cig": "SINT0000C1",
+     "citazione": "tipologia_psn: secure_public_cloud",
+     "confidenza": 0.9,
+     "valido": true,
+     "consumatore": {
+      "campo": "imbuto.asse_cloud",
+      "asse": "cloud",
+      "valore": "incluso-certo"
+     }
+    },
+    {
+     "campo": "fornitore_tecnologico",
+     "valore": "microsoft",
+     "valore_grezzo": "microsoft",
+     "riga": 1,
+     "cig": "SINT0000C1",
+     "citazione": "fornitore_tecnologico: microsoft",
+     "confidenza": 0.9,
+     "valido": true,
+     "consumatore": {
+      "campo": "imbuto.giurisdizione",
+      "asse": "giurisdizione",
+      "valore": "EXTRA-UE"
+     }
+    }
+   ],
+   "errori": [],
+   "confidenza_minima": 0.9,
+   "creata_il": "2027-03-10T10:00:00+00:00"
+  },
+  {
+   "id": 2,
+   "formato": "aco.estrazione-export/1",
+   "stato": "confermata",
+   "proposta_id": null,
+   "schema": "cmp-ict-d",
+   "schema_versione": 1,
+   "schema_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "campagna": "ict-d-d1-g1",
+   "pratica": "ACO-SINT-0002",
+   "ente": {
+    "codice_ipa": "c_sint",
+    "codice_fiscale": "00000000000",
+    "categoria_ipa": "L6"
+   },
+   "contratti": [
+    {
+     "cig": "SINT0000D1",
+     "anno": 2025
+    }
+   ],
+   "messaggio_id": 2,
+   "ricevuto_il": "2027-03-10T09:00:00+00:00",
+   "tipo_risposta": "documenti",
+   "risposta_applicata": true,
+   "documento": {
+    "id": "D1",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000002",
+    "nome": "documento.pdf",
+    "che_documento": "contratto"
+   },
+   "pertinente": true,
+   "valori": [
+    {
+     "campo": "cloud",
+     "valore": false,
+     "valore_grezzo": false,
+     "riga": 1,
+     "cig": null,
+     "citazione": "cloud: False",
+     "confidenza": 0.9,
+     "valido": true,
+     "consumatore": {
+      "campo": "imbuto.asse_cloud",
+      "asse": "cloud",
+      "valore": "escluso-certo"
+     }
+    },
+    {
+     "campo": "modello_servizio",
+     "valore": "licenza_on_prem",
+     "valore_grezzo": "licenza_on_prem",
+     "riga": 1,
+     "cig": null,
+     "citazione": "modello_servizio: licenza_on_prem",
+     "confidenza": 0.9,
+     "valido": true,
+     "consumatore": {
+      "campo": "imbuto.asse_cloud",
+      "asse": "cloud",
+      "valore": "escluso-certo"
+     }
+    }
+   ],
+   "errori": [],
+   "confidenza_minima": 0.9,
+   "creata_il": "2027-03-10T10:00:00+00:00"
+  },
+  {
+   "id": 3,
+   "formato": "aco.estrazione-export/1",
+   "stato": "proposta",
+   "proposta_id": null,
+   "schema": "cmp-ict-d",
+   "schema_versione": 1,
+   "schema_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "campagna": "ict-d-d1-g1",
+   "pratica": "ACO-SINT-0003",
+   "ente": {
+    "codice_ipa": "c_sint",
+    "codice_fiscale": "00000000000",
+    "categoria_ipa": "L6"
+   },
+   "contratti": [
+    {
+     "cig": "SINT0000D2",
+     "anno": 2025
+    }
+   ],
+   "messaggio_id": 3,
+   "ricevuto_il": "2027-03-10T09:00:00+00:00",
+   "tipo_risposta": "documenti",
+   "risposta_applicata": false,
+   "documento": {
+    "id": "D1",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000003",
+    "nome": "documento.pdf",
+    "che_documento": "contratto"
+   },
+   "pertinente": true,
+   "valori": [
+    {
+     "campo": "cloud",
+     "valore": true,
+     "valore_grezzo": true,
+     "riga": 1,
+     "cig": "SINT0000D2",
+     "citazione": "cloud: True",
+     "confidenza": 0.9,
+     "valido": true,
+     "consumatore": {
+      "campo": "imbuto.asse_cloud",
+      "asse": "cloud",
+      "valore": "incluso-certo"
+     }
+    },
+    {
+     "campo": "fornitore_tecnologico",
+     "valore": "altro_it",
+     "valore_grezzo": "altro_it",
+     "riga": 1,
+     "cig": "SINT0000D2",
+     "citazione": "fornitore_tecnologico: altro_it",
+     "confidenza": 0.9,
+     "valido": true,
+     "consumatore": {
+      "campo": "imbuto.giurisdizione",
+      "asse": "giurisdizione",
+      "valore": "IT"
+     }
+    }
+   ],
+   "errori": [],
+   "confidenza_minima": 0.9,
+   "creata_il": "2027-03-10T10:00:00+00:00"
+  },
+  {
+   "id": 4,
+   "formato": "aco.estrazione-export/1",
+   "stato": "proposta",
+   "proposta_id": null,
+   "schema": "cmp-ict-e",
+   "schema_versione": 1,
+   "schema_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "campagna": "ict-e-e1-g1",
+   "pratica": "ACO-SINT-0004",
+   "ente": {
+    "codice_ipa": "c_sint",
+    "codice_fiscale": "00000000000",
+    "categoria_ipa": "L6"
+   },
+   "contratti": [
+    {
+     "cig": "SINT0000E1",
+     "anno": 2025
+    }
+   ],
+   "messaggio_id": 4,
+   "ricevuto_il": "2027-03-10T09:00:00+00:00",
+   "tipo_risposta": "documenti",
+   "risposta_applicata": false,
+   "documento": {
+    "id": "D1",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000004",
+    "nome": "documento.pdf",
+    "che_documento": "contratto"
+   },
+   "pertinente": true,
+   "valori": [
+    {
+     "campo": "fornitore_tecnologico",
+     "valore": "microsoft",
+     "valore_grezzo": "microsoft",
+     "riga": 1,
+     "cig": "SINT0000E1",
+     "citazione": "fornitore_tecnologico: microsoft",
+     "confidenza": 0.9,
+     "valido": true,
+     "consumatore": {
+      "campo": "imbuto.giurisdizione",
+      "asse": "giurisdizione",
+      "valore": "EXTRA-UE"
+     }
+    },
+    {
+     "campo": "fornitore_tecnologico",
+     "valore": "altro_it",
+     "valore_grezzo": "altro_it",
+     "riga": 2,
+     "cig": "SINT0000E1",
+     "citazione": "fornitore_tecnologico: altro_it",
+     "confidenza": 0.9,
+     "valido": true,
+     "consumatore": {
+      "campo": "imbuto.giurisdizione",
+      "asse": "giurisdizione",
+      "valore": "IT"
+     }
+    }
+   ],
+   "errori": [],
+   "confidenza_minima": 0.9,
+   "creata_il": "2027-03-10T10:00:00+00:00"
+  },
+  {
+   "id": 5,
+   "formato": "aco.estrazione-export/1",
+   "stato": "confermata",
+   "proposta_id": null,
+   "schema": "cmp-ict-d",
+   "schema_versione": 1,
+   "schema_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "campagna": "ict-d-d2-g1",
+   "pratica": "ACO-SINT-0005",
+   "ente": {
+    "codice_ipa": "c_sint",
+    "codice_fiscale": "00000000000",
+    "categoria_ipa": "L6"
+   },
+   "contratti": [
+    {
+     "cig": "SINT0000D3",
+     "anno": 2025
+    }
+   ],
+   "messaggio_id": 5,
+   "ricevuto_il": "2027-03-10T09:00:00+00:00",
+   "tipo_risposta": "documenti",
+   "risposta_applicata": true,
+   "documento": {
+    "id": "D1",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000005",
+    "nome": "documento.pdf",
+    "che_documento": "contratto"
+   },
+   "pertinente": true,
+   "valori": [
+    {
+     "campo": "fornitore_tecnologico",
+     "valore": "amazon",
+     "valore_grezzo": "amazon",
+     "riga": 1,
+     "cig": "SINT0000D3",
+     "citazione": "fornitore_tecnologico: amazon",
+     "confidenza": 0.9,
+     "valido": true,
+     "consumatore": {
+      "campo": "imbuto.giurisdizione",
+      "asse": "giurisdizione",
+      "valore": "EXTRA-UE"
+     }
+    }
+   ],
+   "errori": [],
+   "confidenza_minima": 0.9,
+   "creata_il": "2027-03-10T10:00:00+00:00"
+  },
+  {
+   "id": 6,
+   "formato": "aco.estrazione-export/1",
+   "stato": "proposta",
+   "proposta_id": null,
+   "schema": "cmp-ict-d",
+   "schema_versione": 1,
+   "schema_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "campagna": "ict-d-d2-g1",
+   "pratica": "ACO-SINT-0006",
+   "ente": {
+    "codice_ipa": "c_sint",
+    "codice_fiscale": "00000000000",
+    "categoria_ipa": "L6"
+   },
+   "contratti": [
+    {
+     "cig": "SINT0000D4",
+     "anno": 2025
+    },
+    {
+     "cig": "SINT0000D5",
+     "anno": 2025
+    }
+   ],
+   "messaggio_id": 6,
+   "ricevuto_il": "2027-03-10T09:00:00+00:00",
+   "tipo_risposta": "documenti",
+   "risposta_applicata": false,
+   "documento": {
+    "id": "D1",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000006",
+    "nome": "documento.pdf",
+    "che_documento": "contratto"
+   },
+   "pertinente": true,
+   "valori": [
+    {
+     "campo": "cloud",
+     "valore": true,
+     "valore_grezzo": true,
+     "riga": 1,
+     "cig": null,
+     "citazione": "cloud: True",
+     "confidenza": 0.95,
+     "valido": true,
+     "consumatore": {
+      "campo": "imbuto.asse_cloud",
+      "asse": "cloud",
+      "valore": "incluso-certo"
+     }
+    }
+   ],
+   "errori": [],
+   "confidenza_minima": 0.9,
+   "creata_il": "2027-03-10T10:00:00+00:00"
+  },
+  {
+   "id": 7,
+   "formato": "aco.estrazione-export/1",
+   "stato": "proposta",
+   "proposta_id": null,
+   "schema": "cmp-ict-d",
+   "schema_versione": 1,
+   "schema_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "campagna": "ict-d-d2-g1",
+   "pratica": "ACO-SINT-0007",
+   "ente": {
+    "codice_ipa": "c_sint",
+    "codice_fiscale": "00000000000",
+    "categoria_ipa": "L6"
+   },
+   "contratti": [
+    {
+     "cig": "SINT0000D6",
+     "anno": 2025
+    }
+   ],
+   "messaggio_id": 7,
+   "ricevuto_il": "2027-03-10T09:00:00+00:00",
+   "tipo_risposta": "documenti",
+   "risposta_applicata": false,
+   "documento": {
+    "id": "D1",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000007",
+    "nome": "documento.pdf",
+    "che_documento": "contratto"
+   },
+   "pertinente": true,
+   "valori": [
+    {
+     "campo": "cloud",
+     "valore": true,
+     "valore_grezzo": true,
+     "riga": 1,
+     "cig": "SINT0000D6",
+     "citazione": "cloud: True",
+     "confidenza": 0.6,
+     "valido": true,
+     "consumatore": {
+      "campo": "imbuto.asse_cloud",
+      "asse": "cloud",
+      "valore": "incluso-certo"
+     }
+    }
+   ],
+   "errori": [],
+   "confidenza_minima": 0.9,
+   "creata_il": "2027-03-10T10:00:00+00:00"
+  }
+ ],
+ "ultimo_id": 7
+}

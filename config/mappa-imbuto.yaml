@@ -12,7 +12,7 @@
 #   bassa = sotto 0,1 miliardo, oppure qualità del dato già aggirata.
 # Stato: aperta | in-corso | mitigata | risolta | decisione-fabio
 
-versione: "0.18"
+versione: "0.19"
 aggiornato: 2026-12-07
 
 esiti:
@@ -197,6 +197,16 @@ dataset:
     ruolo: "Regole dell'imbuto (S3, S4) e dei livelli."
     stato: usato
     limiti: ["Vanno mantenute a mano: ogni riga ha la fonte."]
+  - id: accesso-civico
+    gruppo: nostri
+    nome: "Risposte di accesso civico (metadati estratti da Accesso Civico Online)"
+    chiave: "CIG"
+    campi: "documenti ricevuti con sha256; campi degli schemi A-E (prodotto, fornitore tecnologico, modello di servizio, tipologia PSN, paese dei dati, importo) con citazione e confidenza"
+    ruolo: "Via L7: documenti ottenuti con l'accesso civico per i CIG che restano incerti (schemi config/accesso-civico/estrazione/, spostamenti proposti da tools/verifiche/esiti_accesso_civico.py, #91)."
+    stato: da-usare
+    limiti:
+      - "Nessuna risposta reale finché le campagne non partono: oggi solo l'esempio sintetico."
+      - "Valori proposti dall'LLM: spostano un CIG solo se validi, sopra soglia e, per entrare nei numeri, confermati da una persona."
   - id: imbuto
     gruppo: nostri
     nome: "Imbuto (ict.csv) e tabelle dei livelli"
@@ -228,6 +238,7 @@ relazioni:
   - {da: cig, a: l190, chiave: "CIG"}
   - {da: tabelle-curate, a: imbuto, chiave: "regole"}
   - {da: cig, a: imbuto, chiave: "CIG"}
+  - {da: accesso-civico, a: imbuto, chiave: "CIG (via L7)", nota: "proposte, mai applicate senza risposte vere"}
 
 livelli:
   - id: L1
@@ -279,6 +290,13 @@ livelli:
     uscita: "non ICT (308 CIG dal 2024, 1,63 mld netti il 7/12; campione di 48: 46 non ICT, 2 ICT non cloud, 0 cloud)"
     strumento: "tools/verifiche/perimetro_via6.py, tools/verifiche/imbuto_spostamenti.py 0.3.0"
     deterministico: true
+  - id: L7
+    nome: "Accesso civico: documenti delle risposte (proposta)"
+    mezzo: "risposte degli enti lette dall'LLM di Accesso Civico Online (solo LLM, decisione del 7/12/2026), campi degli schemi di estrazione A-E validati dal software"
+    ingresso: "CIG ancora incerti per cui le campagne B-E chiedono gli atti; lotti delle convenzioni (A)"
+    uscita: "spostamenti proposti sui due assi (cloud, giurisdizione del prodotto) con livello L7-proposta o L7-confermata; nessuno applicato finché non ci sono risposte vere"
+    strumento: "config/accesso-civico/estrazione/cmp-ict-{a..e}.yaml, tools/verifiche/esiti_accesso_civico.py 0.1"
+    deterministico: false
 
 mancanze:
   - id: M1
@@ -409,6 +427,7 @@ mancanze:
     stato: decisione-fabio
 
 registro:
+  - {data: 2026-12-07, versione: "0.19", modifica: "Livello L7 e dataset «risposte di accesso civico» (proposta, #91): schemi di estrazione A-E, spostamenti proposti da esiti_accesso_civico.py, mai applicati senza risposte vere; decisioni di Fabio del 7/12 (interpretazione solo via LLM; domande e metadati per campagna)."}
   - {data: 2026-12-07, versione: "0.18", modifica: "Livello PER (regola di perimetro via 6 + CPV, #78): 308 CIG non ICT tolti dal residuo (1,63 mld netti); M1 aggiornata (residuo 8,66 mld netti, campagne B-E sul 4,46 mld del residuo); M12: prova da clone pulito del risultato parziale; grafico della giurisdizione dopo i livelli nella pagina dell'imbuto; stato finale ufficiale unico (lavoro/imbuto/stati-finali.csv.gz)."}
   - {data: 2026-12-07, versione: "0.17", modifica: "M1, M3, M10: numeri della tabella unica rieseguita il 7/12 (L4 finito, 977 CIG letti); rendiconto del risultato parziale 1.0 e punto nave del 7/12 (#78)."}
   - {data: 2026-12-07, versione: "0.16", modifica: "M1: ricerca in rete sui CIG PNRR 1.1/1.2 mai cercati finita (29 su 8.301 con documento che cita il CIG), campagna E definitiva (5.177 CIG, 4.119 richieste); campagne ricalcolate con indicepa-expand 2026-12r2 (#86). Nessun CIG cambia stato sui due assi: i documenti trovati vanno ancora classificati."}

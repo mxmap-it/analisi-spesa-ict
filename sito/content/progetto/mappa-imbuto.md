@@ -9,7 +9,7 @@ gruppo: inizio
 
 <!-- PAGINA GENERATA da tools/pagina_mappa_imbuto.py da config/mappa-imbuto.yaml e dagli esiti: non modificarla a mano. -->
 
-**Versione 0.18, aggiornata il 2026-12-07.** Questa pagina è il **punto di riferimento** del progetto: si rigenera a ogni avanzamento. Testi, dataset, relazioni e mancanze stanno in [`config/mappa-imbuto.yaml`](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/mappa-imbuto.yaml); i numeri si leggono dagli esiti più recenti, con il file indicato sotto ogni figura. I dettagli stanno nel rendiconto [«Imbuto: dove siamo»](/rendiconti/imbuto-dove-siamo/) e nella pagina di metodo [Raffinamento dell'imbuto a livelli](/progetto/raffinamento-imbuto/).
+**Versione 0.19, aggiornata il 2026-12-07.** Questa pagina è il **punto di riferimento** del progetto: si rigenera a ogni avanzamento. Testi, dataset, relazioni e mancanze stanno in [`config/mappa-imbuto.yaml`](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/mappa-imbuto.yaml); i numeri si leggono dagli esiti più recenti, con il file indicato sotto ogni figura. I dettagli stanno nel rendiconto [«Imbuto: dove siamo»](/rendiconti/imbuto-dove-siamo/) e nella pagina di metodo [Raffinamento dell'imbuto a livelli](/progetto/raffinamento-imbuto/).
 
 **Obiettivo:** misurare quanto spende la PA italiana in servizi cloud e infrastrutture informatiche, per giurisdizione del prodotto (Italia, UE, extra-UE), con un processo che si rifà ogni anno. **Unità:** il contratto (CIG). **Due domande per ogni contratto:** è cloud? di quale giurisdizione?
 
@@ -40,6 +40,7 @@ Come funziona:
 | **L4** Atti di gara con Claude Opus | ricerca e archiviazione degli atti (sha256) | incerti di L3, disaccordi sull'asse cloud | cloud sì/no e prodotto, con fonte primaria | `tools/llm/giro_imbuto.sh (GIRO_DIR raffinamento-l4)` | esiti versionati (modello linguistico) |
 | **DC** Cloud in proprio: datacenter dell'ente e servizi delle in-house | regole su testo e CPV con prevalenza (config/datacenter_proprio.yaml), elenco delle in-house ICT (config/societa_inhouse_ict.yaml) | ICT non cloud e incerti dopo gli altri livelli (mai sopra una verifica manuale) | datacenter proprio (sovrano IT) per famiglia; servizi di datacenter e cloud affidati alle in-house | `tools/verifiche/datacenter_proprio.py, tools/verifiche/imbuto_spostamenti.py, tools/verifiche/inhouse_vista.py` | sì, identico |
 | **PER** Regola di perimetro via 6 + CPV | proposta «non ICT» della via 6 + nessun CPV nella lista bianca + testo senza segnali cloud (config/perimetro_via6.yaml) | CIG letti dalla via 6 (G1, G3) su cui nessun altro livello ha deciso | non ICT (308 CIG dal 2024, 1,63 mld netti il 7/12; campione di 48: 46 non ICT, 2 ICT non cloud, 0 cloud) | `tools/verifiche/perimetro_via6.py, tools/verifiche/imbuto_spostamenti.py 0.3.0` | sì, identico |
+| **L7** Accesso civico: documenti delle risposte (proposta) | risposte degli enti lette dall'LLM di Accesso Civico Online (solo LLM, decisione del 7/12/2026), campi degli schemi di estrazione A-E validati dal software | CIG ancora incerti per cui le campagne B-E chiedono gli atti; lotti delle convenzioni (A) | spostamenti proposti sui due assi (cloud, giurisdizione del prodotto) con livello L7-proposta o L7-confermata; nessuno applicato finché non ci sono risposte vere | `config/accesso-civico/estrazione/cmp-ict-{a..e}.yaml, tools/verifiche/esiti_accesso_civico.py 0.1` | esiti versionati (modello linguistico) |
 
 ## 2. I dati e come si collegano
 
@@ -69,6 +70,7 @@ Come funziona:
 | **Dataset L. 190/2012 degli enti** | CIG | importo aggiudicato e liquidato per lotto | Unica spesa effettiva per CIG: campione di 200 enti. | a campione |
 | **Censimento MEF delle partecipazioni pubbliche** | codice fiscale della società e dell'ente | ATECO, tipo di controllo, servizi affidati e modalità, quote, fatturato | Elenco delle società ICT in-house e controllate per codice fiscale (dataset /rendiconti/societa-ict-pubbliche/). | usato |
 | **Tabelle curate (lotti, marchi, iniziative, perimetro CPV)** | lotto di AQ, marchio, CPV | provider, giurisdizione, fonte di ogni riga | Regole dell'imbuto (S3, S4) e dei livelli. | usato |
+| **Risposte di accesso civico (metadati estratti da Accesso Civico Online)** | CIG | documenti ricevuti con sha256; campi degli schemi A-E (prodotto, fornitore tecnologico, modello di servizio, tipologia PSN, paese dei dati, importo) con citazione e confidenza | Via L7: documenti ottenuti con l'accesso civico per i CIG che restano incerti (schemi config/accesso-civico/estrazione/, spostamenti proposti da tools/verifiche/esiti_accesso_civico.py, #91). | **da usare** |
 | **Imbuto (ict.csv) e tabelle dei livelli** | CIG | strato, sottoclasse, provider, giurisdizione, esito di ogni livello | Risultato: una riga per CIG con chi ha deciso cosa. | usato |
 
 ## 3. I limiti di ogni fonte
@@ -121,6 +123,9 @@ Ogni limite è un motivo per cui un numero potrebbe essere sbagliato. Dove c'è 
   - Nei CIG le in-house si riconoscono ancora per nome: passaggio al codice fiscale in #82.
 - **Tabelle curate (lotti, marchi, iniziative, perimetro CPV)**
   - Vanno mantenute a mano: ogni riga ha la fonte.
+- **Risposte di accesso civico (metadati estratti da Accesso Civico Online)**
+  - Nessuna risposta reale finché le campagne non partono: oggi solo l'esempio sintetico.
+  - Valori proposti dall'LLM: spostano un CIG solo se validi, sopra soglia e, per entrare nei numeri, confermati da una persona.
 
 ## 4. Che cosa manca, quanto pesa, come lo risolviamo
 
@@ -183,6 +188,7 @@ Le differenze che restano, e cosa si fa, sono la mancanza M12 qui sopra.
 
 | data | versione | modifica |
 |---|---|---|
+| 2026-12-07 | 0.19 | Livello L7 e dataset «risposte di accesso civico» (proposta, #91): schemi di estrazione A-E, spostamenti proposti da esiti_accesso_civico.py, mai applicati senza risposte vere; decisioni di Fabio del 7/12 (interpretazione solo via LLM; domande e metadati per campagna). |
 | 2026-12-07 | 0.18 | Livello PER (regola di perimetro via 6 + CPV, #78): 308 CIG non ICT tolti dal residuo (1,63 mld netti); M1 aggiornata (residuo 8,66 mld netti, campagne B-E sul 4,46 mld del residuo); M12: prova da clone pulito del risultato parziale; grafico della giurisdizione dopo i livelli nella pagina dell'imbuto; stato finale ufficiale unico (lavoro/imbuto/stati-finali.csv.gz). |
 | 2026-12-07 | 0.17 | M1, M3, M10: numeri della tabella unica rieseguita il 7/12 (L4 finito, 977 CIG letti); rendiconto del risultato parziale 1.0 e punto nave del 7/12 (#78). |
 | 2026-12-07 | 0.16 | M1: ricerca in rete sui CIG PNRR 1.1/1.2 mai cercati finita (29 su 8.301 con documento che cita il CIG), campagna E definitiva (5.177 CIG, 4.119 richieste); campagne ricalcolate con indicepa-expand 2026-12r2 (#86). Nessun CIG cambia stato sui due assi: i documenti trovati vanno ancora classificati. |

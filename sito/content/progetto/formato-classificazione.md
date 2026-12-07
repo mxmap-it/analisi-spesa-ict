@@ -96,6 +96,8 @@ prova torna «incerto». Tutte le classificazioni sono **proposte da revisionare
 `dati/classificazioni/imbuto-g1g3.jsonl`. La precisione si misura sui CIG che si sovrappongono al campione 611
 (`tools/verifiche/imbuto_via6.py`).
 
+**Via L7 (proposta, 7/12/2026, #91).** I documenti ottenuti con l'accesso civico danno proposte sugli stessi due assi: i campi estratti dalle risposte (schemi `config/accesso-civico/estrazione/`) diventano `incluso-certo` / `escluso-certo` sull'asse A e `IT` / `UE` / `EXTRA-UE` sull'asse B, con via «L7 accesso civico», sha256 del documento, citazione e livello di verifica `L7-proposta` o `L7-confermata` (`tools/verifiche/esiti_accesso_civico.py`, [metodo](/progetto/metodo-cloud-provider/#via-l7-documenti-ottenuti-con-laccesso-civico)). Restano proposte e non entrano nell'imbuto ufficiale finché non ci sono risposte vere.
+
 ## Riproducibilità su altri modelli: il prompt portabile
 
 Per chi vuole rifare la classificazione **con un altro modello linguistico** (anche open-weight, anche senza accesso alla rete):
@@ -121,3 +123,4 @@ Per rieseguire: `python tools/llm/analisi_documentale.py esegui --fornitore open
 |---|---|
 | 2026-10-29 | prima versione: schemi `spesaict.classificazione/1` e `spesaict.atto/1`; registro del campione v3 (611 CIG) con regole v3.1 e giri 1-2 della via 6 |
 | 2026-11-06 | via 6 sul residuo S6 (G1 e primi 1.000 G3): istruzioni p3 a due assi con stato, regole A1-A2 e B1-B2 (`tools/llm/verifica_imbuto.py`); prompt portabile v1, schema `analisi-documentale.schema.json`, runner neutro e pacchetto di riproduzione |
+| 2026-12-07 | via L7 (proposta): campi estratti dalle risposte di accesso civico come proposte sui due assi, con livello di verifica `L7-proposta` / `L7-confermata` (#91) |

@@ -67,6 +67,7 @@ così ogni numero pubblicato si può scomporre e ricontrollare riga per riga.
 | **4. PSN voce per voce** | Contratti PSN e piani dei fabbisogni | Attribuzione della singola voce di catalogo | da implementare: serve accesso ai documenti |
 | **5. Il fornitore è il provider** | Aggiudicatario | Aggiudicatario del gruppo del provider (Aruba, Seeweb, Oracle Italia, TIM, Fastweb…) e testo cloud | 29 su 29 |
 | **6. Modello linguistico** | Descrizione residua e atti dell'ente | Solo sul residuo; modello, prompt e risultati versionati. In uso sul residuo (giri G1 e G3, livello L4 del [raffinamento](/progetto/raffinamento-imbuto/)) | da misurare |
+| **L7. Documento ottenuto con l'accesso civico** (proposta, 7/12/2026) | Risposte degli enti alle campagne A-E: campi estratti con citazione | Prodotto, fornitore tecnologico e modello di servizio dal documento, validati dal software; solo per i CIG ancora incerti ([sotto](#via-l7-documenti-ottenuti-con-laccesso-civico)) | da misurare: nessuna risposta reale |
 | **7. Indeterminato** | — | Si pubblica come quota **non attribuita**, mai redistribuita per stima | — |
 
 Prima delle vie, l'imbuto toglie ciò che non è cloud con livelli di raffinamento (regole, segnali della Banca dati nazionale dei contratti pubblici, lettura con Claude Opus, atti): vedi [Raffinamento dell'imbuto a livelli](/progetto/raffinamento-imbuto/).
@@ -80,6 +81,12 @@ Il **canale** si ricava confrontando l'aggiudicatario con le denominazioni del p
 o rivenditore. Da qui la **mappa dei rivenditori**
 ([#41](https://github.com/mxmap-it/analisi-spesa-ict/issues/41)): chi incassa i contratti di
 prodotti big tech, quanto, e quali contratti PSN nominano anche una tecnologia di hyperscaler.
+
+## Via L7: documenti ottenuti con l'accesso civico {#via-l7-documenti-ottenuti-con-laccesso-civico}
+
+**Proposta del 7/12/2026 (#91), nessuna risposta reale.** Per i CIG che restano incerti dopo le vie 1-6 e i livelli L0-L6 di [acquisizione](/progetto/acquisizione-documenti/), le [campagne di accesso civico](/progetto/campagne-accesso-civico-ict/#analisi-delle-risposte) chiedono gli atti agli enti. Accesso Civico Online legge le risposte **solo con un LLM** (decisione di Fabio del 7/12/2026) e ne estrae i campi dichiarati negli schemi `config/accesso-civico/estrazione/cmp-ict-{a..e}.yaml`, ciascuno con la frase del documento da cui viene; il software controlla citazione, tipo e valori ammessi.
+
+Regole della via, le stesse delle altre: giurisdizione dal **produttore** (fornitore tecnologico), mai dal rivenditore né dal paese dei dati; Microsoft, Amazon, Google e Oracle extra-UE chiunque li rivenda ([criteri di sovranità](/progetto/criteri-sovranita/)); IaaS, PaaS, SaaS e «cloud: sì» → asse cloud incluso; licenza installata e «cloud: no» → escluso; servizi professionali e housing del PSN → incerto. Ogni spostamento registra la via («L7 accesso civico»), lo sha256 del documento, la citazione e il **livello di verifica**: `L7-proposta` (LLM sopra soglia 0,8) o `L7-confermata` (confermata da una persona). Valori in conflitto lasciano l'asse incerto; un CIG già certo con un valore diverso è una discrepanza da rivedere. Strumento: `tools/verifiche/esiti_accesso_civico.py`, che **propone** e non applica nulla all'imbuto finché non ci sono risposte vere; la precisione si misurerà sulle prime risposte confermate.
 
 ## Verifica umana a campione
 
@@ -368,4 +375,5 @@ La giurisdizione è quella del controllo giuridico di chi eroga il servizio. Dat
 | 19/11/2026 | Rimando al raffinamento a livelli dell'imbuto (L1-L4, livello B con i dataset BDNCP: quadro economico, in-house per codice fiscale, durate effettive, PNRR su tre vie) | #71, #74, [raffinamento-imbuto](/progetto/raffinamento-imbuto/) |
 | 19/11/2026 | Revisione di coerenza: stato in testa aggiornato alle regole v4.5, via 6 in uso (non più «da implementare») | — |
 | 19/11/2026 | Campioni a cieco annotati da Claude al posto di quelli «da persone» (decisione di Fabio); dashboard per ricercare e annotare tutti i contratti con la pubblicazione dei risultati | #40, #53, #78 |
+| 7/12/2026 | Via L7 (proposta): documenti ottenuti con l'accesso civico, campi estratti dalle risposte con gli schemi A-E e spostamenti proposti con livello di verifica, nulla applicato senza risposte vere | #91, `tools/verifiche/esiti_accesso_civico.py` |
 | 19/11/2026 | Settimo campione a cieco, misura di riferimento delle regole v4.5 congelate (210 CIG, seme 20261119): big tech P 89,1 % (81,9-93,6), 97,3 % in euro, pesata 94,4 % (98,9 % in euro); R 99,0 % (94,5-99,8), 0 mancati su 60 nello strato N; 20 errori per classe, regole non corrette | #40, #72, #78, `esiti/2026-11-19/lente-cieco-7/` |

@@ -1,12 +1,12 @@
 ---
 title: "Campagne di accesso civico sulla spesa ICT"
 date: 2026-12-07
-description: "Cinque campagne di accesso civico generalizzato, solo sulla spesa ICT: documenti mancanti delle convenzioni, acquisti fatti con le convenzioni, progetti PSN, contratti ICT incerti, residuo dei contratti PNRR cloud dopo la ricerca in rete. Obiettivi, documenti chiesti e non chiesti, richieste ed enti calcolati dai dati, calendario stimato. In preparazione: nessuna richiesta inviata. Versione 0.15."
+description: "Cinque campagne di accesso civico generalizzato, solo sulla spesa ICT: documenti mancanti delle convenzioni, acquisti fatti con le convenzioni, progetti PSN, contratti ICT incerti, residuo dei contratti PNRR cloud dopo la ricerca in rete. Obiettivi, documenti chiesti e non chiesti, richieste ed enti calcolati dai dati, calendario stimato, analisi delle risposte (campi e KPI per campagna). In preparazione: nessuna richiesta inviata. Versione 0.16."
 weight: 47
 gruppo: documenti
 ---
 
-**Stato: in preparazione, versione 0.15 (7/12/2026), #86 e #58.** Nessuna richiesta è stata inviata. Perimetro, testi, calendario e approvazione spettano a Fabio; per la sua decisione del 19/11/2026 le richieste partono solo dopo il rendiconto del risultato parziale (#78). Ciò che segue è una **proposta per Fabio**, con numeri calcolati dai dati.
+**Stato: in preparazione, versione 0.16 (7/12/2026), #86, #58 e #91.** Nessuna richiesta è stata inviata. Perimetro, testi, calendario e approvazione spettano a Fabio; per la sua decisione del 19/11/2026 le richieste partono solo dopo il rendiconto del risultato parziale (#78). Ciò che segue è una **proposta per Fabio**, con numeri calcolati dai dati.
 
 **Decisioni di Fabio del 2/12/2026** ([DECISIONI.md](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/DECISIONI.md)):
 
@@ -640,6 +640,48 @@ Richieste per anno dei CIG (una richiesta può coprire più anni): 2022 375, 202
 
 Nota: Numeri provvisori finché la ricerca in rete non finisce: lavoro/pnrr12/STATO.md e esiti/<data>/acquisizione/pnrr12-avanzamento.json.
 
+## Analisi delle risposte {#analisi-delle-risposte}
+
+**Proposta del 7/12/2026 (#91): nessuna richiesta inviata, nessuna risposta reale.** Decisioni di Fabio del 7/12/2026 ([DECISIONI.md](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/DECISIONI.md)): (a) all'inizio le risposte si interpretano **solo con un LLM**, con una pipeline semplice e completa; dopo si scorporano pezzi in software dedicato per ridurre il costo; (b) per ogni campagna si dichiarano le **domande** della richiesta e i **metadati** che le risposte devono arricchire, con un framework configurabile e i **KPI** da estrarre. Il framework sta in Accesso Civico Online ([spec 20](https://hermescenter.github.io/accessociviconline/spec/20-analisi-risposte.html), [guida](https://hermescenter.github.io/accessociviconline/analisi-risposte.html)); qui c'è la configurazione dell'osservatorio.
+
+Come funziona, per ogni risposta: Accesso Civico Online estrae il testo di **tutti** i documenti (anche scansioni, `.p7m`, ZIP), l'LLM dice che documento è e a quale voce e CIG della richiesta corrisponde, poi propone i campi dello schema della campagna con la frase del documento da cui vengono; il **software** controlla citazione, tipo, valori ammessi e CIG. Un valore che non passa non conta. Dinieghi, documenti e casi incerti li rivede una persona.
+
+### Domande e campi per campagna
+
+File: `config/accesso-civico/estrazione/cmp-ict-{a..e}.yaml` (formato `aco.schema-estrazione/1`, soglia di confidenza 0,8).
+
+| campagna | domande | campi | assi dell'imbuto |
+|---|---|---|---|
+| **A** convenzioni | listino aggiudicato; transato per amministrazione e anno; allegati citati arrivati; lotto | prodotto, marchio, codice, prezzo unitario, unità del prezzo, modello di servizio; amministrazione, codice fiscale, anno, importo transato; allegati ricevuti sì/no, allegati mancanti; lotto, CIG del lotto | marchio → giurisdizione con `config/marchi_cloud.yaml` e `config/lotti_cloud.yaml` (via 1); modello di servizio → cloud |
+| **B** acquisti | che cosa, quanto e a che prezzo; cloud o licenze installate, di quale produttore; importo e periodo | prodotto, quantità, prezzo unitario, importo della voce; modello di servizio, fornitore tecnologico (e nome), giurisdizione dichiarata; importo, data di inizio e di fine | modello → cloud; fornitore tecnologico → giurisdizione; giurisdizione dichiarata solo come controllo |
+| **C** PSN | servizi attivati e tipologia; fornitore tecnologico e region; importo e piano dei fabbisogni | servizio, tipologia (Housing, Hosting, Private, Hybrid, Secure Public Cloud, Public Cloud PSN Managed, servizi professionali), quantità; fornitore tecnologico, region o data center, paese dei dati; importo del servizio, importo, piano dei fabbisogni sì/no, codice del piano | tipologia → cloud (housing resta incerto: proposta per Fabio); fornitore → giurisdizione (AWS, Azure, Google, Oracle extra-UE; infrastruttura PSN IT) |
+| **D** contratti incerti, **E** residuo PNRR | prodotto e cloud sì/no; fornitore tecnologico, produttore o rivenditore; dove sono i dati; importo e durata | prodotto o piattaforma, cloud sì/no, modello di servizio, fornitore tecnologico (e nome), rivenditore o produttore, aggiudicatario, paese e region dei dati, importo, durata in mesi, data di inizio | cloud e modello → cloud; fornitore → giurisdizione; rivenditore → canale (lente secondaria) |
+
+Traduzione dei valori negli assi ([metodo](/progetto/metodo-cloud-provider/#via-l7-documenti-ottenuti-con-laccesso-civico), [formato](/progetto/formato-classificazione/)): la **giurisdizione** è quella del **produttore** (`microsoft`, `amazon`, `google`, `oracle`, `altro_extra_ue` → extra-UE; `altro_ue` → UE; `altro_it`, `psn` → IT; `non_indicato` → incerto), mai del rivenditore né del paese dei dati, che resta informativo; **cloud**: IaaS, PaaS, SaaS e «cloud: sì» → incluso; licenza installata e «cloud: no» → escluso; servizi professionali → incerto.
+
+### KPI
+
+| KPI | come si calcola | chi |
+|---|---|---|
+| risposte entro 30 giorni | quota delle richieste consegnate con la prima risposta entro 30 giorni | Accesso Civico Online |
+| tempo mediano di risposta | giorni dalla consegna alla prima risposta | Accesso Civico Online |
+| dinieghi per motivo | quota delle risposte con diniego, per motivo dell'art. 5-bis | Accesso Civico Online |
+| parziali con ripiego soddisfatto | quota degli accoglimenti parziali chiusi «parziale, utile» | Accesso Civico Online |
+| documenti ottenuti / richiesti | coppie (tipo di documento, CIG) coperte sul totale chiesto | Accesso Civico Online |
+| campi sopra soglia | quota dei valori validi con confidenza ≥ 0,8, per campo | Accesso Civico Online |
+| enti silenti al riesame | quota dei riesami senza risposta dopo 30 giorni | Accesso Civico Online |
+| costo LLM per risposta | euro delle chiamate sul numero di risposte (non pubblico) | Accesso Civico Online |
+| euro di incerto risolti | importo dei CIG spostati dall'incerto, per asse e giurisdizione | osservatorio |
+| CIG spostati | numero di CIG spostati per campagna e asse | osservatorio |
+
+Tutti per campagna e, dove ha senso, per categoria di ente; si leggono dall'API della campagna e, se la campagna diventa pubblica, dalla sua pagina pubblica.
+
+### Spostamenti proposti nell'imbuto (via L7)
+
+`tools/verifiche/esiti_accesso_civico.py` legge l'esportazione dei metadati (`aco.estrazione-export/1`) e gli stati dell'imbuto e propone, per ogni CIG, lo spostamento sui due assi con la **via «L7 accesso civico»** e il **livello di verifica** (`L7-proposta` se l'ha proposto l'LLM sopra soglia, `L7-confermata` se una persona l'ha confermato in Accesso Civico Online). Valori in conflitto per lo stesso CIG lasciano l'asse incerto; un CIG già certo con una proposta diversa è una **discrepanza** da rivedere. **Nulla si applica all'imbuto ufficiale** finché non ci sono risposte vere.
+
+Prova con un'esportazione **sintetica** (`config/accesso-civico/estrazione/esempio/`, non sono dati): 5 CIG, 3 spostamenti (2 su entrambi gli assi), 1 conflitto di giurisdizione, 1 discrepanza; 2 valori scartati (CIG non attribuibile, confidenza sotto soglia). Comando: `python3 tools/verifiche/esiti_accesso_civico.py --esempio` (controlla da sé l'esito atteso).
+
 ## Perimetro dell'accesso civico
 
 L'accesso civico generalizzato vale per le pubbliche amministrazioni e, «in quanto compatibile», per le società in controllo pubblico (art. 2-bis c. 1 e c. 2 d.lgs. 33/2013); per società partecipate di minoranza e gestori di pubblici servizi solo per l'attività di pubblico interesse (c. 3); non per le società quotate. Gli enti si risolvono per codice fiscale in quest'ordine:
@@ -789,6 +831,7 @@ Ingressi con sha256 in `riepilogo.json`: elenco unico dei mancanti del 20/11/202
 
 | versione | data | modifica |
 |---|---|---|
+| 0.16 | 7/12/2026 | analisi delle risposte (decisioni di Fabio del 7/12/2026, #91): domande, campi e mappatura agli assi dell'imbuto per le campagne A-E (`config/accesso-civico/estrazione/`), dieci KPI, spostamenti proposti con la via L7 (`esiti_accesso_civico.py` 0.1, provato su un'esportazione sintetica, nulla applicato); framework in Accesso Civico Online (spec 20) |
 | 0.15 | 7/12/2026 | numeri riallineati alla campagna D 0.3 (#78: anche gli incerti da 40.000 € dal 2024 fuori dall'elenco dei mancanti, fonte F; stato finale ufficiale `lavoro/imbuto/stati-finali.csv.gz`, tabella unica 0.3.0, sha256 `dc4d1de9…`): da 12.867 richieste a 8.040 enti a **13.089 richieste a 8.068 enti** (D 7.438 richieste, 20.606 CIG); programmazione mensile da 20.907 a **21.157 PEC** (87.345 → 90.348 documenti), fine invariata 20/5/2031; vincolo dei 4 mesi: fuori 493 enti, 1.621 richieste, 30.112 documenti; rendiconti dei soggetti rigenerati (#86) |
 | 0.14 | 7/12/2026 | campagna E **definitiva**: la ricerca in rete L3-L4 sui CIG PNRR 1.1/1.2 mai cercati (`tools/acquisizione/pnrr12.sh`, 2-4/12/2026) è finita; escono solo i CIG con un documento che cita il CIG; indicepa-expand aggiornato al run 2026-12r2 (metodo 0.5.2, lo stesso del rilascio «IndicePA arricchito 2026-12»), con i conflitti verso l'analisi dell'ambito soggettivo, che prevale (`tools/verifiche/conflitti_indicepa_expand.py`); l'esito «escludere» dell'ambito soggettivo prevale anche quando le regole automatiche includerebbero; campagne, programmazione mensile e vincolo dei 4 mesi ricalcolati; `campagne_accesso_civico_ict.py` 0.9 (#86) |
 | 0.13 | 3/12/2026 | correzione: la tabella delle esclusioni e quella delle lacune dei dati nella sezione «Perimetro» contavano l'importo una volta per voce (società quotate 939,8 M€ invece di 233,9; l'iniziativa A di Hera contata 8 volte); ora ogni CIG conta una volta (per A ogni iniziativa), con la colonna dei CIG distinti; lo stesso CIG scartato sia in B sia in D (33 CIG) contava due volte anche negli esclusi del [vincolo dei 4 mesi](#vincolo-4-mesi) (quotate da 236,7 a 233,9 M€) e nel [rendiconto di CDP](/rendiconti/soggetti/cassa-depositi-e-prestiti/) (da 29,9 a 28,1 M€); `campagne_accesso_civico_ict.py` 0.8, `vincolo_4_mesi_aco.py` 0.2 (#86) |

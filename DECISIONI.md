@@ -4,7 +4,7 @@ Una riga per decisione, con data, chi l'ha presa e perché. Le decisioni non si 
 un fatto nuovo; se una cambia, si aggiunge una riga nuova che la sostituisce, non si cancella la
 vecchia.
 
-**Ultimo aggiornamento:** 2026-12-03
+**Ultimo aggiornamento:** 2026-12-07
 
 ## Obiettivo e perimetro
 
@@ -462,3 +462,17 @@ In `config/accesso-civico/campagne-ict.yaml` 0.9: scenario base **1 casella di r
 **Proposta per Fabio (non decisa):** chiedere gli incerti 2020-2023 da 40.000 € (2.303 CIG, 5,20 mld lordi) solo dopo i tetti 2020-2023.
 
 **Perché:** nell'incerto c'erano contratti certamente non ICT, come impianti termici e autobus. Chiedere i loro atti sarebbe stato un costo per gli enti e una figuraccia. Gli ICT veri rimasti fuori erano esclusi solo per come era stato costruito l'elenco del 20/11, non per una scelta.
+
+## 2026-12-07 — Risposte di accesso civico: interpretazione solo via LLM; domande, metadati e KPI dichiarati per campagna (Fabio, #91)
+
+**Decisioni di Fabio (7/12/2026):**
+- **(a)** all'inizio l'interpretazione delle risposte si fa **solo via LLM**, con una pipeline semplice e completa; poi si ottimizza scorporando pezzi in software dedicato (regole, classificatori) per ridurre il costo computazionale (hermescenter/accessociviconline#8);
+- **(b)** per ogni campagna si dichiara quali **domande** pone la richiesta e quali **metadati** le risposte devono arricchire; serve un **framework configurabile** per l'analisi delle risposte e i KPI da estrarre, configurato per l'osservatorio.
+
+**Attuazione (agente):** il framework sta in Accesso Civico Online (spec 20, decisioni D-30 e D-31 del suo DECISIONI.md, hermescenter/accessociviconline#19); qui la configurazione: schemi `config/accesso-civico/estrazione/cmp-ict-{a..e}.yaml` (domande, campi, mappatura agli assi cloud e giurisdizione secondo il metodo, dieci KPI), via L7 nel [metodo](https://analisi-spesa-ict.mxmap.it/progetto/metodo-cloud-provider/#via-l7-documenti-ottenuti-con-laccesso-civico) e `tools/verifiche/esiti_accesso_civico.py` 0.1, che **propone** gli spostamenti nell'imbuto con livello di verifica (`L7-proposta`, `L7-confermata`) e **non applica nulla** finché non ci sono risposte vere. Provato solo su un'esportazione sintetica.
+
+**Proposte per Fabio:**
+- housing del PSN: resta «incerto» sull'asse cloud (colocazione: datacenter o cloud?) finché non decide;
+- nei numeri pubblicati entrano solo gli spostamenti `L7-confermata` (una persona ha confermato il valore in Accesso Civico Online); quelli `L7-proposta` restano un elenco da rivedere.
+
+**Perché:** la decisione (a) evita di costruire subito regole su risposte che non abbiamo ancora visto; la (b) fa sì che ogni documento ottenuto con l'accesso civico arrivi già come metadato confrontabile con l'imbuto (CIG, prodotto, produttore, modello di servizio), con la citazione che lo prova.

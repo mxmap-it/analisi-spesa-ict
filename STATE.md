@@ -4,6 +4,13 @@ Per chiunque riprenda il lavoro, umano o Claude. Si aggiorna a ogni avanzamento.
 
 **Ultimo aggiornamento:** 2026-12-07
 
+## 7/12/2026 — #91 analisi delle risposte di accesso civico (agente)
+
+- **Decisioni di Fabio del 7/12:** interpretazione delle risposte solo via LLM all'inizio; domande, metadati e KPI dichiarati per campagna (DECISIONI.md).
+- **Accesso Civico Online** (hermescenter/accessociviconline#19): estrazione completa del testo, motore «solo LLM», classificazione di ogni documento, schemi di estrazione e KPI (spec 20).
+- **Qui:** schemi `config/accesso-civico/estrazione/cmp-ict-{a..e}.yaml`; via L7 nel metodo; `tools/verifiche/esiti_accesso_civico.py` 0.1 (spostamenti proposti, nulla applicato; `--esempio` su dati sintetici); pagina campagne 0.16 § «Analisi delle risposte»; mappa 0.19 (livello L7, dataset «risposte di accesso civico»).
+- **Prossimo passo:** con le prime risposte vere, esportazione da ACO (`GET /api/v1/campagne/{codice}/estrazioni`) e prima corsa dello strumento; decisioni di Fabio su housing PSN e su `L7-confermata` come soglia per i numeri pubblicati.
+
 ## 7/12/2026 — #78 risultato parziale 1.1: mancanze tecniche chiuse (agente)
 
 - **I 1.730 CIG fuori dalle campagne (3,57 mld) sono spiegati uno per uno** (rendiconto § 6.3; `tools/verifiche/incerti_fuori_elenco.py` 0.1 e `risultato_parziale.py` 0.2):
