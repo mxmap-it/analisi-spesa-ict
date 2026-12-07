@@ -1,0 +1,778 @@
+{
+ "data": "2026-12-07",
+ "formato": "spesaict.risultato-parziale/1",
+ "ingressi": {
+  "campagne_richieste": {
+   "file": "esiti/2026-12-07/accesso-civico/campagne/richieste.csv.gz",
+   "sha256": "1ffa1feacd9d9f935facd85d90bf758bfc7c14a37c8384201622d671dd652b62"
+  },
+  "elenco_mancanti": {
+   "file": "esiti/2026-11-20/accesso-civico/elenco-mancanti.csv.gz",
+   "sha256": "d8065b7cbeec120e458db15f72264ace7b708ae5c93ba240627ea85f8400a754"
+  },
+  "ict": {
+   "file": "lavoro/imbuto/ict.csv",
+   "sha256": "9604940172cd6f80b52617cf302fcaa7c7002fd06a1162ea93c782c9f8a2fd5c"
+  },
+  "spostamenti": {
+   "file": "esiti/2026-12-07/imbuto/spostamenti/riepilogo.json",
+   "sha256": "0cae4cd868f18bb9e05ebd5ab4619b4e5eef59c420f7c0dd3ef1e16025213465"
+  },
+  "stati_finali": {
+   "file": "lavoro/rendiconto-78/stati-finali.csv.gz",
+   "sha256": "40765b3f49bc6a2f080e70ee7fcd9999690aad8907eacd51dae1becb36216d00"
+  }
+ },
+ "periodi": {
+  "2020-2023": {
+   "campagne_su_altri_stati": {
+    "escluso-non-ict": {
+     "B": {
+      "cig": 1,
+      "euro_netti": 183105.95
+     },
+     "C": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "D": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "E": {
+      "cig": 0,
+      "euro_netti": 0.0
+     }
+    },
+    "fuori-misura": {
+     "B": {
+      "cig": 9,
+      "euro_netti": 8674690.11
+     },
+     "C": {
+      "cig": 2,
+      "euro_netti": 4220098.55
+     },
+     "D": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "E": {
+      "cig": 0,
+      "euro_netti": 0.0
+     }
+    },
+    "ict-non-cloud": {
+     "B": {
+      "cig": 70,
+      "euro_netti": 61135101.43
+     },
+     "C": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "D": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "E": {
+      "cig": 0,
+      "euro_netti": 0.0
+     }
+    }
+   },
+   "campagne_su_incerti": {
+    "incerto-marchio": {
+     "A": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "B": {
+      "cig": 337,
+      "euro_netti": 647321920.21
+     },
+     "C": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "D": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "E": {
+      "cig": 25,
+      "euro_netti": 2205120.42
+     },
+     "nessuna": {
+      "cig": 1562,
+      "euro_netti": 1127298282.36
+     }
+    },
+    "incerto-s6": {
+     "A": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "B": {
+      "cig": 842,
+      "euro_netti": 659998714.66
+     },
+     "C": {
+      "cig": 1,
+      "euro_netti": 1535965.75
+     },
+     "D": {
+      "cig": 9396,
+      "euro_netti": 2410681795.91
+     },
+     "E": {
+      "cig": 3982,
+      "euro_netti": 69308108.05
+     },
+     "nessuna": {
+      "cig": 10022,
+      "euro_netti": 4325160384.13
+     }
+    },
+    "psn": {
+     "A": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "B": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "C": {
+      "cig": 204,
+      "euro_netti": 913731374.29
+     },
+     "D": {
+      "cig": 28,
+      "euro_netti": 109556754.16
+     },
+     "E": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "nessuna": {
+      "cig": 3,
+      "euro_netti": 4337188.42
+     }
+    }
+   },
+   "certo": {
+    "EXTRA-UE": {
+     "cig": 1253,
+     "euro_netti": 659147128.49
+    },
+    "IT": {
+     "cig": 4572,
+     "euro_netti": 1718476470.07
+    },
+    "UE": {
+     "cig": 40,
+     "euro_netti": 28974832.91
+    },
+    "non determinata": {
+     "cig": 0,
+     "euro_netti": 0
+    }
+   },
+   "certo_cloud_esterno": {
+    "EXTRA-UE": {
+     "cig": 1253,
+     "euro_netti": 659147128.49
+    },
+    "IT": {
+     "cig": 258,
+     "euro_netti": 70507145.43
+    },
+    "UE": {
+     "cig": 40,
+     "euro_netti": 28974832.91
+    },
+    "non determinata": {
+     "cig": 0,
+     "euro_netti": 0.0
+    }
+   },
+   "forbice": {
+    "EXTRA-UE": {
+     "incerto_con_marchio": 1535554921.93,
+     "massimo": 10389961311.11,
+     "minimo": 659147128.49
+    },
+    "IT": {
+     "incerto_con_marchio": 369761332.07,
+     "massimo": 10283497062.83,
+     "minimo": 1718476470.07
+    },
+    "UE": {
+     "incerto_con_marchio": 170560093.67,
+     "massimo": 8394794187.27,
+     "minimo": 28974832.91
+    }
+   },
+   "ict_s3_s6_dopo_i_livelli": {
+    "cig": 153532,
+    "euro_netti": 45480685443.98
+   },
+   "incerti_fuori_campagna_perche": {
+    "incerto-marchio": {
+     "da 40.000 euro, non in elenco mancanti (ricerca L0-L6 non fatta o atto trovato non ancora letto)": {
+      "cig": 1341,
+      "euro_netti": 1120355270.83
+     },
+     "da 5.000 a 40.000 euro, non in elenco mancanti (coda G4: stimata a campione, non cercata CIG per CIG)": {
+      "cig": 164,
+      "euro_netti": 3013762.01
+     },
+     "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)": {
+      "cig": 1,
+      "euro_netti": 3799572.48
+     },
+     "sotto 5.000 euro": {
+      "cig": 56,
+      "euro_netti": 129677.04
+     }
+    },
+    "incerto-s6": {
+     "da 40.000 euro, non in elenco mancanti (ricerca L0-L6 non fatta o atto trovato non ancora letto)": {
+      "cig": 967,
+      "euro_netti": 4094103614.38
+     },
+     "da 5.000 a 40.000 euro, non in elenco mancanti (coda G4: stimata a campione, non cercata CIG per CIG)": {
+      "cig": 3447,
+      "euro_netti": 60884738.98
+     },
+     "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)": {
+      "cig": 558,
+      "euro_netti": 157554823.4
+     },
+     "sotto 5.000 euro": {
+      "cig": 5050,
+      "euro_netti": 12617207.37
+     }
+    },
+    "psn": {
+     "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)": {
+      "cig": 3,
+      "euro_netti": 4337188.42
+     }
+    }
+   },
+   "incerto": {
+    "incerto-marchio": {
+     "EXTRA-UE": {
+      "cig": 1501,
+      "euro_netti": 1534339422.13
+     },
+     "IT": {
+      "cig": 133,
+      "euro_netti": 78365364.25
+     },
+     "UE": {
+      "cig": 290,
+      "euro_netti": 164120536.61
+     },
+     "ignota": {
+      "cig": 0,
+      "euro_netti": 0.0
+     }
+    },
+    "incerto-s6": {
+     "EXTRA-UE": {
+      "cig": 4,
+      "euro_netti": 1215499.8
+     },
+     "IT": {
+      "cig": 403,
+      "euro_netti": 291395967.82
+     },
+     "UE": {
+      "cig": 4,
+      "euro_netti": 6439557.06
+     },
+     "ignota": {
+      "cig": 23832,
+      "euro_netti": 7167633943.82
+     }
+    },
+    "psn": {
+     "EXTRA-UE": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "IT": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "UE": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "ignota": {
+      "cig": 235,
+      "euro_netti": 1027625316.87
+     }
+    }
+   },
+   "incerto_giurisdizione_ignota_euro": 8195259260.69,
+   "residuo_s6_fuori_campagna_per_gruppo": {
+    "da 40.000 euro, non in elenco mancanti (ricerca L0-L6 non fatta o atto trovato non ancora letto)": {
+     "G1": {
+      "cig": 122,
+      "euro_netti": 3893892087.89
+     },
+     "G3": {
+      "cig": 845,
+      "euro_netti": 200211526.49
+     }
+    },
+    "da 5.000 a 40.000 euro, non in elenco mancanti (coda G4: stimata a campione, non cercata CIG per CIG)": {
+     "G4": {
+      "cig": 3447,
+      "euro_netti": 60884738.98
+     }
+    },
+    "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)": {
+     "G2": {
+      "cig": 19,
+      "euro_netti": 5361186.26
+     },
+     "G3": {
+      "cig": 536,
+      "euro_netti": 152125797.14
+     },
+     "G4": {
+      "cig": 3,
+      "euro_netti": 67840.0
+     }
+    },
+    "sotto 5.000 euro": {
+     "G2": {
+      "cig": 10,
+      "euro_netti": 34358.0
+     },
+     "G4": {
+      "cig": 5040,
+      "euro_netti": 12582849.37
+     }
+    }
+   },
+   "stati": {
+    "cloud-certo": {
+     "cig": 1551,
+     "euro_netti": 758629106.83
+    },
+    "dc-proprio": {
+     "cig": 4287,
+     "euro_netti": 1634071451.89
+    },
+    "escluso-non-ict": {
+     "cig": 607,
+     "euro_netti": 554160074.66
+    },
+    "fuori-misura": {
+     "cig": 129911,
+     "euro_netti": 415351300346.46
+    },
+    "ict-non-cloud": {
+     "cig": 121265,
+     "euro_netti": 32802951404.15
+    },
+    "incerto-marchio": {
+     "cig": 1924,
+     "euro_netti": 1776825322.99
+    },
+    "incerto-s6": {
+     "cig": 24478,
+     "euro_netti": 8494310285.37
+    },
+    "inhouse-certo": {
+     "cig": 27,
+     "euro_netti": 13897872.75
+    }
+   }
+  },
+  "dal-2024": {
+   "campagne_su_altri_stati": {
+    "escluso-non-ict": {
+     "B": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "C": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "D": {
+      "cig": 9,
+      "euro_netti": 52886.75
+     },
+     "E": {
+      "cig": 0,
+      "euro_netti": 0.0
+     }
+    },
+    "fuori-misura": {
+     "B": {
+      "cig": 22,
+      "euro_netti": 93498682.35
+     },
+     "C": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "D": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "E": {
+      "cig": 0,
+      "euro_netti": 0.0
+     }
+    },
+    "ict-non-cloud": {
+     "B": {
+      "cig": 101,
+      "euro_netti": 203330675.96
+     },
+     "C": {
+      "cig": 4,
+      "euro_netti": 5578190.42
+     },
+     "D": {
+      "cig": 47,
+      "euro_netti": 275472.95
+     },
+     "E": {
+      "cig": 0,
+      "euro_netti": 0.0
+     }
+    }
+   },
+   "campagne_su_incerti": {
+    "incerto-marchio": {
+     "A": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "B": {
+      "cig": 548,
+      "euro_netti": 1068177261.83
+     },
+     "C": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "D": {
+      "cig": 1,
+      "euro_netti": 390173.37
+     },
+     "E": {
+      "cig": 2,
+      "euro_netti": 22054.2
+     },
+     "nessuna": {
+      "cig": 1214,
+      "euro_netti": 586680403.36
+     }
+    },
+    "incerto-s6": {
+     "A": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "B": {
+      "cig": 45,
+      "euro_netti": 764407753.03
+     },
+     "C": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "D": {
+      "cig": 10101,
+      "euro_netti": 2439909796.42
+     },
+     "E": {
+      "cig": 1168,
+      "euro_netti": 46632744.06
+     },
+     "nessuna": {
+      "cig": 35168,
+      "euro_netti": 3734157250.98
+     }
+    },
+    "psn": {
+     "A": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "B": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "C": {
+      "cig": 745,
+      "euro_netti": 3070892458.58
+     },
+     "D": {
+      "cig": 88,
+      "euro_netti": 218995558.66
+     },
+     "E": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "nessuna": {
+      "cig": 14,
+      "euro_netti": 12352656.15
+     }
+    }
+   },
+   "certo": {
+    "EXTRA-UE": {
+     "cig": 4225,
+     "euro_netti": 964608679.16
+    },
+    "IT": {
+     "cig": 9295,
+     "euro_netti": 2165628768.96
+    },
+    "UE": {
+     "cig": 123,
+     "euro_netti": 239510195.31
+    },
+    "non determinata": {
+     "cig": 5,
+     "euro_netti": 1610979.69
+    }
+   },
+   "certo_cloud_esterno": {
+    "EXTRA-UE": {
+     "cig": 4225,
+     "euro_netti": 964608679.16
+    },
+    "IT": {
+     "cig": 715,
+     "euro_netti": 83132630.27
+    },
+    "UE": {
+     "cig": 123,
+     "euro_netti": 239510195.31
+    },
+    "non determinata": {
+     "cig": 5,
+     "euro_netti": 1610979.69
+    }
+   },
+   "forbice": {
+    "EXTRA-UE": {
+     "incerto_con_marchio": 1563727427.66,
+     "massimo": 12814999589.69,
+     "minimo": 964608679.16
+    },
+    "IT": {
+     "incerto_con_marchio": 10835525.94,
+     "massimo": 12463127777.77,
+     "minimo": 2165628768.96
+    },
+    "UE": {
+     "incerto_con_marchio": 81391674.17,
+     "massimo": 10607565352.35,
+     "minimo": 239510195.31
+    }
+   },
+   "ict_s3_s6_dopo_i_livelli": {
+    "cig": 287563,
+    "euro_netti": 55736251244.65
+   },
+   "incerti_fuori_campagna_perche": {
+    "incerto-marchio": {
+     "da 40.000 euro, non in elenco mancanti (ricerca L0-L6 non fatta o atto trovato non ancora letto)": {
+      "cig": 474,
+      "euro_netti": 576500930.46
+     },
+     "da 5.000 a 40.000 euro, non in elenco mancanti (coda G4: stimata a campione, non cercata CIG per CIG)": {
+      "cig": 638,
+      "euro_netti": 9908762.72
+     },
+     "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)": {
+      "cig": 1,
+      "euro_netti": 44246.0
+     },
+     "sotto 5.000 euro": {
+      "cig": 101,
+      "euro_netti": 226464.18
+     }
+    },
+    "incerto-s6": {
+     "da 40.000 euro, non in elenco mancanti (ricerca L0-L6 non fatta o atto trovato non ancora letto)": {
+      "cig": 1255,
+      "euro_netti": 2993982757.27
+     },
+     "da 5.000 a 40.000 euro, non in elenco mancanti (coda G4: stimata a campione, non cercata CIG per CIG)": {
+      "cig": 31089,
+      "euro_netti": 490292119.18
+     },
+     "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)": {
+      "cig": 575,
+      "euro_netti": 244466105.33
+     },
+     "sotto 5.000 euro": {
+      "cig": 2249,
+      "euro_netti": 5416269.2
+     }
+    },
+    "psn": {
+     "da 40.000 euro, non in elenco mancanti (ricerca L0-L6 non fatta o atto trovato non ancora letto)": {
+      "cig": 1,
+      "euro_netti": 999000.0
+     },
+     "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)": {
+      "cig": 10,
+      "euro_netti": 11342949.2
+     },
+     "sotto 5.000 euro": {
+      "cig": 3,
+      "euro_netti": 10706.95
+     }
+    }
+   },
+   "incerto": {
+    "incerto-marchio": {
+     "EXTRA-UE": {
+      "cig": 1563,
+      "euro_netti": 1563727427.66
+     },
+     "IT": {
+      "cig": 36,
+      "euro_netti": 10150790.93
+     },
+     "UE": {
+      "cig": 166,
+      "euro_netti": 81391674.17
+     },
+     "ignota": {
+      "cig": 0,
+      "euro_netti": 0.0
+     }
+    },
+    "incerto-s6": {
+     "EXTRA-UE": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "IT": {
+      "cig": 3,
+      "euro_netti": 684735.01
+     },
+     "UE": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "ignota": {
+      "cig": 46479,
+      "euro_netti": 6984422809.48
+     }
+    },
+    "psn": {
+     "EXTRA-UE": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "IT": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "UE": {
+      "cig": 0,
+      "euro_netti": 0.0
+     },
+     "ignota": {
+      "cig": 847,
+      "euro_netti": 3302240673.39
+     }
+    }
+   },
+   "incerto_giurisdizione_ignota_euro": 10286663482.87,
+   "residuo_s6_fuori_campagna_per_gruppo": {
+    "da 40.000 euro, non in elenco mancanti (ricerca L0-L6 non fatta o atto trovato non ancora letto)": {
+     "G1": {
+      "cig": 129,
+      "euro_netti": 1809654401.27
+     },
+     "G3": {
+      "cig": 1126,
+      "euro_netti": 1184328356.0
+     }
+    },
+    "da 5.000 a 40.000 euro, non in elenco mancanti (coda G4: stimata a campione, non cercata CIG per CIG)": {
+     "G4": {
+      "cig": 31089,
+      "euro_netti": 490292119.18
+     }
+    },
+    "in elenco mancanti, non in campagna (ambito soggettivo, recapito o regola della campagna)": {
+     "G1": {
+      "cig": 10,
+      "euro_netti": 158531832.14
+     },
+     "G3": {
+      "cig": 547,
+      "euro_netti": 85630901.69
+     },
+     "G4": {
+      "cig": 18,
+      "euro_netti": 303371.5
+     }
+    },
+    "sotto 5.000 euro": {
+     "G4": {
+      "cig": 2249,
+      "euro_netti": 5416269.2
+     }
+    }
+   },
+   "stati": {
+    "cloud-certo": {
+     "cig": 5068,
+     "euro_netti": 1288862484.43
+    },
+    "dc-proprio": {
+     "cig": 7849,
+     "euro_netti": 1938879512.03
+    },
+    "escluso-non-ict": {
+     "cig": 1628,
+     "euro_netti": 192677928.05
+    },
+    "fuori-misura": {
+     "cig": 94062,
+     "euro_netti": 391696049480.15
+    },
+    "ict-non-cloud": {
+     "cig": 224821,
+     "euro_netti": 40422274510.89
+    },
+    "incerto-marchio": {
+     "cig": 1765,
+     "euro_netti": 1655269892.76
+    },
+    "incerto-s6": {
+     "cig": 47329,
+     "euro_netti": 10287348217.88
+    },
+    "inhouse-certo": {
+     "cig": 731,
+     "euro_netti": 143616626.66
+    }
+   }
+  }
+ },
+ "strumento": "tools/verifiche/risultato_parziale.py",
+ "versione": "0.1"
+}

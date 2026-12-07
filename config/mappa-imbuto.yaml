@@ -12,7 +12,7 @@
 #   bassa = sotto 0,1 miliardo, oppure qualità del dato già aggirata.
 # Stato: aperta | in-corso | mitigata | risolta | decisione-fabio
 
-versione: "0.16"
+versione: "0.17"
 aggiornato: 2026-12-07
 
 esiti:
@@ -276,8 +276,8 @@ livelli:
 mancanze:
   - id: M1
     titolo: "Atti non raggiungibili per il residuo incerto"
-    peso: "S6 dal 2024 dopo i livelli (tabella unica, 19/11): 48.968 CIG, 15,09 mld dichiarati (10,67 netti massimali); prima 59.406 CIG / 16,37 mld; con un atto che cita il CIG solo 535 CIG / 304,7 M€"
-    peso_mld: 15.09
+    peso: "S6 dal 2024 dopo i livelli (tabella unica, 7/12): 47.329 CIG, 14,71 mld dichiarati (10,29 netti massimali, di cui PSN 3,30); prima 59.406 CIG / 16,37 mld. Le campagne B-E chiedono gli atti di 3,25 mld netti del residuo non PSN; 1.255 CIG da 40.000 € (2,99 mld) non sono né nell'elenco dei mancanti né in campagna (rendiconto del risultato parziale, #78)"
+    peso_mld: 14.71
     gravita: alta
     perche: "Senza l'atto non si sa quale prodotto si compra: il contratto resta incerto su entrambi gli assi."
     come: "Raffinamento a livelli (L2-L4) per togliere ciò che non è cloud; l'accesso civico massivo solo alla fine, dopo il rendiconto del risultato parziale (#78), sulla lista degli atti che restano mancanti. Strumento pronto e provato fino alla prova a secco, nessun invio (2/12/2026, #86). Decisione di Fabio del 2/12: campagne solo sulla spesa ICT. Decisioni di Fabio del 2/12 sera: fino a 10 CIG per richiesta, tutti i CIG da 5.000 €, tutte le società in controllo pubblico (anche fuori IndicePA, da indicepa-expand e MEF), esclusioni con motivo (R93), richiedente Associazione Hermes. Cinque campagne in preparazione (pagina «Campagne di accesso civico sulla spesa ICT», 0.2): A documenti delle convenzioni (18 richieste, 16 enti), C progetti PSN (502, 497), B acquisti con le convenzioni (983, 648), D contratti incerti (7.056, 4.788), E residuo PNRR dopo la ricerca in rete (definitiva il 7/12: la ricerca L3-L4 di tools/acquisizione/pnrr12.sh, finita il 4/12, ha provato 8.049 degli 8.301 CIG PNRR 1.1/1.2 mai cercati e trovato in una pagina 2.134, ma solo 29 hanno un documento che cita il CIG; restano 8.272 CIG / 129,6 M€ per L5-L6, di cui 5.177 da 5.000 € in E: 4.119 richieste a 4.102 enti). Campagne 0.9 del 7/12 (indicepa-expand 2026-12r2): 12.891 richieste a 8.053 enti; con la programmazione mensile 20.944 PEC, 475 enti oltre il vincolo dei 4 mesi (scenari S5/S7 da decidere). Progetto del 3/12 (#89): pipeline giornaliera che cerca ogni giorno i documenti dei contratti incerti nuovi (L0-L4, sezione AT da transparency-monitor) e manda il residuo a una campagna permanente di Accesso Civico Online (spec 19, proposta); nessun invio prima delle decisioni di Fabio."
@@ -294,8 +294,8 @@ mancanze:
     stato: in-corso
   - id: M3
     titolo: "Licenze e software con marchio noto ma cloud da accertare (Microsoft EA, Oracle)"
-    peso: "dal 2024 dopo i livelli (tabella unica, 19/11): 2.205 CIG, 4,59 mld dichiarati (2,06 netti massimali), compresi 378 CIG in-house non confermati dall'Indice PA; prima 3.889 CIG / 5,37 mld"
-    peso_mld: 4.59
+    peso: "dal 2024 dopo i livelli (tabella unica, 7/12): 1.765 CIG, 3,95 mld dichiarati (1,66 netti massimali, marchio extra-UE 1,56); prima 3.889 CIG / 5,37 mld"
+    peso_mld: 3.95
     gravita: alta
     perche: "Lo stesso contratto Microsoft o Oracle può essere licenza on premises o abbonamento cloud."
     come: "Regole per prodotto (L1-L4 delle licenze), censimento dei prodotti negli EA, transato per famiglia da Consip (R23)."
@@ -357,7 +357,7 @@ mancanze:
     stato: in-corso
   - id: M10
     titolo: "Giurisdizione degli inclusi certi misurata solo a campione"
-    peso: "cloud certo 1,42 mld + in-house 0,08 mld dal 2024 dopo i livelli (prima 1,21 + 0,66); in-house verificata per CIG il 19/11 (Cloud Toscana e CINECA)"
+    peso: "dal 2024 dopo i livelli (7/12), netti: cloud certo 1,29 mld (extra-UE 74,8 %, UE 18,6 %, IT 6,4 %), datacenter dell'ente 1,94, in-house 0,14 (prima 1,09 + 0,42); in-house verificata per CIG il 19/11 (Cloud Toscana e CINECA)"
     peso_mld: 1.87
     gravita: bassa
     perche: "Settimo campione a cieco fatto il 19/11/2026 sulle regole v4.5 congelate (210 CIG): big tech precisione 89,1 % (Wilson 81,9-93,6), pesata sull'universo 98,9 % in euro; richiamo 99,0 % (94,5-99,8), 0 mancati su 60 nello strato N. Resta: un solo annotatore (Claude), niente atti per i CIG del campione."
@@ -402,6 +402,7 @@ mancanze:
     stato: decisione-fabio
 
 registro:
+  - {data: 2026-12-07, versione: "0.17", modifica: "M1, M3, M10: numeri della tabella unica rieseguita il 7/12 (L4 finito, 977 CIG letti); rendiconto del risultato parziale 1.0 e punto nave del 7/12 (#78)."}
   - {data: 2026-12-07, versione: "0.16", modifica: "M1: ricerca in rete sui CIG PNRR 1.1/1.2 mai cercati finita (29 su 8.301 con documento che cita il CIG), campagna E definitiva (5.177 CIG, 4.119 richieste); campagne ricalcolate con indicepa-expand 2026-12r2 (#86). Nessun CIG cambia stato sui due assi: i documenti trovati vanno ancora classificati."}
   - {data: 2026-12-03, versione: "0.15", modifica: "M1: progetto della pipeline giornaliera e della campagna permanente di accesso civico (pagina 0.1, spec 19 di Accesso Civico Online, #89)."}
   - {data: 2026-12-02, versione: "0.14", modifica: "M1: decisioni di Fabio del 2/12 sera (10 CIG per richiesta, soglia 5.000 €, perimetro dell'accesso civico con indicepa-expand e MEF, campagna E PNRR residuo); 12.700 richieste a 8.000 enti (#86)."}

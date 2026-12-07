@@ -2,7 +2,13 @@
 
 Per chiunque riprenda il lavoro, umano o Claude. Si aggiorna a ogni avanzamento.
 
-**Ultimo aggiornamento:** 2026-12-03
+**Ultimo aggiornamento:** 2026-12-07
+
+## 7/12/2026 — #78 rendiconto del risultato parziale 1.0 (agente)
+
+- Tabella unica rieseguita (`IMBUTO_STATI_FINALI=lavoro/rendiconto-78/stati-finali.csv.gz python3 tools/verifiche/imbuto_spostamenti.py 2026-12-07`; L4 finito 977/977). Lo stato finale ufficiale `lavoro/imbuto/stati-finali.csv.gz` (21/11, usato dalle campagne) NON è stato sovrascritto: differisce per 114 CIG; congelarlo con `tools/ingressi_lavoro.py congela` al prossimo ricalcolo delle campagne.
+- Nuovo `tools/verifiche/risultato_parziale.py` 0.1 → `esiti/2026-12-07/risultato-parziale/` + `sito/static/img/risultato-parziale/forbice.svg`: dal 2024 certo 3,37 mld (cloud esterno 1,29: extra-UE 0,96 / UE 0,24 / IT 0,08; datacenter dell'ente 1,94; in-house 0,14), incerto 11,94 (marchio 1,66 di cui extra-UE 1,56; PSN 3,30; residuo 6,99). Campagne A-E (7/12) coprono 7,61 mld dell'incerto (63,7 %); fuori 1.730 CIG da 40.000 € (3,57 mld) né in elenco mancanti né in campagna (G1 129 / 1,81 mld, alcuni non ICT): da capire prima degli invii.
+- Pagine: `/rendiconti/risultato-parziale/` 1.0, punto nave `/rendiconti/punto-nave-2026-12-07/`, mappa 0.17 (M1, M3, M10). Lista di controllo #78 nel § 9: mancano open data per CIG, ripetibilità rifatta sulla versione attuale (M12), revisione umana, grafico giurisdizione «dopo i livelli» sulla pagina imbuto, pagina integrazioni, prova del processo annuale. Decide Fabio.
 
 ## 3/12/2026 — #86 invio 7/7, caselle 1+3, vincolo dei 4 mesi (agente)
 
