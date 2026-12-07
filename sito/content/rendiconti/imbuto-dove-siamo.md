@@ -2,13 +2,13 @@
 title: "Imbuto: dove siamo"
 subtitle: "Quanto dell'universo ANAC si esclude o si include con certezza, quanto resta incerto, e le cinque cose da fare per la completezza"
 date: 2026-11-06
-lastmod: 2026-11-19T18:00:00Z
+lastmod: 2026-12-07T12:00:00Z
 datiAl: 2026-11-03
 description: "Dimensione di ogni strato dell'imbuto (CIG ANAC dal 2020) in numero ed euro, per i due assi (è cloud? giurisdizione?), con soglia, residuo per gruppo, tetti di accordo quadro separati dalla spesa, PSN impegni contro bilanci, link ai documenti, test di Zenodo ed EuroTender, censimento ICT AgID e top-5."
 
 ---
 
-**Versione 0.21 del 2026-11-19 · pubblicata il 18/11/2026, aggiornata a ogni avanzamento** · [registro delle revisioni](/rendiconti/imbuto-dove-siamo/#registro-delle-revisioni) · [disegno dell'imbuto](/progetto/imbuto/) · ticket [#55](https://github.com/mxmap-it/analisi-spesa-ict/issues/55), [#57](https://github.com/mxmap-it/analisi-spesa-ict/issues/57), [#59](https://github.com/mxmap-it/analisi-spesa-ict/issues/59), [#60](https://github.com/mxmap-it/analisi-spesa-ict/issues/60), [#50](https://github.com/mxmap-it/analisi-spesa-ict/issues/50), [#66](https://github.com/mxmap-it/analisi-spesa-ict/issues/66), [#67](https://github.com/mxmap-it/analisi-spesa-ict/issues/67), [#68](https://github.com/mxmap-it/analisi-spesa-ict/issues/68), [#71](https://github.com/mxmap-it/analisi-spesa-ict/issues/71), [#73](https://github.com/mxmap-it/analisi-spesa-ict/issues/73), [#58](https://github.com/mxmap-it/analisi-spesa-ict/issues/58), [#12](https://github.com/mxmap-it/analisi-spesa-ict/issues/12), [#77](https://github.com/mxmap-it/analisi-spesa-ict/issues/77), [#76](https://github.com/mxmap-it/analisi-spesa-ict/issues/76)
+**Versione 0.22 del 2026-12-07 · pubblicata il 18/11/2026, aggiornata a ogni avanzamento** · [registro delle revisioni](/rendiconti/imbuto-dove-siamo/#registro-delle-revisioni) · [disegno dell'imbuto](/progetto/imbuto/) · ticket [#55](https://github.com/mxmap-it/analisi-spesa-ict/issues/55), [#57](https://github.com/mxmap-it/analisi-spesa-ict/issues/57), [#59](https://github.com/mxmap-it/analisi-spesa-ict/issues/59), [#60](https://github.com/mxmap-it/analisi-spesa-ict/issues/60), [#50](https://github.com/mxmap-it/analisi-spesa-ict/issues/50), [#66](https://github.com/mxmap-it/analisi-spesa-ict/issues/66), [#67](https://github.com/mxmap-it/analisi-spesa-ict/issues/67), [#68](https://github.com/mxmap-it/analisi-spesa-ict/issues/68), [#71](https://github.com/mxmap-it/analisi-spesa-ict/issues/71), [#73](https://github.com/mxmap-it/analisi-spesa-ict/issues/73), [#58](https://github.com/mxmap-it/analisi-spesa-ict/issues/58), [#12](https://github.com/mxmap-it/analisi-spesa-ict/issues/12), [#77](https://github.com/mxmap-it/analisi-spesa-ict/issues/77), [#76](https://github.com/mxmap-it/analisi-spesa-ict/issues/76)
 
 Legenda: **[V]** misurato da noi, con il comando per rifarlo; **[R]** riferito da terzi, non verificato.
 
@@ -338,71 +338,83 @@ I conteggi per gruppo differiscono da quelli della revisione della via 6 (13 in 
 - **Scoperta sul dato ANAC:**
   - I campi `flag_inHouse` e `flag_partecipata` dell'anagrafica delle stazioni appaltanti valgono «false» su **tutte le 48.040 righe**, quindi non sono compilati. La società in-house si riconosce solo con l'Indice PA. È stata aggiunta la raccomandazione **R84**.
 
-### 2.10 Tabella unica degli spostamenti: un contratto, un esito (#71, nuovo in 0.20)
+### 2.10 Tabella unica degli spostamenti: un contratto, un esito (#71, nuovo in 0.20, aggiornato in 0.22)
 
-Fino alla 0.19 ogni livello aveva la sua tabella, e sommarle contava due volte un contratto toccato da due livelli (per esempio un CIG tolto sia dalle regole L2 sia dal quadro economico B1). Ora c'è **una sola tabella per CIG** [V]: `python3 tools/verifiche/imbuto_spostamenti.py 2026-11-19`, esito `esiti/2026-11-19/imbuto/spostamenti/` (`riepilogo.json`, `riepilogo.md`; `spostamenti.csv.gz` con una riga per CIG e livello, `finale.csv.gz` con una riga per CIG toccato). Il programma non modifica `ict.csv` e gira in pochi secondi.
+Fino alla 0.19 ogni livello aveva la sua tabella. Sommarle contava due volte un contratto toccato da due livelli, per esempio un CIG tolto sia dalle regole L2 sia dal quadro economico B1. Ora c'è **una sola tabella per CIG** [V].
+- Comando: `python3 tools/verifiche/imbuto_spostamenti.py 2026-12-07` (versione 0.3.0).
+- Esito in `esiti/2026-12-07/imbuto/spostamenti/`: `riepilogo.json` e `riepilogo.md`; `spostamenti.csv.gz` con una riga per CIG e livello; `finale.csv.gz` con una riga per CIG toccato.
+- Stato finale per CIG in `lavoro/imbuto/stati-finali.csv.gz`, sha256 `dc4d1de9…`, congelato nel registro degli ingressi. È l'**unico stato finale**: lo usano il [risultato parziale](/rendiconti/risultato-parziale/), le campagne di accesso civico e i [dati aperti per contratto](/dati/risultato-parziale/).
+
+Il programma non modifica `ict.csv` e gira in pochi secondi.
 
 **Come si decide.** Per ogni CIG si parte dallo stato dell'imbuto (asse A come nel § 2). Se più livelli lo spostano, vince quello con la prova più forte, in quest'ordine:
 1. verifica a mano sugli atti;
-2. L4, Claude Opus con gli atti;
+2. L4, Claude Opus con gli atti (finito il 7/12: 977 CIG su 977);
 3. via 6 controvalidata (C1-C4);
 4. B2, Indice PA;
 5. B1, quadro economico;
 6. L3, Opus sul testo;
 7. regole delle licenze (§ 4.5);
-8. L2, regole sul testo.
+8. L2, regole sul testo;
+9. **PER**, la regola di perimetro via 6 + CPV (nuova il 7/12, `config/perimetro_via6.yaml`). Decide solo dove nessun altro livello ha deciso. Toglie come non ICT un CIG quando valgono insieme tre condizioni:
+   - la via 6 lo ha letto e dice «non ICT»;
+   - nessun suo CPV è nella lista bianca ICT;
+   - il testo non ha segnali di cloud o infrastruttura.
 
-Una quota cloud scritta negli atti (L4) si applica come frazione dell'importo.
+Dopo i livelli si applica il datacenter dell'ente (DC, [cloud in proprio](/rendiconti/cloud-in-proprio/)), mai sopra una verifica a mano. Una quota cloud scritta negli atti (L4) si applica come frazione dell'importo.
+
+**Perché PER.** Nel rendiconto del [risultato parziale](/rendiconti/risultato-parziale/) 1.0 (§ 6.3) restavano incerti contratti chiaramente non ICT, come impianti termici, autobus e welfare aziendale. Erano nel residuo S6 solo per una parola del testo («software», «sistema»). La via 6 li aveva già letti e proposti come non ICT, ma la revisione C1-C4 controlla solo le proposte ICT non cloud e cloud. **Verifica a campione** [V]: 48 CIG letti uno per uno, cioè tutti quelli da 20 M€ in su più 30 estratti con sha256. Sono risultati 46 non ICT, 2 ICT non cloud (materiale di consumo per PC) e **0 cloud** (`esiti/2026-12-07/imbuto/perimetro-via6/campione-verifica.csv`).
 
 **Numeri dal 2024, al netto dei massimali** [V] (lordi in `riepilogo.md`):
 
 | stato | CIG prima | CIG dopo | mld prima | mld dopo |
 |---|---:|---:|---:|---:|
-| incluso certo: cloud | 4.556 | 5.035 | 1,09 | **1,29** |
-| incluso certo: infrastruttura in-house | 816 | 438 | 0,42 | **0,08** |
-| incerto: marchio o lotto noto, da attribuire | 3.889 | 2.039 | 2,85 | 1,80 |
-| incerto: residuo S6 | 59.406 | 48.960 | 11,70 | **10,67** |
-| ICT non cloud | 220.525 | 231.147 | 40,01 | 41,90 |
-| tolto dall'ICT dai livelli (lavori, non ICT) | — | 1.572 | — | 0,19 |
+| incluso certo: cloud | 4.556 | 5.068 | 1,09 | **1,29** |
+| incluso certo: datacenter dell'ente (DC) | — | 7.849 | — | **1,94** |
+| incluso certo: società ICT pubbliche | 816 | 731 | 0,42 | **0,14** |
+| incerto: marchio o lotto noto, da attribuire | 3.889 | 1.765 | 2,85 | 1,66 |
+| incerto: residuo S6 | 59.406 | 47.021 | 11,70 | **8,66** |
+| ICT non cloud | 220.525 | 224.821 | 40,01 | 40,42 |
+| tolto dall'ICT dai livelli (lavori, non ICT) | — | 1.936 | — | 1,82 |
 
-Il totale S3-S6 resta 56,06 mld: i livelli spostano, non tolgono.
+I livelli spostano, non tolgono: il totale S3-S6 passa da 56,06 a 55,93 mld solo per le quote cloud di L4 e per gli importi corretti dalle verifiche a mano. Di questi, 1,82 mld escono dall'ICT, quasi tutti per PER.
 
 **Chi ha spostato cosa** (livello decisivo, dal 2024, netti):
 - **Verso il cloud certo:**
   - regole delle licenze: 304 CIG, 159,9 M€;
   - via 6 controvalidata: 9 CIG, 27,2 M€;
-  - L4: 2 CIG con la sola quota cloud, 1,6 M€;
-  - verifica a mano: 164 adesioni al Sistema Cloud Toscana (accordo quadro aperto al mercato, giurisdizione IT), 13,3 M€ netti; nove adesioni di enti piccoli con importo che sembra il massimale copiato contano 0 finché un atto non dà l'importo vero.
+  - L4: 35 CIG, per la sola quota cloud scritta negli atti: 2,0 M€;
+  - verifica a mano: 164 adesioni al Sistema Cloud Toscana, 13,3 M€.
+- **Verso il datacenter dell'ente (DC):** 7.848 CIG, 1.821,6 M€, da ICT non cloud, marchio, residuo e in-house.
 - **Dall'incerto all'ICT non cloud:**
-  - L2: 6.913 CIG, 466,3 M€;
-  - L3: 2.259 CIG, 112,4 M€;
-  - L4: 76 CIG, 93,6 M€;
+  - L2: 6.895 CIG, 466,0 M€;
+  - L3: 2.255 CIG, 112,2 M€;
+  - L4: 500 CIG, 106,0 M€;
   - via 6: 22 CIG, 152,5 M€;
-  - licenze: 1.758 CIG, 968,0 M€.
+  - licenze: 1.083 CIG, 617,6 M€.
 - **Fuori dall'ICT:**
-  - B1 versione 0.2, lavori: 1.272 CIG, 130,1 M€;
+  - **PER: 308 CIG, 1.631,1 M€**;
+  - B1, lavori: 1.256 CIG, 129,7 M€;
   - L3, non ICT: 297 CIG, 53,3 M€;
-  - L4: 2 CIG, 7,3 M€.
-- **Dall'in-house certo:** B2 rimanda al da attribuire 212 CIG, 84,6 M€ (aggiudicatari privati o mancanti). La verifica a mano sugli atti (`esiti/2026-11-19/imbuto/inhouse-verifica/`, #52) ha risolto i due grandi affidamenti: **Cloud Toscana** (B33988ECF0, 242,4 M€) è l'accordo quadro aperto al mercato, cioè un massimale, e passa fra i padri di accordo quadro; l'impianto **CINECA** (BCA58C49BB, 117,3 M€) è una fornitura di celle a combustibile comprata da CINECA per il proprio data center, ICT non cloud (datacenter propri).
+  - L4: 75 CIG, 9,6 M€.
 
-**Disaccordi fra livelli: 236 CIG.**
-- 70 su «ICT non cloud» contro «non ICT»: 67 B1 contro L2, 1 B1 contro L3, 2 B1 contro L4.
-- 166 fra B2 e la verifica a mano dell'in-house, e vince la verifica a mano. Sono le 164 adesioni a Cloud Toscana, Cloud Toscana stesso e CINECA.
-
-Fra le regole automatiche nessun disaccordo riguarda il cloud.
+**Disaccordi fra livelli: 292 CIG**, nessuno sull'asse cloud:
+- 82 fra «ICT non cloud» e «non ICT» con B1 (L2 67, L4 14, L3 1);
+- 166 fra B2 e la verifica a mano dell'in-house, dove vince la verifica a mano (Cloud Toscana e CINECA);
+- 44 fra L2 («ICT non cloud»: materiale di consumo, cablaggio) e PER. Vince L2, perché PER decide solo dove nessuno ha deciso.
 
 **Giurisdizione del prodotto sul cloud certo dopo i livelli** (netti), su 1,29 mld:
-- extra-UE 964,4 M€ (74,8 %);
+- extra-UE 964,6 M€ (74,8 %);
 - UE 239,5 M€ (18,6 %);
-- Italia 83,0 M€ (6,4 %);
+- Italia 83,1 M€ (6,5 %);
 - non determinata 1,6 M€.
 
-L'infrastruttura in-house certa (77,6 M€) è italiana ed è contata a parte. Le percentuali del § 1 (extra-UE 47 %, Italia 39 %, UE 14 %) erano lorde e contavano 0,66 mld di in-house che B2 non conferma: da questa versione vale la tabella unica.
+Il datacenter dell'ente (1,94 mld) e le società ICT pubbliche (0,14 mld) sono italiani per costruzione e si contano a parte. Il grafico è nella pagina dell'[imbuto](/progetto/imbuto/#dopo-i-livelli-di-raffinamento-un-contratto-un-esito).
 
 **Limiti:**
-- vale sui certi;
-- l'incerto (12,7 mld netti) vale ancora dieci volte il cloud certo;
-- L4 non ha finito di leggere i 972 CIG, e la tabella si ricalcola a ogni avanzamento.
+- la tabella vale sui certi;
+- l'incerto (10,31 mld netti) vale ancora tre volte il certo (3,37 mld);
+- forbice e copertura delle campagne sono nel [risultato parziale](/rendiconti/risultato-parziale/).
 
 ### 2.11 Quanto è precisa l'esclusione non ICT (S1)? (#77, mancanza M5, nuovo in 0.21)
 
@@ -1143,3 +1155,4 @@ Le citazioni sono tutte letterali (10 su 10). Le uscite valide sono 7 su 12, per
 | 0.20.1 | 2026-11-19 | § 2.10 ricalcolato con la verifica a mano dell'in-house (#52): Cloud Toscana è un accordo quadro aperto al mercato, CINECA un impianto per il proprio data center; 164 adesioni a Cloud Toscana nel cloud certo IT; cloud certo 1,29 mld netti, extra-UE 74,8 %, UE 18,6 %, IT 6,4 % |
 | 0.20.2 | 2026-11-19 | § 2.10 con B1 versione 0.2 (protegge locali informatici, locali tecnologici, area server; #74): residuo S6 48.960 CIG, B1 1.272 CIG / 130,1 M€; cloud certo invariato |
 | 0.21 | 2026-11-19 | § 2.11 nuovo: precisione dell'esclusione non ICT S1 su 399 CIG a cieco (#77, M5): 98,7 % dei CIG (Wilson 96,2-99,6 %), 99,8 % degli euro; ICT persi circa 42.000 CIG e 2,3-2,8 mld di valore; 0 potenzialmente cloud (limite 1,7 %); proposte P1-P5 pesate, non applicate. § 2.12 nuovo: SmartCIG nell'imbuto (#76, M6): profilo per fattispecie 2020-2025, dal 2024 8,02 milioni di SmartCIG e 11,95 mld; cloud certo 6.989 CIG / 13,6 M€ (extra-UE 88,9 %), residuo 22.432 / 45,1 M€; campione a cieco 33/40; R89 |
+| 0.22 | 2026-12-07 | § 2.10 aggiornato con la tabella unica 0.3.0 del 7/12 (#78): L4 finito (977 CIG), datacenter dell'ente (1,94 mld), livello PER (regola di perimetro via 6 + CPV: 308 CIG non ICT, 1,63 mld netti; campione di 48, 0 cloud), residuo S6 8,66 mld netti, 292 disaccordi nessuno sul cloud; stato finale ufficiale unico. |

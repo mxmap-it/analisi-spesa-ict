@@ -1,0 +1,19 @@
+campo,tipo,valori,descrizione
+cig,testo,,Codice identificativo di gara (BDNCP ANAC)
+anno,intero,2020-2026,Anno di pubblicazione del CIG (ANAC)
+periodo,testo,2020-2023 | dal-2024,Periodo di analisi: dal 2024 i massimali di accordo quadro sono tolti e le licenze verificate; nel 2020-2023 no
+strato,testo,S0-padre-aq | S2-sotto-soglia | S3-convenzione-lotto | S4-marchio | S5-ict-non-cloud | S6-residuo,"Strato dell'imbuto 0.3.4 prima dei livelli di raffinamento (S1, non ICT per CPV e testo, non è nel file)"
+sottoclasse,testo,,"Sottoclasse dell'imbuto (es. cloud, psn, licenze, consulenza-it-altra)"
+stato_finale,testo,fuori-misura | escluso-non-ict | ict-non-cloud | cloud-certo | dc-proprio | inhouse-certo | incerto-marchio | incerto-s6,Stato del contratto dopo tutti i livelli (tabella unica tools/verifiche/imbuto_spostamenti.py)
+asse_cloud,testo,escluso-certo | incluso-certo | incerto | fuori-misura,"Asse A, «è cloud o infrastruttura?»: incluso-certo comprende cloud esterno, datacenter dell'ente e società ICT pubbliche"
+categoria,testo,cloud-esterno | datacenter-ente | fuori-misura | ict-non-cloud | marchio-incerto | non-ict | psn-incerto | residuo-incerto | societa-ict-pubblica,Categoria del risultato: psn-incerto è il residuo di adesioni al Polo Strategico Nazionale con servizio non noto
+asse_giurisdizione,testo,certo | marchio | incerto | non-applicabile,"Asse B, «quale giurisdizione del prodotto?»: certo per gli inclusi certi; marchio se la giurisdizione è quella del marchio noto ma il contratto non è certamente cloud; incerto se il prodotto non è noto; non-applicabile per esclusi e fuori misura"
+giurisdizione,testo,IT | UE | EXTRA-UE | (vuoto),Giurisdizione del prodotto (non del fornitore). Datacenter dell'ente e società ICT pubbliche: IT per decisione di Fabio Pietrosanti del 20/11/2026
+livello_decisivo,testo,(vuoto) | L2 | B1 | B2 | L3 | LIC | V6R | L4 | DC | MAN | PER,Livello che ha deciso lo stato finale; vuoto = regole di base dell'imbuto 0.3.4. Descrizioni nella pagina /progetto/raffinamento-imbuto/
+via,testo,,"Via dell'imbuto che ha classificato la riga (lente prodotto, regole v4.5; vedi /progetto/metodo-cloud-provider/)"
+provider,testo,,Produttore o provider del prodotto riconosciuto dall'imbuto (vuoto se non noto)
+euro_lordi,decimale,,"Importo del CIG in euro (ANAC), con l'eventuale quota cloud da L4"
+euro_netti,decimale,,"Importo al netto dei massimali di accordo quadro (tetti T1-T4, solo dal 2024); è il valore usato nel rendiconto"
+cf_ente,testo,,"Codice fiscale della stazione appaltante (ANAC, cf_amministrazione_appaltante)"
+ente,testo,,Denominazione della stazione appaltante (ANAC)
+campagna,testo,A | B | C | D | E | (vuoto),"Campagna di accesso civico (proposta, nessun invio) che chiede i documenti del CIG"

@@ -441,3 +441,24 @@ In `config/accesso-civico/campagne-ict.yaml` 0.9: scenario base **1 casella di r
 **Proposte per gruppo (a Fabio caso per caso):** Trenitalia con richiesta su misura (contratti applicativi con FSTechnology, che riceve 419 dei suoi 630 CIG ICT); aziende sanitarie della coda lunga con analisi apposita (richiesta per gara invece che per CIG); RAI (rischio molto alto) solo richiesta singola come prova; esclusi (quotate e controllate) con **rendiconto automatico per soggetto** (prototipi Trenitalia, RAI, CDP in `/rendiconti/soggetti/`, `tools/verifiche/rendiconti_soggetti.py`, estensione #90) e analisi apposita dell'ambito per le anomalie (Archivio centrale dello Stato, Croce Rossa Italiana); 34 enti senza PEC con il registro delle imprese consultato a mano. Raccomandazione R97 (inventario pubblico dei servizi cloud per ente).
 
 **Perché:** la fine al mese 54 la decidono pochi enti con molti contratti; il vincolo dei 4 mesi si rispetta solo cambiando la regola per quei 476 enti, e la scelta fra carico per l'ente e dettaglio ottenuto spetta a Fabio.
+
+## 2026-12-07 — Regola di perimetro via 6 + CPV, campagna D estesa, un solo stato finale (istruzione di Fabio su #78; agente)
+
+**Istruzione di Fabio del 7/12/2026 su #78:** chiudere le mancanze tecniche del risultato parziale. Bisogna spiegare i 1.730 CIG da 40.000 € fuori dalle campagne e correggere le regole di perimetro per i non ICT finiti nell'incerto. Per gli ICT veri rimasti fuori va decisa con una regola documentata l'entrata nelle campagne D/E. Infine serve un solo stato finale.
+
+1. **Regola di perimetro PER** (`config/perimetro_via6.yaml`, `tools/verifiche/perimetro_via6.py`). Un CIG esce come non ICT solo se tre condizioni valgono insieme:
+   - la via 6 dice «non ICT»;
+   - nessun CPV è nella lista bianca;
+   - il testo non ha segnali cloud.
+   
+   È l'ultima per priorità nella tabella unica (`imbuto_spostamenti.py` 0.3.0), quindi non sovrascrive nessun altro livello. Effetto: 308 CIG dal 2024, 1,63 mld netti. Campione di 48: 0 cloud, 2 ICT non cloud.
+2. **Campagna D 0.3.** Entrano gli incerti dal 2024 da 40.000 € fuori dall'elenco dei mancanti e non PNRR (fonte F, `tools/verifiche/incerti_fuori_elenco.py`). Non entrano:
+   - i CIG con un documento che cita il CIG già trovato: si legge, non si chiede;
+   - il 2020-2023, perché i massimali e le licenze non sono verificati.
+   
+   Effetto: D passa da 19.677 a 20.606 CIG. L'incerto coperto dalle campagne sale dal 63,7 % al 90,2 %.
+3. **Un solo stato finale:** `lavoro/imbuto/stati-finali.csv.gz` (sha256 `dc4d1de9…`), congelato nel registro degli ingressi. Le 114 differenze del 7/12 mattina erano CIG letti da L4 dopo il 21/11.
+
+**Proposta per Fabio (non decisa):** chiedere gli incerti 2020-2023 da 40.000 € (2.303 CIG, 5,20 mld lordi) solo dopo i tetti 2020-2023.
+
+**Perché:** nell'incerto c'erano contratti certamente non ICT, come impianti termici e autobus. Chiedere i loro atti sarebbe stato un costo per gli enti e una figuraccia. Gli ICT veri rimasti fuori erano esclusi solo per come era stato costruito l'elenco del 20/11, non per una scelta.

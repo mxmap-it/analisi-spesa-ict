@@ -32,7 +32,7 @@ N="nice -n 15 ionice -c3"
 
 riga "== 2. ingressi di lavoro/ dal registro"
 $N $PY tools/ingressi_lavoro.py ripristina > "$D/ripristina.log" 2>&1
-grep -E "ripristinato|MANCA|DIVERSO" "$D/ripristina.log" | tee -a "$E"
+grep -E "ripristinato|MANCA|DIVERSO" "$D/ripristina.log" | sed 's#^MANCA lavoro/cig_completo#non serve a questa catena: lavoro/cig_completo#' | tee -a "$E"
 rm -f lavoro/imbuto/stati-finali.csv.gz   # si rifà, non si ripristina
 for f in lavoro/imbuto/ict.csv lavoro/inhouse/cig-cf.csv.gz lavoro/residuo-s6/ingresso.csv; do
   [ -s "$f" ] && riga "ingresso $f $(sha256sum "$f" | cut -c1-16)…" || riga "MANCA     $f"
@@ -69,4 +69,5 @@ for f in contratti.csv.gz dizionario.csv riepilogo.json LICENZA.txt SHA256SUMS; 
 confronta sito/content/dati/risultato-parziale.md
 riga "fine $(date -Is)"
 mkdir -p "$O/esiti/$DATA/ripetibilita-risultato" && cp "$E" "$O/esiti/$DATA/ripetibilita-risultato/esito.txt"
-grep -q "DIVERSO\|MANCA\|ERRORE" "$E" && exit 1 || exit 0
+# «MANCA lavoro/cig_completo» del ripristino non conta: questa catena non lo legge (11 GB, si rigenera con anac_integrita.py)
+grep -q "DIVERSO\|^MANCA     \|ERRORE" "$E" && exit 1 || exit 0

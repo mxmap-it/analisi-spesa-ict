@@ -4,6 +4,33 @@ Per chiunque riprenda il lavoro, umano o Claude. Si aggiorna a ogni avanzamento.
 
 **Ultimo aggiornamento:** 2026-12-07
 
+## 7/12/2026 — #78 risultato parziale 1.1: mancanze tecniche chiuse (agente)
+
+- **I 1.730 CIG fuori dalle campagne (3,57 mld) sono spiegati uno per uno** (rendiconto § 6.3; `tools/verifiche/incerti_fuori_elenco.py` 0.1 e `risultato_parziale.py` 0.2):
+  - 298 non ICT, tolti con la nuova regola di perimetro **PER**;
+  - 1.001 entrano nella **campagna D 0.3** (fonte F);
+  - 324 hanno già l'atto, da leggere;
+  - 103 sono di enti fuori ambito;
+  - 4 sono PNRR.
+- **PER** (`config/perimetro_via6.yaml`, `tools/verifiche/perimetro_via6.py` 0.1): via 6 «non ICT», CPV non ICT e testo senza segnali cloud. È l'ultimo livello di `imbuto_spostamenti.py` 0.3.0. Ha tolto 308 CIG dal 2024 (1,63 mld netti); sul campione di 48 nessun cloud.
+- **Stato finale unico:** `lavoro/imbuto/stati-finali.csv.gz` (sha256 `dc4d1de9…`), congelato nel registro. Lo usano rendiconto, campagne e dati aperti. Le 114 differenze della 1.0 erano letture L4 successive al 21/11. Nel registro è entrato anche `lavoro/residuo-s6/ingresso.csv`.
+- **Numeri dal 2024:**
+  - certo 3,37 mld (invariato);
+  - incerto 10,31 (era 11,94);
+  - campagne sul 90,2 % dell'incerto (era 63,7 %);
+  - fuori 1,01 mld, tutti con motivo;
+  - campagne: 13.089 richieste a 8.068 enti, con D a 7.438 richieste e 20.606 CIG. La pagina campagne 0.14 è da aggiornare a cura di #86 (commento su #86).
+- **Dati aperti** `/dati/risultato-parziale/` (`tools/verifiche/dati_aperti_risultato.py` 0.1): 667.303 CIG, dizionario, CC BY-SA 4.0, SHA256SUMS.
+- **Ripetibilità:** `tools/verifiche/ripetibilita_risultato.sh`, da clone pulito, esito in `esiti/2026-12-07/ripetibilita-risultato/`.
+- **Pagine:**
+  - rendiconto risultato parziale 1.1;
+  - imbuto (grafico della giurisdizione dopo i livelli);
+  - rendiconto imbuto 0.22 (§ 2.10);
+  - mappa 0.18;
+  - nuova pagina `/progetto/integrazioni/`.
+- `tools/stato_ticket.sh` ora aggiunge alla board i ticket mancanti: #78 non c'era.
+- **Resta a persone:** la revisione esterna della comunicazione e la decisione di Fabio sugli invii. Fabio deve anche decidere se chiedere gli incerti 2020-2023 dopo i tetti.
+
 ## 7/12/2026 — #86 campagna E definitiva, indicepa-expand 2026-12r2, #88 Abruzzo [V] (agente)
 
 - **PNRR 1.1/1.2 mai cercati (pnrr12.sh, finito il 4/12 10:07):** 8.301 CIG, 8.049 provati, 2.134 trovati in una pagina, **29 con documento che cita il CIG**; residuo 8.272 CIG / 129,6 M€ (`esiti/2026-12-07/acquisizione/pnrr12-avanzamento.json`; residuo congelato in `dati/ingressi/pnrr12/`, registro `config/ingressi-lavoro.yaml`). Fase 6 «L3 notte» **non eseguita** (il giro è finito fuori dall'orario 21-7): 40 CIG su host AT esclusi da robots.txt, tutti già provati in L4; ora misurata in `fase_6_l3_notte`. Per farla: `bash tools/acquisizione/pnrr12.sh` come mxmap.it fra le 21 e le 7 (aggiorna residuo e residuo-l5l6). L5/L6 sul residuo: decisione di Fabio.
