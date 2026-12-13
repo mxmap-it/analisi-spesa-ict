@@ -959,7 +959,8 @@
     "raccomandazioni-verifica"
    ],
    "da_parametrizzare": [],
-   "motivo_server": []
+   "motivo_server": [],
+   "nota": "serve un clone completo (non --depth 1): le date delle voci senza data vengono da git blame; in un clone superficiale diventano la data di oggi"
   },
   {
    "id": "pagina-mappa-imbuto",
@@ -1181,6 +1182,34 @@
    "motivo_server": []
   },
   {
+   "id": "sito-dati-anac",
+   "strumento": "tools/costruisci_sito.sh",
+   "origine": "curata",
+   "descrizione": "Copia il registro dei problemi ANAC in sito/data/ (come tools/costruisci_sito.sh): sito/data/ è escluso da git (.gitignore «data/»), senza questa copia la pagina dei problemi ANAC esce vuota in un clone pulito.",
+   "cmd": [
+    "{py}",
+    "-c",
+    "import shutil, pathlib; pathlib.Path('sito/data').mkdir(exist_ok=True); shutil.copyfile('report/anac/problemi.yaml', 'sito/data/anac_problemi.yaml')"
+   ],
+   "fase": "8-sito",
+   "tipo": "transform",
+   "livello": "leggero",
+   "legge": [
+    "report/anac/problemi.yaml"
+   ],
+   "scrive": [
+    "sito/data/anac_problemi.yaml"
+   ],
+   "rete": false,
+   "memoria": "bassa",
+   "tempo": "< 1 s",
+   "solo_server": false,
+   "dopo": [],
+   "da_parametrizzare": [],
+   "motivo_server": [],
+   "misurato": "13/12/2026, clone pulito: senza la copia «0 problemi pronti» in /rendiconti/anac-2026-10-problemi/"
+  },
+  {
    "id": "sito-hugo",
    "strumento": null,
    "origine": "curata",
@@ -1206,6 +1235,7 @@
    "tempo": "≈ 30-60 s",
    "solo_server": false,
    "dopo": [
+    "sito-dati-anac",
     "pagina-raccomandazioni",
     "pagina-mappa-imbuto",
     "pagina-societa-quotate",

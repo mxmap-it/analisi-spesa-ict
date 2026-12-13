@@ -65,7 +65,7 @@ Metodo completo: [pipeline/PIPELINE.md](https://github.com/mxmap-it/analisi-spes
 | a valle | + l'istantanea degli ingressi (≈ 68 MB, sha256 nel manifest) | `python3 pipeline/istantanea.py scarica` poi `python3 pipeline/run.py --livello a-valle` |
 | server | mirror completo (≈ 120 GB) o più di 4 GB di RAM | solo sul server del progetto |
 
-Il censimento del 13/12/2026 conta **287 strumenti** in 294 fasi: 39 curate a mano, 255 lette dal codice e ancora da
+Il censimento del 13/12/2026 conta **287 strumenti** in 295 fasi: 40 curate a mano, 255 lette dal codice e ancora da
 curare; 161 girano senza rete e senza server, 74 solo sul server, 42 hanno percorsi fissi da parametrizzare (sono
 compiti della coda).
 

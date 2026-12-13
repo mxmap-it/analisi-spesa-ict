@@ -29,7 +29,7 @@ dichiarati e scrive uscite dichiarate (file del repository o di `lavoro/`), cos�
 
 ```bash
 python3 pipeline/run.py --elenco                  # fasi curate: livello, rete, memoria, tempo, ingressi presenti
-python3 pipeline/run.py                           # predefinita: livello «leggero», senza rete (≈ 2-3 min, < 1 GB RAM)
+python3 pipeline/run.py                           # predefinita: livello «leggero», senza rete (11 s in un clone pulito, < 1 GB RAM)
 python3 pipeline/istantanea.py scarica            # ingressi delle fasi a valle (≈ 68 MB), sha256 controllati
 python3 pipeline/run.py --livello a-valle         # + ambito soggettivo, campagne, spostamenti, risultato parziale…
 python3 pipeline/run.py --livello server          # sul server: anche imbuto, verifiche ANAC, fonti (un job pesante alla volta)
@@ -53,6 +53,11 @@ successive (decidono i loro ingressi); una fase fallita sì, salvo `non_bloccant
 `lavoro/pipeline/AAAAMMGG-HHMMSS.log`, una riga per fase in `lavoro/pipeline/esecuzioni.jsonl` (esito, secondi,
 commit, ingressi mancanti o diversi). Segnaposti nei comandi: `{py}` (.venv o l'interprete corrente), `{data}`,
 `{data_ultima:GLOB}` (data dell'esito più recente).
+
+**Prova da un clone pulito (13/12/2026):** `git clone` + `python3 pipeline/run.py` = 11 fasi ok in 10,7 s, sito
+identico a quello pubblicato (link e ancore senza errori). Serve un clone **completo** (non `--depth 1`): la pagina delle
+raccomandazioni data le voci con `git blame`. `sito/data/` è escluso da git (`.gitignore` «data/»): la fase
+`sito-dati-anac` lo ricrea, altrimenti la pagina dei problemi ANAC esce vuota.
 
 ## Contratto di fase (regole per ogni fase, scritta da una persona o da un agente)
 
@@ -80,11 +85,11 @@ commit, ingressi mancanti o diversi). Segnaposti nei comandi: `{py}` (.venv o l'
 ## Censimento degli strumenti (13/12/2026)
 
 `python3 pipeline/censisci.py` controlla che ogni script di `tools/` abbia una fase; `--aggiorna` aggiunge quelli nuovi
-leggendo il codice (senza eseguirlo). Al 13/12/2026: **287 strumenti, 294 fasi** in `stages.json`:
+leggendo il codice (senza eseguirlo). Al 13/12/2026: **287 strumenti, 295 fasi** in `stages.json`:
 
 | | Fasi | Note |
 |---|---|---|
-| curate (scritte a mano, comandi provati) | 39 | 14 leggere, 15 a valle, 10 solo server; 7 con rete; 4 manuali |
+| curate (scritte a mano, comandi provati) | 40 | 15 leggere, 15 a valle, 10 solo server; 7 con rete; 5 manuali |
 | di censimento (`da_curare: true`) | 255 | lettura statica: ingressi e uscite da verificare; si eseguono solo con `--solo` |
 | offline e leggere (né rete né solo server né RAM alta) | 161 | |
 | solo server (mirror, `archivio/`, `lavoro/cig_completo` da 11 GB, duckdb su tutti i CIG) | 74 | |
@@ -141,4 +146,4 @@ pubblica quando cambia l'imbuto o lo stato finale ufficiale (proposta: a ogni `i
 
 | Versione | Data | Modifica |
 |---|---|---|
-| 0.1 | 13/12/2026 | prima versione: 39 fasi curate, censimento di 287 strumenti, run.py, istantanea, coda (#93) |
+| 0.1 | 13/12/2026 | prima versione: 40 fasi curate, censimento di 287 strumenti, run.py, istantanea, coda (#93) |
