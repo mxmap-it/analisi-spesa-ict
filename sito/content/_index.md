@@ -26,6 +26,12 @@ i buchi. Prima vengono cinque passi, ciascuno pubblico e utile da solo.
 Le principali iniziative di acquisto ICT (Consip, PSN, soggetti aggregatori): documenti archiviati e mancanti,
 carenze di trasparenza e accesso civico. [Indice](/convenzioni/) · [griglia di tutte le iniziative](/convenzioni/griglia/).
 
+## Contribuisci con il tuo agente AI
+
+Chiunque abbia un agente AI può collaborare: [un solo prompt da incollare](/progetto/contribuire/), una
+[coda di compiti](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/coda/CODA.md) generata dai vuoti nei dati
+(atti da leggere, PEC da trovare, fonti da controllare) e una pipeline che gira anche sul tuo computer.
+
 ## I passi intermedi
 
 | | Passo | Stato |

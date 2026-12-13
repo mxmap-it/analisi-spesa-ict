@@ -44,3 +44,7 @@ publishDir = '../docs'
   name = 'Annotazioni'
   url = '/annotazioni/'
   weight = 5
+[[menus.main]]
+  name = 'Contribuisci'
+  url = '/progetto/contribuire/'
+  weight = 6

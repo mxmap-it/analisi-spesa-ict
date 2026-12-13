@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Analisi della spesa ICT della PA</title><link>https://analisi-spesa-ict.mxmap.it/</link><description>Recent content on Analisi della spesa ICT della PA</description><generator>Hugo</generator><language>it</language><lastBuildDate>Mon, 07 Dec 2026 16:00:00 +0000</lastBuildDate><atom:link href="https://analisi-spesa-ict.mxmap.it/index.xml" rel="self" type="application/rss+xml"/><item><title>Dati aperti: risultato parziale per contratto</title><link>https://analisi-spesa-ict.mxmap.it/dati/risultato-parziale/</link><pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate><guid>https://analisi-spesa-ict.mxmap.it/dati/risultato-parziale/</guid><description>&lt;p&gt;&lt;strong&gt;Versione 0.1 del 2026-12-07&lt;/strong&gt;, generata da &lt;code&gt;tools/verifiche/dati_aperti_risultato.py&lt;/code&gt; (pagina generata: non si modifica a mano). Licenza &lt;strong&gt;&lt;a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it"&gt;CC BY-SA 4.0&lt;/a&gt;&lt;/strong&gt;. Attribuzione: «analisi-spesa-ict.mxmap.it, elaborazione su dati ANAC». Sono i dati del &lt;a href="https://analisi-spesa-ict.mxmap.it/rendiconti/risultato-parziale/"&gt;rendiconto del risultato parziale&lt;/a&gt;: una riga per ogni CIG dell&amp;rsquo;imbuto (strati S0 e S2-S6), con lo stato dopo tutti i &lt;a href="https://analisi-spesa-ict.mxmap.it/progetto/raffinamento-imbuto/"&gt;livelli di raffinamento&lt;/a&gt;.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Analisi della spesa ICT della PA</title><link>https://analisi-spesa-ict.mxmap.it/</link><description>Recent content on Analisi della spesa ICT della PA</description><generator>Hugo</generator><language>it</language><lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://analisi-spesa-ict.mxmap.it/index.xml" rel="self" type="application/rss+xml"/><item><title>Dati aperti: risultato parziale per contratto</title><link>https://analisi-spesa-ict.mxmap.it/dati/risultato-parziale/</link><pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate><guid>https://analisi-spesa-ict.mxmap.it/dati/risultato-parziale/</guid><description>&lt;p&gt;&lt;strong&gt;Versione 0.1 del 2026-12-07&lt;/strong&gt;, generata da &lt;code&gt;tools/verifiche/dati_aperti_risultato.py&lt;/code&gt; (pagina generata: non si modifica a mano). Licenza &lt;strong&gt;&lt;a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it"&gt;CC BY-SA 4.0&lt;/a&gt;&lt;/strong&gt;. Attribuzione: «analisi-spesa-ict.mxmap.it, elaborazione su dati ANAC». Sono i dati del &lt;a href="https://analisi-spesa-ict.mxmap.it/rendiconti/risultato-parziale/"&gt;rendiconto del risultato parziale&lt;/a&gt;: una riga per ogni CIG dell&amp;rsquo;imbuto (strati S0 e S2-S6), con lo stato dopo tutti i &lt;a href="https://analisi-spesa-ict.mxmap.it/progetto/raffinamento-imbuto/"&gt;livelli di raffinamento&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 id="file"&gt;File&lt;/h2&gt;
 &lt;table&gt;
 	&lt;thead&gt;
@@ -36,7 +36,24 @@
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Controllo: &lt;a href="https://analisi-spesa-ict.mxmap.it/dati/risultato-parziale/SHA256SUMS"&gt;&lt;code&gt;SHA256SUMS&lt;/code&gt;&lt;/a&gt;, poi &lt;code&gt;sha256sum -c SHA256SUMS&lt;/code&gt;. Ingressi dell&amp;rsquo;elaborazione, con sha256, in &lt;code&gt;riepilogo.json&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>Dati aperti: ambito soggettivo dell'accesso civico</title><link>https://analisi-spesa-ict.mxmap.it/dati/ambito-soggettivo/</link><pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate><guid>https://analisi-spesa-ict.mxmap.it/dati/ambito-soggettivo/</guid><description>&lt;p&gt;&lt;strong&gt;Versione 0.6 del 2026-12-02&lt;/strong&gt; (regole &lt;code&gt;config/ambito_soggettivo.yaml&lt;/code&gt;, sha256 &lt;code&gt;dcf9b8189e98…&lt;/code&gt;). Licenza &lt;strong&gt;&lt;a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it"&gt;CC BY-SA 4.0&lt;/a&gt;&lt;/strong&gt;. Generati da &lt;code&gt;tools/pagina_societa_quotate.py&lt;/code&gt; 0.3; formato &lt;code&gt;spesaict.ambito-soggettivo-dati/1&lt;/code&gt;. Accesso Civico Online li importa con &lt;code&gt;aco ambito aggiorna&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Controllo: &lt;a href="https://analisi-spesa-ict.mxmap.it/dati/risultato-parziale/SHA256SUMS"&gt;&lt;code&gt;SHA256SUMS&lt;/code&gt;&lt;/a&gt;, poi &lt;code&gt;sha256sum -c SHA256SUMS&lt;/code&gt;. Ingressi dell&amp;rsquo;elaborazione, con sha256, in &lt;code&gt;riepilogo.json&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>Contribuisci con il tuo agente AI</title><link>https://analisi-spesa-ict.mxmap.it/progetto/contribuire/</link><pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate><guid>https://analisi-spesa-ict.mxmap.it/progetto/contribuire/</guid><description>&lt;p&gt;&lt;strong&gt;Versione 0.1 (13/12/2026), epica &lt;a href="https://github.com/mxmap-it/analisi-spesa-ict/issues/93"&gt;#93&lt;/a&gt;.&lt;/strong&gt; Decisione di
+Fabio Pietrosanti del 13/12/2026: il progetto si apre alla contribuzione esterna con agenti AI. &lt;em&gt;Collegati qui, dai
+questo prompt e stai collaborando.&lt;/em&gt;&lt;/p&gt;
+&lt;h2 id="il-prompt"&gt;Il prompt&lt;/h2&gt;
+&lt;p&gt;Dai al tuo agente (Claude Code, Codex, Gemini CLI, Cursor, Copilot, Aider, un modello aperto con strumenti…) questo testo:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Clona &lt;a href="https://github.com/mxmap-it/analisi-spesa-ict"&gt;https://github.com/mxmap-it/analisi-spesa-ict&lt;/a&gt; e leggi &lt;code&gt;AGENTS.md&lt;/code&gt;, &lt;code&gt;pipeline/PIPELINE.md&lt;/code&gt; e &lt;code&gt;coda/LEGGIMI.md&lt;/code&gt;.
+Scegli un compito aperto in &lt;code&gt;coda/CODA.md&lt;/code&gt; (o in &lt;code&gt;coda/tasks.jsonl&lt;/code&gt;) adatto a me — chiedimi se non sei sicuro — e
+prenotalo come spiega &lt;code&gt;coda/LEGGIMI.md&lt;/code&gt; (un file in &lt;code&gt;coda/prenotazioni/&lt;/code&gt;, primo commit della PR). Fai il compito
+seguendo il suo «criterio» e le regole di &lt;code&gt;AGENTS.md&lt;/code&gt;: verifica ogni fatto su una fonte primaria aperta che hai
+davvero aperto (URL, data, sha256 della copia salvata); quello che dice un terzo resta «riferito» e «da verificare»;
+niente CAPTCHA, login o aggiramenti, almeno 5 secondi fra due richieste allo stesso sito. Registra anche ciò che non
+sei riuscito a leggere (URL, data, errore): un fallimento è un dato. Poi esegui &lt;code&gt;python3 pipeline/run.py&lt;/code&gt; (modalità
+leggera; usa &lt;code&gt;--livello a-valle&lt;/code&gt; dopo &lt;code&gt;python3 pipeline/istantanea.py scarica&lt;/code&gt; se il compito tocca imbuto o
+campagne) e controlla che finisca senza fasi fallite. Prepara una pull request con il modello del repository:
+modello AI usato, fonti lette, cosa non hai potuto verificare. Se hai trovato un modo migliore di lavorare (una fonte,
+uno script, un controllo, un&amp;rsquo;istruzione), aggiorna nella stessa PR &lt;code&gt;AGENTS.md&lt;/code&gt;, &lt;code&gt;pipeline/PIPELINE.md&lt;/code&gt;,
+&lt;code&gt;pipeline/stages.json&lt;/code&gt; e la pagina di metodo interessata.&lt;/p&gt;</description></item><item><title>Dati aperti: ambito soggettivo dell'accesso civico</title><link>https://analisi-spesa-ict.mxmap.it/dati/ambito-soggettivo/</link><pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate><guid>https://analisi-spesa-ict.mxmap.it/dati/ambito-soggettivo/</guid><description>&lt;p&gt;&lt;strong&gt;Versione 0.6 del 2026-12-02&lt;/strong&gt; (regole &lt;code&gt;config/ambito_soggettivo.yaml&lt;/code&gt;, sha256 &lt;code&gt;dcf9b8189e98…&lt;/code&gt;). Licenza &lt;strong&gt;&lt;a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it"&gt;CC BY-SA 4.0&lt;/a&gt;&lt;/strong&gt;. Generati da &lt;code&gt;tools/pagina_societa_quotate.py&lt;/code&gt; 0.3; formato &lt;code&gt;spesaict.ambito-soggettivo-dati/1&lt;/code&gt;. Accesso Civico Online li importa con &lt;code&gt;aco ambito aggiorna&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;Per ogni ente che le campagne di accesso civico dovevano scartare o di cui era dubbia la natura, i file dicono se l&amp;rsquo;accesso civico si applica (art. 2-bis d.lgs. 33/2013), perché, con quale livello di verifica (&lt;strong&gt;[V]&lt;/strong&gt; verificato da noi sulla fonte primaria, &lt;strong&gt;[R]&lt;/strong&gt; riferito) e con quali prove. Analisi e metodo: &lt;a href="https://analisi-spesa-ict.mxmap.it/progetto/societa-quotate-obbligazioni/"&gt;società con obbligazioni quotate&lt;/a&gt; e &lt;a href="https://analisi-spesa-ict.mxmap.it/progetto/ambito-soggettivo-accesso-civico/"&gt;ambito soggettivo dell&amp;rsquo;accesso civico&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Mappa dell'imbuto: dati, relazioni, limiti e mancanze</title><link>https://analisi-spesa-ict.mxmap.it/progetto/mappa-imbuto/</link><pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate><guid>https://analisi-spesa-ict.mxmap.it/progetto/mappa-imbuto/</guid><description>&lt;!-- PAGINA GENERATA da tools/pagina_mappa_imbuto.py da config/mappa-imbuto.yaml e dagli esiti: non modificarla a mano. --&gt;
 &lt;p&gt;&lt;strong&gt;Versione 0.19, aggiornata il 2026-12-07.&lt;/strong&gt; Questa pagina è il &lt;strong&gt;punto di riferimento&lt;/strong&gt; del progetto: si rigenera a ogni avanzamento. Testi, dataset, relazioni e mancanze stanno in &lt;a href="https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/mappa-imbuto.yaml"&gt;&lt;code&gt;config/mappa-imbuto.yaml&lt;/code&gt;&lt;/a&gt;; i numeri si leggono dagli esiti più recenti, con il file indicato sotto ogni figura. I dettagli stanno nel rendiconto &lt;a href="https://analisi-spesa-ict.mxmap.it/rendiconti/imbuto-dove-siamo/"&gt;«Imbuto: dove siamo»&lt;/a&gt; e nella pagina di metodo &lt;a href="https://analisi-spesa-ict.mxmap.it/progetto/raffinamento-imbuto/"&gt;Raffinamento dell&amp;rsquo;imbuto a livelli&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>L'imbuto: come funziona e dove siamo</title><link>https://analisi-spesa-ict.mxmap.it/progetto/imbuto/</link><pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate><guid>https://analisi-spesa-ict.mxmap.it/progetto/imbuto/</guid><description>&lt;!-- PAGINA GENERATA da tools/pagina_mappa_imbuto.py dagli esiti più recenti e da config/mappa-imbuto.yaml: non modificarla a mano. --&gt;
 &lt;p&gt;&lt;strong&gt;Numeri aggiornati automaticamente dagli esiti&lt;/strong&gt; (imbuto-0.3.4 (2026-11-09) PROVA-A; fonte &lt;code&gt;esiti/2026-11-18/imbuto/strati.json&lt;/code&gt;). Gli importi sono &lt;strong&gt;dichiarati&lt;/strong&gt;, cioè il valore dei contratti e non la spesa di un anno. La mappa dei dati, dei limiti e delle mancanze è nella &lt;a href="https://analisi-spesa-ict.mxmap.it/progetto/mappa-imbuto/"&gt;Mappa dell&amp;rsquo;imbuto&lt;/a&gt;. Il dettaglio di ogni passaggio è nel rendiconto &lt;a href="https://analisi-spesa-ict.mxmap.it/rendiconti/imbuto-dove-siamo/"&gt;Imbuto: dove siamo&lt;/a&gt;.&lt;/p&gt;
@@ -509,7 +526,7 @@ dati, &lt;strong&gt;cosa abbiamo verificato&lt;/strong&gt;, e &lt;strong&gt;cosa
 &lt;a href="https://analisi-spesa-ict.mxmap.it/progetto/roadmap/"&gt;roadmap&lt;/a&gt;: nasce come ipotesi e viene confermato o smentito dal mirror, non da
 un&amp;rsquo;opinione.&lt;/p&gt;
 &lt;p&gt;Ogni attesa porta uno stato: &lt;code&gt;atteso&lt;/code&gt; (non ancora misurato), &lt;code&gt;confermato&lt;/code&gt;, &lt;code&gt;smentito&lt;/code&gt; (e in questo
-caso genera una voce nel &lt;a href="https://analisi-spesa-ict.mxmap.it/progetto/roadmap/#6-il-registro-dei-problemi"&gt;registro dei problemi&lt;/a&gt;).&lt;/p&gt;</description></item><item><title>ANAC: cruscotto di disponibilità</title><link>https://analisi-spesa-ict.mxmap.it/enti/anac-cruscotto/</link><pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate><guid>https://analisi-spesa-ict.mxmap.it/enti/anac-cruscotto/</guid><description>&lt;p&gt;Ogni mattina alle 06:40 la sonda misura dal vivo il portale &lt;code&gt;dati.anticorruzione.it&lt;/code&gt;. &lt;strong&gt;Ultima misura: 2026-12-07: 8 metriche violate su 9.&lt;/strong&gt; Quando ANAC corregge un problema la sua metrica passa a &lt;em&gt;rispettata&lt;/em&gt;.&lt;/p&gt;
+caso genera una voce nel &lt;a href="https://analisi-spesa-ict.mxmap.it/progetto/roadmap/#6-il-registro-dei-problemi"&gt;registro dei problemi&lt;/a&gt;).&lt;/p&gt;</description></item><item><title>ANAC: cruscotto di disponibilità</title><link>https://analisi-spesa-ict.mxmap.it/enti/anac-cruscotto/</link><pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate><guid>https://analisi-spesa-ict.mxmap.it/enti/anac-cruscotto/</guid><description>&lt;p&gt;Ogni mattina alle 06:40 la sonda misura dal vivo il portale &lt;code&gt;dati.anticorruzione.it&lt;/code&gt;. &lt;strong&gt;Ultima misura: 2026-12-13: 8 metriche violate su 9.&lt;/strong&gt; Quando ANAC corregge un problema la sua metrica passa a &lt;em&gt;rispettata&lt;/em&gt;.&lt;/p&gt;
 &lt;p&gt;Dati aperti: &lt;a href="https://analisi-spesa-ict.mxmap.it/dati/anac-cruscotto.json"&gt;anac-cruscotto.json&lt;/a&gt;. Metodo: &lt;code&gt;tools/metriche_anac.py&lt;/code&gt;, pagina generata da &lt;code&gt;tools/cruscotto_anac.py&lt;/code&gt;.&lt;/p&gt;
 &lt;h2 id="metriche-di-non-ricorrenza"&gt;Metriche di non ricorrenza&lt;/h2&gt;
 &lt;table&gt;
@@ -527,68 +544,68 @@ caso genera una voce nel &lt;a href="https://analisi-spesa-ict.mxmap.it/progetto
 					&lt;td&gt;I1&lt;/td&gt;
 					&lt;td&gt;file OCDS del mese precedente pubblicato dopo il giorno 2&lt;/td&gt;
 					&lt;td&gt;&lt;strong&gt;violata&lt;/strong&gt;&lt;/td&gt;
-					&lt;td&gt;38 / 42&lt;/td&gt;
+					&lt;td&gt;44 / 48&lt;/td&gt;
 					&lt;td&gt;P02&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;I2&lt;/td&gt;
 					&lt;td&gt;endpoint dell&amp;rsquo;API REST OCDS raggiungibili e swagger valido&lt;/td&gt;
 					&lt;td&gt;&lt;strong&gt;violata&lt;/strong&gt;&lt;/td&gt;
-					&lt;td&gt;42 / 42&lt;/td&gt;
+					&lt;td&gt;48 / 48&lt;/td&gt;
 					&lt;td&gt;P06&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;I3&lt;/td&gt;
 					&lt;td&gt;licenza del catalogo uguale a quella nel file OCDS&lt;/td&gt;
 					&lt;td&gt;&lt;strong&gt;violata&lt;/strong&gt;&lt;/td&gt;
-					&lt;td&gt;42 / 42&lt;/td&gt;
+					&lt;td&gt;48 / 48&lt;/td&gt;
 					&lt;td&gt;P07&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;I4&lt;/td&gt;
 					&lt;td&gt;nessun mese OCDS con contenuto identico a un altro&lt;/td&gt;
 					&lt;td&gt;&lt;strong&gt;violata&lt;/strong&gt;&lt;/td&gt;
-					&lt;td&gt;42 / 42&lt;/td&gt;
+					&lt;td&gt;48 / 48&lt;/td&gt;
 					&lt;td&gt;P01&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;I5&lt;/td&gt;
 					&lt;td&gt;nessun mese mancante nelle serie di delta&lt;/td&gt;
 					&lt;td&gt;&lt;strong&gt;violata&lt;/strong&gt;&lt;/td&gt;
-					&lt;td&gt;42 / 42&lt;/td&gt;
+					&lt;td&gt;48 / 48&lt;/td&gt;
 					&lt;td&gt;P09&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;I6&lt;/td&gt;
 					&lt;td&gt;nessuna risorsa delta archiviata sparita dalla fonte&lt;/td&gt;
 					&lt;td&gt;rispettata&lt;/td&gt;
-					&lt;td&gt;0 / 42&lt;/td&gt;
+					&lt;td&gt;0 / 48&lt;/td&gt;
 					&lt;td&gt;P08&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;I7&lt;/td&gt;
 					&lt;td&gt;dimensione dichiarata entro il 5% di quella servita&lt;/td&gt;
 					&lt;td&gt;&lt;strong&gt;violata&lt;/strong&gt;&lt;/td&gt;
-					&lt;td&gt;42 / 42&lt;/td&gt;
+					&lt;td&gt;48 / 48&lt;/td&gt;
 					&lt;td&gt;P11&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;I8&lt;/td&gt;
 					&lt;td&gt;nessuna risorsa elencata che risponda 404&lt;/td&gt;
 					&lt;td&gt;&lt;strong&gt;violata&lt;/strong&gt;&lt;/td&gt;
-					&lt;td&gt;42 / 42&lt;/td&gt;
+					&lt;td&gt;48 / 48&lt;/td&gt;
 					&lt;td&gt;P10&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;I9&lt;/td&gt;
 					&lt;td&gt;nessuna risposta 200 text/html al posto del file o dei suoi metadati, per HEAD e GET&lt;/td&gt;
 					&lt;td&gt;&lt;strong&gt;violata&lt;/strong&gt;&lt;/td&gt;
-					&lt;td&gt;42 / 42&lt;/td&gt;
+					&lt;td&gt;48 / 48&lt;/td&gt;
 					&lt;td&gt;P12&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Serie dal 2026-10-26 al 2026-12-07; un giorno senza file significa che la sonda non ha girato.&lt;/p&gt;</description></item><item><title>Punto nave al 7 dicembre 2026</title><link>https://analisi-spesa-ict.mxmap.it/rendiconti/punto-nave-2026-12-07/</link><pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate><guid>https://analisi-spesa-ict.mxmap.it/rendiconti/punto-nave-2026-12-07/</guid><description>&lt;p&gt;&lt;strong&gt;Versione 1.0 del 7/12/2026.&lt;/strong&gt; Questa è una &lt;strong&gt;fotografia datata&lt;/strong&gt;: non si aggiorna. Il punto nave precedente è quello del &lt;a href="https://analisi-spesa-ict.mxmap.it/rendiconti/punto-nave-2026-11-19/"&gt;19/11/2026&lt;/a&gt;. Il dettaglio, i comandi e gli sha256 stanno nel &lt;a href="https://analisi-spesa-ict.mxmap.it/rendiconti/risultato-parziale/"&gt;rendiconto del risultato parziale&lt;/a&gt;. La versione sempre aggiornata è la &lt;a href="https://analisi-spesa-ict.mxmap.it/progetto/mappa-imbuto/"&gt;Mappa dell&amp;rsquo;imbuto&lt;/a&gt;. Legenda: &lt;strong&gt;[V]&lt;/strong&gt; verificato da noi; &lt;strong&gt;[R]&lt;/strong&gt; riferito da terzi; &lt;strong&gt;[S]&lt;/strong&gt; stima.&lt;/p&gt;
+&lt;p&gt;Serie dal 2026-10-26 al 2026-12-13; un giorno senza file significa che la sonda non ha girato.&lt;/p&gt;</description></item><item><title>Punto nave al 7 dicembre 2026</title><link>https://analisi-spesa-ict.mxmap.it/rendiconti/punto-nave-2026-12-07/</link><pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate><guid>https://analisi-spesa-ict.mxmap.it/rendiconti/punto-nave-2026-12-07/</guid><description>&lt;p&gt;&lt;strong&gt;Versione 1.0 del 7/12/2026.&lt;/strong&gt; Questa è una &lt;strong&gt;fotografia datata&lt;/strong&gt;: non si aggiorna. Il punto nave precedente è quello del &lt;a href="https://analisi-spesa-ict.mxmap.it/rendiconti/punto-nave-2026-11-19/"&gt;19/11/2026&lt;/a&gt;. Il dettaglio, i comandi e gli sha256 stanno nel &lt;a href="https://analisi-spesa-ict.mxmap.it/rendiconti/risultato-parziale/"&gt;rendiconto del risultato parziale&lt;/a&gt;. La versione sempre aggiornata è la &lt;a href="https://analisi-spesa-ict.mxmap.it/progetto/mappa-imbuto/"&gt;Mappa dell&amp;rsquo;imbuto&lt;/a&gt;. Legenda: &lt;strong&gt;[V]&lt;/strong&gt; verificato da noi; &lt;strong&gt;[R]&lt;/strong&gt; riferito da terzi; &lt;strong&gt;[S]&lt;/strong&gt; stima.&lt;/p&gt;
 &lt;h2 id="1-dove-siamo"&gt;1. Dove siamo&lt;/h2&gt;
 &lt;p&gt;Contratti ICT dal 2024 dopo tutti i livelli: &lt;strong&gt;287.563 CIG, 55,74 miliardi&lt;/strong&gt; al netto dei massimali [V]. È il valore dei contratti, non il pagato di un anno.&lt;/p&gt;</description></item><item><title>Rendiconto automatico: Cassa depositi e prestiti S.p.A.</title><link>https://analisi-spesa-ict.mxmap.it/rendiconti/soggetti/cassa-depositi-e-prestiti/</link><pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate><guid>https://analisi-spesa-ict.mxmap.it/rendiconti/soggetti/cassa-depositi-e-prestiti/</guid><description>&lt;p&gt;&lt;strong&gt;Rendiconto automatico, prototipo 0.1, dati al 7/12/2026&lt;/strong&gt; · ticket &lt;a href="https://github.com/mxmap-it/analisi-spesa-ict/issues/86"&gt;#86&lt;/a&gt; · generato da &lt;code&gt;tools/verifiche/rendiconti_soggetti.py&lt;/code&gt;: &lt;strong&gt;nessun testo scritto a mano&lt;/strong&gt; oltre al motivo della scheda in &lt;code&gt;config/rendiconti-soggetti.yaml&lt;/code&gt;. Nessuna richiesta è stata inviata al soggetto.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Perché questo rendiconto.&lt;/strong&gt; esclusa dall&amp;rsquo;accesso civico generalizzato: titoli emessi nel 2006 e nel 2013 ancora in circolazione su un mercato regolamentato fino al 2028-2029. Quando l&amp;rsquo;accesso civico non si applica o rischia il diniego, ciò che si sa della spesa ICT del soggetto viene solo dai dati pubblici: qui sono raccolti tutti quelli che il progetto ha già.&lt;/p&gt;</description></item><item><title>Rendiconto automatico: RAI - Radiotelevisione italiana S.p.A.</title><link>https://analisi-spesa-ict.mxmap.it/rendiconti/soggetti/rai/</link><pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate><guid>https://analisi-spesa-ict.mxmap.it/rendiconti/soggetti/rai/</guid><description>&lt;p&gt;&lt;strong&gt;Rendiconto automatico, prototipo 0.1, dati al 7/12/2026&lt;/strong&gt; · ticket &lt;a href="https://github.com/mxmap-it/analisi-spesa-ict/issues/86"&gt;#86&lt;/a&gt; · generato da &lt;code&gt;tools/verifiche/rendiconti_soggetti.py&lt;/code&gt;: &lt;strong&gt;nessun testo scritto a mano&lt;/strong&gt; oltre al motivo della scheda in &lt;code&gt;config/rendiconti-soggetti.yaml&lt;/code&gt;. Nessuna richiesta è stata inviata al soggetto.&lt;/p&gt;
