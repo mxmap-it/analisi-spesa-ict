@@ -504,3 +504,6 @@ stessa PR. Obiettivo: allargare la contribuzione esterna al go live. Riferimento
 licenza libera», i dati aperti sono CC BY-SA 4.0): un contributore esterno deve sapere con che licenza cede il suo lavoro;
 (3) chi rivede e unisce le PR esterne (oggi: Fabio).
 
+
+- **2026-12-13 — Licenze, istantanee e revisione dei contributi esterni** (Fabio Pietrosanti): codice AGPL-3.0 (file `LICENSE`), dati e testi CC BY-SA 4.0; si pubblica una nuova istantanea degli ingressi (`pipeline/istantanea.py`, release GitHub) ogni volta che si congela lo stato finale ufficiale dei contratti; le PR esterne le rivede e unisce Fabio come code owner (`.github/CODEOWNERS`). Perché: chi contribuisce deve sapere con che licenza cede il lavoro e chi decide.
+- **2026-12-13 — Redeploy di prova su un altro server con tre livelli di partenza** (Fabio): (1) solo software, che ripete l'intera pipeline dai sorgenti pubblici (sconsigliato: molto lavoro e risorse); (2) dati grezzi già scaricati (mirror e archivio con sha256) per analizzare, interrogare e rifare le fasi; (3) dati precomputati (istantanea) per partire subito. Da ciascun livello si deve poter mantenere e aggiornare i dati, cercare fonti nuove e contribuire. Lavoro dalla settimana del 14/12.

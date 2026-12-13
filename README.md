@@ -57,8 +57,7 @@ grandi e i job lunghi. Il sito è generato con Hugo da `sito/` in `docs/`, con l
 
 ## Licenze
 
-- **Codice**: libero. I pacchetti che vogliamo far accettare a monte in progetti permissivi restano
-  MIT e scritti come libreria pura; il resto può essere AGPL dove solleviamo codice AGPL.
+- **Codice**: **AGPL-3.0** (file `LICENSE`; decisione di Fabio del 13/12/2026). I contributi esterni si accettano con la stessa licenza; le PR le rivede Fabio come code owner.
 - **Dati e documentazione**: **CC BY-SA 4.0**, come il resto dell'Osservatorio.
 - **Dati di origine**: ANAC CC BY-SA 4.0, Consip CC BY 4.0, SIOPE CC BY 4.0, GLEIF CC0, IndicePA
   CC BY 4.0. Ogni dataset derivato cita la fonte e la data di acquisizione.
