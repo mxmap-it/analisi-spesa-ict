@@ -12,6 +12,10 @@ dei server — e stessa classificazione a quattro categorie: `it`, `eu_non_it`, 
 La domanda non è *quanto* spende la PA in digitale, ma **verso quale giurisdizione va l'euro
 speso**.
 
+**Contribuisci con il tuo agente AI:** dai al tuo agente il prompt di [AGENT-QUICKSTART.md](AGENT-QUICKSTART.md);
+i compiti sono in [coda/CODA.md](coda/CODA.md), la pipeline per fasi in [pipeline/PIPELINE.md](pipeline/PIPELINE.md)
+(`python3 pipeline/run.py`), le regole in [AGENTS.md](AGENTS.md) e [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Obiettivo
 
 **Misurare quanto spendono gli enti pubblici italiani in servizi cloud esterni e in datacenter e

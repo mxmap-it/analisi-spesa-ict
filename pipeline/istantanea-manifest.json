@@ -1,0 +1,83 @@
+{
+ "formato": "spesaict.istantanea/1",
+ "data": "2026-12-13",
+ "commit": "c2bbc24b",
+ "repo": "mxmap-it/analisi-spesa-ict",
+ "tag": "istantanea-2026-12-13",
+ "nota": "ingressi delle fasi a valle (pipeline/stages.json, livello a-valle) che non stanno in git; i file con copia in git si ripristinano con tools/ingressi_lavoro.py ripristina",
+ "licenza": "dati derivati da fonti aperte (ANAC, IndicePA, MEF): stessa licenza delle fonti (config/risorse.yaml); derivati del progetto CC BY-SA 4.0",
+ "byte_totali_asset": 67781601,
+ "esclusi_solo_server": [],
+ "file": [
+  {
+   "percorso": "archivio/mirror/indicepa.gov.it/ipa-dati/dataset/502ff370-1b2c-4310-94c7-f39ceb7500e3/resource/3ed63523-ff9c-41f6-a6fe-980f3d9e501f/download/amministrazioni.txt",
+   "byte": 8601513,
+   "sha256": "112159030856758f85f723bd67380c80613bd1b90f85eba9bee8d4082b1268b1",
+   "asset": "7720b0da7f__310-94c7-f39ceb7500e3__resource__3ed63523-ff9c-41f6-a6fe-980f3d9e501f__download__amministrazioni.txt.gz",
+   "byte_asset": 1857739,
+   "sha256_asset": "512bebaeb04798542f2e48ffaf7c575cd652e8f6a70a68b66fc0c1021128b20a",
+   "compresso": true,
+   "fasi": [
+    "ambito-soggettivo",
+    "campagne-ict",
+    "pec-enti",
+    "risultato-parziale"
+   ]
+  },
+  {
+   "percorso": "archivio/mirror/www.de.mef.gov.it/modules/documenti_it/attivo_patrimonio/partecipazioni_2023/dati_partecipazioni_anno_2023.csv",
+   "byte": 35046757,
+   "sha256": "c3c29c9d982879248e5f8dfa49b5cf6b63f6703e8839245ed017afe2dd278d2b",
+   "asset": "e7a9df6f20__it__modules__documenti_it__attivo_patrimonio__partecipazioni_2023__dati_partecipazioni_anno_2023.csv.gz",
+   "byte_asset": 7125301,
+   "sha256_asset": "e82a6acaad3832d6df13986c9bac09fa47458c43034bbb292c4739004a9d395e",
+   "compresso": true,
+   "fasi": [
+    "ambito-soggettivo",
+    "campagne-ict"
+   ]
+  },
+  {
+   "percorso": "lavoro/campagne-ict/bdncp.csv.gz",
+   "byte": 663250,
+   "sha256": "d464b5d817600b0fde3e6dc9464f33af6732247ea3c43ef65f22851f3f69d2b2",
+   "asset": "lavoro__campagne-ict__bdncp.csv.gz",
+   "byte_asset": 663250,
+   "sha256_asset": "d464b5d817600b0fde3e6dc9464f33af6732247ea3c43ef65f22851f3f69d2b2",
+   "compresso": false,
+   "fasi": [
+    "campagne-ict"
+   ]
+  },
+  {
+   "percorso": "lavoro/imbuto/ict.csv",
+   "byte": 229616749,
+   "sha256": "9604940172cd6f80b52617cf302fcaa7c7002fd06a1162ea93c782c9f8a2fd5c",
+   "asset": "lavoro__imbuto__ict.csv.gz",
+   "byte_asset": 56266171,
+   "sha256_asset": "e739625782af9ba24ccc048dfb4de06cee2b931de0699f48207ea9b355739a58",
+   "compresso": true,
+   "fasi": [
+    "imbuto-strati",
+    "imbuto-spostamenti",
+    "campagne-ict",
+    "incerti-fuori-elenco",
+    "risultato-parziale",
+    "dati-aperti-risultato",
+    "rendiconti-soggetti"
+   ]
+  },
+  {
+   "percorso": "lavoro/pvl/enti_sistemi.csv",
+   "byte": 9033497,
+   "sha256": "5ed5376852b0b3ae104e41cb8b3fc9950962a61f3e5b7f2f078e5f5d1a3e9d6f",
+   "asset": "lavoro__pvl__enti_sistemi.csv.gz",
+   "byte_asset": 1869140,
+   "sha256_asset": "df68d15c5d514a533f1db6987dcd175c151543a4342c0bed045c23e35939148f",
+   "compresso": true,
+   "fasi": [
+    "rendiconti-soggetti"
+   ]
+  }
+ ]
+}

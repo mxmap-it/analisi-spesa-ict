@@ -10,6 +10,7 @@ Questo file vale per qualunque agente (Claude Code, Codex, Cursor, Copilot, Gemi
 3. **Prendi un ticket prima di lavorare**: assegnatelo e spostalo in *In Progress* (`tools/stato_ticket.sh <n> "In Progress"`). Se il lavoro non ha un ticket, crealo. Non lavorare su un ticket già *In Progress* di altri senza coordinarti nel ticket stesso.
 4. Non ri-derivare ciò che è già accertato in `STATE.md`, `DECISIONI.md` o nei rendiconti: richiamalo.
 5. Per il quadro d'insieme leggi la **Mappa dell'imbuto** (`sito/content/progetto/mappa-imbuto.md`): dataset e relazioni, livelli, limiti, mancanze con gravità.
+6. Contributore esterno con un agente AI: parti da `AGENT-QUICKSTART.md` e dal § 9.
 
 ## 2. Obiettivo e perimetro
 
@@ -85,3 +86,32 @@ Questo file vale per qualunque agente (Claude Code, Codex, Cursor, Copilot, Gemi
 - **Ogni esito è versionato in git** (29/10/2026, Fabio): esiti delle analisi (`esiti/`), classificazioni (`report/metodo/llm/`, `dati/classificazioni/`), atti e testi estratti (`dati/atti/`), annotazioni dei volontari (`dati/annotazioni/`, esportate ogni ora dal server), registro dei consumi di Claude (`stato/claude-consumi.jsonl`). Sul server `tools/sync_server.sh` (cron orario) li committa e pusha. Restano fuori solo i dati grezzi scaricati (archivio content-addressed, ripristinabile dagli sha256 e dagli URL).
 - **Acquisizione dei documenti a livelli L0-L7** (`sito/content/progetto/acquisizione-documenti.md`): si passa al livello successivo solo per il residuo; ogni atto registra il livello che l'ha trovato; la pagina si aggiorna con le misure di copertura e costo di ogni livello. L7 (accesso civico massivo) è un progetto a parte.
 - **Principio a imbuto** (Fabio, 29/10/2026): 1) massimizzare ciò che si può **escludere con certezza** (non cloud, non ICT); 2) massimizzare ciò che si può **includere con certezza** (cloud e giurisdizione provati); 3) concentrare lo sforzo intenso solo sull'**incerto**, su due assi distinti: è cloud? e quale giurisdizione/sovranità? Ogni contratto ha uno stato per ciascun asse (escluso certo / incluso certo / incerto).
+
+## 9. Contribuire con un agente (13/12/2026)
+
+Decisione di Fabio del 13/12/2026: il progetto è aperto a chiunque abbia un agente AI. Prompt unico in
+`AGENT-QUICKSTART.md`; pipeline in `pipeline/PIPELINE.md` + `pipeline/stages.json` + `pipeline/run.py`; compiti in
+`coda/CODA.md` (generata da `coda/build_queue.py`, prenotazione in `coda/prenotazioni/<id>.md`, scade dopo 14 giorni
+senza PR). Pagina pubblica: `/progetto/contribuire/`. Per i contributori esterni valgono le regole sopra tranne ciò che
+riguarda il server (§ 4: lavorano sul proprio computer, con l'istantanea) e la board (§ 1.3: al posto della board, la
+prenotazione nella coda). Contratto di fase:
+
+- **Ingressi e uscite dichiarati** in `stages.json`; dati nuovi in file nuovi datati o uscite rigenerate per intero;
+  mai a mano un file generato; lo stato finale ufficiale si cambia solo con `tools/ingressi_lavoro.py congela`.
+- **Idempotente e ripartibile**: stessi ingressi (sha256), stesse uscite; progresso su file.
+- **Provenienza per record**: URL aperto, data, metodo, livello [V]/[R]/[S], sha256 del documento salvato. Le risposte
+  di un modello AI sono piste: contano solo verificate su fonte primaria.
+- **I fallimenti sono dati**: ciò che non si legge si registra (URL, data, risposta); gli ostacoli della PA vanno in
+  `report/metodo/richieste-e-raccomandazioni.yaml`.
+- **Rete educata**: sola lettura, ≥ 5 s fra richieste allo stesso host, User-Agent con l'URL del progetto; mai CAPTCHA,
+  login, proxy o rotazione di IP (§ 3).
+- **Dati personali**: solo quelli già pubblici all'origine, con fonte e data (i nomi già pubblici, es. RPCT, si
+  pubblicano: decisione del 2/12/2026); nessun altro dato personale.
+- **Nessun contatto** con enti o terzi (email, PEC, issue o PR su repository altrui): si propone nella PR, decide Fabio.
+- **Metodo nella stessa PR**: chi migliora il modo di lavorare (fonte, script, controllo, istruzione) aggiorna
+  `AGENTS.md`, `pipeline/PIPELINE.md`, `pipeline/stages.json` e la pagina di metodo interessata nella stessa PR; una PR
+  che cambia il comportamento senza il metodo è incompleta. Un agente che trova una regola sbagliata o mancante la
+  corregge qui.
+- **Prima della PR**: `python3 pipeline/run.py` senza fasi fallite (o `--livello a-valle` se il compito tocca imbuto o
+  campagne); nella PR modello AI usato, fonti lette, cosa non è stato verificato (modello in
+  `.github/pull_request_template.md`). Le PR le unisce una persona, mai l'agente che le ha scritte.

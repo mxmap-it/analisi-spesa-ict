@@ -3,6 +3,10 @@
 Ogni numero del [rendiconto ANAC](https://analisi-spesa-ict.mxmap.it/rendiconti/anac-2026-10/) si
 può rifare da zero, su una macchina qualunque, con questi comandi.
 
+Dal 13/12/2026 tutte le fasi (anche quelle qui sotto) sono elencate in [`pipeline/stages.json`](pipeline/stages.json)
+e si eseguono per fase o per intero con `python3 pipeline/run.py` ([pipeline/PIPELINE.md](pipeline/PIPELINE.md)); le fasi a
+valle dell'imbuto girano anche senza server con l'istantanea (`python3 pipeline/istantanea.py scarica`).
+
 ## Requisiti
 
 - Linux o macOS, Python 3.12, `git`.

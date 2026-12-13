@@ -4,7 +4,7 @@ Una riga per decisione, con data, chi l'ha presa e perché. Le decisioni non si 
 un fatto nuovo; se una cambia, si aggiunge una riga nuova che la sostituisce, non si cancella la
 vecchia.
 
-**Ultimo aggiornamento:** 2026-12-07
+**Ultimo aggiornamento:** 2026-12-13
 
 ## Obiettivo e perimetro
 
@@ -49,6 +49,7 @@ vecchia.
 | 2026-10-26 | **Il tetto vale a regime, non durante il setup**: fino al completamento di ANAC, che è il macro-obiettivo, si lavora senza tetto | Fabio | Oggi si costruisce |
 | 2026-10-26 | Ogni lavoro è **legato a un ticket**; board di progetto nell'organizzazione | Fabio | — |
 | 2026-12-02 | **IndicePA arricchito mensile** (transparency-monitor#4): sincronizzazione con versioni e poi convergenza; chi cambia un dato per ente aggiorna il proprio file pubblicato e la versione, chi lo consuma dichiara la versione usata (regola in AGENTS.md § 4); licenza dell'insieme CC BY-SA 4.0, parti OSM ODbL a parte; monitor AT canonico = transparency-monitor | Fabio | Versioni disallineate (indicepa-expand 0.5.1 contro 0.5.2), chiavi diverse fra progetti, doppioni; primo rilascio `indicepa-arricchito-2026-12` |
+| 2026-12-13 | **Contribuzione esterna con agenti AI** (#93): chiunque abbia un agente AI collabora con un'istruzione facile («collegati qui, dai questo prompt e stai collaborando»); pipeline tecnica documentata e ripetibile da zero, per fase e per intero; chi contribuisce migliora anche il metodo e AGENTS.md nella stessa PR | Fabio | allargare la contribuzione esterna al go live; implementazione di riferimento hermescenter/opensource1st |
 
 ## Rapporti esterni
 
@@ -476,3 +477,30 @@ In `config/accesso-civico/campagne-ict.yaml` 0.9: scenario base **1 casella di r
 - nei numeri pubblicati entrano solo gli spostamenti `L7-confermata` (una persona ha confermato il valore in Accesso Civico Online); quelli `L7-proposta` restano un elenco da rivedere.
 
 **Perché:** la decisione (a) evita di costruire subito regole su risposte che non abbiamo ancora visto; la (b) fa sì che ogni documento ottenuto con l'accesso civico arrivi già come metadato confrontabile con l'imbuto (CIG, prodotto, produttore, modello di servizio), con la citazione che lo prova.
+
+## 2026-12-13 — Contribuzione esterna con agenti AI: prompt unico, pipeline per fasi, coda dei compiti (Fabio, #93)
+
+**Decisione di Fabio (13/12/2026).** Il progetto si apre alla contribuzione esterna con agenti AI: «chiunque possa avere
+un agente AI con un'istruzione facile: collegati qui, dai questo prompt e stai collaborando». Serve una pipeline tecnica
+documentata e ripetibile da zero (per fase e per intero); chi contribuisce migliora anche il metodo e AGENTS.md nella
+stessa PR. Obiettivo: allargare la contribuzione esterna al go live. Riferimento: hermescenter/opensource1st.
+
+**Attuazione (agente, 13/12/2026)** — scelte tecniche, rivedibili da Fabio:
+- prompt unico in `AGENT-QUICKSTART.md` (italiano + inglese breve), pagina `/progetto/contribuire/`, voce «Contribuisci» nel menu;
+- `pipeline/stages.json` con **livelli** `leggero` (solo git, predefinito) / `a-valle` (istantanea) / `server`, fasi
+  curate a mano e voci di censimento lette dal codice (`pipeline/censisci.py`); `pipeline/run.py` salta le fasi con
+  ingressi mancanti dicendo come ottenerli, controlla gli sha256 registrati, scrive il log in `lavoro/pipeline/`;
+  gli strumenti esistenti non si riscrivono, si incapsulano;
+- `run.py` non sovrascrive mai lo stato finale ufficiale per CIG: `imbuto-spostamenti` scrive in `lavoro/pipeline/`
+  (variabile `IMBUTO_STATI_FINALI`); l'ufficiale cambia solo con `tools/ingressi_lavoro.py congela`;
+- coda in `coda/` (nome italiano al posto di `research/queue/`), prenotazione con un file per compito in
+  `coda/prenotazioni/`, **scadenza 14 giorni** senza PR (come opensource1st);
+- le discrepanze di IndicePA entrano nella coda solo per gli enti delle nostre campagne e solo se [R]/candidato; le
+  correzioni si propongono a transparency-monitor#4, non si modificano i loro file;
+- per i contributori esterni AGENTS.md § 9: al posto della board la prenotazione; lavorano sul proprio computer.
+
+**Proposte per Fabio:** (1) pubblicare l'istantanea degli ingressi a valle (≈ 68 MB) come release a ogni
+`ingressi_lavoro.py congela`; (2) aggiungere una LICENSE al repository (oggi manca: AGENTS.md § 5 dice «qualunque
+licenza libera», i dati aperti sono CC BY-SA 4.0): un contributore esterno deve sapere con che licenza cede il suo lavoro;
+(3) chi rivede e unisce le PR esterne (oggi: Fabio).
+
