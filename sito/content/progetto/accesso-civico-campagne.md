@@ -16,7 +16,7 @@ gruppo: documenti
 |---|---|---|
 | 1. elenco degli enti | osservatorio: `esiti/<data>/indisponibilita/persistenti.json` ([metodo](/progetto/indisponibilita-persistente/)) o un CSV con `cf` o `codice_ipa` | automatico |
 | 2. campagna costruita: oggetto, testo, righe (ente e documenti chiesti) | `tools/accesso_civico/campagna_aco.py` | automatico |
-| 3. campagna creata in bozza, righe caricate, prova a secco, PDF di prova | istanza di [Accesso Civico Online](https://hermescenter.github.io/accessociviconline/campagna-via-api.html), via API privata | automatico |
+| 3. campagna creata in bozza, righe caricate, prova a secco, PDF di prova | istanza di [Accesso Civico Online](https://accessociviconline.it/campagna-via-api.html), via API privata | automatico |
 | 4. lettura dei PDF, **approvazione** | interfaccia web dell'istanza o `aco campagna approva` | **Fabio** |
 | 5. invio con i limiti (1 richiesta ogni 7 giorni per ente, rampa) ed esiti | Accesso Civico Online | piattaforma, poi lettura via API |
 

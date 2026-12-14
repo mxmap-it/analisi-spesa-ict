@@ -32,7 +32,7 @@ Indice completo: [dati aperti](/dati/).
 |---|---|---|
 | `spesaict.classificazione/1` | [`schemi/classificazione.schema.json`](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/schemi/classificazione.schema.json) | una classificazione di un CIG con tutti i passaggi: regole, modello, ricerche, pagine, atti ([formato](/progetto/formato-classificazione/)) |
 | `spesaict.atto/1` | [`schemi/atto.schema.json`](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/schemi/atto.schema.json) | collegamento CIG → atto archiviato, con sha256 e livello di acquisizione |
-| `spesaict.accesso-civico-campagna/1`, `-richiesta/1`, `-evento/1` | [`schemi/`](https://github.com/mxmap-it/analisi-spesa-ict/tree/main/schemi) | campagne e richieste di accesso civico, nel formato che importa [Accesso Civico Online](https://hermescenter.github.io/accessociviconline/) |
+| `spesaict.accesso-civico-campagna/1`, `-richiesta/1`, `-evento/1` | [`schemi/`](https://github.com/mxmap-it/analisi-spesa-ict/tree/main/schemi) | campagne e richieste di accesso civico, nel formato che importa [Accesso Civico Online](https://accessociviconline.it/) |
 | analisi documentale | [`schemi/analisi-documentale.schema.json`](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/schemi/analisi-documentale.schema.json) | estrazione strutturata dai documenti di gara |
 | registro delle risorse | [`config/risorse.yaml`](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/config/risorse.yaml) | stesso formato di source-observatory (DataCivicLab) |
 
@@ -57,7 +57,7 @@ Indice completo: [dati aperti](/dati/).
 | cruscotto della qualità ANAC (`tools/metriche_anac.py`) | metriche I1-I9 dei dati ANAC | controllo della qualità di un dataset di contratti |
 
 Progetti già collegati:
-- **[Accesso Civico Online](https://hermescenter.github.io/accessociviconline/)** riceve le campagne e l'ambito soggettivo.
+- **[Accesso Civico Online](https://accessociviconline.it/)** riceve le campagne e l'ambito soggettivo.
 - **transparency-monitor** (visibilita-pa) fornisce indicepa-expand e il censimento delle sezioni «Amministrazione trasparente».
 - Strumenti di terzi che riusiamo: [strumenti](/progetto/strumenti/) e [fonti e dataset](/progetto/fonti-e-dataset/).
 

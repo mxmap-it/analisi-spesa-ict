@@ -11,7 +11,7 @@ Per ogni ente pubblico (IndicePA) l'open data dice **a chi** e **come** presenta
 
 Lo usano:
 - il **monitoraggio della trasparenza** di questo progetto: violazioni e raccomandazioni non seguite;
-- **[Accesso Civico Online](https://hermescenter.github.io/accessociviconline/)**, come **arricchimento facoltativo** («versione enhanced»): instrada le richieste all'ufficio giusto e, dove c'è, usa il modulo dell'ente. Senza questo open data, Accesso Civico Online funziona lo stesso con la sola PEC istituzionale di IndicePA.
+- **[Accesso Civico Online](https://accessociviconline.it/)**, come **arricchimento facoltativo** («versione enhanced»): instrada le richieste all'ufficio giusto e, dove c'è, usa il modulo dell'ente. Senza questo open data, Accesso Civico Online funziona lo stesso con la sola PEC istituzionale di IndicePA.
 
 ## 2. Natura degli elementi rilevati
 
