@@ -19,7 +19,7 @@ Ripartibile: i giorni chiusi in `stato.jsonl` non si riscaricano.
 
     pvl_avvisi.py scarica --da 2024-01-01 --a 2026-11-03 [--pausa 2]
     pvl_avvisi.py estrai  > lavoro/pvl/link_cig.csv   (streaming dai blob)
-    pvl_avvisi.py estrai-bandi [--dal AAAA-MM-GG] [--tutti]   (#97)
+    pvl_avvisi.py estrai-bandi [--dal AAAA-MM-GG] [--tutti] [--uscita CARTELLA]   (#97)
 
 estrai-bandi (#97, richiesto da hermescenter/preferiamosoftwarelibero#7): una riga per lotto
 dei bandi e delle indagini di mercato, con termine delle offerte, link ai documenti di gara,
@@ -203,7 +203,7 @@ TIPI_BANDO = {"BANDI", "INDAGINI_DI_MERCATO_SOTTO_SOGLIA", "INDAGINI_DI_MERCATO_
 COLONNE_BANDI = ["cig", "id_avviso", "id_appalto", "tipologia", "codice_scheda", "data_pubblicazione",
                  "termine_offerte", "cf_sa", "denominazione_sa", "oggetto", "oggetto_lotto", "natura",
                  "cpv_testo", "cpv_codice", "importo", "procedura", "luogo", "documenti_di_gara_link",
-                 "link_eform_ted", "software", "ict_testo", "attivo", "sha256_pagina"]
+                 "link_eform_ted", "software", "ict_testo", "attivo", "prima_pubblicazione", "n_avvisi", "sha256_pagina"]
 
 
 LEGGIMI_BANDI = """# Bandi dalla PVL (estrai-bandi, mxmap-it/analisi-spesa-ict#97)
@@ -221,7 +221,8 @@ altrimenti dataScadenza dell'avviso, ISO 8601), cf_sa, denominazione_sa, oggetto
 (etichetta PVL), cpv_codice (dalle coppie cod_cpv/descrizione_cpv del dataset BDNCP «cig»: codice più frequente per etichetta),
 importo (valore complessivo stimato del lotto), procedura, luogo, documenti_di_gara_link, link_eform_ted,
 software («cpv» = CPV 48*/72*, segnale forte; «testo» = parole del software nell'oggetto, segnale debole da controllare),
-ict_testo (RX_ICT dell'imbuto, ICT in senso largo), attivo (valore PVL al momento dello scaricamento), sha256_pagina (blob di origine).
+ict_testo (RX_ICT dell'imbuto, ICT in senso largo), attivo (valore PVL al momento dello scaricamento), prima_pubblicazione (primo
+avviso con quel CIG: le rettifiche ripubblicano), n_avvisi (avvisi con quel CIG), sha256_pagina (blob di origine).
 """
 
 
@@ -276,9 +277,9 @@ def segnale_ict(testo: str) -> bool:
     return bool(RX_ICT.search(RX_PIATTAFORMA.sub(" ", testo or "")))
 
 
-def estrai_bandi(dal: str, tutti: bool) -> None:
+def estrai_bandi(dal: str, tutti: bool, uscita: str | None = None) -> None:
     mappa = etichette_cpv()
-    out_dir = LAVORO / "bandi"
+    out_dir = Path(uscita) if uscita else LAVORO / "bandi"  # --uscita: analisi (es. backtesting) senza toccare l'estratto quotidiano
     out_dir.mkdir(parents=True, exist_ok=True)
     oggi = date.today().isoformat()
     righe: dict = {}
@@ -324,8 +325,11 @@ def estrai_bandi(dal: str, tutti: bool) -> None:
                             "sha256_pagina": d["sha256"]}
                     # stesso CIG in più avvisi (rettifiche): vale l'avviso pubblicato per ultimo
                     k = riga["cig"]
+                    prima = min(riga["data_pubblicazione"], righe[k]["prima_pubblicazione"]) if k in righe else riga["data_pubblicazione"]
+                    n = righe[k]["n_avvisi"] + 1 if k in righe else 1
                     if k not in righe or riga["data_pubblicazione"] >= righe[k]["data_pubblicazione"]:
                         righe[k] = riga
+                    righe[k]["prima_pubblicazione"], righe[k]["n_avvisi"] = prima, n
 
     def scrivi_csv(nome, rr):
         tmp = out_dir / (nome + ".part")
@@ -358,9 +362,10 @@ def main() -> None:
     b = sub.add_parser("estrai-bandi")
     b.add_argument("--dal", default=(date.today() - timedelta(days=120)).isoformat())
     b.add_argument("--tutti", action="store_true", help="non togliere i bandi con termine scaduto")
+    b.add_argument("--uscita", help="cartella di uscita diversa da lavoro/pvl/bandi (analisi, backtesting)")
     a = ap.parse_args()
     if a.cmd == "estrai-bandi":
-        estrai_bandi(a.dal, a.tutti)
+        estrai_bandi(a.dal, a.tutti, a.uscita)
     elif a.cmd == "scarica":
         scarica(date.fromisoformat(a.da), date.fromisoformat(a.a), max(a.pausa, 1.0))
     else:
