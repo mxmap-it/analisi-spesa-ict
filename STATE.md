@@ -2,7 +2,14 @@
 
 Per chiunque riprenda il lavoro, umano o Claude. Si aggiorna a ogni avanzamento.
 
-**Ultimo aggiornamento:** 2026-12-13
+**Ultimo aggiornamento:** 2026-12-14
+
+## 14/12/2026 — #97 bandi aperti dalla PVL ogni giorno (agente, per Preferiamo Software Libero)
+
+- **Ok di Fabio del 14/12** al cron giornaliero (richiesta di hermescenter/preferiamosoftwarelibero#7, che usa questi dati senza scaricarli di nuovo).
+- `tools/acquisizione/pvl_avvisi.py estrai-bandi`: una riga per lotto dei BANDI e delle INDAGINI_DI_MERCATO degli ultimi 120 giorni, con termine delle offerte, CF e nome della stazione appaltante, importo, link ai documenti di gara, CPV in codice (dalle coppie `cod_cpv`/`descrizione_cpv` del dataset «cig» nel mirror: 7.737 lotti su 7.740 mappati nella prova) e segnale `software` (`cpv` = 48*/72*, forte; `testo` = parole del software, debole). Uscite in `lavoro/pvl/bandi/` (LEGGIMI.md, `bandi-software-aperti.csv`, `stato.json`).
+- `tools/pvl_giornaliero.sh`, cron mxmap.it **5:20**: scarica la PVL fino a ieri (il giorno in corso non si chiude) e rigenera l'estratto. Recupero fatto: PVL ora fino al 13/12/2026 (i sabati e le domeniche hanno sempre 0 avvisi). Al 14/12: 22.242 lotti dal 16/8, **122 lotti di software con termine aperto** (100 per CPV, 22 per testo).
+- Fase `censimento.pvl_giornaliero` in `pipeline/stages.json` (solo la voce nuova: `censisci.py --aggiorna` rinfrescherebbe anche altre voci non toccate qui).
 
 ## 13/12/2026 — #93 contribuzione esterna con agenti AI (agente)
 

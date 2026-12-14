@@ -4951,6 +4951,38 @@
    "da_parametrizzare": []
   },
   {
+   "id": "censimento.pvl_giornaliero",
+   "strumento": "tools/pvl_giornaliero.sh",
+   "origine": "censimento",
+   "da_curare": true,
+   "descrizione": "Bandi dalla PVL ogni giorno (#97, richiesto da hermescenter/preferiamosoftwarelibero#7; ok di Fabio del 14/12/2026).",
+   "uso": [
+    ".venv/bin/python tools/acquisizione/pvl_avvisi.py scarica --da \"$da\" --a \"$ieri\" --pausa 2 || echo \"scarica fallito\"",
+    ".venv/bin/python tools/acquisizione/pvl_avvisi.py estrai-bandi"
+   ],
+   "cmd": [
+    "bash",
+    "tools/pvl_giornaliero.sh"
+   ],
+   "fase": "4-acquisizione-atti",
+   "tipo": "servizio",
+   "legge": [
+    "lavoro/pvl/stato.jsonl",
+    "lavoro/pvl/indice.jsonl"
+   ],
+   "scrive": [
+    "lavoro/pvl/bandi/"
+   ],
+   "rete": true,
+   "memoria": "bassa",
+   "tempo": "non misurato",
+   "solo_server": false,
+   "motivo_server": [],
+   "da_parametrizzare": [
+    "percorso assoluto /home/…"
+   ]
+  },
+  {
    "id": "censimento.trasparenza.censimento",
    "strumento": "tools/trasparenza/censimento.py",
    "origine": "censimento",

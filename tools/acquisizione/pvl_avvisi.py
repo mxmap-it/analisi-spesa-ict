@@ -19,6 +19,19 @@ Ripartibile: i giorni chiusi in `stato.jsonl` non si riscaricano.
 
     pvl_avvisi.py scarica --da 2024-01-01 --a 2026-11-03 [--pausa 2]
     pvl_avvisi.py estrai  > lavoro/pvl/link_cig.csv   (streaming dai blob)
+    pvl_avvisi.py estrai-bandi [--dal AAAA-MM-GG] [--tutti]   (#97)
+
+estrai-bandi (#97, richiesto da hermescenter/preferiamosoftwarelibero#7): una riga per lotto
+dei bandi e delle indagini di mercato, con termine delle offerte, link ai documenti di gara,
+CPV in codice (la PVL dà solo l'etichetta: il codice si ricava dalle coppie cod_cpv /
+descrizione_cpv del dataset BDNCP «cig» già nel mirror) e il segnale «software» (CPV 48*/72*
+di config/perimetro_cpv.yaml, segnale forte; oppure RX_SOFTWARE sul testo, segnale debole da controllare);
+ict_testo = RX_ICT di tools/analisi/imbuto.py (ICT in senso largo).
+Scrive in lavoro/pvl/bandi/ (percorso stabile, letto da altri progetti):
+    bandi-AAAA-MM-GG.csv     tutti i lotti dei bandi pubblicati dal --dal (default: 120 giorni fa)
+    bandi-software-aperti.csv solo software con termine non scaduto (salvo --tutti)
+    LEGGIMI.md               formato delle colonne
+Il cron giornaliero (scarica fino a ieri + estrai-bandi) è in tools/pvl_giornaliero.sh.
 """
 from __future__ import annotations
 
@@ -28,6 +41,7 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 from datetime import date, datetime, timedelta, timezone
@@ -184,6 +198,155 @@ def estrai(out) -> None:
                             " | ".join(dict.fromkeys(siti)), ted, h])
 
 
+# ───────────── estrai-bandi (#97) ─────────────
+TIPI_BANDO = {"BANDI", "INDAGINI_DI_MERCATO_SOTTO_SOGLIA", "INDAGINI_DI_MERCATO_PARI_O_SOPRA_SOGLIA"}
+COLONNE_BANDI = ["cig", "id_avviso", "id_appalto", "tipologia", "codice_scheda", "data_pubblicazione",
+                 "termine_offerte", "cf_sa", "denominazione_sa", "oggetto", "oggetto_lotto", "natura",
+                 "cpv_testo", "cpv_codice", "importo", "procedura", "luogo", "documenti_di_gara_link",
+                 "link_eform_ted", "software", "ict_testo", "attivo", "sha256_pagina"]
+
+
+LEGGIMI_BANDI = """# Bandi dalla PVL (estrai-bandi, mxmap-it/analisi-spesa-ict#97)
+
+Generati ogni giorno da `tools/pvl_giornaliero.sh` (scarica la PVL fino a ieri, poi `pvl_avvisi.py estrai-bandi`).
+Fonte: avvisi della Pubblicità a valore legale di ANAC, tipologie BANDI e INDAGINI_DI_MERCATO_*. Una riga per lotto (CIG);
+se un CIG compare in più avvisi (rettifiche) vale quello pubblicato per ultimo.
+
+- `bandi-AAAA-MM-GG.csv`: tutti i lotti pubblicati negli ultimi 120 giorni (si tengono 7 file).
+- `bandi-software-aperti.csv`: solo `software` non vuoto e `termine_offerte` da oggi in poi.
+- `stato.json`: data di generazione, numero di righe, ultimo giorno scaricato.
+
+Colonne: cig, id_avviso, id_appalto, tipologia, codice_scheda, data_pubblicazione, termine_offerte (termine_ricezione del lotto,
+altrimenti dataScadenza dell'avviso, ISO 8601), cf_sa, denominazione_sa, oggetto (dell'avviso), oggetto_lotto, natura, cpv_testo
+(etichetta PVL), cpv_codice (dalle coppie cod_cpv/descrizione_cpv del dataset BDNCP «cig»: codice più frequente per etichetta),
+importo (valore complessivo stimato del lotto), procedura, luogo, documenti_di_gara_link, link_eform_ted,
+software («cpv» = CPV 48*/72*, segnale forte; «testo» = parole del software nell'oggetto, segnale debole da controllare),
+ict_testo (RX_ICT dell'imbuto, ICT in senso largo), attivo (valore PVL al momento dello scaricamento), sha256_pagina (blob di origine).
+"""
+
+
+def etichette_cpv() -> dict:
+    """Etichetta CPV (maiuscolo) → codice più frequente, dalle coppie del dataset BDNCP «cig» nel mirror."""
+    cache = LAVORO / "cpv_etichette.json"
+    cartella = ROOT / "mirror" / "dati.anticorruzione.it" / "opendata" / "download" / "dataset" / "cig" / "filesystem"
+    zips = sorted(cartella.glob("*-cig_csv.zip"))[-6:]
+    firma = [z.name for z in zips]
+    if cache.exists():
+        c = json.loads(cache.read_text(encoding="utf-8"))
+        if c.get("fonti") == firma:
+            return c["mappa"]
+    import io, zipfile
+    from collections import Counter, defaultdict
+    conta: dict = defaultdict(Counter)
+    for z in zips:
+        with zipfile.ZipFile(z) as zf:
+            nome = next(n for n in zf.namelist() if n.endswith(".csv"))
+            with zf.open(nome) as f:
+                for r in csv.DictReader(io.TextIOWrapper(f, encoding="utf-8", errors="replace"), delimiter=";"):
+                    et, cod = (r.get("descrizione_cpv") or "").strip().upper(), (r.get("cod_cpv") or "").strip()
+                    if et and cod:
+                        conta[et][cod] += 1
+    mappa = {et: c.most_common(1)[0][0] for et, c in conta.items()}
+    cache.write_text(json.dumps({"fonti": firma, "mappa": mappa}, ensure_ascii=False), encoding="utf-8")
+    return mappa
+
+
+# Segnale «software» sul testo, più stretto di RX_ICT (che comprende hardware, connettività, stampanti):
+# serve a chi cerca gare di software (#97). Prima si tolgono le frasi delle piattaforme di gara, che
+# nominano «sistema informatico» o «portale» senza che l'oggetto sia software.
+RX_PIATTAFORMA = re.compile(r"sistema informatico di negoziazione|piattaforma (telematica|digitale|di e-procurement|di approvvigionamento)"
+                            r"|portale (acquisti|appalti|gare)|\b(sintel|mepa|start|sater|empulia|acquistinretepa)\b", re.I)
+RX_SOFTWARE = re.compile(r"\b(software|applicativ\w*|licenz\w+\s+(d'uso|software)|saas|cloud|sito\s+(web|internet)"
+                         r"|portale\s+(web|istituzionale|dei\s+servizi)|sistema\s+informativo|piattaforma\s+(informatica|software|web)|manutenzione\s+(evolutiva|correttiva)"
+                         r"|sviluppo\s+(di\s+)?(software|applicazioni|sistemi))", re.I)
+
+
+def segnale_software(cpv: str, testo: str) -> str:
+    if cpv[:2] in ("48", "72"):  # config/perimetro_cpv.yaml, divisioni 48 e 72
+        return "cpv"
+    if RX_SOFTWARE.search(RX_PIATTAFORMA.sub(" ", testo or "")):
+        return "testo"
+    return ""
+
+
+def segnale_ict(testo: str) -> bool:
+    if str(BASE / "tools" / "analisi") not in sys.path:
+        sys.path.insert(0, str(BASE / "tools" / "analisi"))
+    from imbuto import RX_ICT  # stessa regola dell'imbuto, non una copia
+    return bool(RX_ICT.search(RX_PIATTAFORMA.sub(" ", testo or "")))
+
+
+def estrai_bandi(dal: str, tutti: bool) -> None:
+    mappa = etichette_cpv()
+    out_dir = LAVORO / "bandi"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    oggi = date.today().isoformat()
+    righe: dict = {}
+    visti: set = set()
+    for r in (LAVORO / "indice.jsonl").open(encoding="utf-8"):
+        d = json.loads(r)
+        if d["giorno"] < dal or d["sha256"] in visti:
+            continue
+        visti.add(d["sha256"])
+        with gzip.open(blob_path(d["sha256"]), "rb") as f:
+            j = json.load(f)
+        for a in j.get("content") or []:
+            if a.get("tipologia") not in TIPI_BANDO:
+                continue
+            for t in a.get("templates") or []:
+                tpl = t.get("template") or {}
+                meta = tpl.get("metadata") or {}
+                cf = den = link_gen = proc = ""
+                lotti = []
+                for sez in tpl.get("sections") or []:
+                    fl = sez.get("fields") or {}
+                    for sa in fl.get("soggetti_sa") or []:
+                        cf, den = cf or sa.get("codice_fiscale", ""), den or sa.get("denominazione_amministrazione", "")
+                    link_gen = link_gen or (fl.get("documenti_di_gara_link") or "")
+                    proc = proc or (fl.get("tipo_procedura_aggiudicazione") or "")
+                    lotti += [it for it in sez.get("items") or [] if it.get("cig")]
+                for it in lotti:
+                    cpv_t = (it.get("cpv") or "").strip()
+                    cpv_c = mappa.get(cpv_t.upper(), "")
+                    testo = " ".join(x for x in (meta.get("descrizione"), it.get("descrizione"), cpv_t) if x)
+                    termine = it.get("termine_ricezione") or a.get("dataScadenza") or ""
+                    riga = {"cig": it["cig"], "id_avviso": a.get("idAvviso"), "id_appalto": a.get("idAppalto"),
+                            "tipologia": a.get("tipologia"), "codice_scheda": a.get("codiceScheda"),
+                            "data_pubblicazione": (a.get("dataPubblicazione") or "")[:10], "termine_offerte": termine,
+                            "cf_sa": cf, "denominazione_sa": den, "oggetto": meta.get("descrizione") or "",
+                            "oggetto_lotto": it.get("descrizione") or "", "natura": it.get("natura_principale") or "",
+                            "cpv_testo": cpv_t, "cpv_codice": cpv_c, "importo": it.get("valore_complessivo_stimato") or "",
+                            "procedura": proc, "luogo": it.get("luogo_istat") or it.get("luogo_nuts") or "",
+                            "documenti_di_gara_link": it.get("documenti_di_gara_link") or link_gen,
+                            "link_eform_ted": meta.get("link_eform_ted") or "",
+                            "software": segnale_software(cpv_c, testo),
+                            "ict_testo": segnale_ict(testo), "attivo": a.get("attivo"),
+                            "sha256_pagina": d["sha256"]}
+                    # stesso CIG in più avvisi (rettifiche): vale l'avviso pubblicato per ultimo
+                    k = riga["cig"]
+                    if k not in righe or riga["data_pubblicazione"] >= righe[k]["data_pubblicazione"]:
+                        righe[k] = riga
+
+    def scrivi_csv(nome, rr):
+        tmp = out_dir / (nome + ".part")
+        with tmp.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=COLONNE_BANDI)
+            w.writeheader()
+            w.writerows(sorted(rr, key=lambda x: (x["termine_offerte"], x["cig"])))
+        tmp.replace(out_dir / nome)
+
+    (out_dir / "LEGGIMI.md").write_text(LEGGIMI_BANDI, encoding="utf-8")
+    tutte = list(righe.values())
+    scrivi_csv(f"bandi-{oggi}.csv", tutte)
+    sw = [x for x in tutte if x["software"] and (tutti or x["termine_offerte"][:10] >= oggi)]
+    scrivi_csv("bandi-software-aperti.csv", sw)
+    (out_dir / "stato.json").write_text(json.dumps({"generato": ora(), "dal": dal, "lotti": len(tutte),
+        "software_aperti": len(sw), "ultimo_giorno_scaricato": max(giorni_fatti() or {""})}, indent=1), encoding="utf-8")
+    for vecchio in sorted(out_dir.glob("bandi-20*.csv"))[:-7]:  # tiene una settimana di estratti completi
+        vecchio.unlink()
+    print(f"{ora()} estrai-bandi: {len(tutte)} lotti dal {dal}, software con termine aperto {len(sw)}", flush=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -192,8 +355,13 @@ def main() -> None:
     s.add_argument("--a", default=date.today().isoformat())
     s.add_argument("--pausa", type=float, default=2.0)
     sub.add_parser("estrai")
+    b = sub.add_parser("estrai-bandi")
+    b.add_argument("--dal", default=(date.today() - timedelta(days=120)).isoformat())
+    b.add_argument("--tutti", action="store_true", help="non togliere i bandi con termine scaduto")
     a = ap.parse_args()
-    if a.cmd == "scarica":
+    if a.cmd == "estrai-bandi":
+        estrai_bandi(a.dal, a.tutti)
+    elif a.cmd == "scarica":
         scarica(date.fromisoformat(a.da), date.fromisoformat(a.a), max(a.pausa, 1.0))
     else:
         estrai(sys.stdout)
