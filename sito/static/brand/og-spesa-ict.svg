@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0F2A44"/>
+  <g transform="translate(1080,230)" opacity="0.18">
+    <path d="M-120 0 A120 120 0 0 1 120 0" fill="none" stroke="#66A3E0" stroke-width="20"/>
+    <path d="M-80 0 A80 80 0 0 1 80 0" fill="none" stroke="#99C2EE" stroke-width="20"/>
+    <path d="M-40 0 A40 40 0 0 1 40 0" fill="none" stroke="#FFFFFF" stroke-width="20"/>
+  </g>
+  <text x="70" y="95" font-family="DejaVu Sans" font-size="24" font-weight="700" fill="#99C2EE">OSSERVATORIO NAZIONALE SOVRANITÀ DIGITALE</text>
+  <text x="70" y="165" font-family="DejaVu Sans" font-size="54" font-weight="700" fill="#FFFFFF">Dove finisce la spesa cloud</text>
+  <text x="70" y="228" font-family="DejaVu Sans" font-size="54" font-weight="700" fill="#FFFFFF">della PA italiana?</text>
+  <g font-family="DejaVu Sans">
+    <rect x="70" y="285" width="330" height="190" rx="10" fill="#17324D"/>
+    <text x="95" y="362" font-size="66" font-weight="700" fill="#FF6B6B">75 %</text>
+    <text x="95" y="412" font-size="22" fill="#E6F0FA">del cloud esterno certo</text>
+    <text x="95" y="442" font-size="22" fill="#E6F0FA">è extra-UE</text>
+    <rect x="435" y="285" width="330" height="190" rx="10" fill="#17324D"/>
+    <text x="460" y="362" font-size="50" font-weight="700" fill="#FFFFFF">3,4 mld €</text>
+    <text x="460" y="412" font-size="22" fill="#E6F0FA">di spesa ICT attribuita</text>
+    <text x="460" y="442" font-size="22" fill="#E6F0FA">con certezza (dal 2024)</text>
+    <rect x="800" y="285" width="330" height="190" rx="10" fill="#17324D"/>
+    <text x="825" y="362" font-size="50" font-weight="700" fill="#FFB300">10,3 mld €</text>
+    <text x="825" y="412" font-size="22" fill="#E6F0FA">ancora incerti: il 90 % è</text>
+    <text x="825" y="442" font-size="22" fill="#E6F0FA">chiesto con l'accesso civico</text>
+  </g>
+  <text x="70" y="545" font-family="DejaVu Sans" font-size="26" font-weight="700" fill="#FFFFFF">Analisi della spesa ICT della PA</text>
+  <text x="70" y="580" font-family="DejaVu Sans" font-size="22" fill="#99C2EE">analisi-spesa-ict.mxmap.it · dati aperti, metodo ripetibile</text>
+  <rect y="614" width="400" height="16" fill="#008758"/><rect x="400" y="614" width="400" height="16" fill="#FFFFFF"/><rect x="800" y="614" width="400" height="16" fill="#CE2B37"/>
+</svg>

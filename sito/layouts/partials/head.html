@@ -32,7 +32,7 @@
 <meta property="og:title" content="{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
-{{ $ogImage := "brand/og-image.png" }}
+{{ $ogImage := "brand/og-spesa-ict.png" }}
 {{ with .Params.ogImage }}{{ $ogImage = . }}{{ end }}
 {{ $ogImageURL := $ogImage | absURL }}
 <meta property="og:image" content="{{ $ogImageURL }}">
@@ -40,12 +40,12 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}">
+<meta property="og:image:alt" content="Dove finisce la spesa cloud della PA italiana? 75 % del cloud esterno certo è extra-UE; 3,4 miliardi attribuiti con certezza dal 2024; 10,3 miliardi ancora incerti.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}">
 <meta name="twitter:description" content="{{ $desc }}">
 <meta name="twitter:image" content="{{ $ogImageURL }}">
-<meta name="twitter:image:alt" content="{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}">
+<meta name="twitter:image:alt" content="Dove finisce la spesa cloud della PA italiana? 75 % del cloud esterno certo è extra-UE; 3,4 miliardi attribuiti con certezza dal 2024; 10,3 miliardi ancora incerti.">
 
 <link rel="stylesheet" href="{{ "vendor/bootstrap-italia/css/bootstrap-italia.min.css" | relURL }}">
 <link rel="stylesheet" href="{{ "fonts/titillium-web.css" | relURL }}">
