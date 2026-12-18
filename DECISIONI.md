@@ -4,7 +4,7 @@ Una riga per decisione, con data, chi l'ha presa e perché. Le decisioni non si 
 un fatto nuovo; se una cambia, si aggiunge una riga nuova che la sostituisce, non si cancella la
 vecchia.
 
-**Ultimo aggiornamento:** 2026-12-13
+**Ultimo aggiornamento:** 2026-12-18
 
 ## Obiettivo e perimetro
 
@@ -17,6 +17,7 @@ vecchia.
 | 2026-10-26 | Nel mirror entrano **solo fonti che riguardano, direttamente o indirettamente, la spesa pubblica** | Fabio | Estendere DataCivicLab non significa ereditarne il perimetro |
 | 2026-10-26 | **Regola ristretta**: entrano solo le fonti che servono all'obiettivo finale, la spesa ICT e cloud per giurisdizione. Escono aiuti di Stato, INPS, AIFA, DAIT, NoiPA, Ministero della Salute e OpenCivitas | Fabio | Sostituisce la regola precedente: la spesa pubblica non ICT non serve all'obiettivo |
 | 2026-10-26 | **Prima ANAC, fino in fondo.** Poi la roadmap con tutti gli altri dataset mappati | Fabio | Concentrazione; ANAC è la spina dorsale |
+| 2026-12-18 | In roadmap, **da fare più avanti**: per ciò che si acquista in abbonamento (licenze periodiche, SaaS, cloud con durata) si tipizzano durata e scadenza, per un **calendario dei rinnovi** per ente e prodotto; prima un'analisi dettagliata (#99). Uso dei dati che si aggiunge alla misura per giurisdizione, senza sostituirla | Fabio | A 12, 9 e 6 mesi dal rinnovo si possono proporre le alternative con valutazione comparativa e piano di migrazione |
 
 ## Mirror
 

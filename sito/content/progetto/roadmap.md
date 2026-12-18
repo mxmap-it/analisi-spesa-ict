@@ -6,7 +6,7 @@ gruppo: inizio
 ---
 
 
-**Stato:** proposta · **Ultimo aggiornamento:** 2026-12-03 · versione 1.4
+**Stato:** proposta · **Ultimo aggiornamento:** 2026-12-18 · versione 1.5
 
 Lo scopo del progetto è uno: misurare **verso quale giurisdizione va l'euro speso in digitale
 dalla PA italiana**. Tutto il resto è strumentale, e va tenuto strumentale.
@@ -203,6 +203,21 @@ Lo scopo del progetto: spesa ICT per giurisdizione, con il pavimento dichiarato 
 chiaro. Le incongruenze trovate nella fase 2 diventano parte del risultato, non una nota a piè di
 pagina: dire *quanto* non si può sapere è parte della misura.
 
+## 5bis. Dopo la misura: calendario delle scadenze degli abbonamenti
+
+Decisione di Fabio del 18/12/2026, **da fare più avanti** ([#99](https://github.com/mxmap-it/analisi-spesa-ict/issues/99)).
+Molto di ciò che la PA compra in digitale è un abbonamento che scade: licenze periodiche, SaaS, cloud con
+durata, canoni di assistenza (per esempio Microsoft, Google Workspace, licenze Oracle). Per ognuno serve sapere
+**quanto dura e quando scade**, per avere un calendario dei rinnovi per ente e prodotto.
+
+A 12, 9 e 6 mesi da una scadenza si possono presentare le alternative, con i documenti di valutazione
+comparativa (art. 68 CAD) e i piani di migrazione. Dopo il rinnovo, la finestra resta chiusa per anni.
+
+Il ticket chiede prima un'analisi: che cosa conta come abbonamento, da quali fonti si ricava la durata (ANAC,
+Consip, atti degli enti, accesso civico), quanta parte è coperta. Alcuni casi richiedono prima i dati: la
+convenzione Microsoft di Consip, per esempio, non è ancora nel nostro archivio
+([#62](https://github.com/mxmap-it/analisi-spesa-ict/issues/62)).
+
 ## 6. Il registro dei problemi
 
 Il registro, append-only, ha una voce per problema. Per ANAC è pubblicato nelle [schede dei problemi](/rendiconti/anac-2026-10-problemi/) e nel [cruscotto](/enti/anac-cruscotto/); lo schema della voce è questo:
@@ -347,6 +362,7 @@ Numeri verificati da noi [V] salvo dove indicato; ogni cifra ha la sua verifica 
 
 | Versione | Data | Cosa cambia |
 |---|---|---|
+| 1.5 | 2026-12-18 | § 5bis: calendario delle scadenze degli abbonamenti, da analizzare più avanti (#99) |
 | 1.4 | 2026-12-03 | § 7: pipeline giornaliera e campagna permanente di accesso civico, in progetto (#89) |
 | 1.3 | 2026-12-02 | Accesso civico massivo: campagne solo sulla spesa ICT (decisione di Fabio), quattro campagne A-D in preparazione (#86) |
 | 1.2 | 2026-11-19 | Revisione di coerenza: avviso sul § 10 (fotografia del 9/11, rimando a punto nave e mappa), OCDS bulk nel mirror (§ 1C), accesso civico solo alla fine (#78), link alle pagine del sito invece dei file `docs/` |
