@@ -18,8 +18,11 @@ quello da citare nelle richieste di accesso civico a quella società (Accesso Ci
 Uso: python3 tools/pagina_societa_quotate.py   (pochi secondi, nessun accesso in rete)
 """
 import csv
+import datetime
 import hashlib
 import json
+import re
+import sys
 from pathlib import Path
 
 import yaml
@@ -40,7 +43,11 @@ GH = "https://github.com/mxmap-it/analisi-spesa-ict/blob/main/"
 FORMATO = "spesaict.ambito-soggettivo-dati/1"
 MIC = {"XMSM": "Euronext Dublin, Main Securities Market (regolamentato)", "XLUX": "Borsa del Lussemburgo (regolamentato)",
        "WBAH": "Borsa di Vienna, Amtlicher Handel (regolamentato)", "MOTX": "Borsa Italiana MOT (regolamentato)"}
-REGISTRO = [("0.3", "2/12/2026", "analisi giuridica del progetto (rendiconto /rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/): "
+REGISTRO = [("prossima", "28/12/2026", "la frase del blocco «Ambito di applicazione» («risultano tutti rimborsati o "
+             "scaduti») si scrive solo se ogni titolo ante-termine ha in circolazione «no»; per i titoli di livello [R] dice "
+             "che il rimborso è dedotto dalla scadenza; il generatore avvisa dei titoli scaduti ancora segnati in circolazione; l'elenco delle società che restano "
+             "escluse si ricava dalle schede, non è più scritto a mano"),
+            ("0.3","2/12/2026", "analisi giuridica del progetto (rendiconto /rendiconti/ambito-soggettivo-gruppo-fs-e-emittenti/): "
              "per ogni scheda conclusione (inclusa, inclusa con rischio alto, esclusa) e rischio di diniego; nel blocco «Ambito di "
              "applicazione» delle società a rischio alto le basi in subordine (art. 2-bis c. 3 d.lgs. 33/2013, art. 35 c. 1 "
              "d.lgs. 36/2023); Cons. Stato 7896/2022 letta per intero, d.l. 50/2022 art. 52 c. 1-bis sul testo (#86)"),
@@ -121,8 +128,17 @@ def conclusione(e, titoli, termine):
         return None
     t = _data_it(termine)
     ante = [x for x in titoli if x.get("entro_termine") and x.get("regolamentato")]
+    # 28/12/2026: la frase «tutti rimborsati o scaduti» si scrive solo se ogni titolo ante-termine ha in_circolazione
+    # esplicitamente falso; altrimenti nessun blocco (None) e un errore a console.
+    aperti = [x.get("isin") or "ISIN ?" for x in ante if x.get("in_circolazione") is not False]
+    if aperti:
+        print(f"ERRORE {e.get('denominazione', '?')}: titoli ante-termine non provati come rimborsati "
+              f"({', '.join(aperti)}): nessuna frase «Ambito di applicazione»", file=sys.stderr)
+        return None
+    dedotti = [x.get("isin") or "ISIN ?" for x in ante if x.get("livello") == "R"]
+    cautela = (f" (per {', '.join(dedotti)} il rimborso è dedotto dalla data di scadenza, da verificare)" if dedotti else "")
     fatto = (f"gli strumenti finanziari diversi dalle azioni emessi entro il {t} e quotati in un mercato regolamentato "
-             "risultano tutti rimborsati o scaduti" if ante else
+             f"risultano tutti rimborsati o scaduti{cautela}" if ante else
              f"non risultano strumenti finanziari diversi dalle azioni emessi entro il {t} e quotati in un mercato regolamentato")
     frase = (f"Dalle fonti indicate {fatto}: secondo questa analisi codesta società non è «società quotata» ai sensi "
              "dell'art. 2, comma 1, lettera p), del d.lgs. 175/2016 e rientra nell'art. 2-bis, comma 2, lettera b), del "
@@ -130,6 +146,28 @@ def conclusione(e, titoli, termine):
     if (e.get("analisi_giuridica") or {}).get("conclusione") == "inclusa-rischio-alto":   # 0.3: basi in subordine
         frase += " " + SUBORDINE
     return frase
+
+
+def scaduti_in_circolazione(rr, oggi=None):
+    """Titoli con scadenza completa (AAAA-MM-GG) già passata ma ancora segnati in circolazione: dato da aggiornare."""
+    oggi = oggi or datetime.date.today().isoformat()
+    return [(r["denominazione"], x.get("isin") or "ISIN ?", str(x["scadenza"])[:10]) for r in rr for x in r["titoli"]
+            if x.get("in_circolazione") is True and re.match(r"\d{4}-\d\d-\d\d", str(x.get("scadenza") or ""))
+            and str(x["scadenza"])[:10] < oggi]
+
+
+def titoli_aperti(r):
+    """ISIN dei titoli emessi entro il termine, su mercato regolamentato e ancora in circolazione."""
+    return [x["isin"] or "ISIN ?" for x in r["titoli"] if x.get("entro_termine") and x.get("regolamentato") and x.get("in_circolazione")]
+
+
+def escluse_con_titoli(soc):
+    """Società escluse che hanno ancora in circolazione un titolo ante-termine (28/12/2026: dai record, non a mano)."""
+    return [r["denominazione"] for r in soc if r["esito"] == "escludere" and titoli_aperti(r)]
+
+
+def elenco_it(xs):
+    return ", ".join(xs[:-1]) + " e " + xs[-1] if len(xs) > 1 else "".join(xs)
 
 
 def record(cf, e, conf, S):
@@ -254,7 +292,7 @@ gruppo: documenti
 
 **Il criterio della circolazione (criterio generale di Fabio del 2/12/2026, lettura [S]).** L'applicazione a ciascuna società è l'esito dell'[analisi giuridica del progetto]({RENDICONTO}) (da revisione legale), non una decisione puntuale. {cq['regola'][0].upper()}{cq['regola'][1:]}.
 
-- **Restano escluse** le società che hanno **ancora in circolazione** un titolo emesso entro il termine e quotato su un mercato regolamentato: per queste la lett. p si applica senza dubbi, oggi come nel 2015. Oggi sono Cassa depositi e prestiti, SACE, Alto Garda Servizi, Alperia e Dolomiti Energia.
+- **Restano escluse** le società che hanno **ancora in circolazione** un titolo emesso entro il termine e quotato su un mercato regolamentato: per queste la lett. p si applica senza dubbi, oggi come nel 2015. Oggi sono {elenco_it(escluse_con_titoli(soc)) or 'nessuna'}.
 - **Le riportiamo dentro** quando quei titoli sono **tutti rimborsati** e restano solo emissioni successive: la società non ha più strumenti «emessi al 31 dicembre 2015» sul mercato, e il motivo dell'esclusione (le regole di mercato al posto della trasparenza) non c'è più. Si qualifica allora per il controllo: c. 2 lett. b se è in controllo pubblico, c. 3 se è solo partecipata.
 - **Le controllate** seguono la capogruppo: sono escluse come «partecipate da quotata» solo se la capogruppo resta quotata. Si verificano anche i loro titoli.
 - **Mercato regolamentato.** {cq['mercato_regolamentato'][0].upper()}{cq['mercato_regolamentato'][1:]}.
@@ -274,7 +312,7 @@ gruppo: documenti
 |---|---|---|---|---|
 """)
     for r in soc:
-        aperti = [x["isin"] or "ISIN ?" for x in r["titoli"] if x.get("entro_termine") and x.get("regolamentato") and x.get("in_circolazione")]
+        aperti = titoli_aperti(r)
         ag = r.get("analisi_giuridica") or {}
         agt = (f"[{CONCLUSIONI.get(ag.get('conclusione'), ag.get('conclusione'))}]({RENDICONTO})"
                + (f" ({ag['rischio_diniego']})" if ag.get("rischio_diniego") not in (None, "-") else "")) if ag else "–"
@@ -366,6 +404,9 @@ def main():
     fonte = {"file": str(CONF.relative_to(R)), "sha256": sha(CONF), "url": GH + str(CONF.relative_to(R)),
              "versione": conf["versione"], "data": str(conf["data"])}
     rr = [record(cf, e, conf, S) for cf, e in conf["enti"].items()]
+    for den, isin, sc in scaduti_in_circolazione(rr):
+        print(f"AVVISO {den}: {isin} scaduto il {sc} ma segnato in circolazione: da aggiornare in {CONF.relative_to(R)}",
+              file=sys.stderr)
     DATI.mkdir(parents=True, exist_ok=True)
     out = {"formato": FORMATO, "versione": conf["versione"], "data": str(conf["data"]), "strumento": f"tools/pagina_societa_quotate.py {VERSIONE}",
            "fonte": fonte, "pagina": URL_PAGINA, "licenza": LICENZA, "esiti": ESITI, "enti": rr}

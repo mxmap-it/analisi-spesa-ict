@@ -2,6 +2,7 @@
 # Sul server: committa gli output prodotti dai job (esiti, atti, consumi), poi pull --rebase e push.
 # Evita che i job in corso blocchino gli aggiornamenti del codice. Idempotente.
 cd "$(dirname "$0")/.." || exit 1
+mkdir -p lavoro; exec 8>lavoro/.lock-git; flock -w 900 8 || exit 0   # 28/12/2026: lucchetto condiviso con pubblica_cruscotto.sh
 .venv/bin/python tools/annotazioni/esporta.py >/dev/null 2>&1
 git add -A report/metodo/llm/giro2 report/metodo/llm/imbuto-g1g3 report/metodo/llm/imbuto-revisione report/metodo/llm/raffinamento report/metodo/llm/raffinamento-l4 report/metodo/llm/riproduzione dati esiti 2>/dev/null; git add -f stato/claude-consumi.jsonl 2>/dev/null
 git diff --cached --quiet || git commit -qm "Server: output dei job in corso (#55)"
