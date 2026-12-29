@@ -15,6 +15,7 @@ def _giorno(base, g, metriche):
 
 def test_id_interrogativo_e_metrica_assente(tmp_path, monkeypatch):
     (tmp_path / "report/anac").mkdir(parents=True)
+    (tmp_path / "sito/content/enti").mkdir(parents=True)   # nel repository la cartella della pagina c'è già
     (tmp_path / "report/anac/problemi.yaml").write_text(
         "- {id: P1, titolo: T, gravita: alta, stato: aperto, pronto_per_anac: false, metrica: I3}\n", encoding="utf-8")
     _giorno(tmp_path, "2027-01-04", [{"id": "I1", "controllo": "c1", "esito": "rispettato"},
