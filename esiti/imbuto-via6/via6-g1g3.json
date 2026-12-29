@@ -34,16 +34,16 @@
    "con_documento_archiviato": 138,
    "stati": {
     "A:escluso-certo | B:non-applicabile": {
-     "cig": 145,
-     "euro": 5416069297
+     "cig": 138,
+     "euro": 5252495554
     },
     "A:incerto | B:incerto": {
      "cig": 44,
      "euro": 1284926291
     },
     "A:incerto | B:non-applicabile": {
-     "cig": 34,
-     "euro": 1761594539
+     "cig": 41,
+     "euro": 1925168282
     },
     "A:incluso-certo | B:incluso-certo": {
      "cig": 5,
@@ -57,28 +57,28 @@
    "cig_classificati": 999,
    "euro_classificati": 1544839664,
    "confidenza": {
-    "media": 833,
+    "media": 835,
     "bassa": 103,
-    "alta": 63
+    "alta": 61
    },
    "fonte_primaria": 97,
    "con_documento_archiviato": 326,
    "stati": {
     "A:escluso-certo | B:non-applicabile": {
-     "cig": 534,
-     "euro": 821280622
+     "cig": 521,
+     "euro": 805309980
     },
     "A:incerto | B:incerto": {
-     "cig": 247,
-     "euro": 396814994
+     "cig": 249,
+     "euro": 402292226
     },
     "A:incerto | B:non-applicabile": {
-     "cig": 204,
-     "euro": 299645920
+     "cig": 217,
+     "euro": 315616562
     },
     "A:incluso-certo | B:incluso-certo": {
-     "cig": 14,
-     "euro": 27098128
+     "cig": 12,
+     "euro": 21620896
     }
    }
   },
@@ -95,17 +95,13 @@
    "fonte_primaria": 5,
    "con_documento_archiviato": 15,
    "stati": {
-    "A:escluso-certo | B:non-applicabile": {
-     "cig": 2,
-     "euro": 430000
-    },
     "A:incerto | B:incerto": {
      "cig": 9,
      "euro": 2131565
     },
     "A:incerto | B:non-applicabile": {
-     "cig": 2,
-     "euro": 473681
+     "cig": 4,
+     "euro": 903681
     },
     "A:incluso-certo | B:incluso-certo": {
      "cig": 2,
@@ -117,12 +113,12 @@
  "spostamenti": {
   "G1": {
    "escluso certo dal cloud, ICT -> S5 (proposta via 6)": {
-    "cig": 73,
-    "euro": 3781229042
+    "cig": 68,
+    "euro": 3717657435
    },
    "escluso certo non ICT -> S1 (proposta via 6)": {
-    "cig": 72,
-    "euro": 1634840255
+    "cig": 70,
+    "euro": 1534838120
    },
    "incluso certo cloud, giurisdizione EXTRA-UE (proposta via 6)": {
     "cig": 2,
@@ -137,48 +133,44 @@
     "euro": 14400000
    },
    "resta incerto (S6)": {
-    "cig": 78,
-    "euro": 3046520830
+    "cig": 85,
+    "euro": 3210094573
    }
   },
   "G3": {
    "escluso certo dal cloud, ICT -> S5 (proposta via 6)": {
-    "cig": 177,
-    "euro": 273752891
+    "cig": 166,
+    "euro": 261093952
    },
    "escluso certo non ICT -> S1 (proposta via 6)": {
-    "cig": 357,
-    "euro": 547527732
+    "cig": 355,
+    "euro": 544216028
    },
    "incluso certo cloud, giurisdizione EXTRA-UE (proposta via 6)": {
     "cig": 5,
     "euro": 4654494
    },
    "incluso certo cloud, giurisdizione IT (proposta via 6)": {
-    "cig": 6,
-    "euro": 12606970
+    "cig": 4,
+    "euro": 7129738
    },
    "incluso certo cloud, giurisdizione UE (proposta via 6)": {
     "cig": 3,
     "euro": 9836664
    },
    "resta incerto (S6)": {
-    "cig": 451,
-    "euro": 696460914
+    "cig": 466,
+    "euro": 717908788
    }
   },
   "CTL": {
-   "escluso certo dal cloud, ICT -> S5 (proposta via 6)": {
-    "cig": 2,
-    "euro": 430000
-   },
    "incluso certo cloud, giurisdizione IT (proposta via 6)": {
     "cig": 2,
     "euro": 420296
    },
    "resta incerto (S6)": {
-    "cig": 11,
-    "euro": 2605246
+    "cig": 13,
+    "euro": 3035246
    }
   }
  },
@@ -193,10 +185,10 @@
    ]
   },
   "asse_a_solo_stati_certi": {
-   "accordo": 6,
-   "n": 6,
+   "accordo": 3,
+   "n": 3,
    "wilson95": [
-    0.61,
+    0.438,
     1.0
    ]
   },
