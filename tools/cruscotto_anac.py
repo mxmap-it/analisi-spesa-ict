@@ -12,6 +12,13 @@ import re
 import yaml
 
 R = pathlib.Path(__file__).resolve().parents[1]
+MISURATI = ("rispettato", "violato")
+
+
+def chiave_id(x):
+    """Ordine I1..I9; un id non numerico (es. «?» dei file scritti prima del 28/12/2026) va in fondo invece di fermare tutto."""
+    n = x["id"][1:]
+    return (0, int(n), "") if n.isdigit() else (1, 0, x["id"])
 
 
 def main():
@@ -27,18 +34,27 @@ def main():
     metriche = {}
     for g, ms in giorni.items():
         for m in ms:
-            x = metriche.setdefault(m["id"], {"id": m["id"], "controllo": m["controllo"], "esiti": {}})
+            # 28/12/2026: una metrica andata in eccezione è registrata con id «?»: non è una metrica, si scarta
+            # (quel giorno la metrica vera risulta «non misurata»), altrimenti l'ordinamento si blocca per sempre
+            if not re.fullmatch(r"I\d+", str(m.get("id", ""))):
+                continue
+            x = metriche.setdefault(m["id"], {"id": m["id"], "controllo": m.get("controllo", ""), "esiti": {}})
             x["esiti"][g] = m["esito"]
-            x["controllo"] = m["controllo"]
+            if m["esito"] in MISURATI:
+                x["controllo"] = m.get("controllo", x["controllo"])
+    ultimo = max(giorni) if giorni else None
     for x in metriche.values():
         e = x["esiti"]
-        x["ultimo"] = e[max(e)]
-        x["giorni"] = len(e)
+        # esito del giorno dichiarato come ultima misura, non l'ultimo esito disponibile
+        x["ultimo"] = e.get(ultimo, "non misurata")
+        # «non-misurabile» (rete o portale giù) ed «errore» non contano fra i giorni misurati
+        misurati = [g for g, v in e.items() if v in MISURATI]
+        x["ultimo_giorno_misurata"] = max(misurati, default=None)
+        x["giorni"] = len(misurati)
         x["giorni_violato"] = sum(v == "violato" for v in e.values())
         x["problemi"] = per_metrica.get(x["id"], [])
-    ultimo = max(giorni) if giorni else None
     out = {"generato_da": "tools/cruscotto_anac.py", "primo_giorno": min(giorni) if giorni else None,
-           "ultimo_giorno": ultimo, "metriche": sorted(metriche.values(), key=lambda x: int(x["id"][1:])),
+           "ultimo_giorno": ultimo, "metriche": sorted(metriche.values(), key=chiave_id),
            "registro": [{k: p.get(k) for k in ("id", "titolo", "gravita", "stato", "pronto_per_anac")} for p in probl]}
     (R / "sito/static/dati").mkdir(parents=True, exist_ok=True)
     (R / "sito/static/dati/anac-cruscotto.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -51,7 +67,8 @@ def main():
         f'description: "Esito giornaliero delle metriche di non ricorrenza I1-I9 sui dati aperti ANAC e stato di ogni problema del registro. Ultima misura: {ultimo}."',
         "---",
         f"Ogni mattina alle 06:40 la sonda misura dal vivo il portale `dati.anticorruzione.it`. **Ultima misura: {ultimo}: "
-        f"{viol} metriche violate su {len(out['metriche'])}.** Quando ANAC corregge un problema la sua metrica passa a *rispettata*.",
+        f"{viol} metriche violate su {len(out['metriche'])}.** Quando ANAC corregge un problema la sua metrica passa a *rispettata*; "
+        "*non-misurabile* vuol dire che quel giorno mancavano le risposte (rete, portale o WAF) e il giorno non conta fra i misurati.",
         "",
         "Dati aperti: [anac-cruscotto.json](/dati/anac-cruscotto.json). Metodo: `tools/metriche_anac.py`, pagina generata da `tools/cruscotto_anac.py`.",
         "",
@@ -62,6 +79,8 @@ def main():
     ]
     for m in out["metriche"]:
         stato = "**violata**" if m["ultimo"] == "violato" else m["ultimo"].replace("rispettato", "rispettata")
+        if m["ultimo_giorno_misurata"] != ultimo:
+            stato += f" (ultimo esito il {m['ultimo_giorno_misurata']}: {m['esiti'][m['ultimo_giorno_misurata']]})"
         righe.append(f"| {m['id']} | {m['controllo']} | {stato} | {m['giorni_violato']} / {m['giorni']} | {', '.join(m['problemi']) or '—'} |")
     righe += ["", f"Serie dal {out['primo_giorno']} al {ultimo}; un giorno senza file significa che la sonda non ha girato.", "",
               "## Registro dei problemi", "", "Schede complete: [problemi e rimedi](/rendiconti/anac-2026-10-problemi/).", "",

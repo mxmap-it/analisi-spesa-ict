@@ -22,6 +22,21 @@ GRAV = {"alta": "#b3261e", "media": "#e69138", "bassa": "#6aa84f"}
 STATO = {"aperta": "aperta", "in-corso": "in corso", "mitigata": "mitigata", "risolta": "risolta", "decisione-fabio": "decisione di Fabio"}
 
 
+NON_RIPRODOTTO = "non si riproduce: diverso, mancante, pubblicato assente o esito non riconosciuto"
+
+
+def classe_confronto(esito):
+    """Riga della tabella di ripetibilità per un esito di tools/verifiche/ripetibilita_confronta.py (28/12/2026: per
+    prefisso; DIVERSO, MANCANTE, «pubblicato assente» ed esiti sconosciuti non contano più fra gli «stessi numeri»)."""
+    if esito.startswith("uguale (sha256)"):
+        return "uguale byte per byte"
+    if esito.startswith("uguale nel contenuto, ordine delle righe diverso") and "canonico uguale" in esito:
+        return "stesso contenuto, righe in ordine diverso"
+    if esito.startswith(("uguale nei numeri", "uguale dopo aver riportato")):
+        return "stessi numeri, differenze sotto il millesimo di euro o nello sha256 registrato"
+    return NON_RIPRODOTTO
+
+
 def ultimo(pat):
     f = sorted(glob.glob(str(R / pat)))
     return f[-1] if f else None
@@ -392,12 +407,12 @@ Ogni limite è un motivo per cui un numero potrebbe essere sbagliato. Dove c'è 
 - **Non deterministici: L3 e L4.** Usano un modello linguistico, che riletto da capo dà risposte vicine ma non identiche. Per questo i loro esiti sono versionati in git e si **rileggono**, non si rigenerano; lo scarto si misura sui campioni a cieco.
 - **I comandi in ordine** sono nella pagina [Raffinamento dell'imbuto a livelli](/progetto/raffinamento-imbuto/#rifarlo-ogni-anno) e in [RIPRODURRE.md](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/RIPRODURRE.md).''')
     if rip:
-        cc = collections.Counter("uguale byte per byte" if c["esito"].startswith("uguale (sha256)") else
-                                 "stesso contenuto, righe in ordine diverso" if "ordine delle righe" in c["esito"] else
-                                 "stessi numeri, differenze sotto il millesimo di euro o nello sha256 registrato" for c in rip["confronti"])
+        cc = collections.Counter(classe_confronto(c["esito"]) for c in rip["confronti"])
+        diversi = sum(v for k, v in cc.items() if k == NON_RIPRODOTTO)
         a(f"\n**Ultimo test di ripetibilità** ([`{rp}`](https://github.com/mxmap-it/analisi-spesa-ict/blob/main/{rp.replace('.json', '.md')})): "
           f"rifatti da zero i passi deterministici in {rip['durata_totale_min']} minuti, {len(rip['confronti'])} file confrontati con quelli pubblicati. "
-          "**Tutti i numeri pubblicati si riproducono.**\n")
+          + ("**Tutti i numeri pubblicati si riproducono.**\n" if not diversi else
+             f"**{diversi} file su {len(rip['confronti'])} non si riproducono** (diversi, mancanti o con esito non riconosciuto).\n"))
         a("| esito del confronto | file |\n|---|---|")
         for k, v in cc.most_common():
             a(f"| {k} | {v} |")

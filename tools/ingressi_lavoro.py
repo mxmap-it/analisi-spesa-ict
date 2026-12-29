@@ -161,11 +161,38 @@ def tar_deterministico(cartella, dst):
         g.write(buf.getvalue())
 
 
+def scrivi_atomico(p, testo):
+    """scrive in un file temporaneo accanto e lo sostituisce solo alla fine (mai un file troncato al posto del buono)"""
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_name(p.name + ".part")
+    tmp.write_text(testo, encoding="utf-8")
+    os.replace(tmp, p)
+
+
+def controlla_sorgenti(da_fare):
+    """28/12/2026: prima di scrivere qualunque cosa, ogni sorgente da congelare deve esserci e non essere vuota;
+    altrimenti impronte e registro verrebbero sostituiti da un elenco vuoto (es. lavoro/cig_completo tolta per spazio)."""
+    errori = []
+    for perc, via in da_fare:
+        src = R / perc
+        if via in ("archivio-tar", "impronta"):
+            if not src.is_dir(): errori.append(f"{perc}: cartella assente")
+            elif not tutti(src): errori.append(f"{perc}: cartella vuota")
+        elif via == "git-tar":
+            if not src.is_dir(): errori.append(f"{perc}: cartella assente")
+            elif not list(src.glob("d*.jsonl")): errori.append(f"{perc}: nessun d*.jsonl")
+        elif not src.is_file():
+            errori.append(f"{perc}: file assente")
+    if errori:
+        raise SystemExit("congela: niente scritto, sorgenti mancanti o vuote:\n  " + "\n  ".join(errori))
+
+
 def congela(solo=()):
     """solo: percorsi da ricongelare (gli altri restano come nel registro): per gli ingressi che cambiano spesso,
     come lavoro/imbuto/stati-finali.csv.gz mentre il raffinamento L4 aggiunge esiti."""
-    import archivia as A
     vecchi = {e["percorso"]: e for e in yaml.safe_load(REG.read_text(encoding="utf-8"))["ingressi"]} if solo and REG.exists() else {}
+    controlla_sorgenti([(perc, v[0]) for perc, v in INGRESSI.items() if not (solo and perc not in solo and perc in vecchi)])
+    import archivia as A
     reg = {"descrizione": "Ingressi di lavoro/ letti dall'imbuto e fuori dal mirror ANAC (M12). Generato da tools/ingressi_lavoro.py congela.",
            "ingressi": []}
     for perc, (via, usato, rigenera) in INGRESSI.items():
@@ -177,8 +204,7 @@ def congela(solo=()):
         if via == "archivio-tar":
             e["impronte"] = str((GIT / (perc.removeprefix("lavoro/") + ".sha256")).relative_to(R))
             imp = impronte(src)
-            (R / e["impronte"]).parent.mkdir(parents=True, exist_ok=True)
-            (R / e["impronte"]).write_text("".join(f"{v}  {k}\n" for k, v in imp.items()), encoding="utf-8")
+            scrivi_atomico(R / e["impronte"], "".join(f"{v}  {k}\n" for k, v in imp.items()))
             e["file"] = len(imp)
             tmp = R / "lavoro/ingressi-tar" / (perc.removeprefix("lavoro/").replace("/", "_") + ".tar.gz")
             tar_tutti(src, tmp)
@@ -188,8 +214,7 @@ def congela(solo=()):
         elif via == "impronta":
             e["impronte"] = str((GIT / (perc.removeprefix("lavoro/") + ".sha256")).relative_to(R))
             imp = impronte(src)
-            (R / e["impronte"]).parent.mkdir(parents=True, exist_ok=True)
-            (R / e["impronte"]).write_text("".join(f"{v}  {k}\n" for k, v in imp.items()), encoding="utf-8")
+            scrivi_atomico(R / e["impronte"], "".join(f"{v}  {k}\n" for k, v in imp.items()))
             e["file"], e["byte"] = len(imp), sum(p.stat().st_size for p in tutti(src))
         elif via == "git-tar":
             e["sha256_concatenati"], e["file"] = sha_cartella(src)
@@ -208,7 +233,7 @@ def congela(solo=()):
                 e["blob"] = str(blob.relative_to(R)); e["vista"] = str(vista.relative_to(R))
         reg["ingressi"].append(e)
         print(via, perc, e.get("sha256") or e.get("sha256_concatenati") or e.get("sha256_tar") or e.get("file"), flush=True)
-    REG.write_text(yaml.safe_dump(reg, allow_unicode=True, sort_keys=False, width=200), encoding="utf-8")
+    scrivi_atomico(REG, yaml.safe_dump(reg, allow_unicode=True, sort_keys=False, width=200))
 
 
 def stato(e):
@@ -242,27 +267,34 @@ def ripristina():
             print("DIVERSO, non tocco:", e["percorso"]); continue
         if e["via"] == "impronta":
             print("MANCA", e["percorso"], "-> rigenerare:", e["rigenera"]); continue
+        # 28/12/2026: si scrive in una copia temporanea accanto (.part) e la si rinomina solo a lavoro finito, così un
+        # ripristino interrotto non lascia un file o una cartella a metà che al giro dopo risulterebbe «diverso»
+        part = p.with_name(p.name + ".part")
+        if part.is_dir(): shutil.rmtree(part)
+        elif part.exists(): part.unlink()
+        part.parent.mkdir(parents=True, exist_ok=True)
         if e["via"] == "archivio-tar":
             blob = R / e["blob"]
             if not blob.exists():
                 print("MANCA il blob", e["blob"]); continue
-            p.mkdir(parents=True, exist_ok=True)
+            part.mkdir()
             with tarfile.open(blob, mode="r:gz") as t:
-                t.extractall(p, filter="data")
+                t.extractall(part, filter="data")
         elif e["via"] == "git-tar":
-            p.mkdir(parents=True, exist_ok=True)
+            part.mkdir()
             with gzip.open(R / e["copia"]) as g, tarfile.open(fileobj=g, mode="r|") as t:
-                t.extractall(p, filter="data")
+                t.extractall(part, filter="data")
         elif e["via"] == "git":
-            p.parent.mkdir(parents=True, exist_ok=True)
-            with gzip.open(R / e["copia"]) as g, open(p, "wb") as fo:
+            with gzip.open(R / e["copia"]) as g, open(part, "wb") as fo:
                 shutil.copyfileobj(g, fo)
         else:
             blob = R / e["blob"]
             if not blob.exists():
                 print("MANCA il blob", e["blob"], "-> rigenerare:", e["rigenera"]); continue
-            p.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(blob, p)
+            shutil.copyfile(blob, part)
+        if part.is_file() and sha(part) != e["sha256"]:
+            print("COPIA NON COINCIDE con lo sha256 del registro, non sostituisco:", e["percorso"]); part.unlink(); continue
+        os.replace(part, p)
         print("ripristinato", e["percorso"])
     return verifica()
 

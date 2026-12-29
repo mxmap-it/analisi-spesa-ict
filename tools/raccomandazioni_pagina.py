@@ -37,11 +37,12 @@ DESTINATARI = [
     ("DTD", r"\bDTD\b|trasformazione digitale"),
     ("Consip", r"\bConsip\b"),
     ("PSN", r"\bPSN\b|Polo Strategico"),
-    ("MEF-RGS / BDAP / Sogei", r"MEF|RGS|BDAP|Sogei|Italia Domani"),
+    # 28/12/2026: sigle con \b e senza re.I ((?-i:…)): «ICE» trovava «IndICEpa», «API» trovava «capienza»
+    ("MEF-RGS / BDAP / Sogei", r"(?-i:\bMEF\b|\bRGS\b)|BDAP|Sogei|Italia Domani"),
     ("IndicePA", r"IndicePA"),
     ("Centrali di committenza / soggetti aggregatori", r"centrali di committenza|soggetti aggregatori"),
     ("Gestori piattaforme e-procurement", r"piattaform"),
-    ("Enti e stazioni appaltanti", r"\benti\b|stazioni appaltanti|amministrazioni|EAV|ASL|ICE|in-house|in house|PagoPA"),
+    ("Enti e stazioni appaltanti", r"\benti\b|stazioni appaltanti|amministrazioni|(?-i:\bEAV\b|\bASL\b|\bICE\b)|in-house|in house|PagoPA"),
     ("Legislatore / Funzione pubblica", r"legislat|Funzione pubblica|\bDFP\b"),
     ("Commissione europea / UE", r"Commissione europea|Ufficio delle pubblicazioni"),
     ("Registro imprese / GLEIF", r"InfoCamere|GLEIF"),
@@ -50,13 +51,13 @@ DESTINATARI = [
 
 # tema: (etichetta, espressione su titolo + richiesta + perche_serve)
 TEMI = [
-    ("Trasparenza art. 9 / Amministrazione trasparente", r"trasparen|art\. ?9|Amministrazione trasparente|\bAT\b|robots|WAF|RPCT|OIV"),
+    ("Trasparenza art. 9 / Amministrazione trasparente", r"trasparen|art\. ?9|Amministrazione trasparente|\bAT\b|robots|(?-i:\bWAF\b|\bOIV\b)|RPCT"),
     ("Accesso civico", r"accesso civico|FOIA"),
     ("Cloud, ACN e PSN", r"cloud|\bACN\b|\bPSN\b|qualificat|SaaS|IaaS|data ?center"),
     ("Convenzioni e accordi quadro", r"accordo quadro|accordi quadro|\bAQ\b|convenzion|Consip|MePA|attuativ"),
-    ("Classificazione (CPV, prodotto, ICT)", r"\bCPV\b|prodotto|classific|ICT"),
+    ("Classificazione (CPV, prodotto, ICT)", r"\bCPV\b|prodotto|classific|(?-i:\bICT\b)"),
     ("Qualità del dato", r"vuot|valid|errat|duplic|non compilat|incoeren|formato|minuscol|segnaposto|codice fiscale|partita IVA|P\.? ?IVA"),
-    ("Dati aperti e accesso ai dataset", r"open ?data|dataset|download|delta|API|bulk|OCDS|eForms|licenz|pubblicare"),
+    ("Dati aperti e accesso ai dataset", r"open ?data|dataset|download|delta|(?-i:\bAPI\b)|bulk|OCDS|eForms|licenz|pubblicare"),
     ("Spesa e bilancio (BDAP, SIOPE, PNRR)", r"BDAP|SIOPE|bilancio|PNRR|Italia Domani|pagament|liquidat|mandat"),
 ]
 
@@ -110,18 +111,22 @@ def inviata(v: dict) -> str:
 
 
 def data(v: dict) -> str:
-    """Data esplicita (campo `data`) oppure la più recente citata in stato/evidenza/misure."""
+    """Data esplicita (campo `data`), poi la più recente nel campo `stato`, poi quella dei percorsi esiti/AAAA-MM-GG/ delle
+    prove, poi git blame; le date nel testo di evidenza/misure/prova/nota solo come ultima risorsa.
+    28/12/2026: non dipende più dal giorno di esecuzione (prima una scadenza citata diventava la data appena passata)."""
     if v.get("data"):
         return str(v["data"])
-    trovate = []
-    for k in ("stato", "evidenza", "misura_9_11", "prova", "nota"):
-        for g, m, a in DATA_RE.findall(testo(v.get(k))):
-            trovate.append(f"{a}-{int(m):02d}-{int(g):02d}")
-    for p in re.findall(r"esiti/(20\d\d-\d\d-\d\d)/", testo(v.get("prova")) + testo(v.get("evidenza"))):
-        trovate.append(p)
-    import datetime  # 19/11/2026: le date future citate nel testo sono scadenze, non la data del dato
-    trovate = [t for t in trovate if t <= datetime.date.today().isoformat()]
-    return max(trovate) if trovate else _DATE_GIT.get(str(v.get("id")), "")
+
+    def date_in(*campi):
+        return [f"{a}-{int(m):02d}-{int(g):02d}" for k in campi for g, m, a in DATA_RE.findall(testo(v.get(k)))]
+
+    for trovate in (date_in("stato"),
+                    re.findall(r"esiti/(20\d\d-\d\d-\d\d)/", testo(v.get("prova")) + testo(v.get("evidenza"))),
+                    [_DATE_GIT[str(v.get("id"))]] if _DATE_GIT.get(str(v.get("id"))) else [],
+                    date_in("evidenza", "misura_9_11", "prova", "nota")):
+        if trovate:
+            return max(trovate)
+    return ""
 
 
 def _date_git() -> dict:
@@ -144,6 +149,29 @@ def _date_git() -> dict:
 
 
 _DATE_GIT = _date_git()
+
+
+def _tracciati():
+    """Percorsi versionati in git (git ls-files); None se git non è disponibile."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "ls-files", "-z"], cwd=BASE, capture_output=True, check=True).stdout
+    except Exception:
+        return None
+    return set(out.decode("utf-8", "replace").split("\0")) - {""}
+
+
+_TRACCIATI = _tracciati()
+
+
+def pubblicato(p: str) -> bool:
+    """Il file (o la cartella) citato esiste nel repository pubblico: mai lavoro/, altrimenti tracciato da git."""
+    p = p.rstrip("/")
+    if p.startswith("lavoro/"):
+        return False
+    if _TRACCIATI is None:
+        return (BASE / p).exists()
+    return p in _TRACCIATI or any(t.startswith(p + "/") for t in _TRACCIATI)
 
 
 def file_citati(v: dict) -> list[str]:
@@ -182,7 +210,7 @@ def controlla(voci: list[dict]) -> tuple[list[str], list[str]]:
         elif v.get("prova") and not file_citati(v):
             avvisi.append(f"{vid}: la prova non cita un file del repository")
         else:
-            mancanti = [p for p in file_citati(v) if not (BASE / p).exists()]
+            mancanti = [p for p in file_citati(v) if not pubblicato(p)]
             if mancanti:
                 avvisi.append(f"{vid}: file citati non presenti nel repository: {', '.join(mancanti)}")
         if "sha256" not in json.dumps(v, ensure_ascii=False).lower():
@@ -227,6 +255,8 @@ def link_file(p: str) -> str:
     if m:
         url = "/" + m.group(1).removesuffix("/_index") + "/" + (m.group(2) or "")
         return f"[{p.split('/')[-1]}]({url})"
+    if not pubblicato(p):   # 28/12/2026: lavoro/ e file non in git non hanno una pagina su GitHub (404)
+        return f"`{md(p)}` (copia di lavoro, non pubblicata)"
     return f"[{md(p)}]({REPO}{p})"
 
 
@@ -265,7 +295,10 @@ def pagina(voci: list[dict], rr: list[dict], avvisi: list[str]) -> str:
         "",
         "*Stato*: **verificato** = misurato da noi, con prova; **da verificare** = segnale non ancora misurato; "
         "**proposta** = miglioramento di policy o di dato nuovo. Destinatario e tema sono assegnati per parole chiave "
-        "(una voce può comparire in più gruppi); la data è quella più recente citata nella voce o, in mancanza, quella del commit che l'ha annotata nel registro.",
+        "(una voce può comparire in più gruppi; le sigle valgono solo come parole intere). La data è, in ordine: il campo "
+        "`data`, la più recente citata nello stato, quella degli esiti citati come prova, quella del commit che ha annotato "
+        "la voce nel registro; le date del testo dell'evidenza solo se manca tutto il resto. I file di prova in `lavoro/` "
+        "sono copie di lavoro non pubblicate: compaiono senza collegamento.",
         "",
         "## Riepilogo per destinatario",
         "",

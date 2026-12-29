@@ -25,7 +25,7 @@ Uso (sul server, nice):
       (via 6 con ricerca e archiviazione degli atti, modello più potente). Ingressi: i casi discordi della revisione C1-C4
       non risolti da L2 (arbitro) e i CIG che L3 lascia incerti o dice cloud.
 """
-import collections, csv, hashlib, json, os, re, subprocess, sys
+import collections, csv, hashlib, json, os, re, signal, subprocess, sys
 from datetime import date
 from pathlib import Path
 
@@ -171,9 +171,35 @@ def jl(p):
     return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()] if p.exists() else []
 
 
+# Tetto a una lettura: claude_tetto può attendere il reset dell'abbonamento anche più a lungo (fino a ~24 h per
+# tentativo); allo scadere si esce con 75 e la catena riprende più tardi, senza perdere il pacchetto.
+TIMEOUT_L3_S = 8 * 3600
+ERRORI_DI_FILA_MAX = 3
+ERRORI_PACCHETTO_MAX = 3
+
+
+def esegui(cmd, input=None, timeout=None, **k):
+    """Come subprocess.run(capture_output=True, text=True), ma in un gruppo di processi proprio: allo scadere del
+    tempo si termina tutto il gruppo, compreso il processo claude lanciato da claude_tetto (28/12/2026)."""
+    pr = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                          start_new_session=True, **k)
+    try:
+        out, err = pr.communicate(input, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(pr.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        pr.communicate()
+        raise
+    return subprocess.CompletedProcess(cmd, pr.returncode, out, err)
+
+
 def leggi_l3(massimo=None):
+    """0: nessun pacchetto da leggere (fatti o con i tentativi esauriti); 75: riprendere più tardi (tetto, tempo
+    scaduto o errori isolati in questo passaggio); 1: troppi errori di fila."""
     (RV / "esiti").mkdir(parents=True, exist_ok=True); (LAV / "log").mkdir(parents=True, exist_ok=True)
-    istr = ISTR.read_text(encoding="utf-8"); fatti = 0
+    istr = ISTR.read_text(encoding="utf-8"); fatti = 0; errori_di_fila = 0; errori = 0
     for p in sorted((LAV / "pacchetti").glob("d*.jsonl")):
         out = RV / "esiti" / p.name
         attesi = {e["cig"] for e in jl(p)}
@@ -182,13 +208,31 @@ def leggi_l3(massimo=None):
         if nt >= 2: continue
         if massimo is not None and fatti >= massimo: break
         env = dict(os.environ, TETTO_ETICHETTA="raffinamento-l3"); env.pop("CLAUDE_CODE_OAUTH_TOKEN", None)
-        r = subprocess.run(["nice", "-n", "15", str(R / ".venv/bin/python"), str(R / "tools/llm/claude_tetto.py"), "--progetto", "analisi-spesa-ict",
-                            "--", "claude", "-p", "--model", "opus", "--disallowedTools", "Bash,WebSearch,WebFetch,Write,Edit,Read,Glob,Grep,Task"],
-                           input=istr + "\n\n## Contratti (JSONL)\n\n" + p.read_text(encoding="utf-8"),
-                           capture_output=True, text=True, env=env, cwd=R, timeout=3600)
+        try:
+            # prima timeout di 1 h non gestito: l'attesa del reset veniva interrotta da un'eccezione e la catena
+            # passava a esito/prepara-l4 con la lettura a metà; ora il tempo scaduto vale come il tetto (75)
+            r = esegui(["nice", "-n", "15", str(R / ".venv/bin/python"), str(R / "tools/llm/claude_tetto.py"), "--progetto", "analisi-spesa-ict",
+                        "--", "claude", "-p", "--model", "opus", "--disallowedTools", "Bash,WebSearch,WebFetch,Write,Edit,Read,Glob,Grep,Task"],
+                       input=istr + "\n\n## Contratti (JSONL)\n\n" + p.read_text(encoding="utf-8"),
+                       env=env, cwd=R, timeout=TIMEOUT_L3_S)
+        except subprocess.TimeoutExpired:
+            print(f"TEMPO SCADUTO su {p.name}: riprendere più tardi"); return 75
         (LAV / "log" / f"{p.stem}.log").write_text(r.stdout + "\n--- stderr\n" + r.stderr, encoding="utf-8")
         if r.returncode == 75:
             print(f"TETTO RAGGIUNTO prima di {p.name}: riprendere più tardi"); return 75
+        if r.returncode != 0:  # un errore non consuma subito i tentativi del pacchetto; troppi di fila: ci si ferma
+            errori_di_fila += 1; errori += 1
+            print(f"{p.name}: errore (codice {r.returncode})", flush=True)
+            # un pacchetto che fallisce sempre consuma un tentativo ogni ERRORI_PACCHETTO_MAX errori, così non si
+            # ritenta all'infinito quando è alternato a pacchetti riusciti
+            ferr = LAV / "log" / f"{p.stem}.errori"; ne = (int(ferr.read_text()) if ferr.exists() else 0) + 1
+            if ne >= ERRORI_PACCHETTO_MAX:
+                tent.write_text(str(nt + 1)); ne = 0
+            ferr.write_text(str(ne))
+            if errori_di_fila >= ERRORI_DI_FILA_MAX:
+                print(f"{errori_di_fila} errori di fila: mi fermo"); return 1
+            continue
+        errori_di_fila = 0
         tent.write_text(str(nt + 1)); righe = []
         for l in r.stdout.splitlines():
             l = l.strip().strip("`")
@@ -200,6 +244,8 @@ def leggi_l3(massimo=None):
         out.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in righe), encoding="utf-8")
         fatti += 1
         print(f"{p.name}: {len(righe)}/{len(attesi)} (codice {r.returncode})", flush=True)
+    if errori:  # pacchetti con errori isolati da riprendere: la catena non passa a esito/prepara-l4 (28/12/2026)
+        print(f"{errori} pacchetti con errore in questo passaggio: riprendere più tardi"); return 75
     return 0
 
 

@@ -60,8 +60,11 @@ def ultima_riuscita(url: str) -> dict | None:
     ultima = None
     with MANIFEST.open(encoding="utf-8") as f:
         for riga in f:
-            r = json.loads(riga)
-            if r["url"] == url and r["esito"] in ("nuovo", "invariato"):
+            try:  # l'ultima riga può essere a metà se un altro processo sta accodando (28/12/2026)
+                r = json.loads(riga)
+            except json.JSONDecodeError:
+                continue
+            if r.get("url") == url and r.get("esito") in ("nuovo", "invariato"):
                 ultima = r
     return ultima
 
