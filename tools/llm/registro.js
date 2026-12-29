@@ -32,10 +32,12 @@ for (const c of jsonl("report/metodo/llm/lotti")) {
     parametri: { istruzioni: "tools/llm/istruzioni.md" }, risultato: { ...esito(a), accordo_regole: a.accordo_regole, fonti: a.fonti || [] }, data: a.data,
     nota: "giro 1: classificazione quasi solo dal testo (ricerca web minima)" });
   if (b) passi.push({ n: passi.length + 1, tipo: "modello", strumento: b.modello || "claude-haiku-5-5", versione: "istruzioni " + (b.versione_istruzioni || "p2"),
-    parametri: { istruzioni: "tools/llm/istruzioni-p2.md", ricerche: b.ricerche }, risultato: { ...esito(b), atto_ente: b.atto_ente || "", fonti: b.fonti || [] }, data: b.data,
+    // il passaggio del modello riporta ciò che il modello ha detto: i valori di prima della verifica
+    parametri: { istruzioni: "tools/llm/istruzioni-p2.md", ricerche: b.ricerche }, risultato: { ...esito({ ...b, ...(b.verifica?.prima || {}) }), atto_ente: b.atto_ente || "", fonti: b.fonti || [] }, data: b.data,
     nota: "giro 2: verifica sulle fonti (ricerca web + apertura pagine obbligatorie)" });
   if (b?.verifica) passi.push({ n: passi.length + 1, tipo: "verifica", strumento: b.verifica.strumento || "tools/llm/verifica_esiti.py", versione: "2",
-    parametri: {}, risultato: { regole_applicate: b.verifica.regole || [], prima: b.verifica.prima || {}, confidenza: b.confidenza,
+    parametri: { documenti_archiviati: b.verifica.documenti_archiviati ?? null, documenti_cig_citato: b.verifica.documenti_cig_citato ?? null, atti: b.verifica.atti || [] },
+    risultato: { regole_applicate: b.verifica.regole || [], prima: b.verifica.prima || {}, confidenza: b.confidenza,
       fonte_primaria: !!b.fonte_primaria, giurisdizione: b.giurisdizione || "ignota" }, data: b.data });
   const fin = b || a;
   const fonti = [...new Set([...(a?.fonti || []), ...(b?.fonti || [])].map(f => typeof f === "string" ? f : f.url).filter(Boolean))]

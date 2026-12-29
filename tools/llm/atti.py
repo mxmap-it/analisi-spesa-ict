@@ -128,7 +128,9 @@ def main() -> int:
     sess.hooks["response"].append(controlla_redirect)
     rec = archivia.archivia(sess, x.url, accetta_html=True)
     archivia.scrivi_manifest(rec)
-    sha = rec.get("sha256") or (archivia.ultima_riuscita(x.url) or {}).get("sha256")
+    # redirect verso un host non pubblico: niente ripiego sull'ultima copia riuscita dello stesso URL
+    rifiutato = "redirect rifiutato" in str(rec.get("errore", ""))
+    sha = None if rifiutato else (rec.get("sha256") or (archivia.ultima_riuscita(x.url) or {}).get("sha256"))
     out = {"schema": "spesaict.atto/1", "cig": x.cig, "url": x.url,
            "trovato_con": {"livello": x.livello, "metodo": x.metodo, "query": x.query},
            "recuperato_il": datetime.now(timezone.utc).isoformat(timespec="seconds"),

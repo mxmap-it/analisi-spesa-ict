@@ -92,7 +92,8 @@ def verifica(e, c, atti):
     alta_modello = e.get("confidenza") == "alta"  # prima di R1-R2: per l asse A l oggetto univoco basta (istruzioni p3)
     if A["stato"] == "incluso-certo" and conf != "alta" and not (alta_modello and A.get("e_cloud") == "s" and oggetto_cloud):
         A["stato"] = "incerto"; reg.append("A1")
-    if A["stato"] == "escluso-certo" and conf != "alta" and not (
+    # A2 vale anche con confidenza «alta» (28/12/2026: prima l'alta saltava il controllo sulle parole cloud dell'oggetto)
+    if A["stato"] == "escluso-certo" and not (
             A.get("e_cloud") == "n" and not CLOUD.search(c["testo"]) and (alta_modello or (A.get("servizio") in NON_ICT and A.get("ict") == "n"))):
         A["stato"] = "incerto"; reg.append("A2")
     if A["stato"] == "escluso-certo":

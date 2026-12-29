@@ -3,8 +3,9 @@
 Tiene l'ultima versione di ogni CIG. Uso: normalizza_jsonl.py FILE
 
 Dal 28/12/2026: un JSON non valido non fa più fallire tutto il file. Si ripara l'escape non valido più comune (\\'),
-poi, se il file intero non si legge, si lavora riga per riga; le righe irrecuperabili vanno in FILE.scarti (accodate),
-così il conteggio delle righe nei giri scende e il pacchetto risulta incompleto e viene ripreso.
+poi si legge oggetto per oggetto: un oggetto non valido va in FILE.scarti (accodato) dal punto dell'errore fino
+all'inizio del prossimo oggetto a inizio riga, e la lettura riparte da lì. Gli oggetti validi, anche indentati su
+più righe, restano. Il conteggio delle righe nei giri scende, il pacchetto risulta incompleto e viene ripreso.
 Scrittura con file temporaneo e os.replace."""
 import json
 import os
@@ -12,42 +13,33 @@ import re
 import sys
 from pathlib import Path
 
+
 def ripara(s):
-    """Toglie la barra degli escape non validi (\\' -> '), lasciando intatti quelli validi (\\\\, \\", \\n…)."""
+    """Toglie la barra degli escape non validi (\\' -> '), lasciando intatti quelli validi (\\\\, \\", \\n…).
+    Su un JSON valido non cambia nulla: fuori dalle stringhe la barra non può comparire."""
     return re.sub(r"\\(.)", lambda m: m.group(0) if m.group(1) in "\"\\/bfnrtu" else m.group(1), s, flags=re.S)
 
 
-def leggi(s):
-    try:
-        return list(oggetti(s))
-    except json.JSONDecodeError:
-        return list(oggetti(ripara(s)))
-
-
 def oggetti(s):
-    """Oggetti JSON concatenati/indentati; solleva JSONDecodeError al primo non valido."""
-    dec = json.JSONDecoder(); i = 0
+    """(oggetti validi, pezzi scartati) da JSON concatenato/indentato, senza fermarsi al primo errore."""
+    dec = json.JSONDecoder(); i = 0; lista, scarti = [], []
     while i < len(s):
         while i < len(s) and s[i] in " \r\n\t,[]": i += 1
         if i >= len(s): break
-        o, i = dec.raw_decode(s, i)
-        yield o
+        try:
+            o, i = dec.raw_decode(s, i)
+            lista.append(o)
+        except json.JSONDecodeError:
+            j = s.find("\n{", i + 1)  # prossimo oggetto di primo livello
+            j = len(s) if j < 0 else j + 1
+            scarti.append(s[i:j].rstrip("\r\n"))
+            i = j
+    return lista, scarti
 
 
 def normalizza(f: Path):
     s = f.read_text(encoding="utf-8")
-    scarti = []
-    try:
-        lista = leggi(s)
-    except json.JSONDecodeError:
-        lista = []
-        for riga in s.splitlines():
-            if not riga.strip():
-                continue
-            try:
-                lista += leggi(riga)
-            except json.JSONDecodeError:
-                scarti.append(riga)
+    lista, scarti = oggetti(ripara(s))
     per_cig = {}
     for o in lista:
         if isinstance(o, dict):

@@ -22,11 +22,20 @@ def test_registro_usa_verificati(tmp_path):
     grezzo = {"cig": "X1", "e_cloud": "s", "servizio": "saas", "giurisdizione": "IT", "confidenza": "alta",
               "fonte_primaria": True, "accordo_regole": "s", "data": "2026-11-01"}
     (met / "llm/giro2/esiti/g.jsonl").write_text(json.dumps(grezzo) + "\n", encoding="utf-8")
-    ver = dict(grezzo, confidenza="media", fonte_primaria=False,
-               verifica={"regole": ["R1", "R2"], "prima": {"confidenza": "alta"}, "strumento": "tools/llm/verifica_esiti.py"})
+    ver = dict(grezzo, confidenza="media", fonte_primaria=False, giurisdizione="non-determinabile",
+               verifica={"regole": ["R1", "R2"], "prima": {"confidenza": "alta", "fonte_primaria": True, "giurisdizione": "IT"},
+                         "documenti_archiviati": 1, "documenti_cig_citato": 0, "atti": [],
+                         "strumento": "tools/llm/verifica_esiti.py"})
     (met / "llm/giro2/verificati.jsonl").write_text(json.dumps(ver) + "\n", encoding="utf-8")
     subprocess.run(["node", str(tmp_path / "tools/llm/registro.js")], check=True, capture_output=True)
     r = json.loads((tmp_path / "dati/classificazioni/campione-v3.jsonl").read_text(encoding="utf-8").splitlines()[0])
     assert r["esito"]["confidenza"] == "media" and r["esito"]["fonte_primaria"] is False
     assert r["revisione"]["stato"] == "da-rivedere"
-    assert r["passaggi"][-1]["tipo"] == "verifica" and r["passaggi"][-1]["risultato"]["regole_applicate"] == ["R1", "R2"]
+    assert r["esito"]["giurisdizione"] == "non-determinabile"
+    ver_p = r["passaggi"][-1]
+    assert ver_p["tipo"] == "verifica" and ver_p["risultato"]["regole_applicate"] == ["R1", "R2"]
+    assert ver_p["parametri"]["documenti_archiviati"] == 1
+    # il passaggio del modello resta quello che il modello ha detto, prima della verifica
+    mod = r["passaggi"][-2]["risultato"]
+    assert r["passaggi"][-2]["tipo"] == "modello"
+    assert (mod["confidenza"], mod["fonte_primaria"], mod["giurisdizione"]) == ("alta", True, "IT")

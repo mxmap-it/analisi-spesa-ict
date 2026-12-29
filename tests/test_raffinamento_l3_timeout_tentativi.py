@@ -34,3 +34,17 @@ def test_errori_non_consumano_tentativi(tmp_path, monkeypatch):
     assert rf.leggi_l3() == 1
     assert not list((lav / "log").glob("*.tentativi"))
     assert rf.TIMEOUT_L3_S > 3600
+
+
+def test_pacchetto_che_fallisce_sempre_finisce_i_tentativi(tmp_path, monkeypatch):
+    lav = prepara(tmp_path, monkeypatch)
+    chiamate = []
+
+    def run(*a, **k):
+        chiamate.append(1)
+        return subprocess.CompletedProcess(a[0], 1, "", "errore")
+    monkeypatch.setattr(rf.subprocess, "run", run)
+    for _ in range(2 * rf.ERRORI_PACCHETTO_MAX + 2):
+        assert rf.leggi_l3() == 0
+    assert (lav / "log" / "d0001.tentativi").read_text() == "2"
+    assert len(chiamate) == 2 * rf.ERRORI_PACCHETTO_MAX  # poi il pacchetto si salta

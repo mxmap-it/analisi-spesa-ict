@@ -88,7 +88,15 @@ def main() -> int:
     REGISTRO.parent.mkdir(parents=True, exist_ok=True)
     with REGISTRO.open("a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    # limite dell'abbonamento con un orario di reset non interpretabile (es. con la data) o ancora attivo dopo i
+    # tentativi: 75 («riprovare più tardi»), non un errore che consumi i tentativi del chiamante (28/12/2026)
+    if p.returncode != 0 and limite_raggiunto(p.stdout + p.stderr):
+        return 75
     return p.returncode
+
+
+def limite_raggiunto(testo: str) -> bool:
+    return bool(re.search(r"limit.{0,80}reset", testo, re.I | re.S))
 
 
 if __name__ == "__main__":

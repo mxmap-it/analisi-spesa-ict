@@ -173,6 +173,7 @@ def jl(p):
 
 TIMEOUT_L3_S = 8 * 3600  # l'attesa del reset di sessione può durare ore
 ERRORI_DI_FILA_MAX = 3
+ERRORI_PACCHETTO_MAX = 3
 
 
 def leggi_l3(massimo=None):
@@ -198,9 +199,15 @@ def leggi_l3(massimo=None):
         (LAV / "log" / f"{p.stem}.log").write_text(r.stdout + "\n--- stderr\n" + r.stderr, encoding="utf-8")
         if r.returncode == 75:
             print(f"TETTO RAGGIUNTO prima di {p.name}: riprendere più tardi"); return 75
-        if r.returncode != 0:  # un errore non consuma i tentativi del pacchetto; troppi di fila: ci si ferma
+        if r.returncode != 0:  # un errore non consuma subito i tentativi del pacchetto; troppi di fila: ci si ferma
             errori_di_fila += 1
             print(f"{p.name}: errore (codice {r.returncode})", flush=True)
+            # un pacchetto che fallisce sempre consuma un tentativo ogni ERRORI_PACCHETTO_MAX errori, così non si
+            # ritenta all'infinito quando è alternato a pacchetti riusciti
+            ferr = LAV / "log" / f"{p.stem}.errori"; ne = (int(ferr.read_text()) if ferr.exists() else 0) + 1
+            if ne >= ERRORI_PACCHETTO_MAX:
+                tent.write_text(str(nt + 1)); ne = 0
+            ferr.write_text(str(ne))
             if errori_di_fila >= ERRORI_DI_FILA_MAX:
                 print(f"{errori_di_fila} errori di fila: mi fermo"); return 1
             continue
