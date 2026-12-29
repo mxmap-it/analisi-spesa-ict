@@ -34,18 +34,25 @@ def main():
     metriche = {}
     for g, ms in giorni.items():
         for m in ms:
-            x = metriche.setdefault(m["id"], {"id": m["id"], "controllo": m["controllo"], "esiti": {}})
+            # 28/12/2026: una metrica andata in eccezione è registrata con id «?»: non è una metrica, si scarta
+            # (quel giorno la metrica vera risulta «non misurata»), altrimenti l'ordinamento si blocca per sempre
+            if not re.fullmatch(r"I\d+", str(m.get("id", ""))):
+                continue
+            x = metriche.setdefault(m["id"], {"id": m["id"], "controllo": m.get("controllo", ""), "esiti": {}})
             x["esiti"][g] = m["esito"]
             if m["esito"] in MISURATI:
-                x["controllo"] = m["controllo"]
+                x["controllo"] = m.get("controllo", x["controllo"])
+    ultimo = max(giorni) if giorni else None
     for x in metriche.values():
         e = x["esiti"]
-        x["ultimo"] = e[max(e)]
+        # esito del giorno dichiarato come ultima misura, non l'ultimo esito disponibile
+        x["ultimo"] = e.get(ultimo, "non misurata")
         # «non-misurabile» (rete o portale giù) ed «errore» non contano fra i giorni misurati
-        x["giorni"] = sum(v in MISURATI for v in e.values())
+        misurati = [g for g, v in e.items() if v in MISURATI]
+        x["ultimo_giorno_misurata"] = max(misurati, default=None)
+        x["giorni"] = len(misurati)
         x["giorni_violato"] = sum(v == "violato" for v in e.values())
         x["problemi"] = per_metrica.get(x["id"], [])
-    ultimo = max(giorni) if giorni else None
     out = {"generato_da": "tools/cruscotto_anac.py", "primo_giorno": min(giorni) if giorni else None,
            "ultimo_giorno": ultimo, "metriche": sorted(metriche.values(), key=chiave_id),
            "registro": [{k: p.get(k) for k in ("id", "titolo", "gravita", "stato", "pronto_per_anac")} for p in probl]}
@@ -72,6 +79,8 @@ def main():
     ]
     for m in out["metriche"]:
         stato = "**violata**" if m["ultimo"] == "violato" else m["ultimo"].replace("rispettato", "rispettata")
+        if m["ultimo_giorno_misurata"] != ultimo:
+            stato += f" (ultimo esito il {m['ultimo_giorno_misurata']}: {m['esiti'][m['ultimo_giorno_misurata']]})"
         righe.append(f"| {m['id']} | {m['controllo']} | {stato} | {m['giorni_violato']} / {m['giorni']} | {', '.join(m['problemi']) or '—'} |")
     righe += ["", f"Serie dal {out['primo_giorno']} al {ultimo}; un giorno senza file significa che la sonda non ha girato.", "",
               "## Registro dei problemi", "", "Schede complete: [problemi e rimedi](/rendiconti/anac-2026-10-problemi/).", "",
