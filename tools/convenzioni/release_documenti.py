@@ -207,6 +207,8 @@ def carica(a):
         ci = {x["name"]: x for x in lista}
         # GitHub ripulisce i nomi (es. «..._» diventa «._»): un asset già caricato si riconosce dal digest, non dal nome.
         per_digest = {x.get("digest"): x for x in lista if x.get("state") == "uploaded"}
+        # digest dei documenti del piano di questa iniziativa: un asset che ne porta uno non si cancella mai
+        nel_piano = {f"sha256:{r['sha256']}" for r in per[ini]}
         for r in per[ini]:
             x = per_digest.get(f"sha256:{r['sha256']}")
             if x:
@@ -214,9 +216,17 @@ def carica(a):
                     # 7/11/2026: gli zip erano stati caricati col nome del primo file contenuto: si rinominano
                     y = api("PATCH", f"https://api.github.com/repos/{REPO}/releases/assets/{x['id']}", {"name": r["asset"]})
                     print(ini, "rinominato", x["name"], "->", y["name"] if y else "?", flush=True)
-                    ci[r["asset"]] = x
+                    # il vecchio nome non punta più a questo asset (28/12/2026: altrimenti un documento che prende
+                    # quel nome cancellerebbe la copia appena rinominata)
+                    ci.pop(x["name"], None)
+                    x["name"] = (y or {}).get("name", r["asset"])
+                    ci[x["name"]] = x
                 continue
             x = ci.get(r["asset"])
+            if x and x.get("state") == "uploaded" and x.get("digest") in nel_piano:
+                # il nome è occupato dalla copia di un altro documento del piano: non si cancella, si usa il prefisso sha256
+                r["asset"] = f"{r['sha256'][:12]}_{r['asset']}"
+                x = ci.get(r["asset"])
             if x:   # parziale o diverso: si rifà
                 api("DELETE", f"https://api.github.com/repos/{REPO}/releases/assets/{x['id']}")
             p = blob(a.archivio, r["sha256"])

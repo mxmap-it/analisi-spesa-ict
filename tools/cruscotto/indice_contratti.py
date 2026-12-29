@@ -33,8 +33,11 @@ ESITI = R / f"esiti/{OGGI}/cruscotto"
 AGG = R / "archivio/mirror/dati.anticorruzione.it/opendata/download/dataset/aggiudicatari/filesystem"
 # codice fiscale di persona fisica (con le lettere dell'omocodia al posto delle cifre)
 RX_CF_PF = re.compile(r"^[A-Z]{6}[0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$")
-RX_SOCIETA = re.compile(r"\b(S\.?R\.?L|S\.?P\.?A|S\.?N\.?C|S\.?A\.?S|S\.?C\.?A?R?\.?L|SOC|SOCIET|COOP|CONSORZ|SRLS|SAPA|ONLUS|"
-                        r"FONDAZION|ASSOCIAZ|ENTE|UNIVERSIT|ISTITUT|AZIENDA|STUDIO ASSOCIATO|GROUP|ITALIA|LTD|GMBH|INC|SPA|SRL)\b", re.I)
+# i prefissi (SOCIETA', CONSORZIO, FONDAZIONE, ...) valgono con qualunque desinenza: prima erano chiusi da \b e non
+# riconoscevano mai la parola intera (28/12/2026)
+RX_SOCIETA = re.compile(r"\b(?:(?:SOCIET|COOP|CONSORZ|FONDAZION|ASSOCIAZ|UNIVERSIT|ISTITUT)\w*|"
+                        r"S\.?R\.?L|S\.?P\.?A|S\.?N\.?C|S\.?A\.?S|S\.?C\.?A?R?\.?L|SOC|SRLS|SAPA|ONLUS|"
+                        r"ENTE|AZIENDA|STUDIO ASSOCIATO|GROUP|ITALIA|LTD|GMBH|INC|SPA|SRL)\b", re.I)
 PF = "[persona fisica]"
 csv.field_size_limit(1 << 30)
 ingressi = {}
