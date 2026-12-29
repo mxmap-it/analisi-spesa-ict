@@ -17,9 +17,16 @@ const g1 = Object.fromEntries(jsonl("report/metodo/llm/esiti").map(x => [x.cig, 
 // Giro 2: gli esiti VERIFICATI (tools/llm/verifica_esiti.py, regole R1-R4) quando ci sono; prima (fino al 28/12/2026)
 // si leggevano gli esiti grezzi e le correzioni della verifica non arrivavano al registro.
 const VER2 = "report/metodo/llm/giro2/verificati.jsonl";
-const g2 = Object.fromEntries((fs.existsSync(L(VER2))
-  ? fs.readFileSync(L(VER2), "utf8").split("\n").filter(s => s.trim()).map(s => JSON.parse(s))
-  : jsonl("report/metodo/llm/giro2/esiti")).map(x => [x.cig, x]));
+// Un esito verificato vale solo se viene dallo stesso esito grezzo (stessa data): se il grezzo è stato rifatto e
+// verificati.jsonl non è stato rigenerato, si usa il grezzo e si avvisa (rilanciare verifica_esiti.py).
+const g2 = Object.fromEntries(jsonl("report/metodo/llm/giro2/esiti").map(x => [x.cig, x]));
+const ver2 = fs.existsSync(L(VER2)) ? fs.readFileSync(L(VER2), "utf8").split("\n").filter(s => s.trim()).map(s => JSON.parse(s)) : [];
+let stantii = 0;
+for (const v of ver2) {
+  const g = g2[v.cig];
+  if (!g || g.data === v.data) g2[v.cig] = v; else stantii++;
+}
+if (stantii) console.error(`ATTENZIONE: ${stantii} esiti verificati più vecchi dei grezzi del giro 2: rilanciare tools/llm/verifica_esiti.py`);
 const fonteCampione = { dataset: "BDNCP/ANAC cig + aggiudicatari, campione v3 (611)", file: "report/metodo/campione-misura-v3-cieco.csv", sha256: sha("report/metodo/campione-misura-v3-cieco.csv") };
 const esito = x => ({ e_cloud: x.e_cloud, servizio: x.servizio, provider_prodotto: x.provider_prodotto || "", giurisdizione: x.giurisdizione || "ignota",
   confidenza: x.confidenza, fonte_primaria: !!x.fonte_primaria, motivazione: x.motivazione || "" });

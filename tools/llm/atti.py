@@ -121,15 +121,17 @@ def main() -> int:
     a.add_argument("--tipo", default="altro"); a.add_argument("--ente", default="")
     x = a.parse_args()
     if (motivo := url_non_pubblico(x.url)):
-        print(json.dumps({"cig": x.cig, "url": x.url, "esito_recupero": "rifiutato", "nota": motivo}, ensure_ascii=False))
-        return 2
-    sess = archivia.requests.Session()
-    sess.headers["User-Agent"] = archivia.UA
-    sess.hooks["response"].append(controlla_redirect)
-    rec = archivia.archivia(sess, x.url, accetta_html=True)
-    archivia.scrivi_manifest(rec)
-    # redirect verso un host non pubblico: niente ripiego sull'ultima copia riuscita dello stesso URL
-    rifiutato = "redirect rifiutato" in str(rec.get("errore", ""))
+        # nessuna richiesta, ma il fallimento si registra comunque (AGENTS.md § 9): «non-trovato» con il motivo
+        # in nota, come prima per i domini non risolvibili; niente ripiego su copie vecchie dello stesso URL
+        rec, rifiutato = {"esito": "errore", "errore": f"URL rifiutato: {motivo}"}, True
+    else:
+        sess = archivia.requests.Session()
+        sess.headers["User-Agent"] = archivia.UA
+        sess.hooks["response"].append(controlla_redirect)
+        rec = archivia.archivia(sess, x.url, accetta_html=True)
+        archivia.scrivi_manifest(rec)
+        # redirect verso un host non pubblico: niente ripiego sull'ultima copia riuscita dello stesso URL
+        rifiutato = "redirect rifiutato" in str(rec.get("errore", ""))
     sha = None if rifiutato else (rec.get("sha256") or (archivia.ultima_riuscita(x.url) or {}).get("sha256"))
     out = {"schema": "spesaict.atto/1", "cig": x.cig, "url": x.url,
            "trovato_con": {"livello": x.livello, "metodo": x.metodo, "query": x.query},

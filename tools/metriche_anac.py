@@ -19,8 +19,10 @@ Revisioni del metodo:
                          (non più «rispettato» per la sola tolleranza) e elenca i mancanti sugli ultimi 12 mesi
                          scaduti (campo mesi_mancanti_ultimi_12); I4 dal 2024-01 e I8 dal 2025 a inizio fisso,
                          I8 usa --oggi e registra i dataset non leggibili; I5 registra a parte i cataloghi non
-                         leggibili; I6 legge il manifest riga per riga e, con il manifest assente,
-                         è «non-misurabile» (prima «rispettato»); una metrica in errore conserva il
+                         leggibili; I6 legge il manifest riga per riga ed è «non-misurabile» (prima
+                         «rispettato») con il manifest assente, senza URL delta archiviati o senza
+                         nessuna risposta utile; I2, I3, I7, I9 «non-misurabile» senza risposte
+                         (prima «violato» o «rispettato»); una metrica in errore conserva il
                          suo id (prima «?»). Vale dal giro successivo; i file già in stato/metriche
                          non si riscrivono.
 """
