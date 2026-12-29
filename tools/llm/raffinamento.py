@@ -171,9 +171,13 @@ def jl(p):
     return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()] if p.exists() else []
 
 
+TIMEOUT_L3_S = 8 * 3600  # l'attesa del reset di sessione può durare ore
+ERRORI_DI_FILA_MAX = 3
+
+
 def leggi_l3(massimo=None):
     (RV / "esiti").mkdir(parents=True, exist_ok=True); (LAV / "log").mkdir(parents=True, exist_ok=True)
-    istr = ISTR.read_text(encoding="utf-8"); fatti = 0
+    istr = ISTR.read_text(encoding="utf-8"); fatti = 0; errori_di_fila = 0
     for p in sorted((LAV / "pacchetti").glob("d*.jsonl")):
         out = RV / "esiti" / p.name
         attesi = {e["cig"] for e in jl(p)}
@@ -182,13 +186,25 @@ def leggi_l3(massimo=None):
         if nt >= 2: continue
         if massimo is not None and fatti >= massimo: break
         env = dict(os.environ, TETTO_ETICHETTA="raffinamento-l3"); env.pop("CLAUDE_CODE_OAUTH_TOKEN", None)
-        r = subprocess.run(["nice", "-n", "15", str(R / ".venv/bin/python"), str(R / "tools/llm/claude_tetto.py"), "--progetto", "analisi-spesa-ict",
-                            "--", "claude", "-p", "--model", "opus", "--disallowedTools", "Bash,WebSearch,WebFetch,Write,Edit,Read,Glob,Grep,Task"],
-                           input=istr + "\n\n## Contratti (JSONL)\n\n" + p.read_text(encoding="utf-8"),
-                           capture_output=True, text=True, env=env, cwd=R, timeout=3600)
+        try:
+            # timeout oltre l'attesa massima di claude_tetto per il reset dell'abbonamento (prima 1 h: l'attesa
+            # veniva interrotta da un'eccezione e la catena passava a esito/prepara-l4 con la lettura a metà)
+            r = subprocess.run(["nice", "-n", "15", str(R / ".venv/bin/python"), str(R / "tools/llm/claude_tetto.py"), "--progetto", "analisi-spesa-ict",
+                                "--", "claude", "-p", "--model", "opus", "--disallowedTools", "Bash,WebSearch,WebFetch,Write,Edit,Read,Glob,Grep,Task"],
+                               input=istr + "\n\n## Contratti (JSONL)\n\n" + p.read_text(encoding="utf-8"),
+                               capture_output=True, text=True, env=env, cwd=R, timeout=TIMEOUT_L3_S)
+        except subprocess.TimeoutExpired:
+            print(f"TEMPO SCADUTO su {p.name}: riprendere più tardi"); return 75
         (LAV / "log" / f"{p.stem}.log").write_text(r.stdout + "\n--- stderr\n" + r.stderr, encoding="utf-8")
         if r.returncode == 75:
             print(f"TETTO RAGGIUNTO prima di {p.name}: riprendere più tardi"); return 75
+        if r.returncode != 0:  # un errore non consuma i tentativi del pacchetto; troppi di fila: ci si ferma
+            errori_di_fila += 1
+            print(f"{p.name}: errore (codice {r.returncode})", flush=True)
+            if errori_di_fila >= ERRORI_DI_FILA_MAX:
+                print(f"{errori_di_fila} errori di fila: mi fermo"); return 1
+            continue
+        errori_di_fila = 0
         tent.write_text(str(nt + 1)); righe = []
         for l in r.stdout.splitlines():
             l = l.strip().strip("`")

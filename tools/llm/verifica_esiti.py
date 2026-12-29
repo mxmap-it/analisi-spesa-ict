@@ -17,7 +17,10 @@ import re
 import sys
 from pathlib import Path
 
-R = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from verifica_imbuto import provider_nominato  # noqa: E402  regola unica per i due verificatori
+
+R =Path(__file__).resolve().parents[2]
 ESITI = Path(sys.argv[1]) if len(sys.argv) > 1 else R / "report/metodo/llm/giro2/esiti"
 ATTI = R / "dati/atti/atti-server.jsonl"
 LOTTI = R / "report/metodo/llm/giro2/lotti"
@@ -53,8 +56,7 @@ for e in righe(ESITI):
     if conf not in ("alta", "media", "bassa") or any(not e.get(k) for k in OBBLIGATORI if k != "confidenza"):
         conf = "bassa"; regole.append("R3")
     prov = (e.get("provider_prodotto") or "").strip()
-    nominato = bool(prov) and any(re.search(r"\b" + re.escape(t) + r"\b", oggetto.get(cig, ""), re.I)
-                                  for t in re.split(r"[\s/(),]+", prov) if len(t) >= 3)
+    nominato = provider_nominato(prov, oggetto.get(cig, ""))
     testo_atti = " ".join((R / "dati/atti/testi" / (a["sha256"] + ".txt")).read_text(encoding="utf-8", errors="replace")
                          for a in citato if (R / "dati/atti/testi" / (a["sha256"] + ".txt")).exists())
     giur = e.get("giurisdizione")

@@ -1,0 +1,36 @@
+"""Regressione (28/12/2026): leggi_l3 tratta il tempo scaduto come il tetto (75) e un errore non consuma i tentativi."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools/llm"))
+import raffinamento as rf  # noqa: E402
+
+
+def prepara(tmp_path, monkeypatch, n=1):
+    lav, rv = tmp_path / "lav", tmp_path / "rv"
+    (lav / "pacchetti").mkdir(parents=True); rv.mkdir()
+    (rv / "istruzioni-l3.md").write_text("istruzioni", encoding="utf-8")
+    for i in range(n):
+        (lav / "pacchetti" / f"d{i + 1:04d}.jsonl").write_text(json.dumps({"cig": f"C{i}"}) + "\n", encoding="utf-8")
+    monkeypatch.setattr(rf, "LAV", lav); monkeypatch.setattr(rf, "RV", rv); monkeypatch.setattr(rf, "ISTR", rv / "istruzioni-l3.md")
+    return lav
+
+
+def test_timeout_come_tetto(tmp_path, monkeypatch):
+    lav = prepara(tmp_path, monkeypatch)
+
+    def run(*a, **k):
+        raise subprocess.TimeoutExpired(a[0], k.get("timeout"))
+    monkeypatch.setattr(rf.subprocess, "run", run)
+    assert rf.leggi_l3() == 75
+    assert not (lav / "log" / "d0001.tentativi").exists()
+
+
+def test_errori_non_consumano_tentativi(tmp_path, monkeypatch):
+    lav = prepara(tmp_path, monkeypatch, n=4)
+    monkeypatch.setattr(rf.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a[0], 1, "", "errore"))
+    assert rf.leggi_l3() == 1
+    assert not list((lav / "log").glob("*.tentativi"))
+    assert rf.TIMEOUT_L3_S > 3600
