@@ -19,6 +19,9 @@ git fetch -q origin || errore "fetch fallito"
 git worktree remove --force "$W" 2>/dev/null; rm -rf "$W"; git worktree prune
 git worktree add -q --detach "$W" origin/main || errore "worktree non creato"
 for f in "${F[@]}"; do cp "$f" "$W/$f" || errore "copia di $f fallita"; done
+# sito/data/ non è in git: come in tools/costruisci_sito.sh, il registro dei problemi si copia lì; senza, la pagina
+# rendiconti/anac-2026-10-problemi uscirebbe vuota
+mkdir -p "$W/sito/data" && cp "$W/report/anac/problemi.yaml" "$W/sito/data/anac_problemi.yaml" || errore "registro dei problemi assente"
 (cd "$W" && hugo --source sito --minify --cleanDestinationDir >/dev/null 2>&1) || errore "hugo fallito"
 git -C "$W" add -A -- "${F[@]}" docs
 if ! git -C "$W" diff --cached --quiet -- "${F[@]}" docs; then

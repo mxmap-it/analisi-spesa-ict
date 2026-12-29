@@ -31,10 +31,11 @@ def test_docs_pulito_e_commit_limitato(tmp_path):
     for k, v in (("user.name", "prova"), ("user.email", "prova@example.invalid"), ("commit.gpgsign", "false")):
         sh("git", "config", k, v, cwd=clone)
     sh("git", "remote", "add", "origin", str(origine), cwd=clone)
-    scrivi(clone / ".gitignore", "lavoro/\n.venv/\n")
+    scrivi(clone / ".gitignore", "lavoro/\n.venv/\ndata/\n")
     scrivi(clone / "sito/content/enti/anac-cruscotto.md", "misura 1\n")
     scrivi(clone / "sito/static/dati/anac-cruscotto.json", "{}\n")
     scrivi(clone / "docs/index.html", "misura 1\n")
+    scrivi(clone / "report/anac/problemi.yaml", "- id: P01\n")
     (clone / "tools").mkdir()
     shutil.copy(R / "tools/pubblica_cruscotto.sh", clone / "tools/pubblica_cruscotto.sh")
     sh("git", "add", "-A", cwd=clone)
@@ -43,13 +44,15 @@ def test_docs_pulito_e_commit_limitato(tmp_path):
     # cruscotto_anac.py finto: nuova misura; hugo finto: l'indice riporta la misura (come feed e sitemap)
     scrivi(clone / ".venv/bin/python", "#!/bin/bash\necho 'misura 2' > sito/content/enti/anac-cruscotto.md\n", True)
     scrivi(bin_ / "hugo", "#!/bin/bash\nmkdir -p docs/enti/anac-cruscotto\ncp sito/content/enti/anac-cruscotto.md docs/index.html\n"
-           "cp sito/content/enti/anac-cruscotto.md docs/enti/anac-cruscotto/index.html\n", True)
+           "cp sito/content/enti/anac-cruscotto.md docs/enti/anac-cruscotto/index.html\n"
+           "cp sito/data/anac_problemi.yaml docs/problemi.html\n", True)
     scrivi(clone / "config/lavoro-incompleto.yaml", "x: 1\n")
     sh("git", "add", "config/lavoro-incompleto.yaml", cwd=clone)
     env = {**os.environ, "PATH": f"{bin_}:{os.environ['PATH']}"}
     subprocess.run(["bash", "tools/pubblica_cruscotto.sh"], cwd=clone, env=env, check=True, timeout=120)
     assert sh("git", "--git-dir", str(origine), "show", "main:docs/index.html", cwd=tmp_path) == "misura 2\n"
     assert sh("git", "--git-dir", str(origine), "show", "main:sito/content/enti/anac-cruscotto.md", cwd=tmp_path) == "misura 2\n"
+    assert sh("git", "--git-dir", str(origine), "show", "main:docs/problemi.html", cwd=tmp_path) == "- id: P01\n"
     pubblicati = sh("git", "--git-dir", str(origine), "ls-tree", "-r", "--name-only", "main", cwd=tmp_path).split()
     assert "config/lavoro-incompleto.yaml" not in pubblicati
     stato = sh("git", "status", "--porcelain", cwd=clone)
