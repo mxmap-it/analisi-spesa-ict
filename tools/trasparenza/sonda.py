@@ -73,6 +73,12 @@ def firme_blocco(r_status, intest: dict, corpo: str) -> list[tuple[str, str]]:
     if any(id(f) in _DEBOLI for f in trovate) and (
             r_status in (404, 410) or (r_status == 200 and not pagina_interstiziale(corpo))):
         trovate = [f for f in trovate if id(f) not in _DEBOLI]
+    # Restano le soglie di dimensione di prima (sonda: JS-challenge oltre 30 kB con ogni stato, CAPTCHA con 200 oltre
+    # 20 kB; diagnosi: entrambe con 200 oltre 20 kB): la regola nuova toglie firme, non ne aggiunge (28/12/2026).
+    if len(corpo) > 30_000 or (r_status == 200 and len(corpo) > 20_000):
+        trovate = [f for f in trovate if f[0] != "JS-challenge generica"]
+    if r_status == 200 and len(corpo) > 20_000:
+        trovate = [f for f in trovate if f[0] != "CAPTCHA"]
     return [(f[0], f[2]) for f in trovate]
 
 

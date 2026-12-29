@@ -37,7 +37,9 @@ un campo con l'URL della sezione AT o del profilo del committente (verificato il
    verifica estesa. Le firme **deboli**, che compaiono anche in pagine normali (script Cloudflare `challenge-platform`,
    `_Incapsula_Resource`, AWS WAF, Radware, DDoS-Guard, JS-challenge generica, CAPTCHA), con HTTP 200 contano
    solo su una **pagina interstiziale** (testo visibile < 1000 caratteri e meno di 5 link), con HTTP 404 o 410 mai
-   (pagina d'errore, non blocco). Le intestazioni `x-iinfo` e
+   (pagina d'errore, non blocco). Restano anche le soglie di dimensione precedenti: «JS-challenge generica» non conta
+   oltre 30 kB con qualunque stato né con HTTP 200 oltre 20 kB, «CAPTCHA» non conta con HTTP 200 oltre 20 kB; la
+   regola nuova può solo togliere firme rispetto alla 1.1.0-beta. Le intestazioni `x-iinfo` e
    `x-cdn` di Imperva sono indizi di CDN, non di blocco.
 5. Facoltativa: seconda prova con Chromium headless (`browser`), senza risolvere CAPTCHA.
 
@@ -94,4 +96,4 @@ Gli indizi (es. percorso `/L190/`, tema Bootstrap Italia) stanno in `indizi` e n
 |---|---|---|
 | 1.0.0 | 2026-11-03 | prima versione (pilota 2 × 200 enti, censimento completo) |
 | 1.1.0-beta | 2026-11-04 | verifica estesa: identità, due origini, conferma in due giri, log grezzi, caratterizzazione, terza via PVL |
-| prossima | 2026-12-28 | firme deboli contano con HTTP 200 solo su pagina interstiziale e mai con 404/410, regola unica sonda/diagnosi, `x-iinfo`/`x-cdn` solo CDN; ricerca: niente eco della query (nello stesso elemento) né occorrenze subito dopo una frase di zero risultati; curl letto fino a 3 MB; TLS sulla porta dell'URL, errori di rete = validità ignota (non «invalido»); `browser` ripete i client non-browser prima di dire «bloccato»; ripresa riprova gli errori dello strumento. Vale dal giro successivo, i giri pubblicati restano com'erano |
+| prossima | 2026-12-28 | firme deboli contano con HTTP 200 solo su pagina interstiziale e mai con 404/410, regola unica sonda/diagnosi con le vecchie soglie di 20/30 kB mantenute, `x-iinfo`/`x-cdn` solo CDN; ricerca: niente eco della query (nello stesso elemento) né occorrenze subito dopo una frase di zero risultati; curl letto fino a 3 MB; TLS sulla porta dell'URL, errori di rete = validità ignota (non «invalido»); `browser` ripete i client non-browser prima di dire «bloccato»; ripresa riprova gli errori dello strumento. Vale dal giro successivo, i giri pubblicati restano com'erano |

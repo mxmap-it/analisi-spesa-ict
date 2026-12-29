@@ -118,6 +118,7 @@ def riclassifica_irraggiungibile(d: dict, riprova) -> dict:
     if nuovo.get("esito") == "irraggiungibile":
         d["esito"], d["dettaglio_esito"] = "bloccato da WAF/anti-bot", "accessibile solo con browser reale (JS)"
         d["conferma_browser"] = "client non-browser respinti anche nella prova ripetuta, browser accettato"
+        d["prova_ripetuta"] = nuovo  # i fallimenti sono dati: richieste ed errori della prova ripetuta restano
         return d
     nuovo["browser"] = d.get("browser")
     nuovo["esito_prima_prova"], nuovo["dettaglio_prima_prova"] = d.get("esito"), d.get("dettaglio_esito", "")
@@ -148,6 +149,7 @@ def cmd_browser(a) -> int:
     c = connetti()
     righe = c.execute("SELECT cf, dettaglio FROM esiti WHERE run=? AND esito IN ('bloccato da WAF/anti-bot','irraggiungibile')", (a.run,)).fetchall()
     sess, ritmo = requests.Session(), Ritmo()
+    sess.max_redirects = 10  # come in cmd_sonda: la prova ripetuta è la stessa della sonda
     with sync_playwright() as p:
         br = p.chromium.launch(headless=True)
         ctx = br.new_context(user_agent=UA_BROWSER, locale="it-IT")
