@@ -28,6 +28,7 @@ import threading
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -72,7 +73,8 @@ def cmd_sonda(a) -> int:
         tutti = campione_stratificato(tutti, a.campione)
         Path(c.execute("PRAGMA database_list").fetchone()[2]).with_name(f"campione-{a.run}.json").write_text(
             jdump([r["cf"] for r in tutti]), encoding="utf-8")
-    fatti = {r[0] for r in c.execute("SELECT cf FROM esiti WHERE run=?", (a.run,))}
+    # un'eccezione nostra (errore dello strumento) non è un esito: alla ripresa l'ente si riprova
+    fatti = {r[0] for r in c.execute("SELECT cf FROM esiti WHERE run=? AND esito<>'errore dello strumento'", (a.run,))}
     da_fare = [r for r in tutti if r["cf"] not in fatti]
     per_host = defaultdict(list)
     for r in da_fare:
@@ -104,6 +106,39 @@ def cmd_sonda(a) -> int:
     return 0
 
 
+def riclassifica_irraggiungibile(d: dict, riprova) -> dict:
+    """Ente «irraggiungibile» alla sonda che ora si apre con il browser reale: prima di parlare di blocco si rifanno
+    subito le prove con i client non-browser (riprova() = sonda.prova_ente). Se falliscono ancora, il browser passa
+    e loro no: blocco. Se ora rispondono, l'irraggiungibilità era transitoria e vale l'esito nuovo (28/12/2026)."""
+    try:
+        nuovo = riprova()
+    except Exception as ex:  # noqa: BLE001
+        d["conferma_browser"] = f"prova ripetuta non riuscita ({type(ex).__name__}): esito invariato"
+        return d
+    if nuovo.get("esito") == "irraggiungibile":
+        d["esito"], d["dettaglio_esito"] = "bloccato da WAF/anti-bot", "accessibile solo con browser reale (JS)"
+        d["conferma_browser"] = "client non-browser respinti anche nella prova ripetuta, browser accettato"
+        return d
+    nuovo["browser"] = d.get("browser")
+    nuovo["esito_prima_prova"], nuovo["dettaglio_prima_prova"] = d.get("esito"), d.get("dettaglio_esito", "")
+    nuovo["conferma_browser"] = "irraggiungibile solo alla prima prova: esito ricalcolato con la prova ripetuta"
+    if nuovo.get("esito") == "bloccato da WAF/anti-bot":
+        # si chiama solo con il browser accettato: è la stessa conferma che cmd_browser dà ai blocchi
+        nuovo["conferma_browser"] += "; browser accettato: blocco selettivo dei client non-browser"
+    return nuovo
+
+
+def ente_per_riprova(c, cf: str, d: dict) -> dict:
+    """Riga di enti (url_l190, sito_ipa… servono a prova_ente per i percorsi di robots.txt) con at_url e at_provenienza
+    presi dall'esito: la prova ripetuta controlla le stesse cose della sonda originale."""
+    c.row_factory = __import__("sqlite3").Row
+    try:
+        r = c.execute("SELECT * FROM enti WHERE cf=?", (cf,)).fetchone()
+    finally:
+        c.row_factory = None
+    return (dict(r) if r else {"cf": cf}) | {"at_url": d["at_url"], "at_provenienza": d.get("at_provenienza", "")}
+
+
 def cmd_browser(a) -> int:
     """Seconda prova con un browser reale (Chromium headless di Playwright) sugli enti bloccati
     o irraggiungibili: distingue «blocca i bot» da «sito rotto». Nessun CAPTCHA risolto."""
@@ -112,6 +147,7 @@ def cmd_browser(a) -> int:
     from comune import UA_BROWSER, salva_blob
     c = connetti()
     righe = c.execute("SELECT cf, dettaglio FROM esiti WHERE run=? AND esito IN ('bloccato da WAF/anti-bot','irraggiungibile')", (a.run,)).fetchall()
+    sess, ritmo = requests.Session(), Ritmo()
     with sync_playwright() as p:
         br = p.chromium.launch(headless=True)
         ctx = br.new_context(user_agent=UA_BROWSER, locale="it-IT")
@@ -133,7 +169,8 @@ def cmd_browser(a) -> int:
             d["browser"] = r
             ok = r.get("status") and r["status"] < 400 and not r.get("firme")
             if d["esito"] == "irraggiungibile" and ok:
-                d["esito"], d["dettaglio_esito"] = "bloccato da WAF/anti-bot", "accessibile solo con browser reale (JS)"
+                ente = ente_per_riprova(c, cf, d)
+                d = riclassifica_irraggiungibile(d, lambda: sonda.prova_ente(sess, ritmo, ente))
             elif d["esito"] == "bloccato da WAF/anti-bot" and d.get("da_confermare_con_browser") and (r.get("status") or 0) >= 500:
                 d["esito"], d["dettaglio_esito"] = "irraggiungibile", f"errore del server anche con browser reale (HTTP {r['status']})"
                 d["conferma_browser"] = "sito guasto, non blocco"
@@ -175,6 +212,17 @@ def salva_tentativi(c, run: str, righe: list[dict]):
                   (run, t["cf"], t["origine"], t["ip"], t["asn"], t["ts"], t["tipo"], t.get("client", ""),
                    t.get("status"), t.get("grezzo_sha256", ""), jdump(t)))
     c.commit()
+
+
+@contextmanager
+def ente_in_corso(in_corso: dict, cf: str):
+    """Annota l'ente del filo per il sorvegliante e lo toglie alla fine, anche in caso di errore: un filo che ha
+    finito il suo gruppo non deve sembrare fermo (28/12/2026)."""
+    in_corso[threading.get_ident()] = (cf, time.monotonic())
+    try:
+        yield
+    finally:
+        in_corso.pop(threading.get_ident(), None)
 
 
 def cmd_diagnosi(a) -> int:
@@ -256,10 +304,10 @@ def cmd_diagnosi(a) -> int:
             pw_ctx = sync_playwright().start()
         try:
             for e in gruppo:
-                in_corso[threading.get_ident()] = (e["cf"], time.monotonic())
                 try:
-                    righe = diagnosi.diagnostica(e, a.origine, browser=pw_ctx is not None, headed=a.headed,
-                                                 canale=a.canale, pw=pw_ctx, giro=n)
+                    with ente_in_corso(in_corso, e["cf"]):
+                        righe = diagnosi.diagnostica(e, a.origine, browser=pw_ctx is not None, headed=a.headed,
+                                                     canale=a.canale, pw=pw_ctx, giro=n)
                 except Exception as ex:  # noqa: BLE001
                     print(f"{adesso()} errore {e['cf']}: {type(ex).__name__}: {ex}", flush=True)
                     continue
@@ -317,7 +365,9 @@ def cmd_caratterizza(a) -> int:
     c.row_factory = None
     if a.campione:
         righe = campione_stratificato(righe, a.campione)
-    fatti = {r[0] for r in c.execute("SELECT cf FROM caratteri WHERE run=?", (a.run,))}
+    # «non verificata (errore di navigazione)» (unico valore «non verificata…» di diagnosi.caratterizza) non è un
+    # esito: alla ripresa si riprova, una volta per lancio
+    fatti = {r[0] for r in c.execute("SELECT cf FROM caratteri WHERE run=? AND COALESCE(ricercabilita,'') <> 'non verificata (errore di navigazione)'", (a.run,))}
     righe = [r for r in righe if r["cf"] not in fatti]
     print(f"{adesso()} caratterizza run={a.run} enti={len(righe)}", flush=True)
     with sync_playwright() as pw:
