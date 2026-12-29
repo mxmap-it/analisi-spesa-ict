@@ -15,14 +15,19 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import ipaddress
 import json
 import re
+import socket
 import subprocess
 import sys
 import tempfile
 from datetime import datetime, timezone
 from html import unescape
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+
+import requests
 
 RADICE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RADICE / "tools"))
@@ -52,17 +57,82 @@ def testo_html(blob: Path) -> str:
     return re.sub(r"[ \t]+", " ", unescape(re.sub(r"<[^>]+>", " ", h)))
 
 
+def url_non_pubblico(url: str) -> str | None:
+    """Motivo per rifiutare l'URL, None se è http/https verso un host pubblico (28/12/2026: l'URL arriva da un agente
+    che legge pagine web non fidate, e il testo scaricato si pubblica; niente loopback, reti private, metadati)."""
+    p = urlsplit(url)
+    if p.scheme not in ("http", "https") or not p.hostname:
+        return f"schema o host non ammesso: {url[:80]}"
+    try:
+        indirizzi = {i[4][0] for i in socket.getaddrinfo(p.hostname, p.port or (443 if p.scheme == "https" else 80))}
+    except (socket.gaierror, UnicodeError, ValueError) as e:
+        return f"host non risolvibile: {e}"
+    for ind in indirizzi:
+        ip = ipaddress.ip_address(ind.split("%")[0])
+        if not ip.is_global or ip.is_multicast:
+            return f"indirizzo non pubblico: {p.hostname} -> {ip}"
+    return None
+
+
+class UrlNonPubblico(requests.exceptions.InvalidURL):
+    pass
+
+
+def controlla_redirect(r, *_, **__):
+    """Hook di requests: ripete il controllo sull'host prima di seguire ogni redirect."""
+    if r.is_redirect:
+        dest = urljoin(r.url, r.headers.get("location", ""))
+        if (motivo := url_non_pubblico(dest)):
+            raise UrlNonPubblico(f"redirect rifiutato: {motivo}")
+    return r
+
+
+# firme di pagine di blocco viste negli atti (27 CIG al 28/12/2026), oltre a quelle di visibilita_pa
+FIRME_BLOCCO = re.compile(r"request rejected|the requested url was rejected|enable javascript|abilita(re)? javascript|"
+                          r"controllo se sei un robot|making sure you.re not a bot|anubis|access denied|captcha", re.I)
+
+
+def esito_contenuto(url: str, testa: bytes, testo: str, pdf: bool, tipo: str, blob: Path | None = None) -> tuple[str, str]:
+    """(esito_recupero, nota) dal contenuto: «bloccato» per le pagine di blocco servite con 200, «illeggibile» per i
+    formati che non si sanno estrarre (ZIP/DOCX, P7M, immagini) o per un testo troppo corto."""
+    if not pdf:
+        if testa.startswith(b"PK\x03\x04"):
+            return "illeggibile", "archivio ZIP/DOCX/ODT: estrazione non supportata"
+        if url.lower().split("?")[0].endswith(".p7m") or (testa[:1] == b"\x30" and b"%PDF-" in testa):
+            return "illeggibile", "firma P7M: estrazione del PDF non supportata"
+        if testa.startswith((b"\x89PNG", b"\xff\xd8\xff", b"GIF8", b"II*\x00", b"MM\x00*")):
+            return "illeggibile", "immagine: estrazione non supportata"
+        html = "html" in (tipo or "").lower() or re.search(rb"(?i)<(!doctype\s+html|html|head|body)\b", testa[:2048])
+        if blob is not None and html:
+            motivo = archivia.html_rifiutato(url, 200, {"content-type": tipo or ""}, blob)
+            if motivo and "non disponibile" not in motivo:
+                return "bloccato", motivo
+        if len(testo) < 3000 and FIRME_BLOCCO.search(testo):
+            return "bloccato", "pagina di blocco o guscio JavaScript al posto del documento"
+    if len(testo.strip()) <= 100:
+        return "illeggibile", ""
+    return "ok", ""
+
+
 def main() -> int:
     a = argparse.ArgumentParser()
     a.add_argument("cig"); a.add_argument("url")
     a.add_argument("--livello", default="L5"); a.add_argument("--metodo", default=""); a.add_argument("--query", default="")
     a.add_argument("--tipo", default="altro"); a.add_argument("--ente", default="")
     x = a.parse_args()
-    sess = archivia.requests.Session()
-    sess.headers["User-Agent"] = archivia.UA
-    rec = archivia.archivia(sess, x.url, accetta_html=True)
-    archivia.scrivi_manifest(rec)
-    sha = rec.get("sha256") or (archivia.ultima_riuscita(x.url) or {}).get("sha256")
+    if (motivo := url_non_pubblico(x.url)):
+        # nessuna richiesta, ma il fallimento si registra comunque (AGENTS.md § 9): «non-trovato» con il motivo
+        # in nota, come prima per i domini non risolvibili; niente ripiego su copie vecchie dello stesso URL
+        rec, rifiutato = {"esito": "errore", "errore": f"URL rifiutato: {motivo}"}, True
+    else:
+        sess = archivia.requests.Session()
+        sess.headers["User-Agent"] = archivia.UA
+        sess.hooks["response"].append(controlla_redirect)
+        rec = archivia.archivia(sess, x.url, accetta_html=True)
+        archivia.scrivi_manifest(rec)
+        # redirect verso un host non pubblico: niente ripiego sull'ultima copia riuscita dello stesso URL
+        rifiutato = "redirect rifiutato" in str(rec.get("errore", ""))
+    sha = None if rifiutato else (rec.get("sha256") or (archivia.ultima_riuscita(x.url) or {}).get("sha256"))
     out = {"schema": "spesaict.atto/1", "cig": x.cig, "url": x.url,
            "trovato_con": {"livello": x.livello, "metodo": x.metodo, "query": x.query},
            "recuperato_il": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -81,7 +151,10 @@ def main() -> int:
         out["estrazione"] = {"strumento": "tesseract" if ocr else ("pdftotext" if pdf else "html"), "ocr": ocr,
                              "testo_sha256": tsha, "caratteri": len(testo)}
         out["pertinenza"] = "cig-citato" if x.cig.upper() in testo.upper() else "contesto"
-        out["esito_recupero"] = "ok" if len(testo.strip()) > 100 else "illeggibile"
+        esito_r, nota = esito_contenuto(x.url, blob.read_bytes()[:4096], testo, pdf, rec.get("tipo", ""), blob)
+        out["esito_recupero"] = esito_r
+        if nota:
+            out["nota"] = nota
     REGISTRO.parent.mkdir(parents=True, exist_ok=True)
     with REGISTRO.open("a", encoding="utf-8") as f:
         f.write(json.dumps(out, ensure_ascii=False) + "\n")

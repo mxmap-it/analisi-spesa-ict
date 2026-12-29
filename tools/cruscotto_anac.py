@@ -12,6 +12,13 @@ import re
 import yaml
 
 R = pathlib.Path(__file__).resolve().parents[1]
+MISURATI = ("rispettato", "violato")
+
+
+def chiave_id(x):
+    """Ordine I1..I9; un id non numerico (es. «?» dei file scritti prima del 28/12/2026) va in fondo invece di fermare tutto."""
+    n = x["id"][1:]
+    return (0, int(n), "") if n.isdigit() else (1, 0, x["id"])
 
 
 def main():
@@ -29,16 +36,18 @@ def main():
         for m in ms:
             x = metriche.setdefault(m["id"], {"id": m["id"], "controllo": m["controllo"], "esiti": {}})
             x["esiti"][g] = m["esito"]
-            x["controllo"] = m["controllo"]
+            if m["esito"] in MISURATI:
+                x["controllo"] = m["controllo"]
     for x in metriche.values():
         e = x["esiti"]
         x["ultimo"] = e[max(e)]
-        x["giorni"] = len(e)
+        # «non-misurabile» (rete o portale giù) ed «errore» non contano fra i giorni misurati
+        x["giorni"] = sum(v in MISURATI for v in e.values())
         x["giorni_violato"] = sum(v == "violato" for v in e.values())
         x["problemi"] = per_metrica.get(x["id"], [])
     ultimo = max(giorni) if giorni else None
     out = {"generato_da": "tools/cruscotto_anac.py", "primo_giorno": min(giorni) if giorni else None,
-           "ultimo_giorno": ultimo, "metriche": sorted(metriche.values(), key=lambda x: int(x["id"][1:])),
+           "ultimo_giorno": ultimo, "metriche": sorted(metriche.values(), key=chiave_id),
            "registro": [{k: p.get(k) for k in ("id", "titolo", "gravita", "stato", "pronto_per_anac")} for p in probl]}
     (R / "sito/static/dati").mkdir(parents=True, exist_ok=True)
     (R / "sito/static/dati/anac-cruscotto.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -51,7 +60,8 @@ def main():
         f'description: "Esito giornaliero delle metriche di non ricorrenza I1-I9 sui dati aperti ANAC e stato di ogni problema del registro. Ultima misura: {ultimo}."',
         "---",
         f"Ogni mattina alle 06:40 la sonda misura dal vivo il portale `dati.anticorruzione.it`. **Ultima misura: {ultimo}: "
-        f"{viol} metriche violate su {len(out['metriche'])}.** Quando ANAC corregge un problema la sua metrica passa a *rispettata*.",
+        f"{viol} metriche violate su {len(out['metriche'])}.** Quando ANAC corregge un problema la sua metrica passa a *rispettata*; "
+        "*non-misurabile* vuol dire che quel giorno mancavano le risposte (rete, portale o WAF) e il giorno non conta fra i misurati.",
         "",
         "Dati aperti: [anac-cruscotto.json](/dati/anac-cruscotto.json). Metodo: `tools/metriche_anac.py`, pagina generata da `tools/cruscotto_anac.py`.",
         "",

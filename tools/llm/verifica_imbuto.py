@@ -26,6 +26,25 @@ CLOUD = re.compile(r"cloud|saas|iaas|paas|hosting|data ?center|psn|polo strategi
 NON_ICT = {"lavori-non-ict", "sanitario-non-ict", "altro", "hardware", "connettivita"}
 
 
+# Parole del nome di un provider che da sole non lo identificano (28/12/2026): prima bastava «Digitale» o «Cloud»
+# in comune con l'oggetto per tenere la confidenza «alta» (R2).
+GENERICHE = {"cloud", "digitale", "digital", "servizi", "servizio", "services", "service", "web", "sistema", "sistemi",
+             "systems", "lotto", "rti", "spc", "italia", "italiana", "italy", "group", "gruppo", "spa", "srl", "s.p.a.",
+             "s.r.l.", "the", "and", "per", "con", "solutions", "soluzioni", "technologies", "tecnologie", "software",
+             "data", "platform", "piattaforma", "flex", "consorzio", "network", "informatica", "pubblica"}
+
+
+def provider_nominato(prov, testo):
+    """Il provider è nominato nell'oggetto: nome intero, o almeno una parola distintiva (≥ 3 lettere, non generica)."""
+    prov = (prov or "").strip()
+    if not prov or not testo:
+        return False
+    if re.search(r"(?<!\w)" + re.escape(prov) + r"(?!\w)", testo, re.I):
+        return True
+    return any(re.search(r"\b" + re.escape(t) + r"\b", testo, re.I)
+               for t in re.split(r"[\s/(),]+", prov) if len(t) >= 3 and t.lower() not in GENERICHE)
+
+
 def righe(p):
     fs = sorted(p.glob("*.jsonl")) if p.is_dir() else ([p] if p.exists() else [])
     for f in fs:
@@ -61,7 +80,7 @@ def verifica(e, c, atti):
     if Bx.get("stato") not in ("incluso-certo", "incerto", "non-applicabile"):
         Bx["stato"] = "incerto"
     prov = (Bx.get("provider_prodotto") or "").strip()
-    nominato = bool(prov) and any(re.search(r"\b" + re.escape(t) + r"\b", c["testo"], re.I) for t in re.split(r"[\s/(),]+", prov) if len(t) >= 3)
+    nominato = provider_nominato(prov, c["testo"])
     if A.get("servizio") == "psn" and Bx.get("giurisdizione") != "non-determinabile":
         if not re.search(r"industry\s+standard|housing|hosting|secure\s+public\s+cloud|psn\s+managed|hybrid", c["testo"] + " " + testo_atti(citato), re.I):
             Bx["giurisdizione"] = "non-determinabile"; reg.append("R4")
@@ -73,7 +92,8 @@ def verifica(e, c, atti):
     alta_modello = e.get("confidenza") == "alta"  # prima di R1-R2: per l asse A l oggetto univoco basta (istruzioni p3)
     if A["stato"] == "incluso-certo" and conf != "alta" and not (alta_modello and A.get("e_cloud") == "s" and oggetto_cloud):
         A["stato"] = "incerto"; reg.append("A1")
-    if A["stato"] == "escluso-certo" and conf != "alta" and not (
+    # A2 vale anche con confidenza «alta» (28/12/2026: prima l'alta saltava il controllo sulle parole cloud dell'oggetto)
+    if A["stato"] == "escluso-certo" and not (
             A.get("e_cloud") == "n" and not CLOUD.search(c["testo"]) and (alta_modello or (A.get("servizio") in NON_ICT and A.get("ict") == "n"))):
         A["stato"] = "incerto"; reg.append("A2")
     if A["stato"] == "escluso-certo":
@@ -117,7 +137,7 @@ def main():
                           "parametri": {"url": a["url"], "livello": (a.get("trovato_con") or {}).get("livello")},
                           "risultato": {"sha256": a["sha256"], "pertinenza": a.get("pertinenza"), "estrazione": (a.get("estrazione") or {}).get("strumento")},
                           "data": (a.get("recuperato_il") or "")[:10]})
-        passi.append({"n": len(passi) + 1, "tipo": "verifica", "strumento": "tools/llm/verifica_imbuto.py", "versione": "1", "parametri": {},
+        passi.append({"n": len(passi) + 1, "tipo": "verifica", "strumento": "tools/llm/verifica_imbuto.py", "versione": "2", "parametri": {},
                       "risultato": {"regole_applicate": v["verifica"]["regole"], "asse_a": A["stato"], "asse_b": Bx["stato"], "confidenza": conf}, "data": e.get("data")})
         urls = {a["url"] for a in docs}
         reg.append({"schema": "spesaict.classificazione/1", "cig": c["cig"], "versione_metodo": "imbuto-0.3.1+via6-p3", "generato_il": f"{e.get('data')}T00:00:00Z",

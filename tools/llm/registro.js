@@ -14,7 +14,19 @@ for (const r of fs.readFileSync(L("report/metodo/campione-misura-v3-proposta.csv
   prop[cig] = { versione, via, provider, giurisdizione, servizio, regola: regola.join(",").replace(/^"|"$/g, "") };
 }
 const g1 = Object.fromEntries(jsonl("report/metodo/llm/esiti").map(x => [x.cig, x]));
+// Giro 2: gli esiti VERIFICATI (tools/llm/verifica_esiti.py, regole R1-R4) quando ci sono; prima (fino al 28/12/2026)
+// si leggevano gli esiti grezzi e le correzioni della verifica non arrivavano al registro.
+const VER2 = "report/metodo/llm/giro2/verificati.jsonl";
+// Un esito verificato vale solo se viene dallo stesso esito grezzo (stessa data): se il grezzo è stato rifatto e
+// verificati.jsonl non è stato rigenerato, si usa il grezzo e si avvisa (rilanciare verifica_esiti.py).
 const g2 = Object.fromEntries(jsonl("report/metodo/llm/giro2/esiti").map(x => [x.cig, x]));
+const ver2 = fs.existsSync(L(VER2)) ? fs.readFileSync(L(VER2), "utf8").split("\n").filter(s => s.trim()).map(s => JSON.parse(s)) : [];
+let stantii = 0;
+for (const v of ver2) {
+  const g = g2[v.cig];
+  if (!g || g.data === v.data) g2[v.cig] = v; else stantii++;
+}
+if (stantii) console.error(`ATTENZIONE: ${stantii} esiti verificati più vecchi dei grezzi del giro 2: rilanciare tools/llm/verifica_esiti.py`);
 const fonteCampione = { dataset: "BDNCP/ANAC cig + aggiudicatari, campione v3 (611)", file: "report/metodo/campione-misura-v3-cieco.csv", sha256: sha("report/metodo/campione-misura-v3-cieco.csv") };
 const esito = x => ({ e_cloud: x.e_cloud, servizio: x.servizio, provider_prodotto: x.provider_prodotto || "", giurisdizione: x.giurisdizione || "ignota",
   confidenza: x.confidenza, fonte_primaria: !!x.fonte_primaria, motivazione: x.motivazione || "" });
@@ -27,8 +39,13 @@ for (const c of jsonl("report/metodo/llm/lotti")) {
     parametri: { istruzioni: "tools/llm/istruzioni.md" }, risultato: { ...esito(a), accordo_regole: a.accordo_regole, fonti: a.fonti || [] }, data: a.data,
     nota: "giro 1: classificazione quasi solo dal testo (ricerca web minima)" });
   if (b) passi.push({ n: passi.length + 1, tipo: "modello", strumento: b.modello || "claude-haiku-5-5", versione: "istruzioni " + (b.versione_istruzioni || "p2"),
-    parametri: { istruzioni: "tools/llm/istruzioni-p2.md", ricerche: b.ricerche }, risultato: { ...esito(b), atto_ente: b.atto_ente || "", fonti: b.fonti || [] }, data: b.data,
+    // il passaggio del modello riporta ciò che il modello ha detto: i valori di prima della verifica
+    parametri: { istruzioni: "tools/llm/istruzioni-p2.md", ricerche: b.ricerche }, risultato: { ...esito({ ...b, ...(b.verifica?.prima || {}) }), atto_ente: b.atto_ente || "", fonti: b.fonti || [] }, data: b.data,
     nota: "giro 2: verifica sulle fonti (ricerca web + apertura pagine obbligatorie)" });
+  if (b?.verifica) passi.push({ n: passi.length + 1, tipo: "verifica", strumento: b.verifica.strumento || "tools/llm/verifica_esiti.py", versione: "2",
+    parametri: { documenti_archiviati: b.verifica.documenti_archiviati ?? null, documenti_cig_citato: b.verifica.documenti_cig_citato ?? null, atti: b.verifica.atti || [] },
+    risultato: { regole_applicate: b.verifica.regole || [], prima: b.verifica.prima || {}, confidenza: b.confidenza,
+      fonte_primaria: !!b.fonte_primaria, giurisdizione: b.giurisdizione || "ignota" }, data: b.data });
   const fin = b || a;
   const fonti = [...new Set([...(a?.fonti || []), ...(b?.fonti || [])].map(f => typeof f === "string" ? f : f.url).filter(Boolean))]
     .map(url => ({ url, tipo: url === b?.atto_ente ? "atto-ente" : "altro", sha256: "", aperta: !!b }));
