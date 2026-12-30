@@ -24,22 +24,62 @@ MAX_CORPO = 3_000_000
 TIMEOUT = (10, 25)
 MOTORI = {"*": "*", "Googlebot": "Googlebot", "Bingbot": "bingbot"}
 
-# Firme di challenge/WAF riconoscibili: (nome, dove, regex)
-FIRME = [
+# Firme di challenge/WAF riconoscibili: (nome, dove, regex).
+# FORTI: testi o intestazioni propri di una pagina di blocco o di challenge, validi con qualunque stato HTTP.
+# DEBOLI: stringhe che compaiono anche in pagine normali servite da una CDN (script di Cloudflare
+# «challenge-platform», reCAPTCHA in un modulo, risorse Incapsula, nomi di vendor): con HTTP 200, 404 o 410 contano
+# solo se la pagina non ha altro contenuto (pagina interstiziale). x-iinfo e x-cdn di Imperva sono indizi di CDN
+# (diagnosi.CDN), non di blocco (metodo «prossima», 28/12/2026).
+FIRME_FORTI = [
     ("Cloudflare challenge", "intest", r"cf-mitigated:\s*challenge"),
-    ("Cloudflare challenge", "corpo", r"challenge-platform|cf-chl-|Just a moment\.\.\.|Attention Required! \| Cloudflare"),
-    ("Imperva/Incapsula", "corpo", r"_Incapsula_Resource|Incapsula incident|Request unsuccessful\. Incapsula"),
-    ("Imperva/Incapsula", "intest", r"x-iinfo:|x-cdn:\s*imperva"),
+    ("Cloudflare challenge", "corpo", r"cf-chl-|Just a moment\.\.\.|Attention Required! \| Cloudflare"),
+    ("Imperva/Incapsula", "corpo", r"Incapsula incident|Request unsuccessful\. Incapsula"),
     ("Akamai", "corpo", r"Access Denied.{0,400}Reference&#32;#|errors\.edgesuite\.net"),
     ("Azure Application Gateway/Front Door", "corpo", r"Microsoft-Azure-Application-Gateway|The request is blocked\.|azurefd\.net/.{0,40}blocked"),
     ("F5 BIG-IP ASM", "corpo", r"The requested URL was rejected\. Please consult with your administrator"),
     ("Sucuri", "corpo", r"Sucuri WebSite Firewall"),
+]
+FIRME_DEBOLI = [
+    ("Cloudflare challenge", "corpo", r"challenge-platform"),
+    ("Imperva/Incapsula", "corpo", r"_Incapsula_Resource"),
     ("AWS WAF", "corpo", r"awswaf|aws-waf-token"),
     ("Radware/ShieldSquare", "corpo", r"shieldsquare|perfdrive\.com|radware"),
     ("DDoS-Guard", "corpo", r"ddos-guard"),
     ("JS-challenge generica", "corpo", r"(?s)^.{0,3000}(enable javascript|abilita(re)? javascript).{0,2000}(challenge|verif|captcha)"),
     ("CAPTCHA", "corpo", r"g-recaptcha|hcaptcha\.com|turnstile|captcha-delivery"),
 ]
+FIRME = FIRME_FORTI + FIRME_DEBOLI
+_DEBOLI = {id(f) for f in FIRME_DEBOLI}
+# Pagina interstiziale: poco testo visibile e pochi link (una challenge o un CAPTCHA non ha altro contenuto).
+TESTO_MAX_INTERSTIZIALE = 1000
+LINK_MAX_INTERSTIZIALE = 5
+
+
+def pagina_interstiziale(corpo: str) -> bool:
+    """Vero se la pagina non ha contenuto proprio: testo visibile < 1000 caratteri e meno di 5 link."""
+    c = corpo[:300_000]
+    link = len(re.findall(r"<a\s[^>]*href", c, re.I))
+    vis = re.sub(r"(?is)<(script|style|noscript|template|head)\b.*?</\1\s*>", " ", c)
+    vis = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", vis)).strip()
+    return len(vis) < TESTO_MAX_INTERSTIZIALE and link < LINK_MAX_INTERSTIZIALE
+
+
+def firme_blocco(r_status, intest: dict, corpo: str) -> list[tuple[str, str]]:
+    """Firme di blocco (nome, regola): unica regola condivisa da sonda e diagnosi."""
+    it = "\n".join(f"{k.lower()}: {v}" for k, v in intest.items())
+    trovate = [f for f in FIRME if re.search(f[2], it if f[1] == "intest" else corpo[:200_000], re.I)]
+    # 404/410: una pagina d'errore con un modulo o uno script della CDN non è un blocco, nemmeno se piccola
+    # (regola che diagnosi già applicava); 200: le firme deboli contano solo su una pagina interstiziale.
+    if any(id(f) in _DEBOLI for f in trovate) and (
+            r_status in (404, 410) or (r_status == 200 and not pagina_interstiziale(corpo))):
+        trovate = [f for f in trovate if id(f) not in _DEBOLI]
+    # Restano le soglie di dimensione di prima (sonda: JS-challenge oltre 30 kB con ogni stato, CAPTCHA con 200 oltre
+    # 20 kB; diagnosi: entrambe con 200 oltre 20 kB): la regola nuova toglie firme, non ne aggiunge (28/12/2026).
+    if len(corpo) > 30_000 or (r_status == 200 and len(corpo) > 20_000):
+        trovate = [f for f in trovate if f[0] != "JS-challenge generica"]
+    if r_status == 200 and len(corpo) > 20_000:
+        trovate = [f for f in trovate if f[0] != "CAPTCHA"]
+    return [(f[0], f[2]) for f in trovate]
 
 
 class _Link(HTMLParser):
@@ -79,16 +119,10 @@ def link_at(html: str, base: str) -> str:
 
 
 def firme(r_status, intest: dict, corpo: str) -> list[str]:
-    it = "\n".join(f"{k.lower()}: {v}" for k, v in intest.items())
     out = []
-    for nome, dove, rx in FIRME:
-        if re.search(rx, it if dove == "intest" else corpo[:200_000], re.I) and nome not in out:
+    for nome, _ in firme_blocco(r_status, intest, corpo):
+        if nome not in out:
             out.append(nome)
-    # una pagina normale può includere reCAPTCHA in un modulo: conta solo se la risposta è un blocco
-    if "CAPTCHA" in out and r_status == 200 and len(corpo) > 20_000:
-        out.remove("CAPTCHA")
-    if "JS-challenge generica" in out and len(corpo) > 30_000:
-        out.remove("JS-challenge generica")
     return out
 
 

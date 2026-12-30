@@ -32,6 +32,7 @@ from comune import LAVORO, UA_BOT, UA_BROWSER, adesso, salva_blob
 
 urllib3.disable_warnings()
 PRIMI_KB = 2048
+CURL_MAX_BYTE = 3_000_000  # stesso tetto del corpo dei tentativi requests
 
 # Segni di CDN/WAF nelle intestazioni e negli alias DNS (presenza, non blocco)
 CDN = [
@@ -130,8 +131,11 @@ def tls(host: str, porta: int = 443) -> dict:
                 out |= {"versione": ss.version(), "sha256_cert": hashlib.sha256(ss.getpeercert(binary_form=True)).hexdigest()}
         except Exception:  # noqa: BLE001
             pass
-    except Exception as e:  # noqa: BLE001
+    except ssl.SSLError as e:
         out |= {"valido": False, "errore": f"{type(e).__name__}: {e}"[:200]}
+    except Exception as e:  # noqa: BLE001
+        # timeout, connessione rifiutata, DNS: il certificato non è stato visto, la validità resta ignota
+        out |= {"valido": None, "errore": f"{type(e).__name__}: {e}"[:200]}
     out["tipo_errore"] = tipo_errore_tls(out["errore"])
     out["secondi"] = round(time.monotonic() - t0, 2)
     return out
@@ -139,11 +143,8 @@ def tls(host: str, porta: int = 443) -> dict:
 
 def riconosci_blocco(status, intest: dict, corpo: str, alias: list[str]) -> dict:
     it = "\n".join(f"{k.lower()}: {v}" for k, v in intest.items())
-    vendor = [(n, rx) for n, dove, rx in sonda.FIRME
-              if re.search(rx, it if dove == "intest" else corpo[:200_000], re.I)]
-    if (status == 200 and len(corpo) > 20_000) or status in (404, 410):
-        # un modulo con reCAPTCHA in una pagina normale o in una pagina d'errore non è un blocco
-        vendor = [v for v in vendor if v[0] not in ("CAPTCHA", "JS-challenge generica")]
+    # stessa regola della sonda: con 200/404/410 le firme deboli contano solo su una pagina interstiziale
+    vendor = sonda.firme_blocco(status, intest, corpo)
     interferenza = bool(re.search(r"Web Protection by Bitdefender|Kaspersky.{0,40}(blocked|bloccat)|ESET.{0,40}(blocked|bloccat)|Avast.{0,40}(blocked|bloccat)", corpo[:50000], re.I))
     cdn = [(n, rx) for n, rx in CDN if re.search(rx, (it + "\n" + "\n".join(alias)).lower(), re.I)]
     return {"vendor_blocco": [v[0] for v in vendor], "regole_blocco": [v[1] for v in vendor],
@@ -236,16 +237,33 @@ def tentativo_curl(url: str, alias: list[str], verify=True) -> dict:
     if not exe:
         return {"ts_locale": adesso(), "client": "curl (assente)", "url": url, "status": None, "errore": "curl non installato", "secondi": 0}
     ver = subprocess.run([exe, "--version"], capture_output=True, text=True).stdout.split("\n")[0][:80]
+    # Uscita letta a pezzi con lo stesso tetto dei tentativi requests (3 MB): oltre, curl si interrompe.
+    # Il tetto dei 60 s si controlla solo all'arrivo di un pezzo: se curl tace, lo ferma il suo -m 40.
+    p = subprocess.Popen([exe, "-sS", "-L"] + ([] if verify else ["-k"]) + ["--max-redirs", "10", "-m", "40", "-D", "-", "-o", "-", "--compressed",
+                          "-w", "\n@@CURL@@%{http_code} %{url_effective}", url], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    pezzi, n, troncato = [], 0, False
+    while True:
+        ch = p.stdout.read1(65536) if hasattr(p.stdout, "read1") else p.stdout.read(65536)
+        if not ch:
+            break
+        pezzi.append(ch)
+        n += len(ch)
+        if n > CURL_MAX_BYTE or time.monotonic() - t0 > 60:
+            troncato = True
+            p.kill()
+            break
     try:
-        p = subprocess.run([exe, "-sS", "-L"] + ([] if verify else ["-k"]) + [ "--max-redirs", "10", "-m", "40", "-D", "-", "-o", "-", "--compressed",
-                            "-w", "\n@@CURL@@%{http_code} %{url_effective}", url], capture_output=True, timeout=60)
+        _, err_b = p.communicate(timeout=10)
     except subprocess.TimeoutExpired:
+        p.kill()
+        _, err_b = p.communicate()
+    if troncato and n <= CURL_MAX_BYTE:  # fermato dal tetto di tempo
         return {"ts_locale": adesso(), "client": ver, "user_agent": "curl (default)", "url": url, "status": None,
                 "errore": "timeout (60 s)", "secondi": round(time.monotonic() - t0, 2)}
-    out = p.stdout
+    out = b"".join(pezzi)[:CURL_MAX_BYTE]
     testo = out.decode("utf-8", "replace")
     coda = testo.rsplit("@@CURL@@", 1)
-    meta = coda[1].split() if len(coda) == 2 else ["000", url]
+    meta = coda[1].split() if len(coda) == 2 and not troncato else ["000", url]
     blocchi = re.split(r"\r?\n\r?\n", coda[0])
     intest_blocchi = [b for b in blocchi if re.match(r"HTTP/\S+ \d{3}", b)]
     catena = []
@@ -255,16 +273,25 @@ def tentativo_curl(url: str, alias: list[str], verify=True) -> dict:
                        "intestazioni": dict(x.split(": ", 1) for x in righe[1:] if ": " in x)})
     corpo = "\n\n".join(b for b in blocchi if b not in intest_blocchi)
     status = int(meta[0]) if meta[0].isdigit() and meta[0] != "000" else None
+    if troncato and catena:
+        status = catena[-1]["status"]  # corpo oltre il tetto: lo stato è quello dell'ultima risposta ricevuta
+        from urllib.parse import urljoin
+        finale = url  # -w non è stato scritto: l'URL finale si ricostruisce dai Location della catena
+        for b in catena[:-1]:
+            loc = next((v for k, v in b["intestazioni"].items() if k.lower() == "location"), "")
+            finale = urljoin(finale, loc.strip()) if loc else finale
+        meta = ["000", finale]
     ult = catena[-1]["intestazioni"] if catena else {}
+    rc = 0 if troncato else p.returncode
     d = {"ts_locale": adesso(), "client": ver, "user_agent": "curl (default)", "url": url, "catena": catena,
-         "url_finale": meta[1] if len(meta) > 1 else "", "status": status,
-         "errore": p.stderr.decode("utf-8", "replace").strip()[:300] if p.returncode else "",
+         "url_finale": meta[1] if len(meta) > 1 else "", "status": status, "troncato": troncato,
+         "errore": err_b.decode("utf-8", "replace").strip()[:300] if rc else "",
          "byte": len(corpo), "sha256_corpo": hashlib.sha256(corpo.encode()).hexdigest() if corpo else "",
          "primi_kb": corpo[:PRIMI_KB], "secondi": round(time.monotonic() - t0, 2)}
     d |= riconosci_blocco(status, ult, corpo, alias)
     if d["errore"] or (status or 0) >= 400 or d["vendor_blocco"]:
         grezzo = (f"# {ver} - {_ORIGINE.get('origine')} {_ORIGINE.get('ip')} {_ORIGINE.get('asn')} {adesso()}\n"
-                  f"# {url}\n# exit {p.returncode} {d['errore']}\n\n").encode() + out
+                  f"# {url}\n# exit {rc} {d['errore']}\n\n").encode() + out
         d["grezzo_sha256"], d["grezzo_tipo"] = salva_blob(grezzo), "dump-http"
     return d
 
@@ -320,7 +347,7 @@ def diagnostica(ente: dict, nome_origine: str, browser=True, headed=False, canal
     o = origine(nome_origine)
     host = urlsplit(at).hostname or ""
     dn = dns(host)
-    tl = tls(host) if at.startswith("https") else {"host": host, "valido": None, "errore": "http senza TLS"}
+    tl = tls(host, urlsplit(at).port or 443) if at.startswith("https") else {"host": host, "valido": None, "errore": "http senza TLS"}
     comune = {"cf": ente["cf"], "origine": o["origine"], "ip": o["ip"], "asn": o["asn"], "asn_nome": o["asn_nome"],
               "osservatore": {k: o[k] for k in ("host", "sistema", "python")}, "dns": dn, "tls": tl,
               "metodo": "1.1.0", "giro_conferma": giro}
@@ -371,9 +398,38 @@ def _cerca(pg, termine: str) -> dict:
             pg.wait_for_timeout(4000)
             html = pg.content()
             return {"selettore": sel, "query": termine, "url_risultati": pg.url, "url_partenza": prima,
-                    "trovato": termine.lower() in re.sub(r"<[^>]+>", " ", html).lower().replace(f'value="{termine.lower()}"', ""),
+                    "trovato": termine_trovato(html, termine),
                     "byte": len(html), "sha256": salva_blob(html.encode()), "estratto": _intorno(html, termine)}
     return {}
+
+
+# Frasi proprie di una pagina di risultati vuota (non quelle generiche dei blocchi laterali, «Nessun contenuto» ecc.)
+ZERO_RISULTATI = re.compile(
+    r"nessun[ao]?\s+(risultat|corrispondenz)|\b0\s+risultat|la ricerca non ha (prodotto|restituito|dato)|"
+    r"non ha prodotto (alcun )?risultat|no results? found|did not match any|nothing found", re.I)
+# Una frase di zero risultati annulla solo le occorrenze che la seguono da vicino (testo visibile).
+ZERO_VICINANZA = 150
+# Ripetizione della query nella pagina dei risultati: «Risultati per "X"», «Hai cercato: X», «Ricerca: X».
+# Si cerca sull'HTML: parola chiave e separatore nello stesso nodo di testo, il termine subito dopo «per»/«for» o fra
+# virgolette; «:» solo subito dopo la parola chiave («Ricerca: X», non «ricerca di mercato (CIG: X)»). Fra
+# separatore e termine sono ammessi solo spazi e tag, es. «per <strong>X</strong>».
+_ECO = (r"\b(?:risultat\w*|ricerca|ricercat\w*|cercat\w*|search(?:ed)?|results?)\b"
+        r"(?:\s*:\s*[\"'«“„]?|[^<>]{0,40}?(?:\b(?:per|for)\b\s*:?\s*[\"'«“„]?|[\"«“„]))"
+        r"(?:\s|&nbsp;|&quot;|&laquo;|<[^>]+>)*")
+
+
+def termine_trovato(html: str, termine: str) -> bool:
+    """Il termine compare nei risultati, non solo nella ripetizione della query (metodo «prossima», 28/12/2026).
+    Si tolgono script, stili, <head>/<title> e campi di input e l'eco della query; un'occorrenza preceduta da vicino da
+    una frase di zero risultati non conta."""
+    t = re.sub(r"(?is)<(script|style|noscript|template|head|title|textarea|select)\b.*?</\1\s*>", " ", html)
+    t = re.sub(r"(?is)<input\b[^>]*>", " ", t)
+    t = re.sub(_ECO + re.escape(termine), " ", t, flags=re.I)
+    t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t)).lower()
+    for m in re.finditer(re.escape(termine.lower()), t):
+        if not ZERO_RISULTATI.search(t[max(0, m.start() - ZERO_VICINANZA):m.start()]):
+            return True
+    return False
 
 
 def _intorno(html: str, t: str) -> str:

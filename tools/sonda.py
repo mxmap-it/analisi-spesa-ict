@@ -100,7 +100,8 @@ def sonda(sess: requests.Session, r: dict) -> dict:
                    etag=resp.headers.get("ETag"), tipo=tipo or None,
                    accept_ranges=resp.headers.get("Accept-Ranges"),
                    secondi=round(time.monotonic() - t0, 2))
-        if resp.status_code == 200:
+        # 206 Partial Content è la risposta normale al GET con Range: la risorsa c'è (28/12/2026)
+        if resp.status_code == 200 or (resp.status_code == 206 and metodo == "GET-range"):
             # Risposta HTML su una risorsa che dovrebbe essere un file: tipico del WAF.
             atteso_html = r["url"].rstrip("/").endswith((".html", "/opendata", "opendata/"))
             rec["esito"] = "bloccato" if ("text/html" in tipo and not atteso_html) else "disponibile"
