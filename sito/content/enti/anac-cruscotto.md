@@ -1,9 +1,9 @@
 ---
 title: "ANAC: cruscotto di disponibilità"
-date: 2027-01-01
-description: "Esito giornaliero delle metriche di non ricorrenza I1-I9 sui dati aperti ANAC e stato di ogni problema del registro. Ultima misura: 2027-01-01."
+date: 2027-01-02
+description: "Esito giornaliero delle metriche di non ricorrenza I1-I9 sui dati aperti ANAC e stato di ogni problema del registro. Ultima misura: 2027-01-02."
 ---
-Ogni mattina alle 06:40 la sonda misura dal vivo il portale `dati.anticorruzione.it`. **Ultima misura: 2027-01-01: 8 metriche violate su 9.** Quando ANAC corregge un problema la sua metrica passa a *rispettata*; *non-misurabile* vuol dire che quel giorno mancavano le risposte (rete, portale o WAF) e il giorno non conta fra i misurati.
+Ogni mattina alle 06:40 la sonda misura dal vivo il portale `dati.anticorruzione.it`. **Ultima misura: 2027-01-02: 8 metriche violate su 9.** Quando ANAC corregge un problema la sua metrica passa a *rispettata*; *non-misurabile* vuol dire che quel giorno mancavano le risposte (rete, portale o WAF) e il giorno non conta fra i misurati.
 
 Dati aperti: [anac-cruscotto.json](/dati/anac-cruscotto.json). Metodo: `tools/metriche_anac.py`, pagina generata da `tools/cruscotto_anac.py`.
 
@@ -11,17 +11,17 @@ Dati aperti: [anac-cruscotto.json](/dati/anac-cruscotto.json). Metodo: `tools/me
 
 | Metrica | Controllo | Ultimo esito | Giorni violata / misurati | Problemi |
 |---|---|---|---|---|
-| I1 | file OCDS dell'ultimo mese scaduto (il precedente dopo il giorno 2) pubblicato | **violata** | 63 / 67 | P02 |
-| I2 | endpoint dell'API REST OCDS raggiungibili e swagger valido | **violata** | 67 / 67 | P06 |
-| I3 | licenza del catalogo uguale a quella nel file OCDS | **violata** | 67 / 67 | P07 |
-| I4 | nessun mese OCDS con contenuto identico a un altro | **violata** | 67 / 67 | P01 |
-| I5 | nessun mese mancante nelle serie di delta | **violata** | 67 / 67 | P09 |
-| I6 | nessuna risorsa delta archiviata sparita dalla fonte | rispettata | 0 / 67 | P08 |
-| I7 | dimensione dichiarata entro il 5% di quella servita | **violata** | 67 / 67 | P11 |
-| I8 | nessuna risorsa elencata che risponda 404 | **violata** | 67 / 67 | P10 |
-| I9 | nessuna risposta 200 text/html al posto del file o dei suoi metadati, per HEAD e GET | **violata** | 67 / 67 | P12 |
+| I1 | file OCDS dell'ultimo mese scaduto (il precedente dopo il giorno 2) pubblicato | **violata** | 64 / 68 | P02 |
+| I2 | endpoint dell'API REST OCDS raggiungibili e swagger valido | **violata** | 68 / 68 | P06 |
+| I3 | licenza del catalogo uguale a quella nel file OCDS | **violata** | 68 / 68 | P07 |
+| I4 | nessun mese OCDS con contenuto identico a un altro | **violata** | 68 / 68 | P01 |
+| I5 | nessun mese mancante nelle serie di delta | **violata** | 68 / 68 | P09 |
+| I6 | nessuna risorsa delta archiviata sparita dalla fonte | rispettata | 0 / 68 | P08 |
+| I7 | dimensione dichiarata entro il 5% di quella servita | **violata** | 68 / 68 | P11 |
+| I8 | nessuna risorsa elencata che risponda 404 | **violata** | 68 / 68 | P10 |
+| I9 | nessuna risposta 200 text/html al posto del file o dei suoi metadati, per HEAD e GET | **violata** | 68 / 68 | P12 |
 
-Serie dal 2026-10-26 al 2027-01-01; un giorno senza file significa che la sonda non ha girato.
+Serie dal 2026-10-26 al 2027-01-02; un giorno senza file significa che la sonda non ha girato.
 
 ## Registro dei problemi
 
